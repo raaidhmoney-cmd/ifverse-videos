@@ -20,6 +20,13 @@ Read this whole file before working. The code lives in this folder and must sit 
 - Every post day needs BOTH: the YouTube Short (with its cover as the custom thumbnail) and the Instagram Reel (with
   cover_url). Never skip one; if one fails, retry it and tell the owner.
 
+## Newer rules win
+
+The owner's instructions of 15 Dec 2026 replace older notes, including the older "ifverse-shorts-house-rules" skill,
+wherever they differ: do NOT wait for his OK before making a video, do NOT ask him "upload?" or remind him to upload
+(the scheduled tasks upload and post), do NOT use the ElevenLabs Luke voice or one single narrator voice (use a voice
+per character, below), never repeat Mom fainting, and use at most 5 hashtags on Instagram.
+
 ## Story rules (every episode)
 
 - First line: "I woke up as a ___ for one day," plus a funny stake in the same or next sentence (strong hook; the
