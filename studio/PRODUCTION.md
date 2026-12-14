@@ -79,6 +79,15 @@ If an episode clearly beats the channel's median after 2 days, its Part 2 may ta
 STATUS.md). Already made (do not repeat): girl, cat, boy, old man, baby, fish, billionaire, superhero, friend's phone,
 ghost.
 
+## Growth goal and learning loop
+
+The owner's targets for the first month: 1,000 YouTube subscribers, 1,000 Instagram/Facebook followers, 1 million
+views, mostly from the USA. Nobody can promise numbers, so earn them: before writing each script, read the numbers of
+the last 3 episodes (YouTube Analytics through Composio: views, engagedViews, averageViewPercentage, subscribersGained,
+country; Instagram: reach, views, ig_reels_avg_watch_time, shares; Facebook Reels plays) and write down in STATUS.md
+the one lesson you apply (for example: a stronger first 2 seconds, a shorter middle, a better title). Read only; never
+edit a live video. Never buy views, followers or subscribers.
+
 ## Pipeline (copy the newest finished episode as the template: `phone/` = Friend's Phone, then `santa/`)
 
 1. Script: `<ep>/script/script_v1.txt` (plain) and a tagged copy for the voices. Check it like a retention reviewer.
