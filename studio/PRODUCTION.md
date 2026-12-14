@@ -7,11 +7,13 @@ Read this whole file before working. The code lives in this folder and must sit 
 
 ## The channel and the owner's standing rules
 
+- Facebook Page **ifverse0o0** (page `1488719327660200`, https://www.facebook.com/1488719327660200; Composio facebook
+  connection is active; logo, cover, about and website already set on 15 Dec 2026).
 - YouTube **IFVERSE_0o0** (channel `UCrkdj430EWdkbA30TrVff8Q`, uploads playlist `UUrkdj430EWdkbA30TrVff8Q`,
   series playlist "I Woke Up As… | IFVERSE Series"). Instagram **@ifverse_0o0** (IG user `17841462078980410`).
 - Series: stickman cartoon Shorts "I Woke Up as a ___" for a **US audience**. Goal: subscribers.
 - The owner handed the channel over (15 Dec 2026): make each episode **the day before** it posts; post **1 YouTube
-  Short + 1 Instagram Reel every day at 7:00 AM Colombo** (01:30 UTC = 8:30 PM New York). Never wait for his
+  Short + 1 Instagram Reel + 1 Facebook Reel every day at 7:00 AM Colombo** (01:30 UTC = 8:30 PM New York). Never wait for his
   approval: he may be asleep.
 - Never post, reply to or delete comments. Never buy or trade views/subscribers. Never delete, re-upload or retitle a
   live video.
@@ -114,4 +116,8 @@ ghost.
    b. Instagram Reel at 06:56 Colombo on the post date — prompt template: "IFVERSE: post Superhero Reel (16 Dec 7 AM)"
       (trig_01An1ak845uBXevcXJwc7R5y), with the key and the caption's first words.
    Read the template prompts with list_triggers (include_completed true) and change only the key, names and times.
-3. Update STATUS.md, push. Tell the owner 2-3 Tamil lines with SendUserMessage and send the cover with SendUserFile.
+3. Facebook: schedule the Reel natively right away (no extra task needed): Composio tool FACEBOOK_PUBLISH_PAGE_REEL
+   with page_id 1488719327660200, file_url = the raw GitHub URL of `<key>_1080.mp4`, description = ig_caption,
+   video_state "SCHEDULED", scheduled_publish_time = unix time of the post date 01:30:00Z. Save the returned
+   video_id as fb_video_id in plan.json.
+4. Update STATUS.md, push. Tell the owner 2-3 Tamil lines with SendUserMessage and send the cover with SendUserFile.

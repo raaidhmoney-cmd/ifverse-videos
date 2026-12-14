@@ -24,7 +24,9 @@
   "yt_thumbnail": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/billionaire_cover.jpg",
   "yt_language": "en-US",
   "ig_container": "17963857803069300",
-  "ig_container_note": "created 15 Dec 01:50 Colombo, FINISHED; old 17963832405069300 (8 hashtags) must not be used"
+  "ig_container_note": "created 15 Dec 01:50 Colombo, FINISHED; old 17963832405069300 (8 hashtags) must not be used",
+  "fb_video_id": "1169914432406491",
+  "fb_status": "scheduled natively on Facebook for 01:30Z of the post date (07:00 Colombo)"
  },
  "superhero": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/superhero_1440.mp4",
@@ -49,7 +51,9 @@
   "ig_caption": "I woke up as a superhero for one day 🦸\nI punched through the ceiling and cleaned my room in 1 second… so Mom gave me 50 more chores 😩 Then I flew the school bus and saved a very ungrateful cat 🐱\n\nComment what I should wake up as next! 👇 Follow for more.\n\n#iwokeupas #superhero #funny #animation #relatable",
   "ig_publish": "2026-12-16 07:00 Colombo",
   "yt_thumbnail": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/superhero_cover.jpg",
-  "yt_language": "en-US"
+  "yt_language": "en-US",
+  "fb_video_id": "1180811648002939",
+  "fb_status": "scheduled natively on Facebook for 01:30Z of the post date (07:00 Colombo)"
  },
  "friend_phone": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/friend_phone_1440.mp4",
@@ -74,7 +78,9 @@
   "ig_caption": "I woke up as my friend's phone for one day 📱\nFace unlock failed on his morning face, 100 reels on the bus, he sat on me… and then I found my name in his contacts 😭\n\nComment what I should wake up as next! 👇 Follow for more.\n\n#iwokeupas #phone #bestfriend #funny #animation",
   "ig_publish": "2026-12-17 07:00 Colombo",
   "yt_thumbnail": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/friend_phone_cover.jpg",
-  "yt_language": "en-US"
+  "yt_language": "en-US",
+  "fb_video_id": "1553683216738936",
+  "fb_status": "scheduled natively on Facebook for 01:30Z of the post date (07:00 Colombo)"
  },
  "ghost": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/ghost_1440.mp4",
@@ -99,7 +105,14 @@
   "ig_caption": "I woke up as a ghost for one day… in the GHOST world 👻\nGhost school, stuck in a wall, a see-through lunch and the emptiest class photo ever 😩\n\nComment what I should wake up as next! 👇 Follow for more.\n\n#iwokeupas #ghost #funny #animation #relatable",
   "ig_publish": "2026-12-18 07:00 Colombo",
   "yt_thumbnail": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/ghost_cover.jpg",
-  "yt_language": "en-US"
+  "yt_language": "en-US",
+  "fb_video_id": "2906967306369819",
+  "fb_status": "scheduled natively on Facebook for 01:30Z of the post date (07:00 Colombo)"
  },
- "_note": "Updated 15 Dec 01:50 Colombo: IG captions max 5 hashtags (Instagram limit since Dec 2025), subscribe line, thumbnails from cover."
+ "_note": "Updated 15 Dec 01:50 Colombo: IG captions max 5 hashtags (Instagram limit since Dec 2025), subscribe line, thumbnails from cover.",
+ "_facebook": {
+  "page_id": "1488719327660200",
+  "page_url": "https://www.facebook.com/1488719327660200",
+  "page_name": "ifverse0o0"
+ }
 }
