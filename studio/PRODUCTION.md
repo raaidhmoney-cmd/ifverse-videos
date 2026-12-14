@@ -1,7 +1,9 @@
 # IFVERSE studio: how a scheduled run makes and posts one episode
 
 Read this whole file before working. The code lives in this folder and must sit at `/home/claude/stick`
-(it uses that absolute path): run `bash /home/claude/ifverse-videos/studio/setup_session.sh` first.
+(it uses that absolute path). In a scheduled (fresh) session the repo is already cloned at
+`/home/claude/ifverse-videos` and pushing works; add_repo is NOT available there and is not needed. First run
+`git -C /home/claude/ifverse-videos pull` and then `bash /home/claude/ifverse-videos/studio/setup_session.sh`.
 
 ## The channel and the owner's standing rules
 
