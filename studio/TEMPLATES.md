@@ -19,11 +19,15 @@ Use Composio (COMPOSIO_SEARCH_TOOLS first; the YouTube connection is active). Fo
 ## B. Instagram Reel (create_trigger, run once at 06:56 Colombo on <POST_DATE>)
 
 You post for the owner of the IFVERSE_0o0 channel (Instagram @ifverse_0o0, IG user id 17841462078980410; YouTube channel UCrkdj430EWdkbA30TrVff8Q). The owner gave full permission for these posts and may be asleep, so do everything yourself without asking. He does NOT want comment replies: never post, reply to or delete any comment.
-Task: post the "<KEY>" Instagram Reel now (07:00 Colombo = 8:30 PM New York).
+Task: post the "<KEY>" Instagram Reel now (07:00 Colombo = 8:30 PM New York). The Facebook Reel was already scheduled
+on Facebook by the production run; do nothing for Facebook.
 Use Composio: COMPOSIO_SEARCH_TOOLS once, then COMPOSIO_REMOTE_WORKBENCH with proxy_execute(method, url, 'instagram', query_params=..., body=...). Pass body= for every POST.
 1. GET https://graph.instagram.com/v21.0/me/media with fields=id,caption,timestamp,media_product_type,permalink and limit=5. If a Reel whose caption starts with "<CAPTION_START>" already exists, stop: it is already posted. Never publish twice.
 2. Download https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/plan.json and take <KEY>.ig_file, <KEY>.cover and <KEY>.ig_caption.
 3. POST https://graph.instagram.com/v21.0/me/media with body {"media_type": "REELS", "video_url": ig_file, "cover_url": cover, "caption": ig_caption, "share_to_feed": "true"}. Poll GET /{container_id}?fields=status_code every 10 s (up to 5 minutes) until FINISHED, then POST /me/media_publish with body {"creation_id": container_id} once.
 4. GET the new media with fields=permalink,media_product_type.
 5. Check with the YouTube tools that the "<TITLE_START>" Short is public now; report only, change nothing.
-6. Tell the owner with SendUserMessage in 2-3 short lines of Tamil with both links. If something failed, say exactly what.
+6. TikTok (the owner posts it himself; there is no TikTok connection): run git -C /home/claude/ifverse-videos pull, then send
+   the owner /home/claude/ifverse-videos/<KEY>_1080.mp4 with SendUserFile (display attach) and give him the ig_caption to paste.
+7. Tell the owner with SendUserMessage in 2-3 short lines of Tamil with both links, plus one line: "TikTok-க்கு: இந்த video-வை
+   TikTok-ல upload பண்ணி இந்த caption-ஐ paste பண்ணுங்க". If something failed, say exactly what.
