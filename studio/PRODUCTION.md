@@ -14,6 +14,11 @@ Read this whole file before working. The code lives in this folder and must sit 
 - Never post, reply to or delete comments. Never buy or trade views/subscribers. Never delete, re-upload or retitle a
   live video.
 - Talk to the owner in short, simple Tamil (Tamil script), 2-3 lines. The videos are fully English (American).
+- USA first: write for an American family (Mom, Dad, school, the school bus, the neighbor's yard, Wi-Fi, dollars,
+  US holidays); no cricket, rupees or other local references. Titles, descriptions, tags and captions in plain
+  American English; YouTube defaultLanguage and defaultAudioLanguage "en-US". Never change the channel's country.
+- Every post day needs BOTH: the YouTube Short (with its cover as the custom thumbnail) and the Instagram Reel (with
+  cover_url). Never skip one; if one fails, retry it and tell the owner.
 
 ## Story rules (every episode)
 
