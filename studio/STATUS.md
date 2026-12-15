@@ -57,6 +57,12 @@ Billionaire's (7:00 AM, 15 Dec), else 5:00, then 6:00 (PRODUCTION.md, "Post time
   (4) Keep the middle (15-30 s) dense: a new gag every 3-4 s. (5) Time: the Instagram hits went out at 11:00-11:34 AM
   Colombo, the flops in the afternoon, but the topic mattered more; the owner's 4-7 AM test runs from 16 Dec.
 
+- 15 Dec 17:25: Billionaire Instagram stalled at 1,947 views (1,937 at 13:50), 1 share, 0 saves, 0 comments; Facebook
+  292. Instagram pushes a Reel to new people when they share, save and comment; Girl and Boy had 39-62 shares.
+  CHANGE (owner 17:21 "views are not coming"): from Superhero on, captions (Instagram + Facebook, also updated on the 3
+  scheduled Facebook Reels) and YouTube descriptions ask people to send it to a friend ("Send this to the friend who'd
+  ..."). New episodes: build one moment worth sending to a sibling or friend, and write that line for the caption.
+
 ## Housekeeping
 
 - A test branch `probe-delete-test` (same commit as main, no extra files) exists on GitHub: this session type cannot

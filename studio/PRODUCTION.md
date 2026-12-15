@@ -140,6 +140,10 @@ Hook test before voicing every new script: write 8 opening lines from different 
 `python3 $YS/hookscore.py --mode short hooks.txt` (YS = the yt-script skill folder under /root/.claude/skills/synced/),
 keep the best one that is also true to the story, and check that frame 0 shows it.
 
+Share line (15 Dec: shares are what made Girl and Boy big): every caption and YouTube description has one line that
+asks people to send the video to a specific friend ("Send this to the friend who'd ..."), placed after the story and
+before the hashtags; the Instagram caption still starts with "I woke up as" (the posting task's duplicate check).
+
 Hashtags: the YouTube description ends with "#shorts #iwokeupas #<topic>" plus at most 2 more (the first 3 show above
 the title). Instagram takes at most 5 (it rejects more): 2 broad (#funny #animation) and 3 specific (#iwokeupas
 #<topic> and one more). Change the hashtag set only as that week's one test.
