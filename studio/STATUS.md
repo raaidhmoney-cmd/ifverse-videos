@@ -1,3 +1,9 @@
+# >>> PAUSED by the owner, 15 Dec 2026 19:53 Colombo: "Stop the work; until I say, don't do anything." <<<
+# Any session that reads this: make nothing, post nothing, change nothing, and stop quietly, until the owner says to
+# start again in the chat. Disabled: posting tasks for Superhero/Friend's Phone/Ghost, daily production, daily care,
+# post-time reminders, Santa backup check. Still pending the owner's answer: Billionaire YouTube task (23:28) and the
+# three Facebook Reels already scheduled on Facebook (Superhero 16 Dec 22:30Z, Friend's Phone 17 Dec, Ghost 18 Dec).
+
 # IFVERSE production status (update after every run)
 
 | post date (7:00 AM Colombo) | key | I woke up as | status | notes |
