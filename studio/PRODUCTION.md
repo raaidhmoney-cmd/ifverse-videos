@@ -148,14 +148,16 @@ Hashtags: the YouTube description ends with "#shorts #iwokeupas #<topic>" plus a
 the title). Instagram takes at most 5 (it rejects more): 2 broad (#funny #animation) and 3 specific (#iwokeupas
 #<topic> and one more). Change the hashtag set only as that week's one test.
 
-## Post time
+## Post time (owner, 15 Dec 2026 13:14: "post at 4; if lots of views come, continue; if not, change to 5, then 6")
 
-Default: 7:00 AM Colombo = 01:30 UTC = 8:30 PM New York (US evening). Shorts and Reels keep being shown for many hours,
-so the hook matters more than the minute; change the time only on evidence. If the last 3 posts each got fewer views in
-their first 24 hours than the channel's median, and the hook or topic is not the clear reason, move the next 3 posts to
-ONE other slot and compare: 4:30 AM Colombo (23:00 UTC = 6 PM New York, 3 PM Los Angeles) or 10:30 PM Colombo
-(17:00 UTC = 12 PM New York). Keep the slot that wins and write "Post time: ..." with the reason in STATUS.md. The
-posting task runs 4 minutes before the chosen time, and the Facebook Reel is scheduled for the same time.
+Test the morning slots in Colombo time, one hour apart: 4:00 AM (5:30 PM New York), 5:00 AM (6:30 PM New York),
+6:00 AM (7:30 PM New York), 7:00 AM (8:30 PM New York). The test starts with 4:00 AM on 16 Dec.
+Rule: keep the current slot while each post's first-24-hour views (Instagram + Facebook; YouTube too when it went up
+on time) are at least the median of our earlier posts at 24 hours. When a post falls below, move the next post one
+hour later (after 7:00 AM go back to 4:00 AM). Also look at where viewers skip at each slot (Instagram skip rate,
+Facebook 3-second views). Write the slot, the numbers and the reason in STATUS.md ("Post time: ...").
+Every post goes out at the same time on all three platforms: the posting task runs 4 minutes before the slot, and the
+Facebook Reel is scheduled for the slot itself.
 
 ## Pipeline (copy the newest finished episode as the template: `phone/` = Friend's Phone, then `santa/`)
 

@@ -17,7 +17,8 @@
 - When views are low, analyze the video and fix the next one (hook, quality, hashtags); change the post time if it
   does not work (PRODUCTION.md, "Growth goal" and "Post time").
 
-Post time: 7:00 AM Colombo (default, unchanged).
+Post time: TEST from 16 Dec (owner 13:14): 16 Dec 4:00 AM Colombo; then keep 4:00 if its 24-hour views are at least
+Billionaire's (7:00 AM, 15 Dec), else 5:00, then 6:00 (PRODUCTION.md, "Post time").
 
 ## Lessons (numbers first, then the one change for the next episode)
 
