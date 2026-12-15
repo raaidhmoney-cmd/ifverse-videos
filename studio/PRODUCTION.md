@@ -169,6 +169,23 @@ posting task runs 4 minutes before the chosen time, and the Facebook Reel is sch
 8. Save progress often: push the episode's code into `studio/<ep>/` in the repo after the kit, after the episode and
    at the end, so a cut-off run can be continued.
 
+## Quality gate (check every item before creating the posting task)
+
+Owner, 15 Dec 2026: "quality, edit, hook: everything must be right."
+1. Hook: frame 0 shows the hero AS the new character in the new world with a 2-4 word on-screen hook; the first line
+   ends by about 2.5 s; a big visual gag by 5 s and another by 9 s; no flash-forward or explaining lines between 3 and
+   10 s (the Billionaire Facebook Reel lost 40% of viewers there).
+2. Edit: about 25 shots; a punch zoom on each line's key word; 6-8 impacts; one freeze; one slow-motion replay; whips;
+   music sections and SFX; captions never cover a face.
+3. Picture and sound: `<key>_2160.mp4` is 2160x3840 HEVC and `<key>_1080.mp4` 1080x1920 H.264, both with sound and
+   under 60 s; -14 LUFS (within 1 LU); no black or frozen frames; scenes bright (mean luma about 160+). Look at 12+
+   stills spread over the video, including 0.0 s, 2 s, 5 s, 9 s, the freeze, the replay and the end card.
+4. Words: the captions match the voice word for word; names and numbers right.
+5. Text: title with the funniest consequence (keep the part before " #shorts" short enough to read on a phone),
+   description, 11 tags, hashtags (YouTube 3-5, Instagram at most 5), and a cover that reads at thumbnail size.
+If an item fails, fix it first. If it cannot be fixed before the post time, still post the best version (a day is
+never skipped) and tell the owner exactly what is weaker.
+
 ## Posting
 
 1. The repo root must hold `<key>_2160.mp4` and `<key>_1080.mp4` (master4k.py writes them there) and
