@@ -6,14 +6,14 @@
 | 16 Dec | superhero | a superhero | made, scheduled | |
 | 17 Dec | friend_phone | my friend's phone | made, scheduled | |
 | 18 Dec | ghost | a ghost | made, scheduled | |
-| 19 Dec | santa | Santa | IN PROGRESS (upload files in 4K with tools/master4k.py): script v5, voice "Santa v5 - cast 0.95", timing (santa/vo/words_final.json, meta.json, 57.04 s), santa_kit.py + santa_sets.py done and tested (santa/kit_test.py). TODO: santa_ep.py, santa_sfx.py, santa_edit.py, build_santa.py, cover_santa.py, render, post. FIX FIRST: at t=1.3 the "2,000,000,000" board and the "ON STRIKE" sign run off the left edge (kit sheet, dry run C): move them right | make on 18 Dec |
+| 19 Dec | santa | Santa | IN PROGRESS (one 1080 HD file for all platforms, no 4K): script v5, voice "Santa v5 - cast 0.95", timing (santa/vo/words_final.json, meta.json, 57.04 s), santa_kit.py + santa_sets.py done and tested (santa/kit_test.py). TODO: santa_ep.py, santa_sfx.py, santa_edit.py, build_santa.py, cover_santa.py, render, post. FIX FIRST: at t=1.3 the "2,000,000,000" board and the "ON STRIKE" sign run off the left edge (kit sheet, dry run C): move them right | make on 18 Dec |
 | 20 Dec | snowman | a snowman | script v1 + voice "Snowman - Voice B deeper" (am_liam-2). Re-voice with tags so "Next morning, I was human again..." lines use the kid voice am_liam+3 | make on 19 Dec |
 
 ## Owner's standing orders (15 Dec 2026, 11:27-11:43 Colombo)
 
 - Use only the IFVERSE accounts; the other channel belongs to someone else.
 - Keep making and posting every day (YouTube Short, Instagram Reel, Facebook Reel) until he says stop: no end date.
-- 4K, very high quality from the next new episode (Santa, 19 Dec). The four already made (15-18 Dec) go out as they are.
+- Very high quality; 13:43: no 4K, 1080 HD on every platform (also the four already made: plan.json yt_file = the 1080 file).
 - When views are low, analyze the video and fix the next one (hook, quality, hashtags); change the post time if it
   does not work (PRODUCTION.md, "Growth goal" and "Post time").
 
@@ -41,5 +41,5 @@ Billionaire's (7:00 AM, 15 Dec), else 5:00, then 6:00 (PRODUCTION.md, "Post time
 
 - A test branch `probe-delete-test` (same commit as main, no extra files) exists on GitHub: this session type cannot
   delete branches or create releases. Harmless; the owner can delete it on GitHub if he wants.
-- The repo grows about 150 MB per episode (4K + 1080 files). If a fresh session cannot clone it any more, ask the owner
+- The repo grows about 60-70 MB per episode (one 1080 file). If a fresh session cannot clone it any more, ask the owner
   for a new, empty repo for media.

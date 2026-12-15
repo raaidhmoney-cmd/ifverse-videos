@@ -16,8 +16,9 @@ Read this whole file before working. The code lives in this folder and must sit 
   Short + 1 Instagram Reel + 1 Facebook Reel every day**, by default at 7:00 AM Colombo (01:30 UTC = 8:30 PM New York;
   see "Post time"). Keep going every day **until the owner says stop**: there is no end date. Never wait for his
   approval: he may be asleep.
-- Very high quality: YouTube gets a native 4K file, Instagram and Facebook the best file they accept (see "Editing
-  standard"). After each episode, learn from the numbers and make the next one better (see "Growth goal").
+- Very high quality in 1080 HD (owner, 15 Dec 2026 13:43: "no 4K, post 1080 HD"): one 1080x1920 file for YouTube,
+  Instagram, Facebook and TikTok (see "Editing standard"). After each episode, learn from the numbers and make the
+  next one better (see "Growth goal").
 - Never post, reply to or delete comments. Never buy or trade views/subscribers. Never delete, re-upload or retitle a
   live video.
 - Talk to the owner in short, simple Tamil (Tamil script), 2-3 lines. The videos are fully English (American).
@@ -45,8 +46,8 @@ The owner's instructions of 15 Dec 2026 replace older notes, including the older
 wherever they differ: do NOT wait for his OK before making a video, do NOT ask him "upload?" or remind him to upload
 (the scheduled tasks upload and post), do NOT use the ElevenLabs Luke voice or one single narrator voice (use a voice
 per character, below), never repeat Mom fainting, and use at most 5 hashtags on Instagram.
-Owner, 15 Dec 2026 11:36-11:43: keep uploading daily until he says stop; upload in 4K, very high quality (the four
-episodes already made for 15-18 Dec go out as they are); target US viewers; when views are low, analyze the video
+Owner, 15 Dec 2026 11:36-11:43: keep uploading daily until he says stop; very high quality (13:43: no 4K, 1080 HD
+everywhere); target US viewers; when views are low, analyze the video
 and fix the next one (hook, quality, hashtags); if the post time does not work, change it.
 
 ## Story rules (every episode)
@@ -80,15 +81,10 @@ About 25 shots of 2-3 s; a punch zoom on each line's key word (HITS); 6-8 IMPACT
 one slow-motion instant replay of the key moment; whips between worlds; yellow word captions at y about 405 (faces
 below it); labels low (y 1450-1560); stickers; end card; music sections (comedy, suspense, bright); SFX; -14 LUFS.
 Motion check: mean frame difference about 12+, no dark scenes (mean luma about 160+), no black frames.
-Deliverables (from Santa, 19 Dec, on): render natively in 4K and make the upload files with
-`python3 /home/claude/stick/tools/master4k.py /home/claude/stick/<ep> build_<ep> <key>`. It takes about 16 minutes
-for a 58 s episode on 2 cores (render 5, HEVC 9, 1080 2), so run it in the background and wait for the line
-"MASTER4K DONE" (or run its steps render, youtube, ig one by one). It writes into the repo root:
-- `<key>_2160.mp4` for YouTube: 2160x3840 HEVC, kept under 95 MB because GitHub refuses files over 100 MB.
-- `<key>_1080.mp4` for Instagram, Facebook and TikTok: 1080x1920 H.264, downscaled from the 4K render. Instagram
-  accepts at most 1920 px wide, so never send it the 4K file.
-Both are 30 fps and -14 LUFS. Add a cover JPG (1080x1920). The four episodes made before (15-18 Dec) keep their
-1440p YouTube files (owner: "just upload the ones already made").
+Deliverable (owner, 15 Dec 2026 13:43: "no 4K, post 1080 HD"): ONE file, `<key>_1080.mp4`, 1080x1920 H.264 High,
+30 fps, -14 LUFS, made by the episode's build script (audio, video1080, final; skip video1440) and copied to the repo
+root; it goes to YouTube, Instagram, Facebook and TikTok alike. Keep it under 95 MB (GitHub refuses files over
+100 MB). Add a cover JPG (1080x1920). Do not make 4K or 1440p files (tools/master4k.py is not used).
 Instagram shows new and little-watched Reels in lower quality and raises it as views grow (Instagram's head said so in
 Oct 2024), so a soft Instagram picture is not fixed by re-uploading; never re-upload a live Reel.
 
@@ -176,8 +172,8 @@ Facebook Reel is scheduled for the slot itself.
 6. Edit: copy `phone/phone_edit.py` -> `<ep>_edit.py` (imports, WHIPS, FLASH_CUTS, HITS, VOICE, replay label, freeze
    sticker/label, music sections). SFX: `<ep>_sfx.py` like phone/phone_sfx.py (custom sounds, else fall back).
 7. Build: copy `phone/build_phone.py` -> `<ep>/build_<ep>.py` (NAME, paths) and run its audio step; for a quick look
-   use its preview step (540p). Then make the upload files with `tools/master4k.py` (see "Editing standard"; it renders
-   the 4K video itself). Check stills at many times from `<key>_1080.mp4`, duration, loudness, frames, motion, luma.
+   use its preview step (540p). Then its video1080 and final steps make the 1080 HD upload file (see "Editing
+   standard"). Check stills at many times from `<key>_1080.mp4`, duration, loudness, frames, motion, luma.
    Cover: copy `phone/cover_phone.py`.
 8. Save progress often: push the episode's code into `studio/<ep>/` in the repo after the kit, after the episode and
    at the end, so a cut-off run can be continued.
@@ -193,8 +189,7 @@ Owner, 15 Dec 2026: "quality, edit, hook: everything must be right."
    (the Billionaire Facebook Reel lost 40% of the rest there).
 2. Edit: about 25 shots; a punch zoom on each line's key word; 6-8 impacts; one freeze; one slow-motion replay; whips;
    music sections and SFX; captions never cover a face.
-3. Picture and sound: `<key>_2160.mp4` is 2160x3840 HEVC and `<key>_1080.mp4` 1080x1920 H.264, both with sound and
-   under 60 s; -14 LUFS (within 1 LU); no black or frozen frames; scenes bright (mean luma about 160+). Look at 12+
+3. Picture and sound: `<key>_1080.mp4` is 1080x1920 H.264 with sound and under 60 s; -14 LUFS (within 1 LU); no black or frozen frames; scenes bright (mean luma about 160+). Look at 12+
    stills spread over the video, including 0.0 s, 2 s, 5 s, 9 s, the freeze, the replay and the end card.
 4. Words: the captions match the voice word for word; names and numbers right.
 5. Text: title with the funniest consequence (keep the part before " #shorts" short enough to read on a phone),
@@ -204,9 +199,9 @@ never skipped) and tell the owner exactly what is weaker.
 
 ## Posting
 
-1. The repo root must hold `<key>_2160.mp4` and `<key>_1080.mp4` (master4k.py writes them there) and
-   `<key>_cover.jpg`. Add a `<key>` entry to the repo's `plan.json` with the same fields as the others: yt_file (the raw
-   URL of `<key>_2160.mp4`), ig_file (the raw URL of `<key>_1080.mp4`), cover, yt_thumbnail (= cover),
+1. Copy the final to the repo root as `<key>_1080.mp4`, with `<key>_cover.jpg`. Add a `<key>` entry to the repo's
+   `plan.json` with the same fields as the others: yt_file and ig_file (both the raw URL of `<key>_1080.mp4`), cover,
+   yt_thumbnail (= cover),
    yt_title ("I Woke Up as a ___… [funniest consequence] 😱 #shorts", under 100 chars), yt_description (2 lines of
    story, then "👇 Comment what I should wake up as next!" and "🔔 Subscribe so you don't miss the next one!", then
    "#shorts #iwokeupas #<topic> #funny #animation"), yt_tags (11 tags incl. "i woke up as a <x>", "i woke up as",
