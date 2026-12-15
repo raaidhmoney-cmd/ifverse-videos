@@ -211,10 +211,12 @@ never skipped) and tell the owner exactly what is weaker.
    "ifverse", "funny animation", "stickman animation", "animated shorts", "funny shorts"), yt_publishAt_utc
    (the post time in UTC, by default 01:30:00Z on the post date), ig_caption (story + "Comment what I should wake up as next! 👇 Follow for more." and AT MOST
    5 hashtags: Instagram rejects more). Commit and push (`git -c push.negotiate=true push`).
-2. Create ONE fresh-session scheduled task with create_trigger 4 minutes before the post time (by default 06:56
-   Colombo on the post date; check that
-   derived_state.permission_mode is "auto"): it posts the YouTube Short (public) and the Instagram Reel and sends the
-   TikTok file. Use TEMPLATES.md section A, changing only the key, date and caption start.
+2. YouTube's daily upload limit resets at 13:30 Colombo and is often used up by the next morning, so the Short goes
+   up PRIVATE the day before: create a one-shot task from TEMPLATES.md section P at 13:41 Colombo today (or, if this
+   run is still going after 13:30, do section P yourself). Then create ONE fresh-session scheduled task with
+   create_trigger 4 minutes before the post time (by default 06:56 Colombo on the post date; check that
+   derived_state.permission_mode is "auto"): it makes the YouTube Short public and posts the Instagram Reel and sends
+   the TikTok file. Use TEMPLATES.md section A, changing only the key, date and caption start.
 3. Facebook: schedule the Reel natively right away (no extra task needed): Composio tool FACEBOOK_PUBLISH_PAGE_REEL
    (account facebook_relock-hasty) with page_id 1488719327660200, file_url = the raw GitHub URL of `<key>_1080.mp4`, description = ig_caption,
    video_state "SCHEDULED", scheduled_publish_time = unix time of the post time (by default 01:30:00Z on the post
