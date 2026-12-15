@@ -24,6 +24,18 @@ Read this whole file before working. The code lives in this folder and must sit 
 - Every post day needs BOTH: the YouTube Short (with its cover as the custom thumbnail) and the Instagram Reel (with
   cover_url). Never skip one; if one fails, retry it and tell the owner.
 
+## Accounts (critical, since 15 Dec 2026)
+
+Composio also holds another project's accounts (StickOops) and those are now the DEFAULT connections. Never use
+proxy_execute for YouTube, Instagram or Facebook. Always pass the account id: run_composio_tool(..., account=...) in the
+workbench, or "account" in COMPOSIO_MULTI_EXECUTE_TOOL.
+- YouTube: `youtube_lemon-puya` (alias "YT account 1", channel UCrkdj430EWdkbA30TrVff8Q). NOT youtube_frow-patmos.
+- Instagram: `instagram_hamlet-nou` (@ifverse_0o0, user 29437631702570363). NOT instagram_mines-limner (stickoops_0o0).
+- Facebook: `facebook_relock-hasty` (Page 1488719327660200).
+If an id is missing, pick the connection whose channel/username is IFVERSE; never another one.
+YouTube has no Composio tool for publishAt, so the Short is uploaded as PUBLIC at post time by the posting task
+(YOUTUBE_UPLOAD_VIDEO, then YOUTUBE_UPDATE_THUMBNAIL, then YOUTUBE_ADD_VIDEO_TO_PLAYLIST, all with the account).
+
 ## Newer rules win
 
 The owner's instructions of 15 Dec 2026 replace older notes, including the older "ifverse-shorts-house-rules" skill,
@@ -119,14 +131,11 @@ edit a live video. Never buy views, followers or subscribers.
    "ifverse", "funny animation", "stickman animation", "animated shorts", "funny shorts"), yt_publishAt_utc
    (post date 01:30:00Z), ig_caption (story + "Comment what I should wake up as next! 👇 Follow for more." and AT MOST
    5 hashtags: Instagram rejects more). Commit and push (`git -c push.negotiate=true push`).
-2. Create two fresh-session scheduled tasks with create_trigger (check derived_state.permission_mode is "auto"):
-   a. YouTube upload of `<key>` at max(now + 15 min, 13:45 Colombo today) — prompt template: the task
-      "IFVERSE: upload 4 Shorts to YouTube (15 Dec 1:45 PM)" (trig_017AZubG3p3aFMtVoptMnUh3), for this one key.
-   b. Instagram Reel at 06:56 Colombo on the post date — prompt template: "IFVERSE: post Superhero Reel (16 Dec 7 AM)"
-      (trig_01An1ak845uBXevcXJwc7R5y), with the key and the caption's first words.
-   Read the template prompts with list_triggers (include_completed true) and change only the key, names and times.
+2. Create ONE fresh-session scheduled task with create_trigger at 06:56 Colombo on the post date (check that
+   derived_state.permission_mode is "auto"): it posts the YouTube Short (public) and the Instagram Reel and sends the
+   TikTok file. Use TEMPLATES.md section A, changing only the key, date and caption start.
 3. Facebook: schedule the Reel natively right away (no extra task needed): Composio tool FACEBOOK_PUBLISH_PAGE_REEL
-   with page_id 1488719327660200, file_url = the raw GitHub URL of `<key>_1080.mp4`, description = ig_caption,
+   (account facebook_relock-hasty) with page_id 1488719327660200, file_url = the raw GitHub URL of `<key>_1080.mp4`, description = ig_caption,
    video_state "SCHEDULED", scheduled_publish_time = unix time of the post date 01:30:00Z. Save the returned
    video_id as fb_video_id in plan.json.
 4. Update STATUS.md, push. Tell the owner 2-3 Tamil lines with SendUserMessage and send the cover with SendUserFile.

@@ -1,33 +1,17 @@
-# Prompt templates for the posting tasks (replace <KEY>, <TITLE_START>, <CAPTION_START>, <POST_DATE>)
+# Posting task template (replace <KEY>, <POST_DATE>, <CAPTION_START>)
 
-## A. YouTube upload (create_trigger, run once at max(now + 15 min, 13:45 Colombo))
+Create it with create_trigger, run once at 06:56 Colombo on the post date. The Facebook Reel is scheduled by the production run itself (PRODUCTION.md, Posting step 3).
 
-You post for the owner of the IFVERSE_0o0 channel (YouTube channel UCrkdj430EWdkbA30TrVff8Q; Instagram @ifverse_0o0). The owner gave full permission to upload and schedule these Shorts with title, description, tags and thumbnail, and he may be asleep, so do everything yourself without asking. He does NOT want comment replies: never post, reply to or delete any comment. Never upload the same video twice.
-Task: upload the "<KEY>" Short to YouTube as PRIVATE and schedule it with publishAt.
-Plan file: in COMPOSIO_REMOTE_WORKBENCH download https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/plan.json and take the "<KEY>" entry: yt_file (1440p MP4 URL), yt_title, yt_description, yt_tags, yt_publishAt_utc, yt_thumbnail (cover JPG URL).
-Use Composio (COMPOSIO_SEARCH_TOOLS first; the YouTube connection is active). For raw API calls use proxy_execute(method, url, 'youtube', query_params=..., body=...) in the workbench.
-0) Confirm the connected channel is UCrkdj430EWdkbA30TrVff8Q (GET channels?part=id,snippet&mine=true). If not, stop and tell the owner.
-1) If any call answers quotaExceeded, stop, tell the owner, and use send_later to try again in 60 minutes (checking the uploads first).
-2) List playlistItems of UUrkdj430EWdkbA30TrVff8Q (part snippet,status, maxResults 10). If a video titled like yt_title already exists, do not upload again; only check its settings. Reuse the newest video's categoryId. selfDeclaredMadeForKids is always false.
-3) Download yt_file to a local file, upload_local_file(path) to get an s3key, read YOUTUBE_UPLOAD_VIDEO's schema with COMPOSIO_GET_TOOL_SCHEMAS, then upload as private with yt_title, yt_description, yt_tags and the categoryId.
-4) PUT https://www.googleapis.com/youtube/v3/videos?part=snippet,status with body {"id": ID, "snippet": {"title", "description", "tags", "categoryId", "defaultLanguage": "en-US", "defaultAudioLanguage": "en-US"}, "status": {"privacyStatus": "private", "publishAt": yt_publishAt_utc, "selfDeclaredMadeForKids": false}}.
-5) Set yt_thumbnail as the custom thumbnail (Composio YouTube thumbnail tool, or POST the JPG to thumbnails.set). If YouTube refuses, skip it and mention it.
-6) Add the video to the playlist "I Woke Up As… | IFVERSE Series" (playlists?mine=true; never create a second playlist) if not already there.
-7) Re-read the video (part status,snippet): publishAt set, uploadStatus not rejected or failed.
-8) Tell the owner with SendUserMessage in short Tamil: the link and when it goes live (<POST_DATE> 7:00 AM Colombo). If something failed, say exactly what.
+## A. YouTube Short + Instagram Reel + TikTok file (one task)
 
-## B. Instagram Reel (create_trigger, run once at 06:56 Colombo on <POST_DATE>)
+You post for the owner of the IFVERSE_0o0 channel. On 15 Dec 2026 he gave full permission for these posts and may be asleep, so do everything yourself without asking. Never post, reply to or delete comments. Never post anything twice.
 
-You post for the owner of the IFVERSE_0o0 channel (Instagram @ifverse_0o0, IG user id 17841462078980410; YouTube channel UCrkdj430EWdkbA30TrVff8Q). The owner gave full permission for these posts and may be asleep, so do everything yourself without asking. He does NOT want comment replies: never post, reply to or delete any comment.
-Task: post the "<KEY>" Instagram Reel now (07:00 Colombo = 8:30 PM New York). The Facebook Reel was already scheduled
-on Facebook by the production run; do nothing for Facebook.
-Use Composio: COMPOSIO_SEARCH_TOOLS once, then COMPOSIO_REMOTE_WORKBENCH with proxy_execute(method, url, 'instagram', query_params=..., body=...). Pass body= for every POST.
-1. GET https://graph.instagram.com/v21.0/me/media with fields=id,caption,timestamp,media_product_type,permalink and limit=5. If a Reel whose caption starts with "<CAPTION_START>" already exists, stop: it is already posted. Never publish twice.
-2. Download https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/plan.json and take <KEY>.ig_file, <KEY>.cover and <KEY>.ig_caption.
-3. POST https://graph.instagram.com/v21.0/me/media with body {"media_type": "REELS", "video_url": ig_file, "cover_url": cover, "caption": ig_caption, "share_to_feed": "true"}. Poll GET /{container_id}?fields=status_code every 10 s (up to 5 minutes) until FINISHED, then POST /me/media_publish with body {"creation_id": container_id} once.
-4. GET the new media with fields=permalink,media_product_type.
-5. Check with the YouTube tools that the "<TITLE_START>" Short is public now; report only, change nothing.
-6. TikTok (the owner posts it himself; there is no TikTok connection): run git -C /home/claude/ifverse-videos pull, then send
-   the owner /home/claude/ifverse-videos/<KEY>_1080.mp4 with SendUserFile (display attach) and give him the ig_caption to paste.
-7. Tell the owner with SendUserMessage in 2-3 short lines of Tamil with both links, plus one line: "TikTok-க்கு: இந்த video-வை
-   TikTok-ல upload பண்ணி இந்த caption-ஐ paste பண்ணுங்க". If something failed, say exactly what.
+ACCOUNTS (important): the owner connected another project's accounts in Composio and they are now the DEFAULT ones. Never use proxy_execute. Always pass the account id with run_composio_tool(..., account=...) in COMPOSIO_REMOTE_WORKBENCH (or "account" in COMPOSIO_MULTI_EXECUTE_TOOL): YouTube = 'youtube_lemon-puya' (channel UCrkdj430EWdkbA30TrVff8Q, IFVERSE_0o0); Instagram = 'instagram_hamlet-nou' (@ifverse_0o0). If an id is missing, use the connection whose channel/username is IFVERSE (ifverse_0o0); never stickoops_0o0 or "New comedy channel".
+
+Task (<POST_DATE> 7:00 AM Colombo = 8:30 PM New York): post the "<KEY>" episode as a YouTube Short and an Instagram Reel. (The Facebook Reel is already scheduled on Facebook itself; do nothing for Facebook.)
+Plan file: download https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/plan.json in the workbench and take the "<KEY>" entry.
+
+A. Instagram: run_composio_tool('INSTAGRAM_GET_IG_USER_MEDIA', {'ig_user_id': 'me', 'limit': 5, 'fields': 'id,caption,timestamp,permalink'}, account='instagram_hamlet-nou'). If a post whose caption starts with "<CAPTION_START>" exists, skip to B. Otherwise run_composio_tool('INSTAGRAM_POST_IG_USER_MEDIA', {'ig_user_id': 'me', 'video_url': ig_file, 'cover_url': cover, 'caption': ig_caption, 'media_type': 'REELS', 'share_to_feed': True}, account='instagram_hamlet-nou'), then run_composio_tool('INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH', {'ig_user_id': 'me', 'creation_id': <id>, 'max_wait_seconds': 180}, account='instagram_hamlet-nou'), then INSTAGRAM_GET_IG_MEDIA (fields permalink) for the link.
+B. YouTube: run_composio_tool('YOUTUBE_LIST_PLAYLIST_ITEMS', {'playlistId': 'UUrkdj430EWdkbA30TrVff8Q', 'part': 'snippet,status', 'maxResults': 10}, account='youtube_lemon-puya'). If a video titled like yt_title is already there, do not upload; just get its link. Otherwise: read the newest upload's categoryId with YOUTUBE_GET_VIDEO_DETAILS_BATCH (same account; use '23' if unknown), download yt_file (the 1440p MP4) to a local file, upload_local_file(path) for an s3key, then run_composio_tool('YOUTUBE_UPLOAD_VIDEO', {'title': yt_title, 'description': yt_description, 'tags': yt_tags, 'categoryId': <id>, 'privacyStatus': 'public', 'videoFilePath': {'name': '<KEY>.mp4', 'mimetype': 'video/mp4', 's3key': <s3key>}}, account='youtube_lemon-puya'). Then YOUTUBE_UPDATE_THUMBNAIL {'videoId': <id>, 'thumbnailUrl': yt_thumbnail} (skip if YouTube refuses), and add it to the playlist "I Woke Up As… | IFVERSE Series" (YOUTUBE_LIST_USER_PLAYLISTS then YOUTUBE_ADD_VIDEO_TO_PLAYLIST; never create a playlist). Same account for every call.
+C. TikTok (the owner posts it himself): run git -C /home/claude/ifverse-videos pull, then send him /home/claude/ifverse-videos/<KEY>_1080.mp4 with SendUserFile (display attach) and give him ig_caption to paste.
+D. Tell the owner with SendUserMessage in 2-3 short Tamil lines with the Instagram and YouTube links and one line "TikTok-க்கு: இந்த video-வை TikTok-ல upload பண்ணி இந்த caption-ஐ paste பண்ணுங்க". If something failed, say exactly what.
