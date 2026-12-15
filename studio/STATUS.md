@@ -25,6 +25,12 @@ Post time: 7:00 AM Colombo (default, unchanged).
   36 likes, 0 shares, 0 saves, average watch 27.2 s of 58 s (47%), skip rate 23%. Instagram served it at 720x1280
   (about 1.2 Mbit/s): Instagram lowers quality for new and little-watched Reels; not fixed by re-uploading.
   YouTube numbers: not yet (it posts 15 Dec 23:30 Colombo).
+- billionaire, Facebook Reel, 5 h after posting (page 1 day old, 0 followers): 262 plays (239 first plays, 23 replays),
+  3 likes, 0 follows, average watch 15.5 s of 58 s (27%). Retention: 90% at 4 s, 70% at 9 s, 56% at 13 s, 45% at
+  22 s, 33% from 41 s to 51 s, then the end card. The steepest loss is 4-10 s: the flash-forward line ("But by dinner,
+  I was washing four hundred dishes") and the mild butler gag; the strongest beat ("Nine zeros") only comes at 14 s.
+  LESSON for the next new episode (Santa): a big visual gag of the new body by 5 s and another by 9 s; no explaining
+  or flash-forward lines between 3 and 10 s; the best "wow" of the premise inside the first 10 s.
 
 ## Housekeeping
 

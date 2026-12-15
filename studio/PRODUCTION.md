@@ -125,7 +125,9 @@ Before writing each script, read the numbers of the last 3 episodes (read only, 
   where viewers leave, and what was on screen and said there. Analytics lags 2-3 days; before that, use the public
   view counts (YOUTUBE_GET_VIDEO_DETAILS_BATCH) and say it is early.
 - Instagram (account instagram_hamlet-nou): INSTAGRAM_GET_IG_MEDIA_INSIGHTS views, reach, ig_reels_avg_watch_time,
-  reels_skip_rate, shares, saved. Facebook: the Reel's plays.
+  reels_skip_rate, shares, saved. Facebook (account facebook_relock-hasty): FACEBOOK_GET_GRAPH_OBJECT with
+  object_id = fb_video_id and fields 'views,length,video_insights{name,values}' gives plays, average watch time and
+  post_video_retention_graph (41 points spread over the video's length: point i = i/40 of the way through).
 Write in STATUS.md under "Lessons": the numbers in one line per episode, where viewers left, and the ONE change for the
 next episode (for example: a stronger first 2 seconds when many swipe away, cut the part where viewers leave, the
 biggest gag earlier, a clearer title). Apply it in the new script and edit. Change one thing at a time so the next
