@@ -135,9 +135,11 @@ numbers say whether it worked. Never edit a live video. Never buy views, followe
 
 Skip check (owner, 15 Dec 2026: "viewers who skip don't like it; check how many skip"): for every post read how many
 swipe away at the start: Instagram reels_skip_rate (share who skip in the first 3 s), YouTube engagedViews / views
-(the share that did not swipe away), Facebook retention at 3 s (post_video_retention_graph). First numbers: Billionaire
-on Instagram 23% skip. If Instagram skip is over 30%, YouTube engaged share under 65%, or Facebook under 85% at 3 s,
-or any of them is worse than our own median, the hook failed: the next episode's hook is the one change.
+(the share that did not swipe away), and Facebook "3-second views" / views (shown only in the app's Post details, not
+in the API; use the owner's screenshots; the API retention graph starts after the scroll-past and looks better than
+it is). First numbers: Billionaire 23% skip on Instagram; on Facebook only 48% stayed 3 s (128 of 265). If Instagram
+skip is over 30%, YouTube engaged share under 65%, or Facebook 3-second views under 60% of views, or any of them is
+worse than our own median, the hook failed: the next episode's hook is the one change.
 Hook test before voicing every new script: write 8 opening lines from different formulas, score them with
 `python3 $YS/hookscore.py --mode short hooks.txt` (YS = the yt-script skill folder under /root/.claude/skills/synced/),
 keep the best one that is also true to the story, and check that frame 0 shows it.
@@ -181,9 +183,12 @@ posting task runs 4 minutes before the chosen time, and the Facebook Reel is sch
 ## Quality gate (check every item before creating the posting task)
 
 Owner, 15 Dec 2026: "quality, edit, hook: everything must be right."
-1. Hook: frame 0 shows the hero AS the new character in the new world with a 2-4 word on-screen hook; the first line
-   ends by about 2.5 s; a big visual gag by 5 s and another by 9 s; no flash-forward or explaining lines between 3 and
-   10 s (the Billionaire Facebook Reel lost 40% of viewers there).
+1. Hook (viewers decide in the first 1-3 s: on Facebook only 128 of 265 Billionaire viewers stayed 3 s): from frame
+   0 the picture MOVES (a camera push or the hero in action, never a still pose), a punchy sound hits at 0.0 s, a big
+   2-4 word text hook is readable from frame 0, and the first word is spoken by 0.1 s (no silence at the start;
+   Billionaire began at 0.3 s). Frame 0 shows the hero AS the new character in the new world. The first line ends by
+   about 2.5 s; a big visual gag by 5 s and another by 9 s; no flash-forward or explaining lines between 3 and 10 s
+   (the Billionaire Facebook Reel lost 40% of the rest there).
 2. Edit: about 25 shots; a punch zoom on each line's key word; 6-8 impacts; one freeze; one slow-motion replay; whips;
    music sections and SFX; captions never cover a face.
 3. Picture and sound: `<key>_2160.mp4` is 2160x3840 HEVC and `<key>_1080.mp4` 1080x1920 H.264, both with sound and

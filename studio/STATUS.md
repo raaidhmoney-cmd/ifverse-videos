@@ -31,6 +31,10 @@ Post time: 7:00 AM Colombo (default, unchanged).
   I was washing four hundred dishes") and the mild butler gag; the strongest beat ("Nine zeros") only comes at 14 s.
   LESSON for the next new episode (Santa): a big visual gag of the new body by 5 s and another by 9 s; no explaining
   or flash-forward lines between 3 and 10 s; the best "wow" of the premise inside the first 10 s.
+- billionaire, Facebook (owner's screenshot, 15 Dec 12:23, 5 h): 265 views, 238 viewers, only 128 3-second views
+  (48%): half swiped away in the first 3 s. Views jumped from about 50 to 250 between 2 h and 2.5 h, then stayed
+  flat: Facebook tested it on about 200 people and stopped. LESSON: the first 1-3 s must stop the scroll: motion and
+  a punchy sound at 0.0 s, a big text hook from frame 0, the first word by 0.1 s (Billionaire started at 0.3 s).
 
 ## Housekeeping
 
