@@ -6,5 +6,29 @@
 | 16 Dec | superhero | a superhero | made, scheduled | |
 | 17 Dec | friend_phone | my friend's phone | made, scheduled | |
 | 18 Dec | ghost | a ghost | made, scheduled | |
-| 19 Dec | santa | Santa | IN PROGRESS: script v5, voice "Santa v5 - cast 0.95", timing (santa/vo/words_final.json, meta.json, 57.04 s), santa_kit.py + santa_sets.py done and tested (santa/kit_test.py). TODO: santa_ep.py, santa_sfx.py, santa_edit.py, build_santa.py, cover_santa.py, render, post | make on 18 Dec |
+| 19 Dec | santa | Santa | IN PROGRESS (upload files in 4K with tools/master4k.py): script v5, voice "Santa v5 - cast 0.95", timing (santa/vo/words_final.json, meta.json, 57.04 s), santa_kit.py + santa_sets.py done and tested (santa/kit_test.py). TODO: santa_ep.py, santa_sfx.py, santa_edit.py, build_santa.py, cover_santa.py, render, post | make on 18 Dec |
 | 20 Dec | snowman | a snowman | script v1 + voice "Snowman - Voice B deeper" (am_liam-2). Re-voice with tags so "Next morning, I was human again..." lines use the kid voice am_liam+3 | make on 19 Dec |
+
+## Owner's standing orders (15 Dec 2026, 11:27-11:43 Colombo)
+
+- Use only the IFVERSE accounts; the other channel belongs to someone else.
+- Keep making and posting every day (YouTube Short, Instagram Reel, Facebook Reel) until he says stop: no end date.
+- 4K, very high quality from the next new episode (Santa, 19 Dec). The four already made (15-18 Dec) go out as they are.
+- When views are low, analyze the video and fix the next one (hook, quality, hashtags); change the post time if it
+  does not work (PRODUCTION.md, "Growth goal" and "Post time").
+
+Post time: 7:00 AM Colombo (default, unchanged).
+
+## Lessons (numbers first, then the one change for the next episode)
+
+- billionaire, Instagram Reel, 4.5 h after posting (15 Dec 12:00 Colombo): 1,916 views, 1,631 accounts reached,
+  36 likes, 0 shares, 0 saves, average watch 27.2 s of 58 s (47%), skip rate 23%. Instagram served it at 720x1280
+  (about 1.2 Mbit/s): Instagram lowers quality for new and little-watched Reels; not fixed by re-uploading.
+  YouTube numbers: not yet (it posts 15 Dec 23:30 Colombo).
+
+## Housekeeping
+
+- A test branch `probe-delete-test` (same commit as main, no extra files) exists on GitHub: this session type cannot
+  delete branches or create releases. Harmless; the owner can delete it on GitHub if he wants.
+- The repo grows about 150 MB per episode (4K + 1080 files). If a fresh session cannot clone it any more, ask the owner
+  for a new, empty repo for media.

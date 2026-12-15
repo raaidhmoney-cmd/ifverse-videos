@@ -13,8 +13,11 @@ Read this whole file before working. The code lives in this folder and must sit 
   series playlist "I Woke Up As… | IFVERSE Series"). Instagram **@ifverse_0o0** (IG user `17841462078980410`).
 - Series: stickman cartoon Shorts "I Woke Up as a ___" for a **US audience**. Goal: subscribers.
 - The owner handed the channel over (15 Dec 2026): make each episode **the day before** it posts; post **1 YouTube
-  Short + 1 Instagram Reel + 1 Facebook Reel every day at 7:00 AM Colombo** (01:30 UTC = 8:30 PM New York). Never wait for his
+  Short + 1 Instagram Reel + 1 Facebook Reel every day**, by default at 7:00 AM Colombo (01:30 UTC = 8:30 PM New York;
+  see "Post time"). Keep going every day **until the owner says stop**: there is no end date. Never wait for his
   approval: he may be asleep.
+- Very high quality: YouTube gets a native 4K file, Instagram and Facebook the best file they accept (see "Editing
+  standard"). After each episode, learn from the numbers and make the next one better (see "Growth goal").
 - Never post, reply to or delete comments. Never buy or trade views/subscribers. Never delete, re-upload or retitle a
   live video.
 - Talk to the owner in short, simple Tamil (Tamil script), 2-3 lines. The videos are fully English (American).
@@ -42,6 +45,9 @@ The owner's instructions of 15 Dec 2026 replace older notes, including the older
 wherever they differ: do NOT wait for his OK before making a video, do NOT ask him "upload?" or remind him to upload
 (the scheduled tasks upload and post), do NOT use the ElevenLabs Luke voice or one single narrator voice (use a voice
 per character, below), never repeat Mom fainting, and use at most 5 hashtags on Instagram.
+Owner, 15 Dec 2026 11:36-11:43: keep uploading daily until he says stop; upload in 4K, very high quality (the four
+episodes already made for 15-18 Dec go out as they are); target US viewers; when views are low, analyze the video
+and fix the next one (hook, quality, hashtags); if the post time does not work, change it.
 
 ## Story rules (every episode)
 
@@ -74,7 +80,17 @@ About 25 shots of 2-3 s; a punch zoom on each line's key word (HITS); 6-8 IMPACT
 one slow-motion instant replay of the key moment; whips between worlds; yellow word captions at y about 405 (faces
 below it); labels low (y 1450-1560); stickers; end card; music sections (comedy, suspense, bright); SFX; -14 LUFS.
 Motion check: mean frame difference about 12+, no dark scenes (mean luma about 160+), no black frames.
-Deliverables: 1440x2560 (YouTube, CRF 16) and 1080x1920 (Instagram, CRF 17), 30 fps, a cover JPG.
+Deliverables (from Santa, 19 Dec, on): render natively in 4K and make the upload files with
+`python3 /home/claude/stick/tools/master4k.py /home/claude/stick/<ep> build_<ep> <key>`. It takes about 16 minutes
+for a 58 s episode on 2 cores (render 5, HEVC 9, 1080 2), so run it in the background and wait for the line
+"MASTER4K DONE" (or run its steps render, youtube, ig one by one). It writes into the repo root:
+- `<key>_2160.mp4` for YouTube: 2160x3840 HEVC, kept under 95 MB because GitHub refuses files over 100 MB.
+- `<key>_1080.mp4` for Instagram, Facebook and TikTok: 1080x1920 H.264, downscaled from the 4K render. Instagram
+  accepts at most 1920 px wide, so never send it the 4K file.
+Both are 30 fps and -14 LUFS. Add a cover JPG (1080x1920). The four episodes made before (15-18 Dec) keep their
+1440p YouTube files (owner: "just upload the ones already made").
+Instagram shows new and little-watched Reels in lower quality and raises it as views grow (Instagram's head said so in
+Oct 2024), so a soft Instagram picture is not fixed by re-uploading; never re-upload a live Reel.
 
 ## Calendar (post date: "I woke up as ...")
 
@@ -87,6 +103,10 @@ Jan 1 a New Year's resolution | 2 a treadmill (January gym rush) | 3 an alarm cl
 17 a sloth | 18 an alien at school | 19 a ninja | 20 a pirate | 21 a fly | 22 a king | 23 a mermaid | 24 a dragon |
 25 my Dad | 26 the family car | 27 a giant | 28 a one-inch-tall kid | 29 a unicorn | 30 a toaster |
 31 a YouTuber with 0 subscribers.
+After 31 Jan keep going (the owner said: until I say stop). When the calendar has no entry for tomorrow, first add
+the next 7 ideas here: original, American, family-friendly, a new world each time, taken in this order from comment
+requests, the format of the best episode so far, and transformations the series has not done; never a brand or a
+known character.
 If an episode clearly beats the channel's median after 2 days, its Part 2 may take the next slot (note it in
 STATUS.md). Already made (do not repeat): girl, cat, boy, old man, baby, fish, billionaire, superhero, friend's phone,
 ghost.
@@ -94,11 +114,35 @@ ghost.
 ## Growth goal and learning loop
 
 The owner's targets for the first month: 1,000 YouTube subscribers, 1,000 Instagram/Facebook followers, 1 million
-views, mostly from the USA. Nobody can promise numbers, so earn them: before writing each script, read the numbers of
-the last 3 episodes (YouTube Analytics through Composio: views, engagedViews, averageViewPercentage, subscribersGained,
-country; Instagram: reach, views, ig_reels_avg_watch_time, shares; Facebook Reels plays) and write down in STATUS.md
-the one lesson you apply (for example: a stronger first 2 seconds, a shorter middle, a better title). Read only; never
-edit a live video. Never buy views, followers or subscribers.
+views, mostly from the USA. Nobody can promise numbers, so earn them. Owner, 15 Dec 2026: "if views don't come, look
+at the video, analyze it, and make the next one with a proper hook, quality and hashtags."
+
+Before writing each script, read the numbers of the last 3 episodes (read only, IFVERSE accounts):
+- YouTube Analytics (YOUTUBE_QUERY_ANALYTICS, ids channel==MINE, account youtube_lemon-puya): per video views,
+  engagedViews (engagedViews / views = the share that did not swipe away), averageViewPercentage,
+  averageViewDuration, subscribersGained, and views by country (US share). For the weakest recent Short also the
+  retention curve (dimension elapsedVideoTimeRatio, metric audienceWatchRatio, filter video==ID) to find the second
+  where viewers leave, and what was on screen and said there. Analytics lags 2-3 days; before that, use the public
+  view counts (YOUTUBE_GET_VIDEO_DETAILS_BATCH) and say it is early.
+- Instagram (account instagram_hamlet-nou): INSTAGRAM_GET_IG_MEDIA_INSIGHTS views, reach, ig_reels_avg_watch_time,
+  reels_skip_rate, shares, saved. Facebook: the Reel's plays.
+Write in STATUS.md under "Lessons": the numbers in one line per episode, where viewers left, and the ONE change for the
+next episode (for example: a stronger first 2 seconds when many swipe away, cut the part where viewers leave, the
+biggest gag earlier, a clearer title). Apply it in the new script and edit. Change one thing at a time so the next
+numbers say whether it worked. Never edit a live video. Never buy views, followers or subscribers.
+
+Hashtags: the YouTube description ends with "#shorts #iwokeupas #<topic>" plus at most 2 more (the first 3 show above
+the title). Instagram takes at most 5 (it rejects more): 2 broad (#funny #animation) and 3 specific (#iwokeupas
+#<topic> and one more). Change the hashtag set only as that week's one test.
+
+## Post time
+
+Default: 7:00 AM Colombo = 01:30 UTC = 8:30 PM New York (US evening). Shorts and Reels keep being shown for many hours,
+so the hook matters more than the minute; change the time only on evidence. If the last 3 posts each got fewer views in
+their first 24 hours than the channel's median, and the hook or topic is not the clear reason, move the next 3 posts to
+ONE other slot and compare: 4:30 AM Colombo (23:00 UTC = 6 PM New York, 3 PM Los Angeles) or 10:30 PM Colombo
+(17:00 UTC = 12 PM New York). Keep the slot that wins and write "Post time: ..." with the reason in STATUS.md. The
+posting task runs 4 minutes before the chosen time, and the Facebook Reel is scheduled for the same time.
 
 ## Pipeline (copy the newest finished episode as the template: `phone/` = Friend's Phone, then `santa/`)
 
@@ -116,26 +160,31 @@ edit a live video. Never buy views, followers or subscribers.
    IMPACTS, STICKERS, EVENTS, SHOTS, label, end_card and the T_* times used for WHIPS / FLASH_CUTS / music.
 6. Edit: copy `phone/phone_edit.py` -> `<ep>_edit.py` (imports, WHIPS, FLASH_CUTS, HITS, VOICE, replay label, freeze
    sticker/label, music sections). SFX: `<ep>_sfx.py` like phone/phone_sfx.py (custom sounds, else fall back).
-7. Build: copy `phone/build_phone.py` (NAME, paths): audio, video1080, video1440 (two workers each), final.
-   Check stills at many times, duration, loudness, frames, motion, luma. Cover: copy `phone/cover_phone.py`.
+7. Build: copy `phone/build_phone.py` -> `<ep>/build_<ep>.py` (NAME, paths) and run its audio step; for a quick look
+   use its preview step (540p). Then make the upload files with `tools/master4k.py` (see "Editing standard"; it renders
+   the 4K video itself). Check stills at many times from `<key>_1080.mp4`, duration, loudness, frames, motion, luma.
+   Cover: copy `phone/cover_phone.py`.
 8. Save progress often: push the episode's code into `studio/<ep>/` in the repo after the kit, after the episode and
    at the end, so a cut-off run can be continued.
 
 ## Posting
 
-1. Copy the finals to the repo root as `<key>_1440.mp4`, `<key>_1080.mp4`, `<key>_cover.jpg`. Add a `<key>` entry
-   to the repo's `plan.json` with the same fields as the others: yt_file, ig_file, cover, yt_thumbnail (= cover),
+1. The repo root must hold `<key>_2160.mp4` and `<key>_1080.mp4` (master4k.py writes them there) and
+   `<key>_cover.jpg`. Add a `<key>` entry to the repo's `plan.json` with the same fields as the others: yt_file (the raw
+   URL of `<key>_2160.mp4`), ig_file (the raw URL of `<key>_1080.mp4`), cover, yt_thumbnail (= cover),
    yt_title ("I Woke Up as a ___… [funniest consequence] 😱 #shorts", under 100 chars), yt_description (2 lines of
    story, then "👇 Comment what I should wake up as next!" and "🔔 Subscribe so you don't miss the next one!", then
    "#shorts #iwokeupas #<topic> #funny #animation"), yt_tags (11 tags incl. "i woke up as a <x>", "i woke up as",
    "ifverse", "funny animation", "stickman animation", "animated shorts", "funny shorts"), yt_publishAt_utc
-   (post date 01:30:00Z), ig_caption (story + "Comment what I should wake up as next! 👇 Follow for more." and AT MOST
+   (the post time in UTC, by default 01:30:00Z on the post date), ig_caption (story + "Comment what I should wake up as next! 👇 Follow for more." and AT MOST
    5 hashtags: Instagram rejects more). Commit and push (`git -c push.negotiate=true push`).
-2. Create ONE fresh-session scheduled task with create_trigger at 06:56 Colombo on the post date (check that
+2. Create ONE fresh-session scheduled task with create_trigger 4 minutes before the post time (by default 06:56
+   Colombo on the post date; check that
    derived_state.permission_mode is "auto"): it posts the YouTube Short (public) and the Instagram Reel and sends the
    TikTok file. Use TEMPLATES.md section A, changing only the key, date and caption start.
 3. Facebook: schedule the Reel natively right away (no extra task needed): Composio tool FACEBOOK_PUBLISH_PAGE_REEL
    (account facebook_relock-hasty) with page_id 1488719327660200, file_url = the raw GitHub URL of `<key>_1080.mp4`, description = ig_caption,
-   video_state "SCHEDULED", scheduled_publish_time = unix time of the post date 01:30:00Z. Save the returned
+   video_state "SCHEDULED", scheduled_publish_time = unix time of the post time (by default 01:30:00Z on the post
+   date). Save the returned
    video_id as fb_video_id in plan.json.
 4. Update STATUS.md, push. Tell the owner 2-3 Tamil lines with SendUserMessage and send the cover with SendUserFile.
