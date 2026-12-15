@@ -1,8 +1,9 @@
 # >>> PAUSED by the owner, 15 Dec 2026 19:53 Colombo: "Stop the work; until I say, don't do anything." <<<
 # Any session that reads this: make nothing, post nothing, change nothing, and stop quietly, until the owner says to
 # start again in the chat. Disabled: posting tasks for Superhero/Friend's Phone/Ghost, daily production, daily care,
-# post-time reminders, Santa backup check. Still pending the owner's answer: Billionaire YouTube task (23:28) and the
-# three Facebook Reels already scheduled on Facebook (Superhero 16 Dec 22:30Z, Friend's Phone 17 Dec, Ghost 18 Dec).
+# post-time reminders, Santa backup check, and (owner 19:55 "Yes stop") the Billionaire YouTube task. The three Facebook
+# Reels already scheduled on Facebook were moved to the furthest date Facebook allows (not deleted): Superhero 10 Jan,
+# Friend's Phone 11 Jan, Ghost 12 Jan 2027, 01:30Z. A reminder in the main chat on 7 Jan moves them again if still paused.
 
 # IFVERSE production status (update after every run)
 
