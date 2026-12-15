@@ -211,7 +211,8 @@ never skipped) and tell the owner exactly what is weaker.
 2. Create ONE fresh-session scheduled task with create_trigger 4 minutes before the post time (by default 06:56
    Colombo on the post date; check that
    derived_state.permission_mode is "auto"): it posts the YouTube Short (public) and the Instagram Reel and sends the
-   TikTok file. Use TEMPLATES.md section A, changing only the key, date and caption start.
+   TikTok file, then checks all three platforms (VERIFY). Use TEMPLATES.md section A, changing only the key, date,
+   post time and caption start.
 3. Facebook: schedule the Reel natively right away (no extra task needed): Composio tool FACEBOOK_PUBLISH_PAGE_REEL
    (account facebook_relock-hasty) with page_id 1488719327660200, file_url = the raw GitHub URL of `<key>_1080.mp4`, description = ig_caption,
    video_state "SCHEDULED", scheduled_publish_time = unix time of the post time (by default 01:30:00Z on the post
