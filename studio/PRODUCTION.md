@@ -133,6 +133,15 @@ next episode (for example: a stronger first 2 seconds when many swipe away, cut 
 biggest gag earlier, a clearer title). Apply it in the new script and edit. Change one thing at a time so the next
 numbers say whether it worked. Never edit a live video. Never buy views, followers or subscribers.
 
+Skip check (owner, 15 Dec 2026: "viewers who skip don't like it; check how many skip"): for every post read how many
+swipe away at the start: Instagram reels_skip_rate (share who skip in the first 3 s), YouTube engagedViews / views
+(the share that did not swipe away), Facebook retention at 3 s (post_video_retention_graph). First numbers: Billionaire
+on Instagram 23% skip. If Instagram skip is over 30%, YouTube engaged share under 65%, or Facebook under 85% at 3 s,
+or any of them is worse than our own median, the hook failed: the next episode's hook is the one change.
+Hook test before voicing every new script: write 8 opening lines from different formulas, score them with
+`python3 $YS/hookscore.py --mode short hooks.txt` (YS = the yt-script skill folder under /root/.claude/skills/synced/),
+keep the best one that is also true to the story, and check that frame 0 shows it.
+
 Hashtags: the YouTube description ends with "#shorts #iwokeupas #<topic>" plus at most 2 more (the first 3 show above
 the title). Instagram takes at most 5 (it rejects more): 2 broad (#funny #animation) and 3 specific (#iwokeupas
 #<topic> and one more). Change the hashtag set only as that week's one test.
