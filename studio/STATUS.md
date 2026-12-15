@@ -37,6 +37,26 @@ Billionaire's (7:00 AM, 15 Dec), else 5:00, then 6:00 (PRODUCTION.md, "Post time
   flat: Facebook tested it on about 200 people and stopped. LESSON: the first 1-3 s must stop the scroll: motion and
   a punchy sound at 0.0 s, a big text hook from frame 0, the first word by 0.1 s (Billionaire started at 0.3 s).
 
+- ALL EPISODES, read 15 Dec 13:50 Colombo (Instagram lifetime | YouTube public views):
+  | episode | posted (Colombo) | IG views | IG skip | IG avg watch | IG shares | YT views |
+  | Girl | 12 Dec 11:34 AM | 15,383 | 21% | 41 s of 82 | 62 | 1,371 |
+  | Cat | 12 Dec 5:00 PM | 1,771 | 37% | 38 s of 101 | 0 | 43 |
+  | Boy | 13 Dec 11:00 AM | 24,317 | 23% | 34 s of 95 | 39 | 36 |
+  | Old Man | 13 Dec 5:36 PM | 1,599 | 37% | 17 s of 76 | 6 | 1,338 |
+  | Baby | 14 Dec 2:13 PM | 1,491 | 37% | 22 s of 59 | 2 | 7 |
+  | Billionaire | 15 Dec 7:02 AM | 1,937 (6.5 h) | 23.5% | 27 s of 58 | 1 | posts 23:30 |
+  YouTube: all public, HD, not made for kids, no limits, so the low ones simply failed the feed test. Girl on YouTube:
+  65% did not swipe away, 53% watched; retention 79% at 16 s, 61% at 25 s (the middle loses people). Viewers by
+  country (YouTube 10-15 Dec): Philippines 196, US 154, Sri Lanka 132, India 107, UK 92, Australia 63.
+  LESSONS: (1) The Instagram skip rate splits hits (21-23%) from flops (37%): aim under 25%. (2) Low skip came with a
+  topic that is a surprise by itself (girl, boy, billionaire); old man, baby and cat did not stop people even with the
+  premise line first. So frame 0 and the first 2 words must show the most surprising picture of the new body (big
+  contrast, motion, sound), and people/role swaps (Mom on 21 Dec, Dad, sister, teacher, Grandma) are the strongest
+  topics. (3) Shares make the big numbers (hits 39-62 shares, Billionaire 1): build one moment people want to send to a
+  sibling or friend; after the post-time test, test a caption line that asks for it ("Send this to your brother 😂").
+  (4) Keep the middle (15-30 s) dense: a new gag every 3-4 s. (5) Time: the Instagram hits went out at 11:00-11:34 AM
+  Colombo, the flops in the afternoon, but the topic mattered more; the owner's 4-7 AM test runs from 16 Dec.
+
 ## Housekeeping
 
 - A test branch `probe-delete-test` (same commit as main, no extra files) exists on GitHub: this session type cannot
