@@ -1,9 +1,10 @@
-# >>> PAUSED by the owner, 15 Dec 2026 19:53 Colombo: "Stop the work; until I say, don't do anything." <<<
-# Any session that reads this: make nothing, post nothing, change nothing, and stop quietly, until the owner says to
-# start again in the chat. Disabled: posting tasks for Superhero/Friend's Phone/Ghost, daily production, daily care,
-# post-time reminders, Santa backup check, and (owner 19:55 "Yes stop") the Billionaire YouTube task. The three Facebook
-# Reels already scheduled on Facebook were moved to the furthest date Facebook allows (not deleted): Superhero 10 Jan,
-# Friend's Phone 11 Jan, Ghost 12 Jan 2027, 01:30Z. A reminder in the main chat on 7 Jan moves them again if still paused.
+# RESUMED 18 Dec 2026 11:10 Colombo (owner: "start again; post the videos already made, daily, Sunday too; on Sunday
+# I'll tell you what next"). Posting only the made videos; no new episodes until the owner says on Sunday.
+# 18 Dec: Superhero on Instagram (11:15) + Facebook (published 11:14); YouTube Superhero + Billionaire after 13:30.
+# 19 Dec 4:00 AM: Friend's Phone (task trig_01CzHuenfkPTvrdXb37W6ZWv; Facebook scheduled 22:30Z 18 Dec).
+# 20 Dec 5:00 AM: Ghost (task trig_01WLLc6RTDqSZE47kSw7kvmE; Facebook scheduled 23:30Z 19 Dec).
+# YouTube's daily limit is shared with the owner's other projects and is used up before 13:30 Colombo, so YouTube
+# uploads go right after 13:30. Still disabled until the owner says: daily production, daily care, Santa backup.
 
 # IFVERSE production status (update after every run)
 
