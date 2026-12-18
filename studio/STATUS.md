@@ -6,8 +6,8 @@
 # probably shared with the owner's other projects), so the daily time is now 13:31-13:35 Colombo for all three.
 # 19 Dec 13:31: Friend's Phone (task trig_01CzHuenfkPTvrdXb37W6ZWv; Facebook scheduled 08:05Z = 13:35 Colombo).
 # 20 Dec 13:31: Ghost (task trig_01WLLc6RTDqSZE47kSw7kvmE; Facebook 08:05Z 20 Dec; also reads the numbers).
-# ONE video a day (owner 11:25): no catch-up uploads. 18 Dec YouTube: Superhero only; Billionaire's YouTube upload
-# is held for a later day of its own. Still disabled until the owner says: daily production, daily care, Santa backup.
+# ONE new episode a day; the 3 platforms stay level (owner 11:28): a made Short missing on YouTube goes up with the
+# next post (CATCH-UP). 18 Dec 13:31 YouTube: Superhero + Billionaire (both already on Instagram and Facebook). Still disabled until the owner says: daily production, daily care, Santa backup.
 
 # IFVERSE production status (update after every run)
 
