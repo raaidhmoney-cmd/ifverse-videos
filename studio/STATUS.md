@@ -1,10 +1,12 @@
 # RESUMED 18 Dec 2026 11:10 Colombo (owner: "start again; post the videos already made, daily, Sunday too; on Sunday
 # I'll tell you what next"). Posting only the made videos; no new episodes until the owner says on Sunday.
 # 18 Dec: Superhero on Instagram (11:15) + Facebook (published 11:14); YouTube Superhero + Billionaire after 13:30.
-# 19 Dec 4:00 AM: Friend's Phone (task trig_01CzHuenfkPTvrdXb37W6ZWv; Facebook scheduled 22:30Z 18 Dec).
-# 20 Dec 5:00 AM: Ghost (task trig_01WLLc6RTDqSZE47kSw7kvmE; Facebook scheduled 23:30Z 19 Dec).
-# YouTube's daily limit is shared with the owner's other projects and is used up before 13:30 Colombo, so YouTube
-# uploads go right after 13:30. Still disabled until the owner says: daily production, daily care, Santa backup.
+# 18 Dec 11:15 owner: YouTube, Instagram and Facebook go out TOGETHER at one fixed daily time; change the time only
+# if views stay low. YouTube can only be posted right after its API limit resets (13:30 Colombo; it is used up later,
+# probably shared with the owner's other projects), so the daily time is now 13:31-13:35 Colombo for all three.
+# 19 Dec 13:31: Friend's Phone (task trig_01CzHuenfkPTvrdXb37W6ZWv; Facebook scheduled 08:05Z = 13:35 Colombo).
+# 20 Dec 13:31: Ghost (task trig_01WLLc6RTDqSZE47kSw7kvmE; Facebook 08:05Z 20 Dec; also reads the numbers).
+# Each posting task uploads any made Short still missing on YouTube (CATCH-UP), never one already there. Still disabled until the owner says: daily production, daily care, Santa backup.
 
 # IFVERSE production status (update after every run)
 

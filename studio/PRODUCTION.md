@@ -150,6 +150,9 @@ the title). Instagram takes at most 5 (it rejects more): 2 broad (#funny #animat
 
 ## Post time (owner, 15 Dec 2026 13:14: "post at 4; if lots of views come, continue; if not, change to 5, then 6")
 
+**18 Dec 2026 (owner): all three platforms together at ONE fixed daily time; keep it while views hold, change it only if they stay low. Now 13:31-13:35 Colombo, the only time Claude can post YouTube (API limit resets 13:30 Colombo). This replaces the 4/5/6/7 AM test below.**
+
+
 Test the morning slots in Colombo time, one hour apart: 4:00 AM (5:30 PM New York), 5:00 AM (6:30 PM New York),
 6:00 AM (7:30 PM New York), 7:00 AM (8:30 PM New York). The test starts with 4:00 AM on 16 Dec.
 Rule: keep the current slot while each post's first-24-hour views (Instagram + Facebook; YouTube too when it went up
