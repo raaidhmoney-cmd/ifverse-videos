@@ -9,7 +9,7 @@ Read this whole file before working. The code lives in this folder and must sit 
 
 **18 Dec 2026 (owner, newest): ONE new episode a day; YouTube, Instagram and Facebook carry the same videos and post
 TOGETHER at 13:31-13:35 Colombo (YouTube's API limit resets 13:30 Colombo); 7 new episodes for 21-27 Dec, made the
-day before by the nightly production task (22:48 Colombo, 20-26 Dec); on Sunday 20 Dec night first the full check of hooks,
+day before by the nightly production task (23:00 Colombo, 20-26 Dec); on Sunday 20 Dec night first the full check of hooks,
 skips and views on all three platforms.**
 
 - Facebook Page **ifverse0o0** (page `1488719327660200`, https://www.facebook.com/1488719327660200; Composio facebook
