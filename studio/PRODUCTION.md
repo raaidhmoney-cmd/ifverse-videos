@@ -7,6 +7,11 @@ Read this whole file before working. The code lives in this folder and must sit 
 
 ## The channel and the owner's standing rules
 
+**18 Dec 2026 (owner, newest): ONE new episode a day; YouTube, Instagram and Facebook carry the same videos and post
+TOGETHER at 13:31-13:35 Colombo (YouTube's API limit resets 13:30 Colombo); 7 new episodes for 21-27 Dec, made the
+day before by the daily production task (08:05 Colombo, 20-26 Dec); on Sunday 20 Dec first the full check of hooks,
+skips and views on all three platforms.**
+
 - Facebook Page **ifverse0o0** (page `1488719327660200`, https://www.facebook.com/1488719327660200; Composio facebook
   connection is active; logo, cover, about and website already set on 15 Dec 2026).
 - YouTube **IFVERSE_0o0** (channel `UCrkdj430EWdkbA30TrVff8Q`, uploads playlist `UUrkdj430EWdkbA30TrVff8Q`,
@@ -90,8 +95,12 @@ Oct 2024), so a soft Instagram picture is not fixed by re-uploading; never re-up
 
 ## Calendar (post date: "I woke up as ...")
 
-Dec 19 Santa (made from santa/) | 20 a snowman (snowman/) | 21 my Mom | 22 a Christmas tree | 23 a Christmas present |
-24 Santa's cookie | 25 the new puppy (Christmas morning) | 26 leftovers in the fridge | 27 a snowplow | 28 a penguin |
+Posted instead (owner, 18 Dec 2026): 18 Superhero, 19 Friend's Phone, 20 Ghost (all made earlier).
+Week of 21-27 Dec (owner, 18 Dec 11:52: "7 new videos, this Sunday to next Sunday"; the Sunday 20 Dec check may re-order):
+21 my Mom (the owner asked for Mom on the 21st; never Mom fainting) | 22 a snowman (snowman/ has script + voice) |
+23 a Christmas tree | 24 Santa on Christmas Eve (santa/ has kit, sets, script v5, voice, timing; fix the hook board and
+the ON STRIKE sign cut at the left at t=1.3) | 25 the new puppy (Christmas morning) | 26 leftovers in the fridge |
+27 a snowplow | 28 a penguin |
 29 a video game character (original) | 30 a firework | 31 the New Year's Eve ball |
 Jan 1 a New Year's resolution | 2 a treadmill (January gym rush) | 3 an alarm clock (back-to-school Monday) |
 4 my teacher | 5 a T-Rex (tiny arms) | 6 the class hamster | 7 the Wi-Fi router | 8 a pizza | 9 a robot vacuum |
@@ -213,16 +222,15 @@ never skipped) and tell the owner exactly what is weaker.
    story, then "👇 Comment what I should wake up as next!" and "🔔 Subscribe so you don't miss the next one!", then
    "#shorts #iwokeupas #<topic> #funny #animation"), yt_tags (11 tags incl. "i woke up as a <x>", "i woke up as",
    "ifverse", "funny animation", "stickman animation", "animated shorts", "funny shorts"), yt_publishAt_utc
-   (the post time in UTC, by default 01:30:00Z on the post date), ig_caption (story + "Comment what I should wake up as next! 👇 Follow for more." and AT MOST
+   (the post time in UTC: 08:05:00Z on the post date), ig_caption (story + "Comment what I should wake up as next! 👇 Follow for more." and AT MOST
    5 hashtags: Instagram rejects more). Commit and push (`git -c push.negotiate=true push`).
-2. Create ONE fresh-session scheduled task with create_trigger 4 minutes before the post time (by default 06:56
-   Colombo on the post date; check that
+2. Create ONE fresh-session scheduled task with create_trigger at 13:31 Colombo on the post date (check that
    derived_state.permission_mode is "auto"): it posts the YouTube Short (public) and the Instagram Reel and sends the
    TikTok file, then checks all three platforms (VERIFY). Use TEMPLATES.md section A, changing only the key, date,
    post time and caption start.
 3. Facebook: schedule the Reel natively right away (no extra task needed): Composio tool FACEBOOK_PUBLISH_PAGE_REEL
    (account facebook_relock-hasty) with page_id 1488719327660200, file_url = the raw GitHub URL of `<key>_1080.mp4`, description = ig_caption,
-   video_state "SCHEDULED", scheduled_publish_time = unix time of the post time (by default 01:30:00Z on the post
-   date). Save the returned
+   video_state "SCHEDULED", scheduled_publish_time = unix time of 08:05:00Z (13:35 Colombo) on the
+   post date. Save the returned
    video_id as fb_video_id in plan.json.
 4. Update STATUS.md, push. Tell the owner 2-3 Tamil lines with SendUserMessage and send the cover with SendUserFile.

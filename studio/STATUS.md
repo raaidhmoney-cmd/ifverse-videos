@@ -8,6 +8,9 @@
 # 20 Dec 13:31: Ghost (task trig_01WLLc6RTDqSZE47kSw7kvmE; Facebook 08:05Z 20 Dec; also reads the numbers).
 # ONE new episode a day; the 3 platforms stay level (owner 11:28): a made Short missing on YouTube goes up with the
 # next post (CATCH-UP). 18 Dec 13:31 YouTube: Superhero + Billionaire (both already on Instagram and Facebook).
+# 18 Dec 11:52 owner: 7 NEW episodes for 21-27 Dec (one a day, all three platforms at 13:31-13:35). Daily production
+# task trig_01KoWhBhf1DXTQBBhWo52qis runs 08:05 Colombo on 20-26 Dec, each run makes tomorrow's episode; the
+# Sunday 20 Dec run first does the full check (hooks, skips, views on all three platforms) and reports to the owner.
 # 18 Dec 11:35: the 5 older episodes (Girl, Cat, Boy, Old Man, Baby) posted as Facebook Reels, so Facebook = Instagram. Still disabled until the owner says: daily production, daily care, Santa backup.
 
 # IFVERSE production status (update after every run)
