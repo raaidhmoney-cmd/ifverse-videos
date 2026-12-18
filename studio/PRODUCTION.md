@@ -44,7 +44,7 @@ workbench, or "account" in COMPOSIO_MULTI_EXECUTE_TOOL.
 - Facebook: `facebook_relock-hasty` (Page 1488719327660200).
 If an id is missing, pick the connection whose channel/username is IFVERSE; never another one.
 YouTube has no Composio tool for publishAt, so the Short is uploaded as PUBLIC at post time by the posting task
-(YOUTUBE_UPLOAD_VIDEO, then YOUTUBE_UPDATE_THUMBNAIL, then YOUTUBE_ADD_VIDEO_TO_PLAYLIST, all with the account).
+(YOUTUBE_MULTIPART_UPLOAD_VIDEO, then YOUTUBE_UPDATE_THUMBNAIL, then YOUTUBE_ADD_VIDEO_TO_PLAYLIST, all with the account).
 
 ## Newer rules win
 
