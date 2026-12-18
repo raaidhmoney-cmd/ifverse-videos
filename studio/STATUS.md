@@ -11,6 +11,9 @@
 # 18 Dec 11:52 owner: 7 NEW episodes for 21-27 Dec (one a day, all three platforms at 13:31-13:35). Daily production
 # task trig_01KoWhBhf1DXTQBBhWo52qis: the Sunday 20 Dec 23:00 Colombo run makes ALL 7 (owner 12:03: "7 videos"),
 # posting each for its date; later nights (23:00, to 26 Dec) only finish what is missing. The Sunday night run first does the full check (hooks, skips, views on all three platforms) and reports to the owner.
+# 18 Dec 13:41: YouTube Superhero T0fvzUoY-JA + Billionaire M9FEkZJVb8Q live (public, processed, HD, in playlist PLIrbjk7HkgaQ)
+# via YOUTUBE_MULTIPART_UPLOAD_VIDEO. YOUTUBE_UPLOAD_VIDEO uploads were DELETED by YouTube within 2 min: never use it.
+# Custom thumbnails refused: channel not verified (owner: youtube.com/verify).
 # 18 Dec 11:35: the 5 older episodes (Girl, Cat, Boy, Old Man, Baby) posted as Facebook Reels, so Facebook = Instagram. Still disabled until the owner says: daily production, daily care, Santa backup.
 
 # IFVERSE production status (update after every run)
