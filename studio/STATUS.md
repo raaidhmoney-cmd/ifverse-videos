@@ -7,7 +7,8 @@
 # 19 Dec 13:31: Friend's Phone (task trig_01CzHuenfkPTvrdXb37W6ZWv; Facebook scheduled 08:05Z = 13:35 Colombo).
 # 20 Dec 13:31: Ghost (task trig_01WLLc6RTDqSZE47kSw7kvmE; Facebook 08:05Z 20 Dec; also reads the numbers).
 # ONE new episode a day; the 3 platforms stay level (owner 11:28): a made Short missing on YouTube goes up with the
-# next post (CATCH-UP). 18 Dec 13:31 YouTube: Superhero + Billionaire (both already on Instagram and Facebook). Still disabled until the owner says: daily production, daily care, Santa backup.
+# next post (CATCH-UP). 18 Dec 13:31 YouTube: Superhero + Billionaire (both already on Instagram and Facebook).
+# 18 Dec 11:35: the 5 older episodes (Girl, Cat, Boy, Old Man, Baby) posted as Facebook Reels, so Facebook = Instagram. Still disabled until the owner says: daily production, daily care, Santa backup.
 
 # IFVERSE production status (update after every run)
 
