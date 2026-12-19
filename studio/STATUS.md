@@ -1,3 +1,22 @@
+# CHECK 19 Dec 17:50 Colombo (owner 17:48: "why are views not coming? look, fix it, check the hook"):
+#   Instagram views / skip / avg watch / shares / saves:
+#     Girl 17,159 / 20.7% / 41s of 82 / 73 / 44   Boy 33,089 / 23.3% / 32s of 95 / 53 / 60   (the only two that broke out)
+#     Cat 1,790 / 37.2% / 0 shares   Old Man 1,624 / 37.1%   Baby 1,517 / 36.9%   Billionaire 1,968 / 23.8% / 1 share
+#     Superhero 1,244 / 27.1% / 21s of 53 / 0 shares   Friend's Phone 1,755 / 24.9% / 31s of 57 / 1 share (4 h old)
+#   Facebook plays (10-s retention): Girl 272 (60%), Cat 201 (32%), Boy 507 (63%), Old Man 277 (46%), Baby 216 (44%),
+#     Billionaire 322 (65%), Superhero 267 (56%), Friend's Phone 0 after 4 h (Facebook counts late; re-check).
+#   YouTube views: Girl 1,410, Cat 53, Boy 48, Old Man 1,354, Baby 62, Superhero 1,411 (1.4 days), Billionaire 1,082,
+#     Friend's Phone 1,202 in 4.5 h  -> YouTube works now (API posts at 13:31).
+#   Causes: (1) Instagram gives every Reel a ~1.2-2k test; only Girl and Boy got SHARED/SAVED, and only they broke out.
+#     The new ones have 0-1 shares. (2) Skip rate of the new ones is fine (24-27% vs hits 21-23%): the hook is no longer
+#     the main problem, shareability is. (3) Every new opening spends its first 2 s on the same "I WOKE UP / AS A ___ /
+#     FOR ONE DAY" caption pattern; the hits gave a reason to stay (Girl: on-screen change + mirror reveal by 2 s; Boy:
+#     "FIVE PROBLEMS NOBODY WARNS YOU ABOUT").
+#   THE 3 CHANGES for the 21-27 Dec episodes: (a) people/role swaps viewers send to that person (Mom, little sister,
+#     Dad, Santa, puppy, Grandma, teacher; calendar re-ordered); (b) frame 0: a big curiosity/stake text unique to the
+#     episode (2-5 words, like "HE DOESN'T KNOW IT'S ME"), premise said within 1.5 s, the change/reveal on screen by 2 s;
+#     (c) one "that's SO true" moment about that person that viewers send to them, and the caption's share line names
+#     that person ("Send this to your mom 😂"). No TikTok (owner 18 Dec 13:44).
 # RESUMED 18 Dec 2026 11:10 Colombo (owner: "start again; post the videos already made, daily, Sunday too; on Sunday
 # I'll tell you what next"). Posting only the made videos; no new episodes until the owner says on Sunday.
 # 18 Dec: Superhero on Instagram (11:15) + Facebook (published 11:14); YouTube Superhero + Billionaire after 13:30.

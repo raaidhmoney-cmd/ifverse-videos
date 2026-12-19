@@ -97,11 +97,12 @@ Oct 2024), so a soft Instagram picture is not fixed by re-uploading; never re-up
 ## Calendar (post date: "I woke up as ...")
 
 Posted instead (owner, 18 Dec 2026): 18 Superhero, 19 Friend's Phone, 20 Ghost (all made earlier).
-Week of 21-27 Dec (owner, 18 Dec 11:52: "7 new videos, this Sunday to next Sunday"; the Sunday 20 Dec check may re-order):
-21 my Mom (the owner asked for Mom on the 21st; never Mom fainting) | 22 a snowman (snowman/ has script + voice) |
-23 a Christmas tree | 24 Santa on Christmas Eve (santa/ has kit, sets, script v5, voice, timing; fix the hook board and
-the ON STRIKE sign cut at the left at t=1.3) | 25 the new puppy (Christmas morning) | 26 leftovers in the fridge |
-27 a snowplow | 28 a penguin |
+Week of 21-27 Dec (owner, 18 Dec 11:52: "7 new videos"; re-ordered by the 19 Dec check: people/role swaps like the hits):
+21 my Mom (the owner asked for Mom on the 21st; never Mom fainting) | 22 my little sister | 23 my Dad (Christmas
+shopping) | 24 Santa on Christmas Eve (santa/ has kit, sets, script v5, voice, timing; fix the hook board and the ON
+STRIKE sign cut at the left at t=1.3) | 25 the new puppy (Christmas morning) | 26 Grandma | 27 my teacher |
+28 a penguin | Backlog (objects got no shares): a snowman (snowman/ has script + voice), a Christmas tree, leftovers,
+a snowplow. January entries used here (my teacher, Grandma, my little sister, my Dad) get the next new idea instead. |
 29 a video game character (original) | 30 a firework | 31 the New Year's Eve ball |
 Jan 1 a New Year's resolution | 2 a treadmill (January gym rush) | 3 an alarm clock (back-to-school Monday) |
 4 my teacher | 5 a T-Rex (tiny arms) | 6 the class hamster | 7 the Wi-Fi router | 8 a pizza | 9 a robot vacuum |
@@ -198,6 +199,8 @@ Facebook Reel is scheduled for the slot itself.
 ## Quality gate (check every item before creating the posting task)
 
 Owner, 15 Dec 2026: "quality, edit, hook: everything must be right."
+0. 19 Dec check (STATUS.md): frame 0 carries a big curiosity/stake text unique to the episode, the premise is said
+   within 1.5 s and the change is on screen by 2 s; one "that's SO true" moment viewers send to that person.
 1. Hook (viewers decide in the first 1-3 s: on Facebook only 128 of 265 Billionaire viewers stayed 3 s): from frame
    0 the picture MOVES (a camera push or the hero in action, never a still pose), a punchy sound hits at 0.0 s, a big
    2-4 word text hook is readable from frame 0, and the first word is spoken by 0.1 s (no silence at the start;
@@ -226,8 +229,7 @@ never skipped) and tell the owner exactly what is weaker.
    (the post time in UTC: 08:05:00Z on the post date), ig_caption (story + "Comment what I should wake up as next! 👇 Follow for more." and AT MOST
    5 hashtags: Instagram rejects more). Commit and push (`git -c push.negotiate=true push`).
 2. Create ONE fresh-session scheduled task with create_trigger at 13:31 Colombo on the post date (check that
-   derived_state.permission_mode is "auto"): it posts the YouTube Short (public) and the Instagram Reel and sends the
-   TikTok file, then checks all three platforms (VERIFY). Use TEMPLATES.md section A, changing only the key, date,
+   derived_state.permission_mode is "auto"): it posts the YouTube Short (public) and the Instagram Reel, then checks all three platforms (VERIFY). Use TEMPLATES.md section A, changing only the key, date,
    post time and caption start.
 3. Facebook: schedule the Reel natively right away (no extra task needed): Composio tool FACEBOOK_PUBLISH_PAGE_REEL
    (account facebook_relock-hasty) with page_id 1488719327660200, file_url = the raw GitHub URL of `<key>_1080.mp4`, description = ig_caption,
