@@ -1,3 +1,21 @@
+# COMMENTS 20 Dec 00:05 Colombo (owner 00:02: "analyze the comments on the 3 platforms, reply to them with hooks,
+#   check why they skip, then ASK ME on Sunday night ~12 midnight; make the videos only after I give permission").
+#   Others' comments (Instagram): Boy: "Good cause that's how we live 😂😂😂" (19 likes), "How was the experience?" (9),
+#     "U can still take a while to get ready…" (4), "Very true", "Wake up as a giraffe", "Dih". Girl: "And the no pocket
+#     stuff it in your hands" (6), "Hair tied up and heels control your balance…" (4), "Woah cool", "lipstick on water
+#     bottle", "😂😂😂". Cat: "rule number one". Baby: "Dog". Superhero: "Wake up as a cat" (2).
+#   YouTube comment counts: Girl 10, Cat 7, Boy 6, Old Man 6 ("Old Grandpa"), Baby 3, Friend's Phone 2 (some threads
+#     answer 403 to the API); none are made for kids. Facebook: no comments yet.
+#   Insight: people comment when the video names a true, lived detail of that person ("no pockets", "that's how we
+#     live") - same thing that drives shares. Requests: dog (x2), cat, giraffe, grandpa.
+#   Plan to propose at midnight: (1) a "Replying to @user" sticker at frame 0 when an episode answers a request (the
+#     puppy episode answers "Dog"); (2) short replies with a hook to the unanswered comments, posted ONLY after the
+#     owner approves the list (messages in his name); (3) the 7 videos with the CHECK 19 Dec changes.
+#   Reply drafts: kasane_teto_999 -> "😂 Next I wake up as MOM… you're not ready 👀" | 00lonewoulf -> "Pure chaos 😅
+#     Wait till I wake up as MOM 👀" | joannamaepuso -> "NO POCKETS is a crime 😭 saving this for Part 2" |
+#     urrfav._ll -> "Already did Cat 🐱 What should I be next?" | tamina16384 -> "🐶 Dog episode coming. Follow so you
+#     don't miss it!" | silas.exes -> "🦒 Coming soon… the head won't fit through the door 😂" | AvaDumbass (YouTube) ->
+#     "Grandpa episode loading… 👴". Skip @StickOops-g9h (the owner's other channel).
 # CHECK 19 Dec 17:50 Colombo (owner 17:48: "why are views not coming? look, fix it, check the hook"):
 #   Instagram views / skip / avg watch / shares / saves:
 #     Girl 17,159 / 20.7% / 41s of 82 / 73 / 44   Boy 33,089 / 23.3% / 32s of 95 / 53 / 60   (the only two that broke out)
