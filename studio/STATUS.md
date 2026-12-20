@@ -1,3 +1,8 @@
+# FACEBOOK 0 VIEWS (20 Dec 16:55, owner: "fix it"): Friend's Phone and Ghost were uploaded on 14 Dec as SCHEDULED Reels
+#   and published by Facebook's scheduler on 19/20 Dec: published, public, ready, but 0 plays. Reels uploaded and
+#   published at once (5 old ones on 18 Dec, 201-514 plays) or published early with FACEBOOK_PUBLISH_SCHEDULED_POST
+#   (Superhero, 268) got views. RULE from now: never schedule a Facebook Reel ahead; the posting task uploads it at post
+#   time with FACEBOOK_PUBLISH_PAGE_REEL video_state PUBLISHED (file_url = raw GitHub URL), then VERIFY plays > 0 after 1 h.
 # COMMENTS 20 Dec 00:05 Colombo (owner 00:02: "analyze the comments on the 3 platforms, reply to them with hooks,
 #   check why they skip, then ASK ME on Sunday night ~12 midnight; make the videos only after I give permission").
 #   Others' comments (Instagram): Boy: "Good cause that's how we live 😂😂😂" (19 likes), "How was the experience?" (9),

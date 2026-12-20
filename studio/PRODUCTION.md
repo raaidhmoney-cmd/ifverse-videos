@@ -233,7 +233,7 @@ never skipped) and tell the owner exactly what is weaker.
    post time and caption start.
 3. Facebook: schedule the Reel natively right away (no extra task needed): Composio tool FACEBOOK_PUBLISH_PAGE_REEL
    (account facebook_relock-hasty) with page_id 1488719327660200, file_url = the raw GitHub URL of `<key>_1080.mp4`, description = ig_caption,
-   video_state "SCHEDULED", scheduled_publish_time = unix time of 08:05:00Z (13:35 Colombo) on the
-   post date. Save the returned
+   NOT scheduled ahead (20 Dec: Reels published by the scheduler got 0 views). The posting task uploads it at post
+   time with video_state "PUBLISHED". Save the returned
    video_id as fb_video_id in plan.json.
 4. Update STATUS.md, push. Tell the owner 2-3 Tamil lines with SendUserMessage and send the cover with SendUserFile.
