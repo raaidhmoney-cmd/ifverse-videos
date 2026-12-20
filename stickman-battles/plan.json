@@ -141,5 +141,37 @@
    "caption": "SUN vs MOON ☀️🌙 Pick your side before it starts: comment ☀️ or 🌙 👇\nThe winner is revealed at the end 👀\n#stickman #stickfight #animation #superpowers #shorts",
    "caption_start": "SUN vs MOON ☀️🌙"
   }
+ },
+ "notes": "20 Dec evening (owner: 'fix everything', after comparing with the fast-growing stick-figure channel Mood Brawl): from Day 2 on, titles end 'Who Wins? Pick one 👇' and descriptions/captions ask viewers to comment their side's emoji. Keep that wording unless the numbers clearly argue against it; compare comments per 1,000 views Day 1 vs Day 2+.",
+ "next_batch": {
+  "approved": "2026-12-20 by the owner, for the batch after Day 7; script first for his OK; series style kept (names and colours on screen, bars, winner hidden till the end, element finisher, no gore)",
+  "ideas": [
+   {
+    "title": "Choose ONE before it starts ⏳",
+    "premise": "4 elements race to fill a white arena with their colour; live % bar at the top; whoever reaches 100% does the finisher",
+    "formula": "The Choice"
+   },
+   {
+    "title": "Don't let it hit 100%… ⚡",
+    "premise": "Lightning charges a big power meter on screen; Water and Earth must stop it before it fills",
+    "formula": "The Warning"
+   },
+   {
+    "title": "30 seconds. Lava rising 🌋",
+    "premise": "4 elements on a small rock, countdown on screen, each survives with its own power",
+    "formula": "The Clock"
+   },
+   {
+    "title": "Who crosses the bridge? 🌉",
+    "premise": "4 elements cross a crumbling bridge; Ice builds a path, Fire burns the ropes",
+    "formula": "The Question"
+   },
+   {
+    "title": "The winner stays. Who's next? 👇",
+    "premise": "each episode's winner stays on; the comments pick the next challenger",
+    "formula": "The Sequel"
+   }
+  ],
+  "rule": "Borrow only the game shape; never copy Mood Brawl's titles, art or scenarios."
  }
 }
