@@ -51,4 +51,11 @@ def S(name):
             m = t >= k * 0.13
             x[m] += bp(noise(int(m.sum()), 972 + k), 5000, 11000) * np.exp(-(t[m] - k * 0.13) / 0.05)
         return norm(x, 0.35)
+    if name == 'trickle':        # a small puddle forming
+        t = tt(1.0)
+        return norm(bp(noise(len(t), 980), 1500, 6000) * (0.6 + 0.4 * np.sin(2 * np.pi * 9 * t)) * env(len(t), 0.05, 0.2), 0.3)
+    if name == 'whine':          # a puppy's high whine
+        t = tt(0.9)
+        f = 900 + 250 * np.sin(2 * np.pi * 1.6 * t)
+        return norm(np.sin(2 * np.pi * np.cumsum(f) / 48000) * env(len(t), 0.05, 0.3), 0.35)
     return phone_sfx.S(name)

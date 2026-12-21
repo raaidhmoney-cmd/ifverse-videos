@@ -1,4 +1,4 @@
-PRODUCTION RUN 21 Dec 12:10 Colombo (main chat session): made mom (22), sister (23), santa6 (24), dad (26); next puppy (25), grandma (27), teacher (28)
+PRODUCTION RUN 21 Dec 12:25 Colombo (main chat session): made mom (22), sister (23), santa6 (24), puppy (25), dad (26); next grandma (27), teacher (28)
 
 # META ACCOUNTS RECONNECTED (21 Dec 07:40 Colombo): the owner reconnected; the OLD ids instagram_hamlet-nou and
 #   facebook_relock-hasty are dead ("session invalidated", code 190). USE NOW: Instagram = 'instagram_perten-bander'
