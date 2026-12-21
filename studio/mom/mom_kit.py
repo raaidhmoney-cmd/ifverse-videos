@@ -44,10 +44,10 @@ def eyebags(c, j, s=1.0, a=1.0, facing=0.0):
                   stroke('#8a5ab8', 5 * s, 0.75 * a))
 
 
-def mug(c, x, y, s=1.0, steam=1.0, t=0.0, col='#ff4f8b'):
+def mug(c, x, y, s=1.0, steam=1.0, t=0.0, col='#ff4f8b', txt='MOM'):
     S.rrect(c, x - 34 * s, y - 40 * s, 68 * s, 80 * s, 12 * s, col, 6 * s)
     c.drawArc(skia.Rect.MakeXYWH(x + 22 * s, y - 22 * s, 40 * s, 40 * s), -90, 180, False, stroke(INK, 8 * s))
-    S.text(c, 'MOM', x, y + 8 * s, 22 * s, '#ffffff', outline=0)
+    S.text(c, txt, x, y + 8 * s, 22 * s, '#ffffff', outline=0)
     for k in range(3):
         if steam <= 0:
             break

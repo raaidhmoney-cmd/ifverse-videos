@@ -36,4 +36,19 @@ def S(name):
             m = t >= k * 0.2
             x[m] += bp(noise(int(m.sum()), 960 + k), 150, 1500) * np.exp(-(t[m] - k * 0.2) / 0.03)
         return norm(x, 0.6)
+    if name == 'switch_click':   # a light switch: sharp plastic click
+        t = tt(0.12)
+        x = bp(noise(len(t), 970), 1500, 8000) * np.exp(-t / 0.006) + 0.5 * np.sin(2 * np.pi * 2400 * t) * np.exp(-t / 0.01)
+        return norm(x, 0.7)
+    if name == 'shiver':         # chattering teeth
+        t = tt(1.0)
+        gate = ((t % 0.07) < 0.02).astype(float)
+        return norm(bp(noise(len(t), 971), 2000, 7000) * gate * env(len(t), 0.02, 0.2), 0.4)
+    if name == 'jingle':         # sleigh bells
+        t = tt(1.2)
+        x = np.zeros(len(t))
+        for k in range(8):
+            m = t >= k * 0.13
+            x[m] += bp(noise(int(m.sum()), 972 + k), 5000, 11000) * np.exp(-(t[m] - k * 0.13) / 0.05)
+        return norm(x, 0.35)
     return phone_sfx.S(name)
