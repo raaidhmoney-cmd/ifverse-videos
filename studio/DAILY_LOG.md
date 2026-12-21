@@ -142,3 +142,7 @@ nothing from it is used. https://metricool.com/youtube-trends/
 - Sister: first reading against Mom's (YouTube 845, Instagram 1,615 with 23.2% skip, Facebook 81). Another session made it
   livelier before posting (new jokes at 14.6-18.7 s, STATUS.md 21 Dec 15:05), so look at the curve there too.
 - YouTube Analytics for 19-21 Dec (Friend's Phone, Ghost, Mom): stayed in feed against 61.6%, and Mom's curve at 2.3-11 s.
+- Instagram captions of the newest posts against ig_caption in plan.json. Mom's first two lines were removed in the app
+  between 13:36 and 14:40 on 21 Dec (complete in the 13:35 check); on 21 Dec 16:25 the owner said it was not him. The API cannot
+  change captions, so only a person logged in to Instagram can. If Sister's or any other caption changes too, tell him the
+  same day: someone else is in the account. Do not re-post; he pastes the text back himself.
