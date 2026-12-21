@@ -59,6 +59,10 @@ YouTube has no Composio tool for publishAt, so the Short is uploaded as PUBLIC a
 - ONE change at a time so the result can be measured. First test (next week): no end card, question on the last scene.
 - Next 10: 1 Vampire (request), 2 Girl Part 2 (hit), 3 Cat Part 2 (request), 4 Boy Part 2 (hit), 5 Giraffe (request),
   6-10 the most-asked new comment requests.
+- BASELINE (owner's YouTube Studio screenshot, 21 Dec, last 28 days): 6.7K views, 4.0K engaged, 61.6% stayed to watch,
+  38.4% swiped away. Top: Superhero 1.4K, Girl 1.4K, Old Man 1.3K, Friend's Phone 1.2K, Billionaire 1.0K. Compare every
+  new video with this. Note: the YouTube top list differs from Instagram (Boy 34.8K on IG, only ~50 on YouTube; Superhero
+  top on YouTube with 0 IG shares), so judge each platform on its own numbers.
 - Daily analysis tracks: views and reach, first-3-s skip, average watch time, shares and comments, comments that came
   from the last-scene question, and the change vs the previous video. Sunday: add the owner's YouTube Studio screenshot
   (shown in feed, viewed vs swiped away) to the weekly verdict.
