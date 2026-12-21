@@ -1,0 +1,30 @@
+{
+  "channel": "Stick To It (YouTube UCNUUF7JV3Kr7moTvSsKeHXg, IG sticktoit_0o0, FB page 1559315623921945)",
+  "rule": "Owner uploads each video PRIVATE to YouTube. Match by duration and look, then set title/description/tags and publishAt 01:00 UTC on its day. IG/FB: phonk version only.",
+  "videos": [
+    {"day": "2026-12-23 (Tue NY)", "file": "2 - 11.58 PM (phonk).mp4", "story": "phone at night, clocks, misses 8:00 bus; night 2 phone on shelf, catches bus",
+     "title": "Just One More Video — Your Tomorrow Pays For It 📱 #shorts",
+     "caption": "11:58 PM. \"Just one more video.\"\nIt's never just one. 📱\n👇 What time do you actually sleep?\n\n#motivation #discipline #selfimprovement #stickman #shorts",
+     "tags": ["stickman", "motivation", "discipline", "phone addiction", "sleep", "self improvement", "relatable", "late night scrolling"]},
+    {"day": "2026-12-24 (Wed NY)", "file": "3 - Comparing (phonk).mp4", "story": "friends' cards make YOU shrink; slams phone; Day 1/30/90 building",
+     "title": "Stop Comparing — Start Building 🔥 #shorts",
+     "caption": "Their highlight reel vs your Day 1. 🔥\nStop watching. Start building.\n👇 What are you building this year?\n\n#motivation #discipline #selfimprovement #stickman #shorts",
+     "tags": ["stickman", "motivation", "comparison", "social media", "self improvement", "discipline", "glow up", "relatable"]},
+    {"day": "2026-12-25 (Thu NY)", "file": "4 - Rejected (phonk).mp4", "story": "36 rejection letters, learns skills, #37 HIRED",
+     "title": "36 Rejections — One Yes Changes Everything 📄 #shorts",
+     "caption": "Rejected. Rejected. Rejected.\nHe kept sending. 📄\n👇 How many times have you been rejected?\n\n#motivation #neverGiveUp #jobsearch #stickman #shorts",
+     "tags": ["stickman", "motivation", "rejection", "job search", "never give up", "hired", "self improvement", "discipline"]},
+    {"day": "2026-12-26 (Fri NY)", "file": "5 - Salary Day (phonk).mp4", "story": "salary spent on wants, broke by the 10th; next month saves first, jar fills to $6,000",
+     "title": "Broke Today, Rich Tomorrow — Pay Yourself First 💰 #shorts",
+     "caption": "Payday → broke by the 10th. 💸\nThen he paid himself first.\n👇 How much did you save this month?\n\n#money #saving #motivation #stickman #shorts",
+     "tags": ["stickman", "money", "saving money", "salary", "budget", "financial discipline", "motivation", "pay yourself first"]},
+    {"day": "2026-12-27 (Sat NY)", "file": "6 - Gym Day 1 (phonk).mp4", "story": "day 1 fails 100 kg, 'what will they think', weeks 2/6/12, lifts it, nods at a new beginner",
+     "title": "One More Rep — Gym Day 1 vs Week 12 🏋️ #shorts",
+     "caption": "Day 1: everyone is watching (they aren't). 🏋️\nWeek 12: you lift what scared you.\n👇 What week are you on?\n\n#gym #gymmotivation #discipline #stickman #shorts",
+     "tags": ["stickman", "gym motivation", "gym day 1", "fitness", "discipline", "never give up", "transformation", "motivation"]},
+    {"day": "2026-12-28 (Sun NY)", "file": "7 - Blindfolded (phonk).mp4", "story": "blindfolded crowd into SAFE JOB; you and bro remove blindfolds, climb to BUSINESS door",
+     "title": "Everyone Is Blindfolded — Open Your Eyes 👁️ #shorts",
+     "caption": "Everyone walks to the safe job, eyes closed. 👁️\nTwo of them looked up.\n👇 Tag the bro who climbs with you.\n\n#business #entrepreneur #motivation #stickman #shorts",
+     "tags": ["stickman", "business", "entrepreneur", "9 to 5", "motivation", "brotherhood", "discipline", "mindset"]}
+  ]
+}
