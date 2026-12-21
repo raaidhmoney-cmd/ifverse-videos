@@ -40,8 +40,8 @@ Composio also holds another project's accounts (StickOops) and those are now the
 proxy_execute for YouTube, Instagram or Facebook. Always pass the account id: run_composio_tool(..., account=...) in the
 workbench, or "account" in COMPOSIO_MULTI_EXECUTE_TOOL.
 - YouTube: `youtube_lemon-puya` (alias "YT account 1", channel UCrkdj430EWdkbA30TrVff8Q). NOT youtube_frow-patmos.
-- Instagram: `instagram_hamlet-nou` (@ifverse_0o0, user 29437631702570363). NOT instagram_mines-limner (stickoops_0o0).
-- Facebook: `facebook_relock-hasty` (Page 1488719327660200).
+- Instagram: `instagram_perten-bander` (@ifverse_0o0, user 29437631702570363). NOT instagram_mines-limner (stickoops_0o0).
+- Facebook: `facebook_aport-cavia` (Page 1488719327660200).
 If an id is missing, pick the connection whose channel/username is IFVERSE; never another one.
 YouTube has no Composio tool for publishAt, so the Short is uploaded as PUBLIC at post time by the posting task
 (YOUTUBE_MULTIPART_UPLOAD_VIDEO, then YOUTUBE_UPDATE_THUMBNAIL, then YOUTUBE_ADD_VIDEO_TO_PLAYLIST, all with the account).
@@ -131,8 +131,8 @@ Before writing each script, read the numbers of the last 3 episodes (read only, 
   retention curve (dimension elapsedVideoTimeRatio, metric audienceWatchRatio, filter video==ID) to find the second
   where viewers leave, and what was on screen and said there. Analytics lags 2-3 days; before that, use the public
   view counts (YOUTUBE_GET_VIDEO_DETAILS_BATCH) and say it is early.
-- Instagram (account instagram_hamlet-nou): INSTAGRAM_GET_IG_MEDIA_INSIGHTS views, reach, ig_reels_avg_watch_time,
-  reels_skip_rate, shares, saved. Facebook (account facebook_relock-hasty): FACEBOOK_GET_GRAPH_OBJECT with
+- Instagram (account instagram_perten-bander): INSTAGRAM_GET_IG_MEDIA_INSIGHTS views, reach, ig_reels_avg_watch_time,
+  reels_skip_rate, shares, saved. Facebook (account facebook_aport-cavia): FACEBOOK_GET_GRAPH_OBJECT with
   object_id = fb_video_id and fields 'views,length,video_insights{name,values}' gives plays, average watch time and
   post_video_retention_graph (41 points spread over the video's length: point i = i/40 of the way through).
 Write in STATUS.md under "Lessons": the numbers in one line per episode, where viewers left, and the ONE change for the
@@ -232,7 +232,7 @@ never skipped) and tell the owner exactly what is weaker.
    derived_state.permission_mode is "auto"): it posts the YouTube Short (public) and the Instagram Reel, then checks all three platforms (VERIFY). Use TEMPLATES.md section A, changing only the key, date,
    post time and caption start.
 3. Facebook: schedule the Reel natively right away (no extra task needed): Composio tool FACEBOOK_PUBLISH_PAGE_REEL
-   (account facebook_relock-hasty) with page_id 1488719327660200, file_url = the raw GitHub URL of `<key>_1080.mp4`, description = ig_caption,
+   (account facebook_aport-cavia) with page_id 1488719327660200, file_url = the raw GitHub URL of `<key>_1080.mp4`, description = ig_caption,
    NOT scheduled ahead (20 Dec: Reels published by the scheduler got 0 views). The posting task uploads it at post
    time with video_state "PUBLISHED". Save the returned
    video_id as fb_video_id in plan.json.

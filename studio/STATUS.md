@@ -1,13 +1,18 @@
 PRODUCTION RUN 21 Dec 07:12 Colombo: made (none yet); next mom (analysis done, script now)
 
-# META LOGIN BROKEN (21 Dec 07:12 Colombo): Instagram (instagram_hamlet-nou and the two "extra copy" connections) and
-#   Facebook (facebook_relock-hasty) answer "session invalidated because the user changed their password or Facebook has
-#   changed the session for security reasons" (code 190). Only the owner can reconnect. He was told at 07:15 (push + chat).
-#   After he reconnects, the NEW account ids are the ones to use: Instagram = the working connection whose username is
-#   ifverse_0o0; Facebook = the connection with alias "IFVERSE Facebook (reconnect)" that can read page 1488719327660200.
-#   Never use another project's connection. Until then only YouTube can be posted.
-# ANALYSIS 21 Dec (07:15-07:25 Colombo; Instagram/Facebook could not be read, see above; YouTube Data API quota is empty
-#   until 13:30, YouTube Analytics works, data to 18 Dec):
+# META ACCOUNTS RECONNECTED (21 Dec 07:40 Colombo): the owner reconnected; the OLD ids instagram_hamlet-nou and
+#   facebook_relock-hasty are dead ("session invalidated", code 190). USE NOW: Instagram = 'instagram_perten-bander'
+#   (@ifverse_0o0, checked), Facebook = 'facebook_aport-cavia' (Page 1488719327660200 ifverse0o0, pages_manage_posts
+#   granted, checked), YouTube = 'youtube_lemon-puya' (unchanged). If one breaks again: only the owner can reconnect
+#   (COMPOSIO_MANAGE_CONNECTIONS add gives a 10-minute link); never use another project's connection.
+# ANALYSIS 21 Dec (07:15-07:45 Colombo; YouTube Data API quota is empty until 13:30, YouTube Analytics has data to 18 Dec):
+#   Instagram views / skip / avg watch / shares / saves (vs 20 Dec): Boy 34,862 / 23.5% / 31s / 54 / 60 (still growing, +505) |
+#     Girl 17,230 / 20.8% / 41s / 74 / 45 | Billionaire 1,971 / 23.9% | Ghost 1,821 / 27.7% / 24s / 1 / 3 (stopped at the
+#     first test like the others) | Cat 1,790 | Friend's Phone 1,772 / 25% / 32s / 1 | Old Man 1,629 | Baby 1,520 |
+#     Superhero 1,248 / 27.1% / 21s / 0. Everything without shares stops at 1.2-2k; 61 followers.
+#   Facebook plays (hold 5 s / 10 s): Boy 515 (91/64%), Billionaire 323 (92/65%), Old Man 279, Girl 272 (90/60%), Superhero
+#     268, Baby 216, Cat 202, Ghost 38, Friend's Phone 0 (the two published by the scheduler). 3 followers.
+#   New comment: Ghost: "wake up as a vampire" (planned for next week). Nothing else new.
 #   YouTube views / engaged / avg % / avg s / shares / likes / subs: Superhero 1,408 / 57% / 50% / 27s / 0 / 6 / 2 |
 #     Girl 1,407 / 65% / 53% / 44s / 6 / 41 / 10 | Old Man 1,354 / 58% / 53% / 40s / 2 / 27 / 3 | Billionaire 1,080 / 57% /
 #     64% / 37s / 0 / 8 / 0 | Baby 62 | Cat 53 (104%) | Boy 47. Shares: only Girl, Cat, Boy, Old Man have any.
