@@ -210,14 +210,14 @@ T_POWER = ws(10) - 0.08
 @shot(0.0, T_POWER)
 def s_hook(c, t):
     k = Cam([(0.0, dict(zoom=2.1, cx=560, cy=1250)), (0.9, dict(zoom=2.1, cx=560, cy=1250)),
-             (1.35, dict(zoom=1.05, cx=560, cy=1000), 'eout'), (T_POWER, dict(zoom=1.15, cx=560, cy=1050), 'io')], [(0.02, 12, 0.35), (ws(6), 10, 0.3)]).apply(c, t)
+             (1.35, dict(zoom=1.5, cx=560, cy=1150), 'eout'), (T_POWER, dict(zoom=1.6, cx=560, cy=1170), 'io')], [(0.02, 12, 0.35), (ws(6), 10, 0.3)]).apply(c, t)
     M.upstairs_hall(c, t)
     look = seg(t, 0.8, 1.2)
+    E1.poof(c, 560, 1100, 260, seg(t, 0.0, 0.3), '#e2c8ff')    # behind her: frame 0 shows her face (LESSONS rule 5)
     sis(c, t, 560, 'shock' if t < 1.3 else 'excited', 0.0, eye_pop=seg(t, 0.85, 1.0),
         hr=(560 + lerp(80, 70, look), lerp(1380, 1260, look)), hr_w=look, hl=(560 + lerp(-80, -60, look),
                                                                               lerp(1380, 1265, look)), hl_w=look,
         arms_front=look > 0.5)
-    E1.poof(c, 560, 1330, 220, seg(t, 0.0, 0.5), '#e2c8ff')
     tag(c, k, 'LITTLE SISTER POWERS', t, -0.2, 470, '#ffd23f', '#141418', 86, -4)
     if t >= 1.3:
         tag(c, k, 'SO TINY?!', t, 1.3, 1560, '#ffffff', '#b06cff', 70, 4)
@@ -235,14 +235,29 @@ T_ROOM = ws(16) - 0.08
 
 @shot(T_POWER, T_ROOM)
 def s_power(c, t):
-    k = Cam([(T_POWER, dict(zoom=2.4, cx=560, cy=1200)), (T_ROOM, dict(zoom=3.0, cx=560, cy=1170), 'io')],
-            [(ws(14), 8, 0.25)]).apply(c, t)
-    PK.bokeh_bg(c, t, '#b06cff', '#ff8fb8')
-    sis(c, t, 560, 'smug' if t < ws(14) else 'wink', 0.0, hr=(600, 1250), hr_w=1.0, arms_front=True)
-    for i in range(7):
-        a = t * 2.2 + i * 0.9
-        S.sparkle(c, 560 + math.cos(a) * 150, 1170 + math.sin(a) * 90, 14, '#ffd23f', 0.95)
-    tag(c, k, 'SECRET POWER', t, ws(14), 1545, '#141418', '#ffd23f', 76, -4)
+    """LESSONS rule 3: no setup-only seconds. While the voice says "her secret power", we already SEE it:
+    one fake sob and the TV remote flies into her hands."""
+    k = Cam([(T_POWER, dict(zoom=1.9, cx=480, cy=1230)), (T_ROOM, dict(zoom=2.1, cx=470, cy=1220), 'io')],
+            [(ws(14), 10, 0.3)]).apply(c, t)
+    M.living(c, t)
+    tv(c, 900, 900, True, t)
+    K.couch(c, 420, G, 1.0, '#5ad1ff')
+    crying = t < ws(14)
+    p = PK.seated(HS, 420, 1360, SIS_S, expr='cry' if crying else 'wink', facing=0.3,
+                  hr=(500, 1260), hr_w=0.0 if crying else 1.0)
+    j = E1.joints_of(p)
+    S.figure(c, p, t, j)
+    if crying:
+        hx, hy = j['head']
+        for d in (-1, 1):
+            for i in range(4):
+                u = ((t - T_POWER) * 2.5 + i * 0.25) % 1.0
+                c.drawCircle(hx + d * (25 + 180 * u), hy + 180 * u * u - 100 * u, 10, fill('#7fc8ff', 0.95))
+    fly = seg(t, ws(13), ws(14), io)
+    remote(c, lerp(900, 510, fly), lerp(1150, 1250, fly) - 220 * math.sin(math.pi * fly), 360 * fly, 1.0)
+    if not crying:
+        S.sparkle(c, 520, 1220, 40 * seg(t, ws(14), ws(14) + 0.2, back), '#ffd23f')
+    tag(c, k, '1 FAKE TEAR = THE REMOTE', t, ws(14), 1560, '#141418', '#ffd23f', 58, -4)
 
 
 sfx(ws(14), 'chime', -8)
@@ -362,128 +377,18 @@ def replay_overlay(c, ts):
 
 
 # ===================================================================== 5. It worked. Every. Single. Time.
-# 21 Dec 14:50 (owner: "make the next one better"): she stood still here for 3.8 s, inside the zone where viewers still
-# leave. Now each word is a new win over Max: the last cookie, his game, and the vase she broke. Voice and sound unchanged.
 T_DINNER = ws(42) - 0.08
-T_W1, T_W2, T_W3 = ws(39) - 0.06, ws(40) - 0.06, ws(41) - 0.06
 
 
-def score(c, k, t, n, t0):
-    """The running score, always in the same place; the number pops with each ding."""
-    sc = 1.0 + 0.22 * math.exp(-max(0.0, t - t0) * 9.0)
-    screen(c, k, lambda cc: label(cc, 'SISTER %d  -  BROTHER 0' % n, W / 2, 1600, 64, '#ffffff', '#ff2d55', -3, sc))
-
-
-def cookie(c, x, y, r, rot=0.0):
-    c.save()
-    c.translate(x, y)
-    c.rotate(rot)
-    c.drawCircle(0, 0, r, fill('#d9963e'))
-    c.drawCircle(0, 0, r, S.stroke(S.INK, 6))
-    for i in range(5):
-        a = i * 1.3 + 0.4
-        c.drawCircle(math.cos(a) * r * 0.5, math.sin(a) * r * 0.5, r * 0.14, fill('#5a3317'))
-    c.restore()
-
-
-def controller(c, x, y, s=1.0, ang=0.0):
-    c.save()
-    c.translate(x, y)
-    c.rotate(ang)
-    c.scale(s, s)
-    S.shape(c, [(-46, -14), (46, -14), (54, 20), (30, 26), (18, 10), (-18, 10), (-30, 26), (-54, 20)], '#55535e', 5,
-            smooth_k=0.25)
-    c.drawCircle(26, -2, 6, fill('#ffd23f'))
-    c.drawCircle(-26, -2, 6, fill('#4fa3ff'))
-    c.restore()
-
-
-def broken_vase(c, x, y):
-    S.oval(c, x, y + 6, 120, 20, '#9ad7ff', 0)
-    K.flower(c, x + 70, y - 14, 0.9)
-    for dx, dy, ang, sz in ((-62, -10, -20, 1.2), (-18, -22, 35, 1.5), (30, -8, 80, 1.1), (-96, -4, 60, 0.8), (104, 2, 10, 0.8)):
-        c.save()
-        c.translate(x + dx, y + dy)
-        c.rotate(ang)
-        c.scale(sz, sz)
-        S.shape(c, [(-24, 16), (22, 18), (12, -22), (-8, -12)], '#5fb4e8', 5)
-        c.restore()
-
-
-@shot(REPLAY1, T_W1)
-def s_win0(c, t):
-    """It worked: the shades drop on, Max slumps behind her."""
-    k = Cam([(REPLAY1, dict(zoom=1.5, cx=430, cy=1215)), (T_W1, dict(zoom=1.74, cx=435, cy=1200), 'io')],
-            [(ws(38), 12, 0.25)]).apply(c, t)
-    M.living(c, t)
-    M.person(c, t, MAX, 610, 1.0, G, expr='sad', facing=-0.6, al1=-12, al2=-4, ar1=12, ar2=4)
-    K.couch(c, 300, G, 1.1, '#5ad1ff')
-    p = PK.seated(HS, 300, 1360, SIS_S, expr='smug', facing=0.2, hr=(395, 1235), hr_w=1.0)
-    j = E1.joints_of(p)
-    S.figure(c, p, t, j)
-    remote(c, 398, 1215, -18, 0.95)
-    hx, hy = j['head']
-    u = seg(t, ws(38) - 0.28, ws(38))
-    if u > 0:
-        K.shades(c, hx + 3, lerp(hy - 300, hy - 6, u * u), lerp(-25, 0, u), 1.25)
-    for i in range(3):
-        v = seg(t, ws(38), ws(38) + 0.5)
-        if 0 < v < 1:
-            S.sparkle(c, hx - 60 + i * 60, hy - 50 - 50 * v, 16 * (1 - v) + 6, '#ffd23f', 1 - v)
-
-
-@shot(T_W1, T_W2)
-def s_win1(c, t):
-    """Every: the last cookie jumps from the plate into her hand."""
-    k = Cam([(T_W1, dict(zoom=1.55, cx=552, cy=1215)), (T_W2, dict(zoom=1.68, cx=545, cy=1210), 'io')],
-            [(ws(39), 10, 0.22)]).apply(c, t)
-    M.kitchen(c, t)
-    u = seg(t, T_W1 + 0.04, T_W1 + 0.3, io)
-    hx, hy = lerp(560, 425, u), lerp(1262, 1235, u) - 120 * math.sin(math.pi * u)
-    M.person(c, t, MAX, 770, 1.0, G, expr='shock', facing=-0.6, hr=(628, 1262), hr_w=1.0,
-             eye_pop=seg(t, T_W1 + 0.26, T_W1 + 0.42))
-    PK.table_top(c, 440, 700, 1300, '#c98a5a')
-    M.plate(c, 566, 1290, 0.75, 0.0)
-    for i in range(4):
-        c.drawCircle(540 + i * 17, 1286 + (i % 2) * 6, 5, fill('#b87a2e'))
-    sis(c, t, 330, 'excited' if u < 1 else 'smug', 0.6, hr=(hx - 24, hy + 26), hr_w=1.0, arms_front=True)
-    cookie(c, hx, hy, 44, rot=220 * u + 6 * math.sin(t * 22) * (u >= 1))
-    score(c, k, t, 1, ws(39))
-
-
-@shot(T_W2, T_W3)
-def s_win2(c, t):
-    """Single: his room, his game, her hands."""
-    k = Cam([(T_W2, dict(zoom=1.58, cx=480, cy=1205)), (T_W3, dict(zoom=1.72, cx=480, cy=1200), 'io')],
-            [(ws(40), 10, 0.22)]).apply(c, t)
-    PK.f_bedroom(c, t)
-    M.person(c, t, MAX, 640, 1.0, G, expr='scream', facing=-0.5, al1=-150, al2=-168 + 8 * math.sin(t * 26), ar1=150,
-             ar2=168 + 8 * math.sin(t * 26))
-    jig = 7 * math.sin(t * 34)
-    p = PK.seated(HS, 290, 1330, SIS_S, expr='grin', facing=0.3, hr=(338, 1250 + jig), hr_w=1.0, hl=(262, 1250 - jig),
-                  hl_w=1.0, arms_front=True)
-    S.figure(c, p, t, E1.joints_of(p))
-    controller(c, 300, 1250, 1.35, jig)
-    score(c, k, t, 2, ws(40))
-
-
-@shot(T_W3, T_DINNER)
-def s_win3(c, t):
-    """Time: she broke the vase, Max gets the blame."""
-    k = Cam([(T_W3, dict(zoom=1.34, cx=592, cy=1215)), (T_DINNER, dict(zoom=1.46, cx=592, cy=1210), 'io')],
-            [(ws(41), 16, 0.28)]).apply(c, t)
-    M.living(c, t)
-    M.person(c, t, M.MOMS, 852, 1.0, G, expr='angry', facing=-0.6, hl=(700, 1190 + 8 * math.sin(t * 20)), hl_w=1.0,
-             ar1=30, ar2=-60)
-    M.person(c, t, MAX, 588, 1.0, G, expr='panic', facing=0.4, al1=-70, al2=-150, ar1=70, ar2=150,
-             eye_pop=0.6 * seg(t, T_W3 + 0.1, T_W3 + 0.25))
-    p, j = sis(c, t, 322, 'wink', 0.5, hr=(452, 1255), hr_w=1.0, arms_front=True)
-    hx, hy = j['head']
-    bob = 5 * math.sin(t * 7)
-    c.drawOval(skia.Rect.MakeXYWH(hx - 40, hy - 92 + bob, 80, 24), S.stroke(S.INK, 15))
-    c.drawOval(skia.Rect.MakeXYWH(hx - 40, hy - 92 + bob, 80, 24), S.stroke('#ffd23f', 8))
-    broken_vase(c, 452, 1545)
-    score(c, k, t, 3, ws(41))
+@shot(REPLAY1, T_DINNER)
+def s_score(c, t):
+    k = Cam([(REPLAY1, dict(zoom=1.0, cx=540, cy=960)), (T_DINNER, dict(zoom=1.1, cx=540, cy=960), 'io')],
+            [(ws(39), 8, 0.2), (ws(40), 8, 0.2), (ws(41), 10, 0.25)]).apply(c, t)
+    PK.bokeh_bg(c, t, '#ff8fb8', '#ffd23f')
+    n = sum(1 for i in (39, 40, 41) if t >= ws(i))
+    sis(c, t, 540, 'smug', 0.0, s=1.1, ground=1500, hr=(640, 1180), hr_w=1.0)
+    remote(c, 650, 1150, -20, 1.2)
+    screen(c, k, lambda cc: label(cc, 'SISTER %d  -  BROTHER 0' % n, W / 2, 1600, 64, '#ffffff', '#ff2d55', -3))
 
 
 for i in (39, 40, 41):
@@ -687,7 +592,7 @@ def s_play(c, t):
 sfx(T_PLAY + 0.1, 'aww', -8)
 
 
-@shot(T_OK, END0 + 0.01)
+@shot(T_OK, TOTAL + 1.0)
 def s_ok(c, t):
     k = Cam([(T_OK, dict(zoom=1.3, cx=640, cy=1160)), (END0, dict(zoom=1.45, cx=660, cy=1150), 'io')]).apply(c, t)
     H.bedroom(c, t)
@@ -709,34 +614,18 @@ STICKERS += [(TOUCH + 0.6, T_OUT, 'scream', 860, 640, 100, 8),
              (ws(58) - 0.6, FREEZE0, 'fire', 860, 660, 100, -8)]
 
 
+END_LIVE = True     # LESSONS rule 4: no end card; the question sits on the live last scene
+
+
 def end_card(c, t):
-    u = seg(t, END0, END0 + 0.25, back)
-    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, Hh), fill('#000000', 0.35 * clamp((t - END0) / 0.25)))
+    n = seg(t, END0, END0 + 0.25, back)
     c.save()
     c.translate(W / 2, 760)
-    c.scale(u, u)
-    S.text(c, 'I WOKE UP AS', 0, -60, 100, '#ffffff', outline=18)
-    S.text(c, 'MY LITTLE SISTER', 0, 90, 104, '#b06cff', outline=20)
-    c.restore()
-    for i in range(18):
-        x = (i * 137 + (t - END0) * (60 + i * 7)) % W
-        y = (1900 - ((t - END0) * (220 + i * 23) + i * 97) % 1900)
-        S.sparkle(c, x, y, 14 + (i % 4) * 6, ('#ffd23f', '#ffffff', '#b06cff')[i % 3], 0.9)
-    n = seg(t, END0 + 0.15, END0 + 0.4, back)
-    c.save()
-    c.translate(W / 2, 1080)
     c.rotate(-3)
     c.scale(n, n)
     S.rrect(c, -430, -95, 860, 190, 40, '#ffd23f', 10)
     S.text(c, 'WHAT SHOULD I', 0, -20, 62, '#141418', outline=0)
     S.text(c, 'WAKE UP AS NEXT?', 0, 62, 66, '#ff2d55', outline=0)
-    c.restore()
-    v = seg(t, END0 + 0.2, END0 + 0.45, back)
-    c.save()
-    c.translate(W / 2, 1330)
-    c.scale(v, v)
-    S.rrect(c, -360, -70, 720, 130, 65, '#ff2d55', 10)
-    S.text(c, 'COMMENT BELOW', 0, 22, 62, '#ffffff', outline=0)
     c.restore()
 
 

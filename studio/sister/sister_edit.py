@@ -335,6 +335,11 @@ def picture(c, t):
 
 
 def draw(c, t):
+    if t >= B.END0 and getattr(B, 'END_LIVE', False):
+        picture(c, t)
+        B.end_card(c, t)
+        captions(c, t)
+        return
     if t >= B.END0:
         img = frame_img(lambda cc: scene(cc, B.END0 - 0.001), 'endbg')
         tau = t - B.END0
