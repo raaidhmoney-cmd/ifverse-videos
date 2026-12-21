@@ -46,6 +46,23 @@ If an id is missing, pick the connection whose channel/username is IFVERSE; neve
 YouTube has no Composio tool for publishAt, so the Short is uploaded as PUBLIC at post time by the posting task
 (YOUTUBE_MULTIPART_UPLOAD_VIDEO, then YOUTUBE_UPDATE_THUMBNAIL, then YOUTUBE_ADD_VIDEO_TO_PLAYLIST, all with the account).
 
+## SKIP LESSONS FROM MOM (21 Dec, first 5.5 h: FB hold 97% -> 67% at 4-6 s, 22% -> 5% on the end card; IG skip 25.5%)
+
+Checked frame by frame (0.2 / 1.5 / 3 / 4.2 / 5.4 / 6.8 / 8.2 s):
+1. Frame 0 was a big poof cloud covering the character, and the 5:00 alarm clock was cut at the edge: the first
+   picture showed no person and no joke. RULE: frame 0 = the character's face, big and clear, plus the episode's
+   curiosity text; the poof is short and never covers the face; nothing important cut by the frame edge.
+2. 2.3-5.5 s was setup only ("Five A.M. Everybody's sleeping. Except me.") over a slow hallway walk: no joke until
+   "nobody likes the same sandwich" at ~10 s and "it was on his foot" at ~14 s. That is exactly where people left.
+   RULE: the first true-life gag lands by 3 s (cold open on the strongest moment, then the premise); never a
+   setup-only line between 2 and 8 s; a payoff every 3-4 s from then on.
+3. In the hallway and lunch shots the character was small (doors and counter filled the frame). RULE: in the first
+   10 s the character's face fills at least a quarter of the frame width; no wide establishing shots early.
+4. On-screen tags repeated the voice ("EVERYONE: ASLEEP"). RULE: a tag must add something the voice does not say.
+5. End card lost most of the remaining viewers. RULE (already confirmed): no separate end card; the comment question
+   sits on the last story scene.
+Apply all five to next week's episodes and check each one frame by frame (0, 0.5, 1, 2, 3, 5, 8 s) before posting.
+
 ## CONFIRMED CONTENT STRATEGY (owner, 21 Dec 2026 12:32) - base every IFVERSE decision on this
 
 - Decide only from our own data; never from guesses. One good video is not proof: a format wins only when several
