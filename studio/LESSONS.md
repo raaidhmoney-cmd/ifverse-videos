@@ -1,0 +1,41 @@
+# IFVERSE LESSONS (the channel's memory)
+
+Owner, 21 Dec 2026: "Analyse fully every day; if views don't go, find exactly why (which video, what was in it) and
+keep it in memory, so next week's 7 videos repeat none of these mistakes."
+
+How to use this file:
+- The daily analysis adds to it every day: one line per finding, with the video, the platform, the number and the
+  rule it gives. Never delete a lesson; if new data disproves one, mark it "DISPROVED <date>: <why>".
+- Before writing ANY new episode, read this whole file. Before posting, check the finished video against every RULE
+  below (frame by frame at 0, 0.5, 1, 2, 3, 5, 8 s and the end) and fix anything that breaks one.
+- A lesson from one video is "provisional"; it becomes "confirmed" when 2+ videos show the same thing.
+
+## RULES (confirmed)
+1. Share decides reach. Only shared videos passed ~2K on Instagram: Girl 74 shares -> 17K, Boy 54 -> 34.8K; all
+   others 0-6 shares -> stuck at 1.2-2K. (REPORT_20Dec, Mom 21 Dec: 2 shares, 2.1K at 5.5 h)
+2. Relatable real-life comedy wins; comments prove it ("that's how we live", "no pocket"). Comedy first; emotion only
+   in the last scene.
+3. The 4.5-10 s window loses the most viewers on every video: never a setup-only line there; a true-life gag by 3 s
+   and every 3-4 s after. (all retention curves; Mom FB hold 97% -> 67% at 4-6 s)
+4. The end card loses 15-22 points. No separate end card; the comment question sits on the last story scene.
+5. Frame 0 must show the character's face big and clear with a unique curiosity text; nothing covering it (Mom: a
+   poof cloud covered her), nothing important cut by the frame edge (Mom: the 5:00 clock).
+6. Openers that failed: a recap title card (Cat), a pocket close-up + list line (Boy on YouTube), "I WOKE UP / AS A"
+   text on four videos in a row, list formats ("Problem 1, 2..."), objects/fantasy without a real-life hook
+   (Superhero: views on YouTube but 0 shares on IG).
+7. The character small in frame early = swipe. First 10 s: face at least a quarter of the frame width.
+8. On-screen tags must add something the voice does not say (Mom repeated "EVERYONE: ASLEEP").
+9. Speech bubbles + captions + labels at once = clutter (owner, Sister). One text layer at a time; speaker-coloured
+   captions instead of bubbles.
+10. Punch-zooms must hit each episode's own punch words (bug until 21 Dec: Friend's Phone indices reused).
+11. YouTube gets a native 1440x2560 master (1080 got soft); Instagram/Facebook 1080x1920; check files before upload.
+12. Facebook: never schedule ahead (scheduled Reels got 0 plays); publish at post time.
+13. Judge each platform on its own numbers (Boy: IG 34.8K, YouTube ~50; Superhero: YouTube top, IG 0 shares).
+
+## PROVISIONAL (being tested)
+- Post time 19:01 Colombo (US 8:31 AM ET) from 22 Dec vs 13:31 (3 AM ET) for Mom. Compare first 24 h per platform.
+- YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
+
+## DAILY FINDINGS (newest first; added by the daily analysis)
+- 21 Dec, Mom (posted 13:34, 5.5 h): YT 1,051 views 17 likes; IG 2,100 views, skip 25.5%, avg 24.8 s of 56 s, 2 shares,
+  3 saves; FB 288 plays, hold 97->67% at 4-6 s, 22->5% on the end card. Best first-hours start so far, but shares low.

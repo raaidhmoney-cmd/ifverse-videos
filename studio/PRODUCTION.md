@@ -46,6 +46,8 @@ If an id is missing, pick the connection whose channel/username is IFVERSE; neve
 YouTube has no Composio tool for publishAt, so the Short is uploaded as PUBLIC at post time by the posting task
 (YOUTUBE_MULTIPART_UPLOAD_VIDEO, then YOUTUBE_UPDATE_THUMBNAIL, then YOUTUBE_ADD_VIDEO_TO_PLAYLIST, all with the account).
 
+## READ studio/LESSONS.md FIRST (owner 21 Dec 19:44): it is the channel's memory of every mistake. Before writing any episode read it all; before posting check the video against every rule in it.
+
 ## SKIP LESSONS FROM MOM (21 Dec, first 5.5 h: FB hold 97% -> 67% at 4-6 s, 22% -> 5% on the end card; IG skip 25.5%)
 
 Checked frame by frame (0.2 / 1.5 / 3 / 4.2 / 5.4 / 6.8 / 8.2 s):
