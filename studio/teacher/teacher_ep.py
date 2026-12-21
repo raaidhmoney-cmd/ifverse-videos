@@ -147,7 +147,7 @@ def s_hook(c, t):
     else:
         k = Cam([(ws(5), dict(zoom=1.35, cx=560, cy=1150)), (T_KIDS, dict(zoom=1.5, cx=560, cy=1130), 'io')],
                 [(ws(5), 10, 0.3)]).apply(c, t)
-    room(c, t, ('MY NAME:', 'MS. ???'))
+    room(c, t)
     teacher(c, t, 600, 1.0, expr='shock' if t < ws(5) + 0.4 else 'happy', facing=-0.1, eye_pop=seg(t, 0.3, 0.45),
             hr=(720, 1000), hr_w=1.0)
     S.line(c, 715, 1000, 735, 970, 10, '#ffffff')
@@ -172,7 +172,7 @@ def s_kids(c, t):
              (T_BOOKS, dict(zoom=2.6, cx=880, cy=1080), 'eout')], [(ws(11), 8, 0.25)]).apply(c, t)
     room(c, t)
     for i, x in enumerate((-60, 180, 420, 660)):
-        kid_at_desk(c, t, x, i, 0.75, ('excited', 'grin', 'scream', 'happy')[i], i, y=-abs(math.sin(t * 7 + i)) * 20)
+        kid_at_desk(c, t, x, i, 0.75, ('excited', 'grin', 'scream', 'happy')[i], i, al1=-60 - 60 * abs(math.sin(t * 7 + i)))
     for i in range(4):
         u = ((t * 0.8 + i * 0.27) % 1.0)
         c.save()
@@ -194,7 +194,7 @@ T_TEST = ws(22) - 0.08
 def s_books(c, t):
     k = Cam([(T_BOOKS, dict(zoom=1.3, cx=380, cy=1200)), (T_TEST, dict(zoom=1.45, cx=360, cy=1210), 'io')],
             [(ws(18), 8, 0.25)]).apply(c, t)
-    room(c, t, ('OPEN YOUR', 'BOOKS!'))
+    room(c, t)
     acts = (dict(expr='sleep', head=-20), dict(expr='grin', ar1=-120, ar2=-140), dict(expr='focus', ar1=60, ar2=90),
             dict(expr='happy', al1=-150, al2=-160))
     for i, x in enumerate((-60, 180, 420, 660)):
@@ -226,13 +226,13 @@ T_BATH = ws(32) - 0.08
 
 @shot(T_EVERY, T_BATH)
 def s_every(c, t):
-    k = Cam([(T_EVERY, dict(zoom=1.3, cx=640, cy=1100)), (T_BATH, dict(zoom=1.45, cx=640, cy=1080), 'io')],
+    k = Cam([(T_EVERY, dict(zoom=1.25, cx=600, cy=920)), (T_BATH, dict(zoom=1.35, cx=600, cy=910), 'io')],
             [(ws(27), 8, 0.25)]).apply(c, t)
     room(c, t, ('', ''))
-    teacher(c, t, 840, 1.0, expr='smug', facing=-0.4, talk_now=True, hl=(560, 780), hl_w=1.0)
+    teacher(c, t, 840, 1.0, expr='smug', facing=-0.4, talk_now=True, hl=(640, 700), hl_w=1.0)
     u = seg(t, ws(27), ws(31))
     txt = 'EVERYTHING'[:int(10 * u)]
-    S.text(c, txt, 300, 700, 90, '#ffffff', outline=0, align='left')
+    S.text(c, txt, 230, 700, 76, '#ffffff', outline=0, align='left')
     tag(c, k, 'EVERYTHING.', t, ws(27), 1560, '#ffffff', '#141418', 76)
 
 
@@ -334,7 +334,7 @@ T_NIGHT = ws(59) - 0.08
 
 @shot(FREEZE1, T_NIGHT)
 def s_hall(c, t):
-    k = Cam([(FREEZE1, dict(zoom=1.2, cx=540, cy=1120)), (T_NIGHT, dict(zoom=1.35, cx=540, cy=1120), 'io')]
+    k = Cam([(FREEZE1, dict(zoom=1.3, cx=540, cy=1220)), (T_NIGHT, dict(zoom=1.45, cx=540, cy=1220), 'io')]
             ).apply(c, t)
     PK.hallway(c, t)
     for i, x in enumerate((120, 380, 640, 900)):
@@ -432,7 +432,7 @@ T_REAL = ws(94) - 0.08
 def s_morning(c, t):
     k = Cam([(T_MORN, dict(zoom=1.3, cx=560, cy=1150)), (T_REAL, dict(zoom=1.5, cx=600, cy=1130), 'io')],
             [(POOF_T, 8, 0.3)]).apply(c, t)
-    room(c, t, ('GOOD', 'MORNING!'))
+    room(c, t)
     L.sunbeams(c, 1100, 300, t, 4, 1600, '#fff3c0', 0.14, 26)
     if t < POOF_T:
         teacher(c, t, 380, 1.0, expr='sleep', facing=0.4)
@@ -458,7 +458,7 @@ def s_real(c, t):
     k = Cam([(T_REAL, dict(zoom=2.4, cx=860, cy=1060)), (ws(102), dict(zoom=2.6, cx=860, cy=1050), 'io'),
              (ws(102) + 0.01, dict(zoom=1.4, cx=700, cy=1150)), (END0, dict(zoom=1.5, cx=700, cy=1140), 'io')]
             ).apply(c, t)
-    room(c, t, ('GOOD', 'MORNING!'))
+    room(c, t)
     L.sunbeams(c, 1100, 300, t, 4, 1600, '#fff3c0', 0.14, 26)
     person(c, t, M.BOY, 560, 0.9, G, expr='happy', facing=0.6)
     p, j = person(c, t, REAL, 860, 1.0, G, who='real', expr='love', facing=-0.4, tears=1.0, hl=(800, 1150),
