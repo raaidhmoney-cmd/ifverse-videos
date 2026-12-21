@@ -10,6 +10,11 @@ How to use this file:
   below (frame by frame at 0, 0.5, 1, 2, 3, 5, 8 s and the end) and fix anything that breaks one.
 - A lesson from one video is "provisional"; it becomes "confirmed" when 2+ videos show the same thing.
 
+## HARD GATE (owner 21 Dec 19:59: "a mistake made once must never be made again")
+Every new episode gets studio/<key>/LESSONS_CHECK.md before posting: each RULE below listed with PASS and the proof
+(the still or timestamp that shows it). Any FAIL = fix it first; a video that breaks a confirmed rule is never posted.
+A new mistake found later becomes a new rule here the same day, so it can't happen twice.
+
 ## RULES (confirmed)
 1. Share decides reach. Only shared videos passed ~2K on Instagram: Girl 74 shares -> 17K, Boy 54 -> 34.8K; all
    others 0-6 shares -> stuck at 1.2-2K. (REPORT_20Dec, Mom 21 Dec: 2 shares, 2.1K at 5.5 h)
