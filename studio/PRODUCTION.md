@@ -63,6 +63,9 @@ YouTube has no Composio tool for publishAt, so the Short is uploaded as PUBLIC a
   38.4% swiped away. Top: Superhero 1.4K, Girl 1.4K, Old Man 1.3K, Friend's Phone 1.2K, Billionaire 1.0K. Compare every
   new video with this. Note: the YouTube top list differs from Instagram (Boy 34.8K on IG, only ~50 on YouTube; Superhero
   top on YouTube with 0 IG shares), so judge each platform on its own numbers.
+- Report each platform separately (YouTube: views, stayed to watch, swipe, retention; Instagram: views, skip rate, watch
+  time, shares; Facebook: views, watch time, retention, shares); never one mixed views number. A new video's first-24-h
+  swipe vs the 28-day 38.4% baseline is PROVISIONAL (different views and time window) until it has settled.
 - Daily analysis tracks: views and reach, first-3-s skip, average watch time, shares and comments, comments that came
   from the last-scene question, and the change vs the previous video. Sunday: add the owner's YouTube Studio screenshot
   (shown in feed, viewed vs swiped away) to the weekly verdict.
