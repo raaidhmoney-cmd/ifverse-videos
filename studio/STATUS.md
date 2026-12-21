@@ -1,4 +1,32 @@
-PRODUCTION RUN 21 Dec 07:09 Colombo: made (none yet); next mom (setup + channel analysis running)
+PRODUCTION RUN 21 Dec 07:12 Colombo: made (none yet); next mom (analysis done, script now)
+
+# META LOGIN BROKEN (21 Dec 07:12 Colombo): Instagram (instagram_hamlet-nou and the two "extra copy" connections) and
+#   Facebook (facebook_relock-hasty) answer "session invalidated because the user changed their password or Facebook has
+#   changed the session for security reasons" (code 190). Only the owner can reconnect. He was told at 07:15 (push + chat).
+#   After he reconnects, the NEW account ids are the ones to use: Instagram = the working connection whose username is
+#   ifverse_0o0; Facebook = the connection with alias "IFVERSE Facebook (reconnect)" that can read page 1488719327660200.
+#   Never use another project's connection. Until then only YouTube can be posted.
+# ANALYSIS 21 Dec (07:15-07:25 Colombo; Instagram/Facebook could not be read, see above; YouTube Data API quota is empty
+#   until 13:30, YouTube Analytics works, data to 18 Dec):
+#   YouTube views / engaged / avg % / avg s / shares / likes / subs: Superhero 1,408 / 57% / 50% / 27s / 0 / 6 / 2 |
+#     Girl 1,407 / 65% / 53% / 44s / 6 / 41 / 10 | Old Man 1,354 / 58% / 53% / 40s / 2 / 27 / 3 | Billionaire 1,080 / 57% /
+#     64% / 37s / 0 / 8 / 0 | Baby 62 | Cat 53 (104%) | Boy 47. Shares: only Girl, Cat, Boy, Old Man have any.
+#   Who watches (YouTube): women 35-44 are the BIGGEST group (22%), women 25-34 14%, men 25-34 13%, men 35-44 12%, teens
+#     16%. Moms are our viewers: Mom, Grandma, Teacher, Dad must be true for THEM. Countries: US 1,330 (first), PH 617, IN 447,
+#     GB 313, CA 242.
+#   WHERE VIEWERS LEAVE (retention curves, every Short the same shape): flat 0-4.5 s, then the big loss at 4.5-10 s
+#     (Superhero -20 points 4.8-6.9 s, Boy -25 at 5.7-9.5 s, Old Man -18 at 6.1-9.1 s, Girl only -13 at 4.9-8.2 s,
+#     Billionaire only -13, late, at 8.1-10.5 s), slower loss to 17 s, then almost flat to the end; the end card loses 15-22
+#     points in the last 3 s. LESSONS: (1) a strong new true-life beat at 4-5 s, 7 s, 10 s and 13 s: no gag longer
+#     than 3 s before 17 s, no explaining line there; (2) end card at most ~2 s, joined to the last gag, no dead time;
+#     (3) the hits' first seconds: Girl = the change happens ON SCREEN at 1.0 s + mirror at 2 s; Boy = one absurd picture
+#     (arm and head stuck in a giant pocket) + "FIVE PROBLEMS NOBODY WARNS YOU ABOUT". The 4 newest all show the same
+#     caption words (I WOKE UP / AS A / FOR ONE DAY) at the same place for 2 s, Ghost is dark. So: hide the word captions
+#     during the premise line and show ONE big unique curiosity text from frame 0; bright picture; change on screen by 1.5-2 s.
+#   Trends this week (web): "Dear Santa" wish-list opener, year-in-review "I feel like I haven't done much this year",
+#     "5 stages of being ...", one ordinary appointment told with TIME STAMPS, original animated characters, Christmas.
+#     Use: time stamps in the Mom day; "5 stages" for Christmas shopping Dad; a letter in Santa.
+#   Titles: all four newest have the shape "I Woke Up as a X... <consequence> #shorts"; vary the shape for the 7.
 
 # FACEBOOK 0 VIEWS (20 Dec 16:55, owner: "fix it"): Friend's Phone and Ghost were uploaded on 14 Dec as SCHEDULED Reels
 #   and published by Facebook's scheduler on 19/20 Dec: published, public, ready, but 0 plays. Reels uploaded and
