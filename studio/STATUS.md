@@ -1,4 +1,11 @@
 PRODUCTION RUN 21 Dec 19:20 Colombo: ALL 7 MADE AND SCHEDULED. Mom posted 21 Dec 13:34. POST-TIME TEST (owner 19:18 "do anything for views and subs"): sister 22, santa6 23, puppy 24, dad 25, grandma 26, teacher 27 all at 19:01 Colombo (US 8:31 AM ET, PH 9:31 PM, IN 7:01 PM) instead of 13:31 (3 AM ET). Compare first-24h numbers with Mom (13:34 post). Do NOT make anything else.
+
+## CHANNEL FIXES 21 Dec 19:30 (owner: "check everything, fix, do everything for views and subs")
+- YouTube channel description + keywords rewritten around the family-life promise, daily episodes, comment-picks-next, playlist link (trailer stays Girl; country left unset).
+- Playlist link + "new episode every day: subscribe" added to the top of all 10 Shorts' descriptions (titles untouched); the 6 upcoming plan.json descriptions too.
+- Facebook page about/description rewritten (old one had broken emoji and the wrong "8:30 PM ET" time).
+- Instagram bio cannot be changed through the API: owner to update it by hand.
+- Mom first 5.5 h: YT 1,051 views / 17 likes; IG 2,100 views, skip 25.5%, avg 24.8 s, 2 shares; FB 288 plays (hold 97->67% at 4-6 s).
 NEXT EPISODES IMPROVED 21 Dec 15:05 Colombo (owner 14:40: "make the next one better before posting; keep the daily reports and use them for next week"): (1) sister 14.6-18.7 s: one picture and no new joke for 3.8 s, against the 21 Dec lesson (no gag longer than 3 s before 17 s). Now "It worked" = shades drop, sad Max; "Every. Single. Time." = last cookie, his game, the vase she broke. Voice, sound and length unchanged; sister_1080 and sister_1440 re-made. Not proven yet: judge it by the numbers. (Movement alone is not the key: Boy, our biggest hit, moves the least of all: 4.0 against 6-8.) (2) The Instagram/Facebook files of sister, santa, puppy and dad were rendered before the 12:04 punch-zoom fix (118dc1d) and zoomed on the wrong words; re-made, now the same as the 1440p masters frame for frame (audio untouched). grandma and teacher were already right. Previous files: git b81e98f.
 
 # META ACCOUNTS RECONNECTED (21 Dec 07:40 Colombo): the owner reconnected; the OLD ids instagram_hamlet-nou and
