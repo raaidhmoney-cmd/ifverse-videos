@@ -129,7 +129,7 @@ Median 242. Publishing at post time works again: Mom has more plays in 1 h 27 mi
    is already Quality gate 1 in PRODUCTION.md; Mom missed it.
 3. Keep Mom's opening (one unique text from frame 0, no word captions at first). The six ready episodes open the same way,
    so there are 7 to judge by 27 Dec. If the skip rate climbs during the week, sameness of this opening is the suspect.
-4. First joke in this week's episodes (my reading of the scripts): Teacher 2.6 s, Grandma 7.0, Sister 7.3, Puppy 7.4,
+4. First spoken joke in this week's episodes (my reading of the scripts): Teacher 2.6 s, Grandma 7.0, Sister 7.3, Puppy 7.4,
    Dad 7.7, Santa 7.9, Mom 9.4. Compare with their hold at 10 s; this tests point 2 without changing anything.
 
 ### Outside information (not our data, one search)
@@ -139,5 +139,6 @@ nothing from it is used. https://metricool.com/youtube-trends/
 
 ### Check on 22 Dec
 - Mom at 25 h: Instagram shares (3 or more by 2,000 views, or it stops like the others), YouTube views, Facebook plays.
-- Sister: first reading against Mom's (YouTube 845, Instagram 1,615 with 23.2% skip, Facebook 81).
+- Sister: first reading against Mom's (YouTube 845, Instagram 1,615 with 23.2% skip, Facebook 81). Another session made it
+  livelier before posting (new jokes at 14.6-18.7 s, STATUS.md 21 Dec 15:05), so look at the curve there too.
 - YouTube Analytics for 19-21 Dec (Friend's Phone, Ghost, Mom): stayed in feed against 61.6%, and Mom's curve at 2.3-11 s.
