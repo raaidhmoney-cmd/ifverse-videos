@@ -1,4 +1,4 @@
-PRODUCTION RUN 21 Dec 12:50 Colombo (main chat session): ALL 7 MADE AND SCHEDULED: mom 22, sister 23, santa6 24, puppy 25, dad 26, grandma 27, teacher 28 (posting tasks at 13:31). The old daily production task (trig_01KoWhBhf1DXTQBBhWo52qis) must NOT make anything: everything is done.
+PRODUCTION RUN 21 Dec 12:45 Colombo (main chat session): ALL 7 MADE AND SCHEDULED (owner 12:12: post today, all one day earlier): mom 21, sister 22, santa6 23, puppy 24, dad 25, grandma 26, teacher 27 (posting tasks at 13:31). Do NOT make anything else.
 
 # META ACCOUNTS RECONNECTED (21 Dec 07:40 Colombo): the owner reconnected; the OLD ids instagram_hamlet-nou and
 #   facebook_relock-hasty are dead ("session invalidated", code 190). USE NOW: Instagram = 'instagram_perten-bander'
