@@ -138,11 +138,12 @@ def s_hook(c, t):
                 [(ws(9), 10, 0.3)]).apply(c, t)
     SS.night(c, t)
     SS.rooftops(c, t, 1900, 0.8)
-    SK.snowfall(c, t)
+    SS.snowfall(c, t)
     santa(c, t, 540, G + 60, 1.0, 1.0 + 0.15 * seg(t, LOOK, LOOK + 0.3, back), 'shock' if t < LOOK + 0.4 else 'excited',
           0.0, eye_pop=seg(t, 0.3, 0.45))
     E1.poof(c, 540, 1300, 260, seg(t, 0.0, 0.45), '#ffffff')
-    tag(c, k, 'SANTA FOR ONE NIGHT', t, -0.2, 470, '#ffd23f', '#e3262f', 86, -4)
+    if t < ws(8) - 0.1:
+        tag(c, k, 'SANTA FOR ONE NIGHT', t, -0.2, 470, '#ffd23f', '#e3262f', 86, -4)
     if t >= ws(9):
         tag(c, k, 'CHRISTMAS EVE', t, ws(9), 1560, '#ffffff', '#2fbf71', 72, 4)
 
@@ -159,17 +160,17 @@ T_L1 = ws(14) - 0.08
 
 @shot(T_LETTERS, T_L1)
 def s_letters(c, t):
-    k = Cam([(T_LETTERS, dict(zoom=1.2, cx=540, cy=1100)), (T_L1, dict(zoom=1.4, cx=540, cy=1050), 'io')]
+    k = Cam([(T_LETTERS, dict(zoom=1.5, cx=640, cy=1250)), (T_L1, dict(zoom=1.7, cx=640, cy=1230), 'io')]
             ).apply(c, t)
     desk_scene(c, t)
-    n = int(40 * seg(t, T_LETTERS, T_L1))
+    n = int(40 * seg(t, T_LETTERS - 0.6, T_L1 - 0.4))
     for i in range(n):
         a = i * 2.4
         ex, ey = 540 + math.cos(a) * (60 + i * 9), 1450 - i * 18 + 20 * math.sin(a)
         S.rrect(c, ex - 70, ey - 45, 140, 90, 8, '#fffdf4', 5)
         S.shape(c, [(ex - 70, ey - 45), (ex, ey + 5), (ex + 70, ey - 45)], '#fffdf4', 4)
     santa(c, t, 840, G, 1.0, expr='shock', facing=-0.5)
-    tag(c, k, '1,000,000 LETTERS', t, ws(12), 1560, '#ffffff', '#e3262f', 66)
+    tag(c, k, '1,000,000 LETTERS', t, ws(12), 1560, '#ffffff', '#e3262f', 60)
 
 
 sfx(T_LETTERS, 'whoosh_up', -10)
@@ -186,13 +187,12 @@ def s_letter1(c, t):
     PK.bokeh_bg(c, t, '#5ad1ff', '#7b5cff')
     lines = ['Dear Santa,', 'I want a PHONE.', 'And a PUPPY.', 'And a DRONE.']
     u = (sum(1 for i in (14, 18, 21, 24) if t >= ws(i)) - 0.02) / 4
-    grow = seg(t, ws(23), ws(25) + 0.4)
-    paper(c, 540, 980 + 160 * grow, 820, 900 + 320 * grow, lines, t, u, -3, size=62)
+    grow = 0.0
+    paper(c, 540, 1120, 900, 820, lines, t, u, -3, size=84)
     for i, (i0, kind) in enumerate(((19, 'phone'), (22, 'paw'), (25, 'drone'))):
         if t >= ws(i0):
             x, y = 850, 1000 + i * 110 + 160 * grow
             S.sparkle(c, x, y, 26 * seg(t, ws(i0), ws(i0) + 0.2, back), '#ffd23f')
-    tag(c, k, 'LETTER #1', t, T_L1 + 0.05, 470, '#ffffff', '#2a4bd8', 60)
 
 
 for i in (19, 22, 25):
@@ -206,8 +206,7 @@ def s_letter2(c, t):
     PK.bokeh_bg(c, t, '#ff8fb8', '#b06cff')
     lines = ['Dear Santa,', 'my brother', 'was BAD.', 'Give me HIS', 'presents.']
     u = (sum(1 for i in (26, 28, 30, 32, 35) if t >= ws(i)) - 0.02) / 5
-    paper(c, 540, 1000, 820, 1000, lines, t, u, 3, '#fff4fa', '#d0206a', size=62)
-    tag(c, k, 'LETTER #2', t, T_L2 + 0.05, 470, '#ffffff', '#d0206a', 60)
+    paper(c, 540, 1140, 900, 900, lines, t, u, 3, '#fff4fa', '#d0206a', size=84)
     if t >= ws(32):
         K.sticker(c, 'laugh', 880, 1420, 100 * seg(t, ws(32), ws(32) + 0.15, back), 10)
 
@@ -223,8 +222,7 @@ def s_letter3(c, t):
     L.glow(c, 540, 900, 700, '#fff3d0', 0.5)
     lines = ['Dear Santa,', 'I just want', '8 HOURS', 'of SLEEP.', '- Mom']
     u = (sum(1 for i in (36, 38, 41, 43, 44) if t >= ws(i)) - 0.02) / 5
-    paper(c, 540, 1000, 820, 1000, lines, t, u, -2, '#fffaf0', '#7a3b1d', stains=2, size=62)
-    tag(c, k, 'LETTER #3', t, T_L3 + 0.05, 470, '#ffffff', '#7a3b1d', 60)
+    paper(c, 540, 1140, 900, 900, lines, t, u, -2, '#fffaf0', '#7a3b1d', stains=2, size=84)
     if t >= ws(44):
         S.heart(c, 860, 1440, 60 * seg(t, ws(44), ws(44) + 0.2, back))
 
@@ -244,7 +242,7 @@ def s_work(c, t):
     SS.rooftops(c, t, 1900, 0.8)
     u = seg(t, T_WORK, T_ASSEMBLY)
     SK.sleigh(c, lerp(-300, 1300, u), lerp(1300, 600, u), 1.0, t, 1)
-    SK.snowfall(c, t)
+    SS.snowfall(c, t)
     tag(c, k, 'LET\'S GO!', t, ws(48), 1560, '#ffffff', '#e3262f', 76)
 
 
@@ -266,7 +264,7 @@ def night_room(c, t):
 @shot(T_ASSEMBLY, REPLAY0)
 def s_assembly(c, t):
     built = t >= ws(56) - 0.1
-    k = Cam([(T_ASSEMBLY, dict(zoom=1.2, cx=480, cy=1200)), (ws(56), dict(zoom=1.35, cx=480, cy=1200), 'io'),
+    k = Cam([(T_ASSEMBLY, dict(zoom=1.5, cx=520, cy=1260)), (ws(56), dict(zoom=1.6, cx=520, cy=1250), 'io'),
              (SCREW + 0.1, dict(zoom=2.6, cx=360, cy=1180), 'eout'), (REPLAY0, dict(zoom=2.7, cx=360, cy=1170))],
             [(ws(53), 8, 0.2), (SCREW + 0.1, 12, 0.35)]).apply(c, t)
     night_room(c, t)
@@ -313,12 +311,12 @@ CK = [ws(60), ws(61), ws(62), ws(63)]
 def s_cookies(c, t):
     n = sum(1 for x in CK if t >= x)
     t0 = CK[max(0, n - 1)] if n else REPLAY1
-    k = Cam([(t0, dict(zoom=1.6, cx=540, cy=1250)), (t0 + 0.5, dict(zoom=1.75, cx=540, cy=1240), 'eout')],
+    k = Cam([(t0, dict(zoom=1.6, cx=600, cy=1250)), (t0 + 0.5, dict(zoom=1.75, cx=600, cy=1240), 'eout')],
             [(t0, 8, 0.2)]).apply(c, t)
     PK.grad(c, -600, -600, 2300, 3200, ('#ffd2b8', '#c8e6ff', '#d6f5c8', '#ffe9a8', '#e6d4ff')[n % 5], '#ffffff')
     PK.table_top(c, 160, 920, 1350, '#c98a5a')
     SK.cookie_plate(c, 540, 1320, 1.2, 4, True, seg(t, t0 + 0.15, t0 + 0.4))
-    santa(c, t, 820, G, 1.0, 1.0 + 0.15 * n, expr='happy' if n < 3 else 'grin', facing=-0.5, hl=(640, 1260),
+    santa(c, t, 760, G, 1.0, 1.0 + 0.15 * n, expr='happy' if n < 3 else 'grin', facing=-0.5, hl=(640, 1260),
           hl_w=1.0)
     screen(c, k, lambda cc: label(cc, 'HOUSE %d' % max(1, n), W / 2, 1560, 72, '#ffffff', '#e3262f', -3))
 
@@ -367,7 +365,7 @@ sfx(ws(80), 'sting', -8)
 @shot(T_LAMP, FREEZE0 + 0.001)
 def s_lamp(c, t):
     pose_t = ws(89)
-    k = Cam([(T_LAMP, dict(zoom=1.25, cx=540, cy=1150)), (pose_t, dict(zoom=1.35, cx=600, cy=1140), 'io'),
+    k = Cam([(T_LAMP, dict(zoom=1.2, cx=480, cy=1150)), (pose_t, dict(zoom=1.35, cx=600, cy=1140), 'io'),
              (FREEZE0, dict(zoom=1.7, cx=700, cy=1050), 'eout')], [(ws(94), 10, 0.3)]).apply(c, t)
     night_room(c, t)
     SK.kid(c, t, 200, G, 0.8, 'confused', 0.5, hr=(270, 1260), hr_w=1.0)
@@ -401,7 +399,7 @@ def s_morning(c, t):
     else:
         person(c, t, M.BOY, 440, 1.0, G, expr='shock' if t < POOF_T + 0.4 else 'happy', facing=0.3)
     E1.poof(c, 440, 1250, 260, seg(t, POOF_T, POOF_T + 0.5), '#ffffff')
-    tag(c, k, 'CHRISTMAS MORNING', t, FREEZE1 + 0.05, 470, '#ffffff', '#2fbf71', 66)
+    tag(c, k, 'CHRISTMAS MORNING', t, FREEZE1 + 0.05, 1560, '#ffffff', '#2fbf71', 66)
 
 
 sfx(POOF_T, 'poof_big', -4)
@@ -435,8 +433,8 @@ def s_open(c, t):
     SS.living_room(c, t, G, True, 850, False)
     L.sunbeams(c, -100, 400, t, 4, 1600, '#fff3c0', 0.14, 26)
     p, j = person(c, t, M.MOMS, 680, 1.0, G, who='mom', expr='love' if t > ws(110) else 'shock', facing=-0.3,
-                  hr=(720, 1150), hr_w=1.0, hl=(620, 1150), hl_w=1.0, arms_front=True)
-    paper(c, 670, 1110, 300, 200, ['8 HOURS', 'OF SLEEP'], t, 1.0, -4, size=40)
+                  hr=(740, 1290), hr_w=1.0, hl=(620, 1290), hl_w=1.0, arms_front=True)
+    paper(c, 680, 1260, 300, 200, ['8 HOURS', 'OF SLEEP'], t, 1.0, -4, size=40)
     M.eyebags(c, j, 1.0, 0.6 * (1 - seg(t, ws(110), ws(112))), -0.3)
     person(c, t, M.BOY, 380, 1.0, G, expr='happy', facing=0.5)
     for i in range(4):
