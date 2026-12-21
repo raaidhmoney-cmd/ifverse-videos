@@ -1,3 +1,5 @@
+PRODUCTION RUN 21 Dec 07:09 Colombo: made (none yet); next mom (setup + channel analysis running)
+
 # FACEBOOK 0 VIEWS (20 Dec 16:55, owner: "fix it"): Friend's Phone and Ghost were uploaded on 14 Dec as SCHEDULED Reels
 #   and published by Facebook's scheduler on 19/20 Dec: published, public, ready, but 0 plays. Reels uploaded and
 #   published at once (5 old ones on 18 Dec, 201-514 plays) or published early with FACEBOOK_PUBLISH_SCHEDULED_POST
