@@ -46,6 +46,23 @@ If an id is missing, pick the connection whose channel/username is IFVERSE; neve
 YouTube has no Composio tool for publishAt, so the Short is uploaded as PUBLIC at post time by the posting task
 (YOUTUBE_MULTIPART_UPLOAD_VIDEO, then YOUTUBE_UPDATE_THUMBNAIL, then YOUTUBE_ADD_VIDEO_TO_PLAYLIST, all with the account).
 
+## CONFIRMED CONTENT STRATEGY (owner, 21 Dec 2026 12:32) - base every IFVERSE decision on this
+
+- Decide only from our own data; never from guesses. One good video is not proof: a format wins only when several
+  videos improve the same way.
+- Core idea stays; improve execution only. COMEDY FIRST: Girl/Boy won on relatable real-life comedy (comments: "that's
+  how we live", "no pocket"). No sad stories as the main idea; emotion only in the last scene, naturally (Santa's Mom,
+  Teacher's "I love you"). Mystery/suspense is untested: Vampire = real-life comedy.
+- No separate end card: the comment question ("What should I wake up as next?") sits on the last story scene.
+- "Send this to ..." only where it fits the story, not by habit.
+- Part 2 of a hit = new story, new jokes; never reuse the template.
+- ONE change at a time so the result can be measured. First test (next week): no end card, question on the last scene.
+- Next 10: 1 Vampire (request), 2 Girl Part 2 (hit), 3 Cat Part 2 (request), 4 Boy Part 2 (hit), 5 Giraffe (request),
+  6-10 the most-asked new comment requests.
+- Daily analysis tracks: views and reach, first-3-s skip, average watch time, shares and comments, comments that came
+  from the last-scene question, and the change vs the previous video. Sunday: add the owner's YouTube Studio screenshot
+  (shown in feed, viewed vs swiped away) to the weekly verdict.
+
 ## COMMENT-LED EPISODES (owner, 21 Dec 2026 12:08)
 
 From the week after 28 Dec, every new episode comes from the comments. As views grow, read every comment on all
