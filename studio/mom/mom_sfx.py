@@ -29,4 +29,11 @@ def S(name):
         b = np.pad(bell(1318, 0.5), (len(a) // 8, 0))
         n = max(len(a), len(b))
         return norm(np.pad(a, (0, n - len(a))) + 0.7 * np.pad(b, (0, n - len(b))), 0.45)
+    if name == 'knock':          # three knocks on a wooden door
+        t = tt(0.75)
+        x = np.zeros(len(t))
+        for k in range(3):
+            m = t >= k * 0.2
+            x[m] += bp(noise(int(m.sum()), 960 + k), 150, 1500) * np.exp(-(t[m] - k * 0.2) / 0.03)
+        return norm(x, 0.6)
     return phone_sfx.S(name)
