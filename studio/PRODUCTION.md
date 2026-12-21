@@ -248,6 +248,8 @@ Owner, 15 Dec 2026: "quality, edit, hook: everything must be right."
 4. Words: the captions match the voice word for word; names and numbers right.
 5. Text: title with the funniest consequence (keep the part before " #shorts" short enough to read on a phone),
    description, 11 tags, hashtags (YouTube 3-5, Instagram at most 5), and a cover that reads at thumbnail size.
+6. Same edit in both files (21 Dec): after any change to the episode or edit code, re-make the 1080 AND the 1440 file and
+   compare them frame by frame (small grey frames, mean difference under 4). Four 1080 files were older than an edit fix.
 If an item fails, fix it first. If it cannot be fixed before the post time, still post the best version (a day is
 never skipped) and tell the owner exactly what is weaker.
 

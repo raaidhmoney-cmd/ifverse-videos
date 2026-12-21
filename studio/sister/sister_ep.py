@@ -362,18 +362,128 @@ def replay_overlay(c, ts):
 
 
 # ===================================================================== 5. It worked. Every. Single. Time.
+# 21 Dec 14:50 (owner: "make the next one better"): she stood still here for 3.8 s, inside the zone where viewers still
+# leave. Now each word is a new win over Max: the last cookie, his game, and the vase she broke. Voice and sound unchanged.
 T_DINNER = ws(42) - 0.08
+T_W1, T_W2, T_W3 = ws(39) - 0.06, ws(40) - 0.06, ws(41) - 0.06
 
 
-@shot(REPLAY1, T_DINNER)
-def s_score(c, t):
-    k = Cam([(REPLAY1, dict(zoom=1.0, cx=540, cy=960)), (T_DINNER, dict(zoom=1.1, cx=540, cy=960), 'io')],
-            [(ws(39), 8, 0.2), (ws(40), 8, 0.2), (ws(41), 10, 0.25)]).apply(c, t)
-    PK.bokeh_bg(c, t, '#ff8fb8', '#ffd23f')
-    n = sum(1 for i in (39, 40, 41) if t >= ws(i))
-    sis(c, t, 540, 'smug', 0.0, s=1.1, ground=1500, hr=(640, 1180), hr_w=1.0)
-    remote(c, 650, 1150, -20, 1.2)
-    screen(c, k, lambda cc: label(cc, 'SISTER %d  -  BROTHER 0' % n, W / 2, 1600, 64, '#ffffff', '#ff2d55', -3))
+def score(c, k, t, n, t0):
+    """The running score, always in the same place; the number pops with each ding."""
+    sc = 1.0 + 0.22 * math.exp(-max(0.0, t - t0) * 9.0)
+    screen(c, k, lambda cc: label(cc, 'SISTER %d  -  BROTHER 0' % n, W / 2, 1600, 64, '#ffffff', '#ff2d55', -3, sc))
+
+
+def cookie(c, x, y, r, rot=0.0):
+    c.save()
+    c.translate(x, y)
+    c.rotate(rot)
+    c.drawCircle(0, 0, r, fill('#d9963e'))
+    c.drawCircle(0, 0, r, S.stroke(S.INK, 6))
+    for i in range(5):
+        a = i * 1.3 + 0.4
+        c.drawCircle(math.cos(a) * r * 0.5, math.sin(a) * r * 0.5, r * 0.14, fill('#5a3317'))
+    c.restore()
+
+
+def controller(c, x, y, s=1.0, ang=0.0):
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    c.scale(s, s)
+    S.shape(c, [(-46, -14), (46, -14), (54, 20), (30, 26), (18, 10), (-18, 10), (-30, 26), (-54, 20)], '#55535e', 5,
+            smooth_k=0.25)
+    c.drawCircle(26, -2, 6, fill('#ffd23f'))
+    c.drawCircle(-26, -2, 6, fill('#4fa3ff'))
+    c.restore()
+
+
+def broken_vase(c, x, y):
+    S.oval(c, x, y + 6, 120, 20, '#9ad7ff', 0)
+    K.flower(c, x + 70, y - 14, 0.9)
+    for dx, dy, ang, sz in ((-62, -10, -20, 1.2), (-18, -22, 35, 1.5), (30, -8, 80, 1.1), (-96, -4, 60, 0.8), (104, 2, 10, 0.8)):
+        c.save()
+        c.translate(x + dx, y + dy)
+        c.rotate(ang)
+        c.scale(sz, sz)
+        S.shape(c, [(-24, 16), (22, 18), (12, -22), (-8, -12)], '#5fb4e8', 5)
+        c.restore()
+
+
+@shot(REPLAY1, T_W1)
+def s_win0(c, t):
+    """It worked: the shades drop on, Max slumps behind her."""
+    k = Cam([(REPLAY1, dict(zoom=1.5, cx=430, cy=1215)), (T_W1, dict(zoom=1.74, cx=435, cy=1200), 'io')],
+            [(ws(38), 12, 0.25)]).apply(c, t)
+    M.living(c, t)
+    M.person(c, t, MAX, 610, 1.0, G, expr='sad', facing=-0.6, al1=-12, al2=-4, ar1=12, ar2=4)
+    K.couch(c, 300, G, 1.1, '#5ad1ff')
+    p = PK.seated(HS, 300, 1360, SIS_S, expr='smug', facing=0.2, hr=(395, 1235), hr_w=1.0)
+    j = E1.joints_of(p)
+    S.figure(c, p, t, j)
+    remote(c, 398, 1215, -18, 0.95)
+    hx, hy = j['head']
+    u = seg(t, ws(38) - 0.28, ws(38))
+    if u > 0:
+        K.shades(c, hx + 3, lerp(hy - 300, hy - 6, u * u), lerp(-25, 0, u), 1.25)
+    for i in range(3):
+        v = seg(t, ws(38), ws(38) + 0.5)
+        if 0 < v < 1:
+            S.sparkle(c, hx - 60 + i * 60, hy - 50 - 50 * v, 16 * (1 - v) + 6, '#ffd23f', 1 - v)
+
+
+@shot(T_W1, T_W2)
+def s_win1(c, t):
+    """Every: the last cookie jumps from the plate into her hand."""
+    k = Cam([(T_W1, dict(zoom=1.55, cx=552, cy=1215)), (T_W2, dict(zoom=1.68, cx=545, cy=1210), 'io')],
+            [(ws(39), 10, 0.22)]).apply(c, t)
+    M.kitchen(c, t)
+    u = seg(t, T_W1 + 0.04, T_W1 + 0.3, io)
+    hx, hy = lerp(560, 425, u), lerp(1262, 1235, u) - 120 * math.sin(math.pi * u)
+    M.person(c, t, MAX, 770, 1.0, G, expr='shock', facing=-0.6, hr=(628, 1262), hr_w=1.0,
+             eye_pop=seg(t, T_W1 + 0.26, T_W1 + 0.42))
+    PK.table_top(c, 440, 700, 1300, '#c98a5a')
+    M.plate(c, 566, 1290, 0.75, 0.0)
+    for i in range(4):
+        c.drawCircle(540 + i * 17, 1286 + (i % 2) * 6, 5, fill('#b87a2e'))
+    sis(c, t, 330, 'excited' if u < 1 else 'smug', 0.6, hr=(hx - 24, hy + 26), hr_w=1.0, arms_front=True)
+    cookie(c, hx, hy, 44, rot=220 * u + 6 * math.sin(t * 22) * (u >= 1))
+    score(c, k, t, 1, ws(39))
+
+
+@shot(T_W2, T_W3)
+def s_win2(c, t):
+    """Single: his room, his game, her hands."""
+    k = Cam([(T_W2, dict(zoom=1.58, cx=480, cy=1205)), (T_W3, dict(zoom=1.72, cx=480, cy=1200), 'io')],
+            [(ws(40), 10, 0.22)]).apply(c, t)
+    PK.f_bedroom(c, t)
+    M.person(c, t, MAX, 640, 1.0, G, expr='scream', facing=-0.5, al1=-150, al2=-168 + 8 * math.sin(t * 26), ar1=150,
+             ar2=168 + 8 * math.sin(t * 26))
+    jig = 7 * math.sin(t * 34)
+    p = PK.seated(HS, 290, 1330, SIS_S, expr='grin', facing=0.3, hr=(338, 1250 + jig), hr_w=1.0, hl=(262, 1250 - jig),
+                  hl_w=1.0, arms_front=True)
+    S.figure(c, p, t, E1.joints_of(p))
+    controller(c, 300, 1250, 1.35, jig)
+    score(c, k, t, 2, ws(40))
+
+
+@shot(T_W3, T_DINNER)
+def s_win3(c, t):
+    """Time: she broke the vase, Max gets the blame."""
+    k = Cam([(T_W3, dict(zoom=1.34, cx=592, cy=1215)), (T_DINNER, dict(zoom=1.46, cx=592, cy=1210), 'io')],
+            [(ws(41), 16, 0.28)]).apply(c, t)
+    M.living(c, t)
+    M.person(c, t, M.MOMS, 852, 1.0, G, expr='angry', facing=-0.6, hl=(700, 1190 + 8 * math.sin(t * 20)), hl_w=1.0,
+             ar1=30, ar2=-60)
+    M.person(c, t, MAX, 588, 1.0, G, expr='panic', facing=0.4, al1=-70, al2=-150, ar1=70, ar2=150,
+             eye_pop=0.6 * seg(t, T_W3 + 0.1, T_W3 + 0.25))
+    p, j = sis(c, t, 322, 'wink', 0.5, hr=(452, 1255), hr_w=1.0, arms_front=True)
+    hx, hy = j['head']
+    bob = 5 * math.sin(t * 7)
+    c.drawOval(skia.Rect.MakeXYWH(hx - 40, hy - 92 + bob, 80, 24), S.stroke(S.INK, 15))
+    c.drawOval(skia.Rect.MakeXYWH(hx - 40, hy - 92 + bob, 80, 24), S.stroke('#ffd23f', 8))
+    broken_vase(c, 452, 1545)
+    score(c, k, t, 3, ws(41))
 
 
 for i in (39, 40, 41):
