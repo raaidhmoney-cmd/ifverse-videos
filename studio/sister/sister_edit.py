@@ -2,6 +2,7 @@
 the instant replay, stickers, end card, and the sound mix.
 python bill_edit.py sheet t1,t2,.. out.png [cols] | video K N out [scale] | audio out"""
 import math
+import re
 import sys
 import wave
 
@@ -68,6 +69,13 @@ def chunks():
 
 
 CHUNKS = chunks()
+SPK = []
+for _ln in open('/home/claude/stick/sister/script/sister_tagged.txt'):
+    _ln = _ln.strip()
+    if _ln:
+        _m = re.match(r'\[([a-z]+)(?::[a-z]+)?\]\s*(.*)', _ln)
+        SPK += [_m.group(1) if _m else 'hero'] * len((_m.group(2) if _m else _ln).split())
+SPK_COL = dict(bro='#ff9a4d', son='#ff9a4d', mom='#ff9fd2', sis='#d6b0ff', girl='#d6b0ff', dad='#8fe0ff')
 
 
 def captions(c, t):
@@ -102,6 +110,9 @@ def captions(c, t):
                 now = WD[wi]['s'] - 0.03 <= t < max(WD[wi]['e'], WD[wi]['s'] + 0.18)
                 done = t >= WD[wi]['s'] - 0.03
                 col = '#ffd23f' if now else ('#ffffff' if done else '#d9d9e3')
+                sp = SPK[wi] if wi < len(SPK) else 'hero'
+                if sp in SPK_COL:
+                    col = SPK_COL[sp] if (now or done) else '#d9d9e3'
                 c.save()
                 if now:
                     k = 1.0 + 0.12 * back(seg(t, WD[wi]['s'] - 0.03, WD[wi]['s'] + 0.1))

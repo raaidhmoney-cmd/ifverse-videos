@@ -83,6 +83,7 @@ def tag(c, k, txt, t, t0, y=1520, col='#ffffff', bg='#141418', size=66, rot=-3.0
 
 
 def bubble(c, x, y, txt, size, u, col='#ffffff', tc='#141418', tail=-1):
+    return    # editing rule 21 Dec: the caption carries the line; no duplicate speech bubble
     if u <= 0:
         return
     c.save()
@@ -129,24 +130,70 @@ def remote(c, x, y, ang=0.0, s=1.0):
 
 
 def car(c, t):
-    """Back seat of the family car: sky and trees rushing past the window, two seats, Mom's headrest in front."""
-    PK.grad(c, -600, -400, 2300, 1300, '#8fd3ff', '#d8f1ff')
-    off = (t * 900) % 700
-    for k in range(6):
-        x = -600 + k * 700 - off
-        c.drawCircle(x + 200, 720, 170, fill('#3fbf6b'))
-        c.drawCircle(x + 330, 760, 130, fill('#2f9e5b'))
-        c.drawRect(skia.Rect.MakeXYWH(x + 240, 800, 40, 200), fill('#8a5a2b'))
-    c.drawRect(skia.Rect.MakeLTRB(-600, 940, 1700, 1100), fill('#9aa3b0'))
-    c.drawRect(skia.Rect.MakeLTRB(-600, -400, 1700, 360), fill('#d9dde6'))
-    c.drawRect(skia.Rect.MakeLTRB(-600, 1100, 1700, 2400), fill('#c9ced8'))
-    c.drawRect(skia.Rect.MakeLTRB(-600, 360, 1700, 1100), fill('#ffffff', 0.0))
-    S.rrect(c, -100, 340, 1280, 780, 60, '#000000', 14, alpha=0.0)
-    S.line(c, -600, 360, 1700, 360, 14)
-    S.line(c, -600, 1100, 1700, 1100, 14)
-    S.line(c, 540, 360, 540, 1100, 26, '#d9dde6')
-    S.rrect(c, -200, 1180, 1480, 700, 80, '#5a6a8a', 10)
-    S.line(c, 540, 1200, 540, 1880, 8, '#4a5a7a')
+    """Cutaway family car driving along a street (seen from the side): sky, houses and trees rushing by, the road."""
+    PK.grad(c, -900, -600, 2900, 2400, '#7fcfff', '#dff4ff')
+    off = (t * 700) % 900
+    for k in range(5):
+        x = -900 + k * 900 - off
+        S.rrect(c, x + 80, 880, 360, 420, 10, ('#ffd2a8', '#c8e6ff', '#ffe9a8')[k % 3], 7)
+        S.shape(c, [(x + 50, 890), (x + 260, 720), (x + 470, 890)], '#c0504d', 7)
+        c.drawCircle(x + 650, 1060, 150, fill('#3fbf6b'))
+        c.drawCircle(x + 650, 1060, 150, S.stroke(S.INK, 7))
+    c.drawRect(skia.Rect.MakeLTRB(-900, 1300, 2000, 1700), fill('#9aa3b0'))
+    c.drawRect(skia.Rect.MakeLTRB(-900, 1700, 2000, 2600), fill('#555c68'))
+    off2 = (t * 1400) % 300
+    for k in range(10):
+        c.drawRect(skia.Rect.MakeXYWH(-900 + k * 300 - off2, 1840, 150, 22), fill('#ffffff'))
+    bump = 5 * math.sin(t * 13)
+    c.save()
+    c.translate(0, bump)
+    # body behind the passengers: roof, glass, seats, steering wheel
+    S.shape(c, [(-160, 1330), (40, 900), (840, 880), (1040, 1100), (1240, 1160), (1240, 1330)], '#ff6b5a', 9)
+    S.shape(c, [(-90, 1300), (70, 960), (820, 945), (1000, 1150), (1000, 1300)], '#e9f6ff', 6)
+    S.rrect(c, 120, 1060, 110, 300, 30, '#4a5a7a', 7)
+    S.rrect(c, 640, 1060, 100, 300, 30, '#4a5a7a', 7)
+    c.restore()
+
+
+def car_front(c, t):
+    """The car's door panel, pillars, wheels and steering wheel, drawn over the passengers."""
+    bump = 5 * math.sin(t * 13)
+    c.save()
+    c.translate(0, bump)
+    S.line(c, 470, 950, 470, 1330, 16, '#ff6b5a')
+    c.drawCircle(960, 1170, 70, S.stroke(S.INK, 14))
+    S.line(c, 960, 1170, 1010, 1320, 12)
+    S.rrect(c, -180, 1330, 1440, 330, 40, '#ff6b5a', 9)
+    S.line(c, 470, 1330, 470, 1640, 6)
+    S.rrect(c, 340, 1400, 90, 26, 10, '#d94a3a', 5)
+    S.rrect(c, 860, 1400, 90, 26, 10, '#d94a3a', 5)
+    c.drawCircle(1225, 1250, 26, fill('#ffe066'))
+    c.drawCircle(1225, 1250, 26, S.stroke(S.INK, 6))
+    c.restore()
+    for x in (130, 1000):
+        c.drawCircle(x, 1680, 110, fill('#2b2f38'))
+        c.drawCircle(x, 1680, 50, fill('#c0c6d0'))
+        a = t * 14
+        for k in range(3):
+            aa = a + k * 2.09
+            S.line(c, x, 1680, x + math.cos(aa) * 48, 1680 + math.sin(aa) * 48, 7, '#7a808c')
+        c.drawCircle(x, 1680, 110, S.stroke(S.INK, 8))
+
+
+def passengers(c, t, max_kw, sis_kw, mom_kw=None):
+    bump = 5 * math.sin(t * 13)
+    p = PK.seated(MAX, 560, 1330 + bump, 1.0, **max_kw)
+    S.figure(c, p, t, E1.joints_of(p))
+    p = PK.seated(HS, 300, 1330 + bump, SIS_S, **sis_kw)
+    S.figure(c, p, t, E1.joints_of(p))
+    mk = dict(expr='focus', facing=0.6, hr=(940, 1170 + bump), hr_w=1.0, hl=(900, 1190 + bump), hl_w=1.0,
+              arms_front=True)
+    mk.update(mom_kw or {})
+    p = PK.seated(M.MOMS, 820, 1330 + bump, 1.0, **mk)
+    S.figure(c, p, t, E1.joints_of(p))
+    for x, y0 in ((560, 1040), (300, 1170)):
+        S.line(c, x - 70, y0 + bump, x + 50, y0 + 230 + bump, 8, '#2b2f38')
+    car_front(c, t)
 
 
 @shot(0, 0)
@@ -385,16 +432,12 @@ T_STOP = ws(65) - 0.08
 
 @shot(FREEZE1, T_STOP)
 def s_car(c, t):
-    k = Cam([(FREEZE1, dict(zoom=1.2, cx=540, cy=1150)), (T_STOP, dict(zoom=1.35, cx=540, cy=1150), 'io')]
+    k = Cam([(FREEZE1, dict(zoom=1.2, cx=560, cy=1230)), (T_STOP, dict(zoom=1.35, cx=520, cy=1210), 'io')]
             ).apply(c, t)
     car(c, t)
-    bump = 6 * math.sin(t * 13)
-    p = PK.seated(MAX, 760, 1500 + bump, 1.0, expr='normal', facing=-0.2)
-    S.figure(c, p, t, E1.joints_of(p))
-    p = PK.seated(HS, 320, 1520 + bump, SIS_S, expr='grin', facing=0.4)
-    S.figure(c, p, t, E1.joints_of(p))
+    passengers(c, t, dict(expr='normal', facing=-0.2), dict(expr='grin', facing=0.4))
     if t >= ws(63):
-        tag(c, k, 'COPY MODE: ON', t, ws(63), 1650, '#ffffff', '#b06cff', 62)
+        tag(c, k, 'COPY MODE: ON', t, ws(63), 1560, '#ffffff', '#b06cff', 62)
 
 
 sfx(FREEZE1 + 0.05, 'car_horn', -16)
@@ -404,16 +447,12 @@ T_MOM = ws(71) - 0.05
 
 @shot(T_STOP, T_MOM)
 def s_copy(c, t):
-    k = Cam([(T_STOP, dict(zoom=1.45, cx=540, cy=1150)), (T_MOM, dict(zoom=1.6, cx=540, cy=1150), 'io')],
+    k = Cam([(T_STOP, dict(zoom=1.6, cx=440, cy=1170)), (T_MOM, dict(zoom=1.75, cx=440, cy=1160), 'io')],
             [(ws(65), 8, 0.2), (ws(68), 8, 0.2)]).apply(c, t)
     car(c, t)
-    bump = 6 * math.sin(t * 13)
-    p = PK.seated(MAX, 760, 1500 + bump, 1.0, expr='angry', facing=-0.5, al1=-60, al2=-110)
-    S.figure(c, p, t, E1.joints_of(p))
-    p = PK.seated(HS, 320, 1520 + bump, SIS_S, expr='angry', facing=0.5, ar1=60, ar2=110)
-    S.figure(c, p, t, E1.joints_of(p))
-    bubble(c, 760, 860, 'STOP COPYING ME!', 44, seg(t, ws(65), ws(65) + 0.15, back), tail=0)
-    bubble(c, 330, 1030, 'STOP COPYING ME!', 40, seg(t, ws(68), ws(68) + 0.15, back), '#e2c8ff', tail=0)
+    passengers(c, t, dict(expr='angry', facing=-0.5, al1=-60, al2=-110), dict(expr='angry', facing=0.5, ar1=60, ar2=110))
+    bubble(c, 600, 880, 'STOP COPYING ME!', 34, seg(t, ws(65), ws(65) + 0.15, back), tail=0)
+    bubble(c, 300, 1010, 'STOP COPYING ME!', 30, seg(t, ws(68), ws(68) + 0.15, back), '#e2c8ff', tail=0)
 
 
 T_NIGHT = ws(76) - 0.08
@@ -421,17 +460,17 @@ T_NIGHT = ws(76) - 0.08
 
 @shot(T_MOM, T_NIGHT)
 def s_momcar(c, t):
-    k = Cam([(T_MOM, dict(zoom=1.0, cx=540, cy=1100)), (T_NIGHT, dict(zoom=1.15, cx=540, cy=1080), 'io')],
+    k = Cam([(T_MOM, dict(zoom=1.3, cx=580, cy=1190)), (T_NIGHT, dict(zoom=1.45, cx=640, cy=1170), 'io')],
             [(T_MOM + 0.03, 20, 0.4)]).apply(c, t)
     car(c, t)
-    p = PK.seated(MAX, 760, 1500, 1.0, expr='scream', facing=0.0, al1=-150, al2=-160, ar1=150, ar2=160)
-    S.figure(c, p, t, E1.joints_of(p))
-    p = PK.seated(HS, 320, 1520, SIS_S, expr='happy' if t >= ws(72) else 'smug', facing=0.3)
-    S.figure(c, p, t, E1.joints_of(p))
-    tag(c, k, 'MOM!!', t, T_MOM, 640, '#ffffff', '#ff2d55', 110, 4)
-    bubble(c, 540, 820, 'LEAVE YOUR SISTER ALONE!', 40, seg(t, ws(72), ws(72) + 0.15, back), '#ffd2e6', tail=0)
+    turn = seg(t, ws(72) - 0.2, ws(72) + 0.1, io)
+    passengers(c, t, dict(expr='scream', facing=0.0, al1=-150, al2=-160, ar1=150, ar2=160),
+               dict(expr='happy' if t >= ws(72) else 'smug', facing=0.3),
+               dict(expr='angry' if t >= ws(72) else 'focus', facing=lerp(0.6, -0.6, turn)))
+    tag(c, k, 'MOM!!', t, T_MOM, 1560, '#ffffff', '#ff2d55', 110, 4)
+    bubble(c, 820, 880, 'LEAVE YOUR SISTER ALONE!', 30, seg(t, ws(72), ws(72) + 0.15, back), '#ffd2e6', tail=0)
     if t >= ws(74):
-        K.sticker(c, 'laugh', 230, 1150, 90 * seg(t, ws(74), ws(74) + 0.15, back), -10)
+        K.sticker(c, 'laugh', 330, 860, 80 * seg(t, ws(74), ws(74) + 0.15, back), -10)
 
 
 sfx(T_MOM, 'bass_hit', -5)
