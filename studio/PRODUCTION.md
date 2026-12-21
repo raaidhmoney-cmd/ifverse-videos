@@ -46,6 +46,16 @@ If an id is missing, pick the connection whose channel/username is IFVERSE; neve
 YouTube has no Composio tool for publishAt, so the Short is uploaded as PUBLIC at post time by the posting task
 (YOUTUBE_MULTIPART_UPLOAD_VIDEO, then YOUTUBE_UPDATE_THUMBNAIL, then YOUTUBE_ADD_VIDEO_TO_PLAYLIST, all with the account).
 
+## COMMENT-LED EPISODES (owner, 21 Dec 2026 12:08)
+
+From the week after 28 Dec, every new episode comes from the comments. As views grow, read every comment on all
+three platforms, collect each "wake up as ___" request and every "that's so true" detail people write, and make that
+week's videos from them, the most-asked first. Build the episode from the commenters' own words and lived details, so
+people see their comment turned into a video and comment more. Each video still follows the skip lessons (frame-0
+curiosity text, change on screen by 2 s, a true-life beat every 3-4 s, end card about 1 s). After each Reel is
+posted, tell the owner which comment it answers; he sends the Reel under that comment himself (never a text reply).
+Requests so far: dog (done: puppy), cat, giraffe, grandpa (grandma made), vampire (next, real-life comedy).
+
 ## Newer rules win
 
 The owner's instructions of 15 Dec 2026 replace older notes, including the older "ifverse-shorts-house-rules" skill,
