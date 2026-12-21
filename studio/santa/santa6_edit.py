@@ -157,7 +157,7 @@ def vignette(c):
 
 
 # punch-zooms on the word that carries each line (fast in, slow out), like the Girl video's snap zooms
-HITS = [5, 15, 23, 24, 27, 36, 39, 41, 47, 56, 61, 67, 72, 73, 79, 86, 92, 99, 103, 109, 114]
+HITS = [i for i, w in enumerate(WD) if WD[i]['s'] < B.END0 - 0.3 and (w['w'][-1:] in '.!?' or (w['w'].strip('.,!?').isupper() and len(w['w'].strip('.,!?')) > 1))]   # 21 Dec: punch on each line's last (punch) word, per episode
 HIT_T = [WD[i]['s'] for i in HITS]
 
 

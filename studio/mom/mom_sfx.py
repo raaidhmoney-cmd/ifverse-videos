@@ -58,4 +58,35 @@ def S(name):
         t = tt(0.9)
         f = 900 + 250 * np.sin(2 * np.pi * 1.6 * t)
         return norm(np.sin(2 * np.pi * np.cumsum(f) / 48000) * env(len(t), 0.05, 0.3), 0.35)
+    if name == 'cash':           # paper money swish + a soft register ding
+        t = tt(0.6)
+        x = bp(noise(len(t), 985), 2000, 8000) * np.exp(-t / 0.08)
+        b = bell(2093, 0.5)
+        n = max(len(x), len(b) + len(t) // 3)
+        y = np.pad(x, (0, n - len(x)))
+        y[len(t) // 3:len(t) // 3 + len(b)] += 0.5 * b
+        return norm(y, 0.45)
+    if name == 'shh':
+        t = tt(0.8)
+        return norm(bp(noise(len(t), 986), 2500, 9000) * env(len(t), 0.08, 0.3), 0.3)
+    if name == 'crowd':          # a noisy classroom
+        t = tt(1.6)
+        x = bp(noise(len(t), 990), 300, 3000) * (0.6 + 0.4 * np.sin(2 * np.pi * 3 * t + np.sin(2 * np.pi * 0.7 * t)))
+        return norm(x * env(len(t), 0.1, 0.4), 0.3)
+    if name == 'stampede':       # many running feet
+        t = tt(1.4)
+        x = np.zeros(len(t))
+        rs = np.random.RandomState(991)
+        for k in range(28):
+            t0 = rs.rand() * 1.3
+            m = t >= t0
+            x[m] += bp(noise(int(m.sum()), 992 + k), 100, 1200) * np.exp(-(t[m] - t0) / 0.03)
+        return norm(x, 0.55)
+    if name == 'charge':         # power-up rise
+        x = sweep(150, 1200, 1.2)
+        return norm(x * env(len(x), 0.05, 0.05), 0.35)
+    if name == 'cricket':
+        t = tt(1.5)
+        gate = (((t % 0.5) < 0.18) & ((t % 0.06) < 0.03)).astype(float)
+        return norm(np.sin(2 * np.pi * 4500 * t) * gate, 0.25)
     return phone_sfx.S(name)
