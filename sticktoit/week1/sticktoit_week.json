@@ -3,7 +3,7 @@
  "rule": "All 7 are on YouTube as PRIVATE with titles set (yt_id). Each day at 06:30 Colombo the publishing task makes that day's yt_id public and posts repo_file + caption to IG sticktoit_0o0 and FB page 1559315623921945. Record ig_id/fb_id here.",
  "videos": [
   {
-   "day": "2026-12-22 (Mon NY)",
+   "day": "2026-12-21",
    "file": "Whos Draining You - Instagram.mp4",
    "repo_file": "sticktoit/week1/1_-_Whos_Draining_You.mp4",
    "yt_id": "v5JtiYRNXvQ",
@@ -11,10 +11,13 @@
    "title": "Who's Draining You? 🔋 #shorts",
    "caption": "Scrolling. Overthinking. That one toxic friend. 🔋\nUnplug what drains you. Plug into what charges you.\n👇 What drains YOUR battery the most?\n\n#motivation #selfimprovement #stickman #discipline #shorts",
    "tags": [],
-   "post_colombo": "2026-12-22 06:30 (= day-1 8 PM New York)"
+   "post_colombo": "2026-12-21 19:01 (posted manually)",
+   "yt_status": "public",
+   "ig_id": "18018653585986625",
+   "fb_id": "1170296172529656"
   },
   {
-   "day": "2026-12-23 (Tue NY)",
+   "day": "2026-12-22",
    "file": "2 - 11.58 PM (phonk).mp4",
    "story": "phone at night, clocks, misses 8:00 bus; night 2 phone on shelf, catches bus",
    "title": "Just One More Video — Your Tomorrow Pays For It 📱 #shorts",
@@ -31,10 +34,10 @@
    ],
    "yt_id": "KuSE6IiT7n4",
    "repo_file": "sticktoit/week1/2_-_1158_PM.mp4",
-   "post_colombo": "2026-12-23 06:30 (= day-1 8 PM New York)"
+   "post_colombo": "2026-12-22 06:28"
   },
   {
-   "day": "2026-12-24 (Wed NY)",
+   "day": "2026-12-23",
    "file": "3 - Comparing (phonk).mp4",
    "story": "friends' cards make YOU shrink; slams phone; Day 1/30/90 building",
    "title": "Stop Comparing — Start Building 🔥 #shorts",
@@ -51,10 +54,10 @@
    ],
    "yt_id": "vsGKBRQAXGE",
    "repo_file": "sticktoit/week1/3_-_Comparing.mp4",
-   "post_colombo": "2026-12-24 06:30 (= day-1 8 PM New York)"
+   "post_colombo": "2026-12-23 06:28"
   },
   {
-   "day": "2026-12-25 (Thu NY)",
+   "day": "2026-12-24",
    "file": "4 - Rejected (phonk).mp4",
    "story": "36 rejection letters, learns skills, #37 HIRED",
    "title": "36 Rejections — One Yes Changes Everything 📄 #shorts",
@@ -71,10 +74,10 @@
    ],
    "yt_id": "xu2A08XuRaE",
    "repo_file": "sticktoit/week1/4_-_Rejected.mp4",
-   "post_colombo": "2026-12-25 06:30 (= day-1 8 PM New York)"
+   "post_colombo": "2026-12-24 06:28"
   },
   {
-   "day": "2026-12-26 (Fri NY)",
+   "day": "2026-12-25",
    "file": "5 - Salary Day (phonk).mp4",
    "story": "salary spent on wants, broke by the 10th; next month saves first, jar fills to $6,000",
    "title": "Broke Today, Rich Tomorrow — Pay Yourself First 💰 #shorts",
@@ -91,10 +94,10 @@
    ],
    "yt_id": "Psj65O2hPDk",
    "repo_file": "sticktoit/week1/5_-_Salary_Day.mp4",
-   "post_colombo": "2026-12-26 06:30 (= day-1 8 PM New York)"
+   "post_colombo": "2026-12-25 06:28"
   },
   {
-   "day": "2026-12-27 (Sat NY)",
+   "day": "2026-12-26",
    "file": "6 - Gym Day 1 (phonk).mp4",
    "story": "day 1 fails 100 kg, 'what will they think', weeks 2/6/12, lifts it, nods at a new beginner",
    "title": "One More Rep — Gym Day 1 vs Week 12 🏋️ #shorts",
@@ -111,10 +114,10 @@
    ],
    "yt_id": "VAcSyMkDpJ0",
    "repo_file": "sticktoit/week1/6_-_Gym_Day_1.mp4",
-   "post_colombo": "2026-12-27 06:30 (= day-1 8 PM New York)"
+   "post_colombo": "2026-12-26 06:28"
   },
   {
-   "day": "2026-12-28 (Sun NY)",
+   "day": "2026-12-27",
    "file": "7 - Blindfolded (phonk).mp4",
    "story": "blindfolded crowd into SAFE JOB; you and bro remove blindfolds, climb to BUSINESS door",
    "title": "Everyone Is Blindfolded — Open Your Eyes 👁️ #shorts",
@@ -131,7 +134,7 @@
    ],
    "yt_id": "w7f1D28BP0I",
    "repo_file": "sticktoit/week1/7_-_Blindfolded.mp4",
-   "post_colombo": "2026-12-28 06:30 (= day-1 8 PM New York)"
+   "post_colombo": "2026-12-27 06:28"
   }
  ]
 }
