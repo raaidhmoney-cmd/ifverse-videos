@@ -30,3 +30,10 @@ What their hits share (our reading):
 - Long-form (2:39-3:21) "animated short film" with a full arc, not a 20 s Short - proof that the discipline/phone/dopamine topic carries long videos too.
 
 How to use it: give YOU a face that shows feeling (tired, angry, determined) in big close-ups; keep our phone-at-night / alarm / gym topics (they are proven); one-word bold headline in frame 1; later a 2-3 min "Stick To It short film" could test long-form.
+
+## MindFrame Animation (@mindframeanim) - sent 22 Dec 2026
+145k subscribers, 25 videos. This IS the "Motivation vs Discipline vs Obsession" labelled-mindset race format from RESEARCH.md pass 1 - confirmed with real numbers now:
+- "Motivation vs Discipline vs Obsession: 365 Days on One Bar" (Day 1 card: Motivation 8, Discipline 9, Obsession 23 - glowing red) - 517k likes, 15k comments, 76k saves
+- Popular tab: "Action Taker" 9.3M views, "Talent vs Discipline" (stairs/boulder) 1.1m views, "I Can't... I Can't Lose" 2.5m views, "Why Me?" 2.7m views
+- Pattern: each labelled character (Motivation/Discipline/Obsession) gets a NUMBER (reps/days/meters) that climbs as the video goes, the furthest-ahead one glows red with jagged energy lines around the head, cards cut in fast
+- Screenshots: sticktoit/refs/mindframeanim_365days_onebar.jpg, sticktoit/refs/mindframeanim_popular_grid.jpg
