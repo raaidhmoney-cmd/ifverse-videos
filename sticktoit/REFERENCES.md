@@ -18,3 +18,15 @@ How to use it next week (don't copy their videos; borrow the format):
 - Make at least 3 of the 7 as split-screen "same moment, two choices" stories from the owner's title list.
 - Headline question in frame 1, red key word, pill labels.
 - Warm lit night scenes, bigger figures, camera inside the set (see memory Lessons).
+
+## dayonefilms (YouTube, "Animated short films about discipline, struggle, ambition") - owner sent 22 Dec 2026
+Screenshot: refs/dayonefilms_popular.jpg (Videos tab, Popular)
+Numbers seen: DISCIPLINE | An Animated Short Film 7.5M (2:39), Lust Is Killing You 3.6M (3:21), DOPAMINE 701K (2:41), YOUR BRAIN IS FRIED 444K (2:39), 30 DAYS, DISCIPLINE (gym) - all LONG videos of 2.5-3.5 min, 1-2 months old.
+
+What their hits share (our reading):
+- One character the viewer IS: a round bald head with big expressive face (anger, sweat, tired eyes, melting) - emotion is readable at thumbnail size. Our stickmen show no face emotion.
+- The same everyday enemies we use: phone in bed at 3:00 AM, 5:00 alarm, social apps (YouTube, TikTok, Snapchat, Instagram logos), dopamine, gym weights.
+- Thumbnail = ONE big white word or short phrase with a full stop ("DAY 1.", "DOPAMINE.", "YOU'RE ROTTING.", "30 DAYS.") over a dark bed/phone scene lit by the screen glow; title is a plain statement.
+- Long-form (2:39-3:21) "animated short film" with a full arc, not a 20 s Short - proof that the discipline/phone/dopamine topic carries long videos too.
+
+How to use it: give YOU a face that shows feeling (tired, angry, determined) in big close-ups; keep our phone-at-night / alarm / gym topics (they are proven); one-word bold headline in frame 1; later a 2-3 min "Stick To It short film" could test long-form.
