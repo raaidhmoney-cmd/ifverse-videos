@@ -90,7 +90,7 @@ def captions(c, t):
             ups = [WD[i]['w'].upper().replace('"', '') for i in ch]
             txt = ' '.join(ups)
             size = 112 if len(txt) <= 12 else (96 if len(txt) <= 17 else 82)
-            gap = size * 0.3
+            gap = size * 0.5
             widths = [S.text_w(w, size) for w in ups]
             total = sum(widths) + gap * (len(ups) - 1)
             if total > W - 90:
@@ -115,7 +115,7 @@ def captions(c, t):
                     col = SPK_COL[sp] if (now or done) else '#d9d9e3'
                 c.save()
                 if now:
-                    k = 1.0 + 0.12 * back(seg(t, WD[wi]['s'] - 0.03, WD[wi]['s'] + 0.1))
+                    k = 1.0 + 0.06 * back(seg(t, WD[wi]['s'] - 0.03, WD[wi]['s'] + 0.1))
                     c.translate(x + wd / 2, -size * 0.05)
                     c.scale(k, k)
                     c.translate(-(x + wd / 2), size * 0.05)
@@ -335,6 +335,11 @@ def picture(c, t):
 
 
 def draw(c, t):
+    if t >= B.END0 and getattr(B, 'END_LIVE', False):
+        picture(c, t)
+        B.end_card(c, t)
+        captions(c, t)
+        return
     if t >= B.END0:
         img = frame_img(lambda cc: scene(cc, B.END0 - 0.001), 'endbg')
         tau = t - B.END0

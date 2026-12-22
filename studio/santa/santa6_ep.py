@@ -128,30 +128,60 @@ T_LETTERS = ws(11) - 0.08
 LOOK = ws(4)
 
 
+
+def letter_rain(c, t, x, ground, t0, t1, sc=1.0):
+    """Hook gag (LESSONS rule 3, 23 Dec): from t0 letters pour down on Santa and pile up to his chest by t1."""
+    if t < t0:
+        return
+    n = 46
+    for i in range(n):
+        land = t0 + (t1 - t0) * i / n
+        a = i * 2.39
+        px = x + math.cos(a) * (40 + (i % 9) * 26) * sc
+        py = ground - (8 + (i // 3) * 26) * sc + 10 * math.sin(a)
+        if t < land - 0.35:
+            continue
+        u = seg(t, land - 0.35, land)
+        ey = py - (1 - u) * (1700 * sc)
+        if u < 1 and abs(px - x) < 200 * sc and ground - 900 * sc < ey < ground - 300 * sc:
+            px = x + (165 * sc if px >= x else -165 * sc) + (px - x) * 0.25   # never fly across his face
+        ang = (1 - u) * (90 if i % 2 else -90) + (i % 5 - 2) * 9
+        c.save()
+        c.translate(px, ey)
+        c.rotate(ang)
+        S.rrect(c, -70 * sc, -45 * sc, 140 * sc, 90 * sc, 8 * sc, '#fffdf4', 5)
+        S.shape(c, [(-70 * sc, -45 * sc), (0, 5 * sc), (70 * sc, -45 * sc)], '#fffdf4', 4)
+        if i % 4 == 0:
+            c.drawCircle(0, 8 * sc, 9 * sc, fill('#e3262f'))
+        c.restore()
+
+
 @shot(0.0, T_LETTERS)
 def s_hook(c, t):
     if t < ws(8) - 0.05:
         k = Cam([(0.0, dict(zoom=2.6, cx=540, cy=1090)), (ws(8), dict(zoom=2.9, cx=540, cy=1080), 'io')],
                 [(0.02, 14, 0.35), (LOOK, 8, 0.3)]).apply(c, t)
     else:
-        k = Cam([(ws(8), dict(zoom=1.1, cx=540, cy=1100)), (T_LETTERS, dict(zoom=1.25, cx=540, cy=1080), 'io')],
+        k = Cam([(ws(8), dict(zoom=1.7, cx=540, cy=1250)), (T_LETTERS, dict(zoom=1.85, cx=540, cy=1240), 'io')],
                 [(ws(9), 10, 0.3)]).apply(c, t)
-    SS.night(c, t)
+    SS.night(c, t, moon=(700, 850), moon_r=120)      # owner 23 Dec: not one flat blue - moon + lights in the close-up
     SS.rooftops(c, t, 1900, 0.8)
+    SS.string_lights(c, t, 250, 760, 830, 760, sag=70, n=11)
     SS.snowfall(c, t)
     santa(c, t, 540, G + 60, 1.0, 1.0 + 0.15 * seg(t, LOOK, LOOK + 0.3, back), 'shock' if t < LOOK + 0.4 else 'excited',
           0.0, eye_pop=seg(t, 0.3, 0.45))
-    E1.poof(c, 540, 1300, 260, seg(t, 0.0, 0.45), '#ffffff')
+    E1.poof(c, 540, 1660, 300, seg(t, 0.0, 0.3), '#ffffff')          # behind/below him: face clear at frame 0
+    letter_rain(c, t, 540, G + 60, 0.75, 3.9)
     if t < ws(8) - 0.1:
-        tag(c, k, 'SANTA FOR ONE NIGHT', t, -0.2, 470, '#ffd23f', '#e3262f', 86, -4)
-    if t >= ws(9):
-        tag(c, k, 'CHRISTMAS EVE', t, ws(9), 1560, '#ffffff', '#2fbf71', 72, 4)
+        tag(c, k, '1 NIGHT. 1,000,000 LETTERS', t, -0.2, 470, '#ffd23f', '#e3262f', 70, -4)
 
 
 sfx(0.0, 'poof_big', -5)
 sfx(0.02, 'jingle', -8)
 sfx(ws(9), 'bass_hit', -8)
 IMPACTS.append(ws(9) + 0.02)
+for _i in range(9):
+    sfx(0.75 + _i * 0.35, 'whoosh', -16)
 
 
 # ===================================================================== 2. First, the letters. Three "Dear Santa" letters.
@@ -287,7 +317,7 @@ def s_assembly(c, t):
         S.line(c, 360, 1170, 380, 1200, 10, '#c0c6d0')
         c.drawCircle(360, 1168, 10, fill('#c0c6d0'))
         S.sparkle(c, 380, 1160, 30 * seg(t, SCREW, SCREW + 0.2, back), '#ffffff')
-    tag(c, k, 'SOME ASSEMBLY REQUIRED', t, T_ASSEMBLY + 0.05, 1560, '#141418', '#ffd23f', 56)
+    pass  # tag removed 23 Dec: repeated the voice (rule 4)
 
 
 sfx(ws(53), 'pop', -8)
@@ -338,7 +368,7 @@ def s_ten(c, t):
                  hr=(780, 1150), hr_w=seg(t, ws(73), ws(73) + 0.2))
     hx, hy = j['head']
     c.drawCircle(hx, hy + 10, 50, fill('#7ed37e', 0.35))
-    tag(c, k, 'HOUSE 10', t, T_TEN, 1560, '#ffffff', '#e3262f', 72)
+    pass  # tag removed 23 Dec: repeated the voice (rule 4)
 
 
 sfx(ws(73), 'wah_wah', -8)
@@ -399,7 +429,7 @@ def s_morning(c, t):
     else:
         person(c, t, M.BOY, 440, 1.0, G, expr='shock' if t < POOF_T + 0.4 else 'happy', facing=0.3)
     E1.poof(c, 440, 1250, 260, seg(t, POOF_T, POOF_T + 0.5), '#ffffff')
-    tag(c, k, 'CHRISTMAS MORNING', t, FREEZE1 + 0.05, 1560, '#ffffff', '#2fbf71', 66)
+    pass  # tag removed 23 Dec: repeated the voice (rule 4)
 
 
 sfx(POOF_T, 'poof_big', -4)
@@ -427,7 +457,7 @@ def s_tree(c, t):
 sfx(T_TREE, 'chime', -9)
 
 
-@shot(T_OPEN, END0 + 0.01)
+@shot(T_OPEN, TOTAL + 1.0)
 def s_open(c, t):
     k = Cam([(T_OPEN, dict(zoom=1.4, cx=620, cy=1150)), (END0, dict(zoom=1.6, cx=640, cy=1120), 'io')]).apply(c, t)
     SS.living_room(c, t, G, True, 850, False)
@@ -440,41 +470,25 @@ def s_open(c, t):
     for i in range(4):
         u = ((t - T_OPEN) * 0.7 + i * 0.25) % 1.0
         S.heart(c, 620 + math.sin(i * 2 + t) * 160, 1000 - 400 * u, 22)
-    tag(c, k, 'SEND THIS TO YOUR MOM', t, ws(114), 1560, '#ffffff', '#ff2d55', 62, -3)
+    pass  # tag removed 23 Dec: repeated the voice (rule 4)
 
 
 sfx(ws(110), 'aww', -8)
 STICKERS += [(ws(114), END0, 'heart', 860, 660, 110, 10)]
 
 
+END_LIVE = True     # LESSONS rule: no end card; the question sits on the live last scene
+
+
 def end_card(c, t):
-    u = seg(t, END0, END0 + 0.25, back)
-    c.drawRect(skia.Rect.MakeXYWH(0, 0, W, Hh), fill('#000000', 0.35 * clamp((t - END0) / 0.25)))
+    n = seg(t, END0, END0 + 0.25, back)
     c.save()
     c.translate(W / 2, 760)
-    c.scale(u, u)
-    S.text(c, 'I WOKE UP AS', 0, -60, 100, '#ffffff', outline=18)
-    S.text(c, 'SANTA', 0, 100, 150, '#ff4d4d', outline=24)
-    c.restore()
-    for i in range(18):
-        x = (i * 137 + (t - END0) * (60 + i * 7)) % W
-        y = (1900 - ((t - END0) * (220 + i * 23) + i * 97) % 1900)
-        S.sparkle(c, x, y, 14 + (i % 4) * 6, ('#ffd23f', '#ffffff', '#ff4d4d')[i % 3], 0.9)
-    n = seg(t, END0 + 0.15, END0 + 0.4, back)
-    c.save()
-    c.translate(W / 2, 1080)
     c.rotate(-3)
     c.scale(n, n)
     S.rrect(c, -430, -95, 860, 190, 40, '#ffd23f', 10)
     S.text(c, 'WHAT SHOULD I', 0, -20, 62, '#141418', outline=0)
     S.text(c, 'WAKE UP AS NEXT?', 0, 62, 66, '#ff2d55', outline=0)
-    c.restore()
-    v = seg(t, END0 + 0.2, END0 + 0.45, back)
-    c.save()
-    c.translate(W / 2, 1330)
-    c.scale(v, v)
-    S.rrect(c, -360, -70, 720, 130, 65, '#ff2d55', 10)
-    S.text(c, 'COMMENT BELOW', 0, 22, 62, '#ffffff', outline=0)
     c.restore()
 
 
