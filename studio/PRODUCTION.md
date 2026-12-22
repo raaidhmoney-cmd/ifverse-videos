@@ -302,3 +302,11 @@ Every idea must pass 3 questions before it is made, answered with data (comments
    ("I Woke Up as ___"), the series playlist, a pinned comment to the previous part (owner), and a reason to
    follow ("tomorrow I wake up as ___", only once the owner agrees).
 Hero name proposal (owner decides): one short American first name used in every episode and the channel text.
+
+## WHAT EVERY DECISION MUST COME FROM (owner 22 Dec 21:33: "everything from full YouTube analysis")
+Post time, length, editing, colouring, colour shading, background, thumbnail/first frame, trend, hook, on-screen
+text (words, font, colour), voice-over: each one is decided from (a) the competitor hits analysis
+(studio/COMPETITORS_23Dec.md), (b) the research files, (c) our own per-platform data - and the source is written
+next to the choice in studio/<key>/LESSONS_CHECK.md. No choice "because we like it".
+Limit: competitor videos can't be downloaded here; their thumbnails, titles, lengths, numbers and comments can be
+read. For their motion/editing/colour, the owner sends screen recordings or screenshots when asked.
