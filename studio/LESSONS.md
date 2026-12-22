@@ -20,6 +20,8 @@ For every video of the last 7 days, per platform:
    is anything dark, blurry or cut. Compare with the Girl video (best hold).
 5. Voice, pace, captions, text clutter at the drop point.
 6. Comments: requests + what they liked or complained about.
+7. Status first (owner checklist 22 Dec): every video public, not made-for-kids, no copyright/guidelines
+   restriction, not age/region blocked, processed; no duplicate uploads. A 0-view video = check status before content.
 Each finding -> one line in DAILY FINDINGS; a cause seen on 2+ videos -> SKIP-CAUSE CHECKLIST / RULES.
 
 ## HARD GATE (owner 21 Dec 19:59: "a mistake made once must never be made again")
