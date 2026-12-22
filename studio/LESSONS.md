@@ -72,6 +72,8 @@ Every new episode is checked against ALL of these before posting (in LESSONS_CHE
 | 10 | Recap/list openers, no real-life hook | Cat, Boy, Superhero | first line = premise, real-life situation |
 | 11 | Too long / slow pace | Cat 1:41, Boy 1:35 | under 60 s, ~0.42 s per word, no dead air > 0.3 s |
 | 12 | Punch-zooms on wrong words | to 21 Dec | HITS from this episode's own words |
+| 14 | Blank/weak cover image | Sister, Dad, Teacher covers | open every cover; face >= 1/3 width, title readable |
+| 15 | PASS written without measuring | Sister frame 0 | measured number + still for every PASS |
 | 13 | Same look as the last episode | rule 13 house | new world, new first frame |
 New causes found by the daily analysis are added here the same day.
 
@@ -80,6 +82,13 @@ New causes found by the daily analysis are added here the same day.
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- MISTAKE 22 Dec 22:28 (owner): Sister went out with (1) a BLANK white Instagram cover (only a text badge, no
+  character) - cover_<ep>.py rendered an empty frame and nobody looked at it; Dad and Teacher covers were blank too,
+  Grandma/Puppy weak; (2) frame 0 face only ~15% of the frame width - LESSONS_CHECK said PASS without measuring.
+  FIX: covers for Santa/Puppy/Dad/Grandma/Teacher rebuilt (face zoomed big, clean title badge) and checked.
+  NEW RULES: 14. Every cover is opened and looked at before posting: character face big (>= 1/3 width), title
+  readable, nothing blank. 15. "PASS" needs a measured number (face width in px / frame width) and the still
+  attached - never a PASS by memory.
 - POST TIME (owner 22 Dec 21:39: "find the upload time that gets the most views, keep it in memory"):
   * vidIQ (40M videos): the upload hour barely changes 30-day views; for a US audience 2-4 PM ET is a sensible
     default (East Coast afternoon + West Coast lunch). CoSchedule (Shorts): Fri 2-6 PM, weekends 9-11 AM.
