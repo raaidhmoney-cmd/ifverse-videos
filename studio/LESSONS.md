@@ -5,7 +5,8 @@
 3 1-5 s (where we lose most, FB 23 Dec): a visible gag or big movement by 2-3 s; no explaining/setup shot.
 4 LENGTH 45-55 s target: FB Creator Dashboard 23 Dec says OUR 45-60 s reels got 303% more reach than other lengths + 331M-Shorts study. Shorter only if the story is truly better short (owner allows); never pad, never rush; new small question every 10-15 s; best gag before 15 s; story turn by ~21 s.
 5 ENDING: no end card; question chip on the live last scene; last line/frame loops into frame 0.
-6 PICTURE: 1440 YouTube / 1080 IG+FB; bright, saturated; character stands out; no dark/blurry frame.
+6 PICTURE: 1440 YouTube / 1080 IG+FB; bright, saturated; character stands out; no dark/blurry frame; NEVER a flat
+  one-colour background (owner 23 Dec, Santa): moon/lights/objects/2+ colours behind the hero in every shot.
 7 TEXT: one layer at a time; captions word-by-word; one emphasis style; tags never repeat the voice.
 8 VOICE: fits age/sex; one voice per character all series; music under the voice.
 9 SET/PROPS readable in 1 s at phone size; animation: no clipping, no teleporting props.
@@ -93,6 +94,8 @@ Every new episode is checked against ALL of these before posting (in LESSONS_CHE
 | 12 | Punch-zooms on wrong words | to 21 Dec | HITS from this episode's own words |
 | 14 | Blank/weak cover image | Sister, Dad, Teacher covers | open every cover; face >= 1/3 width, title readable |
 | 15 | PASS written without measuring | Sister frame 0 | measured number + still for every PASS |
+| 16 | Flat one-colour background behind the hero (Santa hook: plain blue) | Santa 23 Dec | every shot has depth: light source, 2+ colours, a background object; check in stills |
+| 17 | Static first 2-3 s (hero just stands) | Santa 23 Dec | something moves/lands by 1 s, gag by 2-3 s |
 | 13 | Same look as the last episode | rule 13 house | new world, new first frame |
 New causes found by the daily analysis are added here the same day.
 
