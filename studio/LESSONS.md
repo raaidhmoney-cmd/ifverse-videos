@@ -1,3 +1,22 @@
+# >>> MASTER CHECKLIST FOR EVERY NEW EPISODE (owner 23 Dec 00:05: "I told you everything - keep it all in memory,
+# it must not happen next week"). Each line needs PASS + measured proof in studio/<key>/LESSONS_CHECK.md.
+1 IDEA: from comments or a US trend found in research (what-if stickman, animals, series); never "we like it".
+2 HOOK 0-3 s: hero's face >= 1/3 frame width at 0.0 s, text hook that adds info, premise line; NOTHING covers the face.
+3 1-5 s (where we lose most, FB 23 Dec): a visible gag or big movement by 2-3 s; no explaining/setup shot.
+4 LENGTH 45-55 s; new small question every 10-15 s; best gag before 15 s; story turn by ~21 s.
+5 ENDING: no end card; question chip on the live last scene; last line/frame loops into frame 0.
+6 PICTURE: 1440 YouTube / 1080 IG+FB; bright, saturated; character stands out; no dark/blurry frame.
+7 TEXT: one layer at a time; captions word-by-word; one emphasis style; tags never repeat the voice.
+8 VOICE: fits age/sex; one voice per character all series; music under the voice.
+9 SET/PROPS readable in 1 s at phone size; animation: no clipping, no teleporting props.
+10 SHARE/SAVE moment: one gag worth rewatching or tagging Mom/sister in.
+11 COVER opened and looked at: face >= 1/3 width, title readable, nothing blank.
+12 VIEWER TEST: stills every 0.5 s for 0-5 s, then every 2 s + audio: "would I swipe here?" any yes = fix.
+13 TITLE/DESC: "I Woke Up as ___" + "What If" words; playlist; American English; no real brands/people.
+14 POST TIME: current test 19:01 Colombo; next test weekdays 00:31 / weekends 19:31 (see POST TIME finding).
+15 JUDGE per platform at 48 h (FB took off after day 1 on Mom) - never call a post dead at 5 h.
+# <<<
+
 # IFVERSE LESSONS (the channel's memory)
 
 Owner, 21 Dec 2026: "Analyse fully every day; if views don't go, find exactly why (which video, what was in it) and
