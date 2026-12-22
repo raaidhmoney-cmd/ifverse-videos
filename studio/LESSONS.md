@@ -37,6 +37,25 @@ A new mistake found later becomes a new rule here the same day, so it can't happ
 12. Facebook: never schedule ahead (scheduled Reels got 0 plays); publish at post time.
 13. Judge each platform on its own numbers (Boy: IG 34.8K, YouTube ~50; Superhero: YouTube top, IG 0 shares).
 
+## SKIP-CAUSE CHECKLIST (owner 22 Dec 11:04: "save every problem - colour, this, that - never repeat one")
+Every new episode is checked against ALL of these before posting (in LESSONS_CHECK.md). Seen = found on our videos.
+| # | cause | seen on | check |
+|---|---|---|---|
+| 1 | Face hidden or small at frame 0 (poof, far camera) | Mom | still at 0.0 s: face clear, >= 1/4 frame width |
+| 2 | Setup-only seconds, no gag before ~10 s | Mom, Sister v1 | first visible gag by 3-4 s, then every 3-4 s |
+| 3 | Dark end card / long outro | all to Mom (FB 22->5%) | question chip on the live last scene |
+| 4 | Text repeats the voice | Mom | every tag adds new info |
+| 5 | Clutter: bubbles + captions + labels | Sister v1 | one text layer at a time |
+| 6 | Prop/set not readable (car not a car) | Sister v1 | each set/prop recognisable in 1 s at phone size |
+| 7 | Wrong or mismatched voices | Sister v1 | voice fits age/sex; one voice per character all episode |
+| 8 | Soft picture on YouTube | Mom (1080 upload) | 1440 master, ffprobe + stills |
+| 9 | Colour: flat/dull or too dark frame | (owner's worry; not yet proven) | bright, saturated frame; character contrasts with background; no scene darker than the Girl video |
+| 10 | Recap/list openers, no real-life hook | Cat, Boy, Superhero | first line = premise, real-life situation |
+| 11 | Too long / slow pace | Cat 1:41, Boy 1:35 | under 60 s, ~0.42 s per word, no dead air > 0.3 s |
+| 12 | Punch-zooms on wrong words | to 21 Dec | HITS from this episode's own words |
+| 13 | Same look as the last episode | rule 13 house | new world, new first frame |
+New causes found by the daily analysis are added here the same day.
+
 ## PROVISIONAL (being tested)
 - Post time 19:01 Colombo (US 8:31 AM ET) from 22 Dec vs 13:31 (3 AM ET) for Mom. Compare first 24 h per platform.
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
