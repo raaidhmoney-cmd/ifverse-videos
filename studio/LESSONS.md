@@ -82,6 +82,14 @@ New causes found by the daily analysis are added here the same day.
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- FACEBOOK 23 Dec 00:10 (owner screenshot: only Mom went 5K): FB API, plays / avg watch / replays:
+  Mom 5,106 / 13.7 s / 501 (posted 21 Dec 13:34 Colombo, 1.5 days old); Sister 189 / 11.0 s / 24 (5 h old);
+  Boy 517; Billionaire 325; others 200-280; Friend's Phone 5. Mom at 5.5 h had only 288 -> it took off LATER,
+  so Sister (189 at 5 h) is on a similar start; judge at 48 h.
+  Hold (share of viewers still watching) Mom vs Sister: 3 s 84% vs 79%, 5 s 67% vs 57%, 10 s 47% vs 46%,
+  30 s 20% vs 28%, 40 s 4% vs 16%. => Sister holds the END better; Mom held 3-5 s better. Biggest loss on all
+  three: 1-5 s (-21 to -47 pts). FIX for every episode: a stronger 1-5 s (gag/movement at 2-3 s, no explaining).
+  Post time not proven: Mom 13:34 vs Sister 19:07 - compare at 48 h.
 - MISTAKE 22 Dec 22:28 (owner): Sister went out with (1) a BLANK white Instagram cover (only a text badge, no
   character) - cover_<ep>.py rendered an empty frame and nobody looked at it; Dad and Teacher covers were blank too,
   Grandma/Puppy weak; (2) frame 0 face only ~15% of the frame width - LESSONS_CHECK said PASS without measuring.
