@@ -75,5 +75,15 @@ New causes found by the daily analysis are added here the same day.
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- RESET RESEARCH 22 Dec 21:30 (owner: "reset YouTube fully, find what makes people watch without skipping"):
+  * Own YT analytics 14-22 Dec (lags 2-3 days): Superhero 1,437 views, 56% engaged, 50% avg viewed; Friend's Phone 1,273,
+    64% engaged, 136% avg viewed (people REWATCHED it), 0 shares; Billionaire 1,099, 57%, 64%. Others under 75 views.
+    Subscribers from all: 2. Shares: 0. => hold is ~50-64% on 50-56 s videos; only the loop video went over 100%.
+  * Feed rule (vidIQ etc. 2026): a small seed audience is tested first; wide push only if they watch, replay, share.
+  * Niche search (US, last 45 days, most viewed): "What if YOU were born in <country>", "What if you became
+    principal/president/mayor for 24 hours", "In this town everyone becomes X for one day", "If you woke up as your
+    game avatar", country-character skits ("They woke up Germany") - matches our 'german' comment request.
+  * TEST NEXT (one change at a time): length 30-40 s with an ending that loops into frame 0 (Friend's Phone pattern),
+    same style. Then test 2nd person "What if YOU woke up as..." title/hook. Then a country episode.
 - 21 Dec, Mom (posted 13:34, 5.5 h): YT 1,051 views 17 likes; IG 2,100 views, skip 25.5%, avg 24.8 s of 56 s, 2 shares,
   3 saves; FB 288 plays, hold 97->67% at 4-6 s, 22->5% on the end card. Best first-hours start so far, but shares low.
