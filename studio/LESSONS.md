@@ -29,6 +29,11 @@ Every new episode gets studio/<key>/LESSONS_CHECK.md before posting: each RULE b
 (the still or timestamp that shows it). Any FAIL = fix it first; a video that breaks a confirmed rule is never posted.
 A new mistake found later becomes a new rule here the same day, so it can't happen twice.
 
+VIEWER TEST (owner 22 Dec 21:34): before upload, watch the finished file as a cold viewer, second by second
+(stills every 0.5 s for 0-5 s, then every 2 s, plus the audio). At each point write "would I swipe here? why?".
+Any "yes" = fix and re-render, then test again. Also ask "would I SAVE or SEND this?" - every episode needs one
+moment worth saving/sending (a rewatch gag, a true-life line people tag a sibling/mom in). Record it in LESSONS_CHECK.md.
+
 ## RULES (confirmed)
 1. Share decides reach. Only shared videos passed ~2K on Instagram: Girl 74 shares -> 17K, Boy 54 -> 34.8K; all
    others 0-6 shares -> stuck at 1.2-2K. (REPORT_20Dec, Mom 21 Dec: 2 shares, 2.1K at 5.5 h)
