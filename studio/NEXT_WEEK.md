@@ -30,3 +30,7 @@ Owner 22 Dec 11:44-11:45: must feel like REALLY going inside each game world - h
 Tool found: Blender python module works here (pip install --break-system-packages bpy -> 5.3.1, CPU Cycles).
 Plan: build each world in Blender (lighting, depth of field, real materials), render camera moves as plates,
 composite the stickman layers in our engine. 2 CPU cores: render plates in chunks; test one world first.
+Owner 22 Dec 11:48: add a hill-climb driving world (the genre only: physics jeep on steep hills, fuel gauge, coins,
+flip = crash). Plan: Level 1 school run becomes the hill climb (school is at the top of a crazy hill; fuel gauge
+= Dad's gas money; flips at the top). No real game's name, driver, vehicle or art. Owner will send reference
+screenshots if asked - use them for mood/colour only, never copy their art.
