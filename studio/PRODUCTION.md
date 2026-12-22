@@ -292,3 +292,13 @@ never skipped) and tell the owner exactly what is weaker.
    time with video_state "PUBLISHED". Save the returned
    video_id as fb_video_id in plan.json.
 4. Update STATUS.md, push. Tell the owner 2-3 Tamil lines with SendUserMessage and send the cover with SendUserFile.
+
+## VIEWER-FIRST (owner 22 Dec 21:23: "not what we like - what viewers like, enjoy most, and search our channel for")
+Every idea must pass 3 questions before it is made, answered with data (comments, trends, our analytics), not taste:
+1. WANT: did viewers ask for it (comments) or are US viewers already watching this topic now (niche search)?
+2. ENJOY: is it their own life (relatable US family comedy), does it hold (30-40 s, gag by 3 s, loop ending),
+   would they send it to someone ("send this to your sibling") ?
+3. COME BACK / SEARCH US: same named hero and family in every episode, numbered parts, the same title shape
+   ("I Woke Up as ___"), the series playlist, a pinned comment to the previous part (owner), and a reason to
+   follow ("tomorrow I wake up as ___", only once the owner agrees).
+Hero name proposal (owner decides): one short American first name used in every episode and the channel text.
