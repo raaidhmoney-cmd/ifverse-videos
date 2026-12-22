@@ -101,6 +101,11 @@ New causes found by the daily analysis are added here the same day.
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- STALL 23 Dec 03:40 (owner: "views stop and stand still"): Sister at ~14 h: IG 1,519 views, reach 1,267, skip 29.9%,
+  avg watch 20.5 s, 2 shares, 2 saves (Mom final: 2,173 / skip 25.8% / 24.7 s / 2 / 3). FB 225 (Mom stopped at 5,111).
+  Why it stops: every platform shows a new post to a test group, then stops unless hold + shares are high. Our
+  skip 26-30% and ~2 shares per post are not enough to unlock the next wave. Lever = the NEXT video's first
+  5 s (skip under 20%) and a share moment (shares > 10). Never edit/re-upload the live post; never buy views.
 - FACEBOOK 23 Dec 00:10 (owner screenshot: only Mom went 5K): FB API, plays / avg watch / replays:
   Mom 5,106 / 13.7 s / 501 (posted 21 Dec 13:34 Colombo, 1.5 days old); Sister 189 / 11.0 s / 24 (5 h old);
   Boy 517; Billionaire 325; others 200-280; Friend's Phone 5. Mom at 5.5 h had only 288 -> it took off LATER,
