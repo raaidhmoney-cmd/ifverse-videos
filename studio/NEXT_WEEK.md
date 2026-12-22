@@ -23,3 +23,10 @@ game), no real YouTuber. Generic game logic, real-life comedy:
 - last scene: "GAME OVER?" -> Mom hugs him, extra life; comment question on that scene
 Format: 9:16, <= 1:59, YouTube 1440x2560 / IG+FB 1080x1920. 3D-look sets built in code (perspective, depth, parallax,
 camera moves), 2D stickman on top. Test one scene first and send the owner a still + 5 s clip before the full make.
+
+Owner 22 Dec 11:44-11:45: must feel like REALLY going inside each game world - high-quality 3D backgrounds
+(MrBeast-level look), 2D stickman on top. Make it NEXT WEEK, not now. Script approved direction: 5 levels
+(kart school run, lunch team shooter, block-built volcano, impostor at dinner, bedtime shrinking zone).
+Tool found: Blender python module works here (pip install --break-system-packages bpy -> 5.3.1, CPU Cycles).
+Plan: build each world in Blender (lighting, depth of field, real materials), render camera moves as plates,
+composite the stickman layers in our engine. 2 CPU cores: render plates in chunks; test one world first.
