@@ -83,7 +83,7 @@ New causes found by the daily analysis are added here the same day.
   * Niche search (US, last 45 days, most viewed): "What if YOU were born in <country>", "What if you became
     principal/president/mayor for 24 hours", "In this town everyone becomes X for one day", "If you woke up as your
     game avatar", country-character skits ("They woke up Germany") - matches our 'german' comment request.
-  * TEST NEXT (one change at a time): length 30-40 s with an ending that loops into frame 0 (Friend's Phone pattern),
-    same style. Then test 2nd person "What if YOU woke up as..." title/hook. Then a country episode.
+  * TEST NEXT (one change at a time): CORRECTED 22 Dec 21:30 by length research - keep 45-55 s; first test = an open
+    loop every 10-15 s + an ending that loops into frame 0 (Friend's Phone pattern), same style. Then test 2nd person "What if YOU woke up as..." title/hook. Then a country episode.
 - 21 Dec, Mom (posted 13:34, 5.5 h): YT 1,051 views 17 likes; IG 2,100 views, skip 25.5%, avg 24.8 s of 56 s, 2 shares,
   3 saves; FB 288 plays, hold 97->67% at 4-6 s, 22->5% on the end card. Best first-hours start so far, but shares low.
