@@ -10,6 +10,18 @@ How to use this file:
   below (frame by frame at 0, 0.5, 1, 2, 3, 5, 8 s and the end) and fix anything that breaks one.
 - A lesson from one video is "provisional"; it becomes "confirmed" when 2+ videos show the same thing.
 
+## DAILY ANALYSIS MUST COVER (owner 22 Dec 11:05: "not only comments - skip rate, colouring, who skips, everything")
+For every video of the last 7 days, per platform:
+1. Skip: YouTube viewed vs swiped (or engagedViews/views), IG skip rate, FB hold at 3 s and 4-6 s.
+2. Where they leave: retention curve -> name the second and what is on screen there (frame, line, gag).
+3. Who skips: country, age, gender, new vs returning, traffic source (Shorts feed / search / profile).
+   Compare US vs others; if one group skips more, say what in the video doesn't fit them.
+4. Colouring/picture: still at 0, 1, 3, 5 s and the drop point - brightness, contrast, does the character stand out,
+   is anything dark, blurry or cut. Compare with the Girl video (best hold).
+5. Voice, pace, captions, text clutter at the drop point.
+6. Comments: requests + what they liked or complained about.
+Each finding -> one line in DAILY FINDINGS; a cause seen on 2+ videos -> SKIP-CAUSE CHECKLIST / RULES.
+
 ## HARD GATE (owner 21 Dec 19:59: "a mistake made once must never be made again")
 Every new episode gets studio/<key>/LESSONS_CHECK.md before posting: each RULE below listed with PASS and the proof
 (the still or timestamp that shows it). Any FAIL = fix it first; a video that breaks a confirmed rule is never posted.
