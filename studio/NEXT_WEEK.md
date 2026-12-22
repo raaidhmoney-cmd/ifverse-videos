@@ -11,13 +11,15 @@ Every episode: read LESSONS.md first; pass the RULES + SKIP-CAUSE CHECKLIST in s
 | 3 Jan | top new request of this week | daily analysis picks | - |
 Re-check before each make: new comments (COMMENT_REQUESTS.md) can move an episode up.
 
-## EXTRA: long video (owner 22 Dec 11:35) - ~5 min, 16:9 landscape (YouTube 2560x1440, also 1920x1080)
-"I Woke Up as the World's Biggest YouTuber" - ORIGINAL creator character (own name/face/logo; no real YouTuber's name,
-face, logo or brand in video, title, tags or thumbnail). Real-life struggles of a mega-creator, told funny:
-- 5 AM: a huge crew already in the house; breakfast re-shot for the thumbnail face
-- spends more than he has on one video -> bank app shows almost nothing despite being "worth billions"
-- the "$1 vs $1,000,000" challenge: Mom gets a car and faints (running gag)
-- views dip a little -> the whole office panics; "the charity video got the fewest views, we post it anyway"
-- 'ultra grind mode': no sleep, retake 47
-- last scene only: small emotional payoff (helps one real-looking family; comment question on the last scene)
-Higher-grade edit + colour than the Shorts; same stickman style. Chapters every ~1 min.
+## EXTRA (owner 22 Dec 11:38, replaces the 11:35 idea): under 2 min, 3D backgrounds + 2D stickman, top-grade edit
+Inspired by the trend of "video games in real life" (a 63M-view video, 17 Dec). OURS: "I Woke Up Inside a Video Game".
+ORIGINAL only: no real game characters, hats, logos, tracks, sounds or names (no plumber, no kart look-alike of a real
+game), no real YouTuber. Generic game logic, real-life comedy:
+- wakes up with a health bar and "PRESS START" over the bed; Mom is an NPC who repeats one line
+- breakfast = collect 3 coins; brushing teeth = a quick-time button prompt
+- school bus = an original kart race on a 3D track (perspective road, depth, camera swoop)
+- falls in a hole -> respawns at the start ("checkpoint: the bathroom")
+- the teacher is the final boss; the homework is a loading screen at 99%
+- last scene: "GAME OVER?" -> Mom hugs him, extra life; comment question on that scene
+Format: 9:16, <= 1:59, YouTube 1440x2560 / IG+FB 1080x1920. 3D-look sets built in code (perspective, depth, parallax,
+camera moves), 2D stickman on top. Test one scene first and send the owner a still + 5 s clip before the full make.
