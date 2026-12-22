@@ -34,3 +34,7 @@ Owner 22 Dec 11:48: add a hill-climb driving world (the genre only: physics jeep
 flip = crash). Plan: Level 1 school run becomes the hill climb (school is at the top of a crazy hill; fuel gauge
 = Dad's gas money; flips at the top). No real game's name, driver, vehicle or art. Owner will send reference
 screenshots if asked - use them for mood/colour only, never copy their art.
+Owner 22 Dec 11:49: 6 game worlds, each must FEEL like really being inside that kind of game. Owner sends 2-3
+reference screenshots per world when asked (mood, colour, camera only; never copy art, characters, logos, HUD).
+6 levels, ~16 s each, total <= 1:59: 1 hill climb (school run), 2 kart race (rest of the way), 3 team shooter
+(lunch), 4 block building (science fair), 5 impostor (dinner, last cookie), 6 shrinking zone (bedtime) + ending.
