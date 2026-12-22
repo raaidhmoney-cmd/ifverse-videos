@@ -80,6 +80,14 @@ New causes found by the daily analysis are added here the same day.
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- POST TIME (owner 22 Dec 21:39: "find the upload time that gets the most views, keep it in memory"):
+  * vidIQ (40M videos): the upload hour barely changes 30-day views; for a US audience 2-4 PM ET is a sensible
+    default (East Coast afternoon + West Coast lunch). CoSchedule (Shorts): Fri 2-6 PM, weekends 9-11 AM.
+    Bloggingwizard: posting at another region's peak can make YouTube seed the wrong audience.
+  * Colombo times: 2-4 PM ET = 00:31-02:31 Colombo (next day); weekend 9-11 AM ET = 19:31-21:31 Colombo.
+  * Ours now: 19:01 Colombo = 8:31 AM ET / 5:31 AM PT (West Coast asleep). Running test: Mom 13:34 vs 19:01.
+  * NEXT TIME TEST (after the 19:01 test is judged, one change at a time): weekdays 00:31 Colombo (2:01 PM ET),
+    weekends 19:31 Colombo (9:01 AM ET). Keep whichever wins on 24 h views + viewed-vs-swiped, per platform.
 - RESET RESEARCH 22 Dec 21:30 (owner: "reset YouTube fully, find what makes people watch without skipping"):
   * Own YT analytics 14-22 Dec (lags 2-3 days): Superhero 1,437 views, 56% engaged, 50% avg viewed; Friend's Phone 1,273,
     64% engaged, 136% avg viewed (people REWATCHED it), 0 shares; Billionaire 1,099, 57%, 64%. Others under 75 views.
