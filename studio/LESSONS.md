@@ -190,3 +190,6 @@ New causes found by the daily analysis are added here the same day.
 
 ### RULE 19 (24 Dec): beat the competitor benchmark
 Every episode is compared to studio/NEXT_WEEK.md "COMPETITOR BENCHMARK" on camera moves, places/colour, explainer insert, audio level and resolution. Any item worse than the benchmark = FAIL, no upload.
+
+### OWNER ORDER (24 Dec 01:27): we compete with 200+ channels of this level
+Script, hook, camera, colour, voice, sound, editing, cover, title: EVERY part must beat the best of them, not just one part. Script gate before animating: premise in line 1, stake by 3 s, every beat causes the next, best gag last, loop ending; compared against the top outliers from the Saturday research. Anything only "as good as" a competitor = redo.
