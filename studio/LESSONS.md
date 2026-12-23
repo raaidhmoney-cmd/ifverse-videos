@@ -120,6 +120,11 @@ New causes found by the daily analysis are added here the same day.
   every ~3 s). One video: check the same on Santa and the next ones.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- OWNER VERDICT 23 Dec 19:27: Santa "not good at all". Patching an old episode (re-cut) is not enough. From now:
+  full YouTube analysis BEFORE making; Claude decides the style from data. STYLE DECISION (from COMPETITORS_23Dec):
+  keep the same recognisable hero, but upgrade every frame to the look of today's outliers - warm, detailed,
+  lit backgrounds with depth (objects, food, lights, texture), bigger expressive faces, POV framing, smooth
+  character motion. First make ONE test episode in the new look and show the owner before the other 6.
 - 23 Dec 15:00, Sister (posted 22 Dec 19:06, 19.7 h): YT 1,214 views (Analytics not in yet); IG 1,527 (stuck since
   ~8 h), skip 29.8%, avg 20.5 s, 2 shares, 2 saves; FB 268 plays, hold 3/5/10 s 94/67/49%, avg 12.6 s. People left at
   2.6-5.2 s (FB 100->65%): calm sofa shot, face 18% wide, voice "And I found her secret power" (2nd premise, no event),
