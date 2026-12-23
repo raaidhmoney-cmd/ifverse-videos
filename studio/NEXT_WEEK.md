@@ -73,3 +73,7 @@ NEVER fill a missing metric by guessing: competitors' retention, avg % viewed, s
 for them use only public signals (views/day vs channel median, likes, comments, comment themes, title, length,
 first frame) and label them as proxies. Our own private metrics come from our analytics only.
 Scale production (7 Shorts + 2-min) only after the system exists.
+STYLE ADD (owner 23 Dec 23:14, 4 reference frames of a soft stick-figure reel): every PLACE/TIME gets its own colour
+mood - dusk = purple sky + peach glow; night = navy, moon, stars, rain; day = warm golden; interior = warm lamp.
+Plus: blush cheeks, wood/sand texture, weather FX, soft glow on faces. Helpers: moodTint/rain/moon/blush in
+studio/style/kaz_shots_test.js. Quality must be ABOVE the reference.

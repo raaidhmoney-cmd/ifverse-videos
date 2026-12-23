@@ -88,11 +88,50 @@ function house2(ctx,x,base,w,h,wall,roof){
   for(let k=0;k<6;k++){ rrect(ctx,x-10+k*(w/5.2),base-24,6,26,2); fillStroke(ctx,'#fff',2); } line(ctx,x-10,base-18,x+w,base-18,4,'#fff');
 }
 function bush(ctx,x,y,s){ for(const [dx,dy,r] of [[-30,0,32],[0,-14,38],[32,0,30]]){ circle(ctx,x+dx*s,y+dy*s,r*s); fillStroke(ctx,'#3c9a52',3); } }
-// A: giant, low street-level angle
+
+
+function moodTint(ctx, mood){ ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+  const M={dusk:['multiply','rgba(190,150,230,.35)','screen','rgba(255,170,120,.12)'], night:['multiply','rgba(70,80,170,.55)','screen','rgba(120,140,255,.08)'], day:['soft-light','rgba(255,220,160,.25)','screen','rgba(255,255,255,.04)']}[mood];
+  ctx.globalCompositeOperation=M[0]; ctx.fillStyle=M[1]; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation=M[2]; ctx.fillStyle=M[3]; ctx.fillRect(0,0,W,H); ctx.restore(); }
+function rain(ctx,t){ ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.strokeStyle='rgba(220,230,255,.45)'; ctx.lineWidth=4; const r=rng(9);
+  for(let k=0;k<70;k++){ const x=r()*W, y=(r()*H+t*1400)%H; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-14,y+120); ctx.stroke(); } ctx.restore(); }
+function moon(ctx,x,y,r){ ctx.save(); ctx.setTransform(1,0,0,1,0,0); const g=ctx.createRadialGradient(x,y,r*.6,x,y,r*3); g.addColorStop(0,'rgba(220,230,255,.5)'); g.addColorStop(1,'rgba(220,230,255,0)'); ctx.fillStyle=g; circle(ctx,x,y,r*3); ctx.fill();
+  circle(ctx,x,y,r); ctx.fillStyle='#f4f4f8'; ctx.fill(); ctx.fillStyle='#d6d8e4'; for(const [a,b,c] of [[-.3,-.2,.18],[.25,.1,.14],[-.05,.35,.1]]){ circle(ctx,x+a*r,y+b*r,c*r); ctx.fill(); }
+  ctx.fillStyle='#fff'; const q=rng(4); for(let k=0;k<40;k++){ circle(ctx,q()*W,q()*700,1.5+q()*2.5); ctx.fill(); } ctx.restore(); }
+function blush(ctx,x,y,s){ const hx=x, hy=y-.765*s, r=.19*s; ctx.save(); ctx.fillStyle='rgba(255,140,160,.45)'; ellipse(ctx,hx-r*.55,hy+r*.3,r*.18,r*.11); ctx.fill(); ellipse(ctx,hx+r*.55,hy+r*.3,r*.18,r*.11); ctx.fill(); ctx.restore(); }
+// BRAND key art: the IFVERSE family in front of their house
 SHOTS.push({ start: 0, end: 3, tr: 'cut', draw(ctx, lt, t) {
   const cam = { x: 540, y: 900, z: 1, r: 0 };
-  applyCam(ctx, cam, .08); drawSky(ctx, '#2b8fe3', '#f3e9d6');
-  applyCam(ctx, cam, .1); drawSun(ctx, 120, 760, 80, t, 1); rays(ctx,120,760,10,1600,.14);
+  applyCam(ctx, cam, .08); drawSky(ctx, '#3a8fe6', '#ffe2b8');
+  applyCam(ctx, cam, .1); drawSun(ctx, 860, 760, 90, t, 1); rays(ctx,860,760,12,1700,.15);
+  applyCam(ctx, cam, .14); drawCloud(ctx, 200, 700, 130, 1); drawCloud(ctx, 620, 560, 90, 3, .9);
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle='#9fd38f'; ctx.beginPath(); ctx.moveTo(0,1080); ctx.quadraticCurveTo(400,1010,700,1070); ctx.quadraticCurveTo(900,1110,1080,1050); ctx.lineTo(1080,1300); ctx.lineTo(0,1300); ctx.fill();
+  ctx.save(); ctx.filter='blur(2.5px)';
+  house2(ctx,220,1250,520,360,'#f4d7a8','#c4452f'); tree(ctx,90,1260,1.6); tree(ctx,960,1255,1.4); bush(ctx,250,1262,1.2); bush(ctx,760,1262,1.1);
+  ctx.restore();
+  ctx.fillStyle='#86c46f'; ctx.fillRect(0,1250,W,700);
+  ctx.fillStyle='#d8cfbd'; path(ctx,[[470,1250],[610,1250],[760,1920],[320,1920]]); ctx.fill();
+  const fam=[ {x:230,s:760,cols:PAL.green,hair:'boy',hc:'#3a2a1e',face:{eyes:'happy',mouth:'smile'},arms:{L:[.9,-2.2],R:[.3,-.1]}},
+              {x:420,s:720,cols:PAL.purple,hair:'mom',hc:'#5a3420',face:{eyes:'normal',mouth:'smile',look:[.4,0]},arms:{L:[.3,-.1],R:[.9,-.6]}},
+              {x:850,s:560,cols:['#ff7fb0','#ff7fb0'],hair:'mom',hc:'#7a3f22',face:{eyes:'happy',mouth:'grin'},arms:{L:[2.5,.3],R:[2.5,.3]}},
+              {x:620,s:880,cols:['#7fb6e8','#f6f1e8'],hair:'boy',hc:'#5a3420',face:{eyes:'wide',mouth:'grin',browUp:1},arms:{L:[2.3,.5],R:[.4,-1.4]}} ];
+  for(const f of fam){ drawStick(ctx,{cols:f.cols,x:f.x,y:1700,s:f.s,hat:'none',limbW:.04,lw:.02,face:f.face,arms:f.arms}); hair(ctx,f.x,1700,f.s,f.hair,f.hc); blush(ctx,f.x,1700,f.s); rim(ctx,f.x,1700-.765*f.s,.19*f.s,.5); }
+  for(let k=0;k<10;k++) sparkle(ctx,120+k*95,980+((k*37)%120),14+k%3*8,.9);
+  grade(ctx,.7);
+  ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+  ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=24; ctx.shadowOffsetY=8;
+  text(ctx,'IFVERSE',540,330,190,'#ffd23a',INK,26,'Poppins',700);
+  ctx.shadowColor='transparent';
+  rrect(ctx,170,400,740,96,48); ctx.fillStyle='rgba(18,16,24,.9)'; ctx.fill();
+  text(ctx,'I WOKE UP AS ___',540,465,60,'#fff',INK,0);
+  ctx.restore();
+}});
+// A: giant, low street-level angle
+SHOTS.push({ start: 3, end: 6, tr: 'cut', draw(ctx, lt, t) {
+  const cam = { x: 540, y: 900, z: 1, r: 0 };
+  applyCam(ctx, cam, .08); drawSky(ctx, '#6f63c9', '#f6b89a');
+  applyCam(ctx, cam, .1); drawSun(ctx, 120, 980, 95, t, 1.2); rays(ctx,120,980,10,1600,.18);
   applyCam(ctx, cam, .14); drawCloud(ctx, 820, 900, 120, 2); drawCloud(ctx, 260, 1080, 80, 3, .85);
   applyCam(ctx, cam, 1);
   // distant hills
@@ -102,7 +141,7 @@ SHOTS.push({ start: 0, end: 3, tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); ctx.globalAlpha=.25; ctx.fillStyle='#1a2040'; ellipse(ctx,gx+330,gy+40,420,40,0); ctx.fill(); ctx.restore();
   drawStick(ctx, Object.assign({}, HERO, { x: gx, y: gy, s: gs, hat:'none', limbW:.04, lw:.02, shadow:false,
     face: { eyes: 'wide', look: [-.6,.9], mouth: 'teeth', browUp: 1 }, arms: { L: [.6,-1.4], R: [1.5,-.3] }, legs:{L:[.22,-.05],R:[.22,-.05]} }));
-  hair(ctx,gx,gy,gs,'boy','#5a3420'); rim(ctx,gx,gy-.765*gs,.19*gs,.55);
+  hair(ctx,gx,gy,gs,'boy','#5a3420'); blush(ctx,gx,gy,gs); rim(ctx,gx,gy-.765*gs,.19*gs,.55);
   // houses in front (reach his knees)
   ctx.save(); ctx.filter='blur(1px)';
   house2(ctx,-60,1420,230,170,'#f4d7a8','#c4452f'); house2(ctx,620,1430,240,180,'#cfe3f2','#3b5f9e'); house2(ctx,880,1415,200,150,'#f7e6c4','#6b4a8f');
@@ -117,11 +156,11 @@ SHOTS.push({ start: 0, end: 3, tr: 'cut', draw(ctx, lt, t) {
   ctx.save(); ctx.filter='blur(6px)'; car(ctx,230,1910,3.2,'#e0392f'); ctx.restore();
   car(ctx,840,1640,1.4,'#2f63c9');
   bird(ctx,860,640,1.4); bird(ctx,940,600,1);
-  grade(ctx,.7);
+  moodTint(ctx,'dusk'); grade(ctx,.4);
   titleTag(ctx, 'I WOKE UP AS', 'A GIANT', 1420);
 }});
 // B: snowman, over Mom's shoulder, sun beam melting him
-SHOTS.push({ start: 3, end: 6, tr: 'cut', draw(ctx, lt, t) {
+SHOTS.push({ start: 6, end: 9, tr: 'cut', draw(ctx, lt, t) {
   const cam = { x: 540, y: 900, z: 1, r: 0 }; applyCam(ctx, cam, 1);
   ctx.save(); ctx.filter='blur(2.5px)';
   const wg=ctx.createLinearGradient(0,0,0,1300); wg.addColorStop(0,'#f3d3a0'); wg.addColorStop(1,'#dcae74'); ctx.fillStyle=wg; ctx.fillRect(0,0,W,1350);
