@@ -146,3 +146,96 @@ nothing from it is used. https://metricool.com/youtube-trends/
   between 13:36 and 14:40 on 21 Dec (complete in the 13:35 check); on 21 Dec 16:25 the owner said it was not him. The API cannot
   change captions, so only a person logged in to Instagram can. If Sister's or any other caption changes too, tell him the
   same day: someone else is in the account. Do not re-post; he pastes the text back himself.
+
+---
+
+## 23 Dec 2026 (Wed), read 14:50-15:10. Newest post: Sister (22 Dec 19:06, 19.7 h old, PROVISIONAL)
+
+All 11 episodes live on all three platforms (YouTube public/processed/not for kids; the 2 "Deleted video" entries of
+18 Dec 13:32 are the old failed uploads). Nothing missing, no safe fix needed. Santa posts today 19:01 (other task).
+
+### YouTube: 10,634 views on 11 Shorts, +468 on the old 10 since 21 Dec 15:01 (Mom +401), 27 subscribers (+5)
+Analytics runs to 20 Dec only (no Mom/Sister yet). "Stayed" = Shorts-feed engagedViews / views, lifetime.
+
+| Short | views (since 21 Dec) | feed views | stayed in feed | avg viewed | subs | shares | state |
+|---|---|---|---|---|---|---|---|
+| Sister | 1,214 at 19.7 h | - | - | - | - | - | new; Mom had 1,051 at 5.5 h |
+| Mom | 1,246 (+401) | - | - | - | - | - | stuck since ~6 h |
+| Ghost | 1,362 (+31) | 1,032 | 60.8% | 63% (35 s) | 0 | 0 | stuck; 288 views from SEARCH (21%) |
+| Friend's Phone | 1,283 (+12) | 1,234 | 64.5% | 136% (77 s) | 0 | 0 | stuck |
+| Billionaire | 1,106 (+5) | 1,039 | 57.8% | 64% (37 s) | 0 | 0 | stuck |
+| Superhero | 1,429 (+3) | 1,288 | 58.6% | 50% (26 s) | 2 | 0 | stuck |
+| Baby / Old Man / Boy / Cat / Girl | 72 / 1,363 / 64 / 64 / 1,431 | | | | 0/3/2/0/1 | 0/2/3/3/1 | old |
+
+Median 1,246, no hit (3x = 3,738). Every Short since 18 Dec gets ONE feed test of ~1,030-1,290 feed views and stops,
+whether it stays at 58% or 64.5%. Baseline 61.6%: only Friend's Phone is above; Ghost 60.8% just under.
+Who skips (16-20 Dec, all videos, all sources): US 2,340 views 61% stayed, 106% avg viewed; PH 527 58%; IN 455 55%;
+GB 159 60%; CANADA 183 views, only 17% stayed, 14% avg viewed (outlier; watch it).
+Ghost retention (newest curve): 121% at the start (rewatches), 114% at 3.9 s -> 100% at 5.6 s -> 89% at 7.3 s ->
+81% at 10.6 s; relative retention 44-45% from 3.9 to 9 s (worse than most Shorts of its length), 61-69% after 30 s.
+End: 42% -> 24% in the last 3 s (end card). On screen at 3.9-7.3 s: wide "GHOST WORLD" shot, hero face ~10% of
+the width, voice setting up the world ("...World. Ghosts still have... First class:"), no gag.
+
+### Instagram: 68,874 views on 11 Reels, +1,700 on the old 10 since 21 Dec (Boy +996, Mom +558), 64 followers (+1)
+
+| Reel | views (since 21 Dec) | skip | avg watch | shares | saves | state |
+|---|---|---|---|---|---|---|
+| Sister | 1,527 at 19.7 h (1,519 at 03:40) | 29.8% | 20.5 s (39%) | 2 | 2 | stuck since ~8 h |
+| Mom | 2,173 (+558) | 25.8% | 24.7 s (44%) | 2 | 3 | stuck |
+| Ghost | 1,828 (+6) | 27.9% | 24.1 s | 1 | 3 | stuck |
+| Friend's Phone | 1,778 (+4) | 25.1% | 32.1 s | 1 | 1 | stuck |
+| Billionaire | 1,974 (+2) | 23.9% | 26.9 s | 1 | 0 | stuck |
+| Superhero | 1,251 (+3) | 27.2% | 21.4 s | 0 | 0 | stuck |
+| Baby / Old Man / Cat | 1,524 / 1,634 / 1,794 | 37.0 / 37.3 / 37.3% | | 2 / 6 / 0 | | stuck |
+| Boy | 36,033 (+996) | 23.5% | 31.1 s | 54 | 61 | HIT (20x), still ~500/day |
+| Girl | 17,358 (+123) | 20.7% | 41.1 s | 74 | 46 | HIT (9.7x) |
+
+Median 1,794. Sister fails both hit conditions: skip 29.8% (hits under 24%) and 1.3 shares per 1,000 (hits >= 1.5).
+
+### Facebook: 7,537 plays on 11 Reels, Mom 5,117 = HIT (19x median 271), 6 followers (+3), 0 shares, 0 comments
+
+| Reel | plays | replays | avg watch | hold 3 / 5 / 10 s |
+|---|---|---|---|---|
+| Sister | 268 at 19.7 h (189 at 5 h) | 37 | 12.6 s | 94 / 67 / 49% |
+| Mom | 5,117 (5,106 at 23 Dec 00:10: stopped) | 504 | 13.7 s | 98 / 77 / 54% |
+| Boy / Billionaire / Superhero / Girl | 517 / 326 / 271 / 278 | | 28.0 / 17.5 / 9.8 / 11.6 s | 98/90/61, 99/89/66, 98/83/60, 96/84/61 |
+| Old Man / Baby / Cat / Ghost / Friend's Phone | 282 / 223 / 204 / 45 / 6 | | | 91/71/42, 98/68/46, 90/52/33, 97/73/63, - |
+
+READING FIX: the 23 Dec 00:10 note read graph points as seconds. Point i = i/40 of the length (Mom 1.40 s, Sister
+1.31 s per point) and the graph counts 3-second viewers, so it is 100% until ~3 s by definition.
+Sister's curve: 100% to 2.6 s, 79% at 3.9 s, 65% at 5.2 s, 47% at 10.5 s, then FLAT 31% from 31 s to 48.5 s
+(best middle of any episode), 17% at the end. Mom: 84% at 4.2 s, 67% at 7.0 s, ... 18% at 51.6 s -> 4% (end card).
+
+### Sister inch by inch (stills from sister_1080.mp4)
+- 0-1 s: girl in front of a purple door, beige wall, banner "LITTLE SISTER POWERS" over the door; face 18% of the
+  width; 0.0 and 0.5 s almost the same picture (static). Voice: "I woke up as my little sister for one day."
+- 1-2 s: camera pulls back, face 13% at 2 s, tag "SO TINY?!".
+- 2.6-5.2 s (FB 100% -> 65%, the biggest loss): cut to a calm sofa shot, face ~18%; voice "And I found her secret
+  power" = a second premise line, no event; tag "1 FAKE TEAR = THE REMOTE" tells the punchline before the story
+  gets there (fake cry only at 9.6-11.3 s). Caption on top + tag at the bottom = two text layers.
+- 5.2-8 s: "I walked into my big brother's room and touched everything" = first spoken joke at 7.3 s; at 8 s caption
+  "EVERYTHING." + emoji + tag "TOUCHED EVERYTHING" = 3 text layers that repeat the voice (rules 8, 9 broken).
+- 48-52.5 s: live last scene (no end card): caption + question chip + "SEND THIS TO YOUR SIBLING" = 3 layers.
+  Still the end kept 55% of the people there (31 -> 17%) against Mom's end card 22% (18 -> 4%).
+- Colour: pastel beige/cream sets, light-blue outfit = low contrast, but colour did not explain skips on 21 Dec.
+- Title "Little Sisters Have a Secret Power" drops "I Woke Up as" (Ghost with it got 288 search views).
+- Against the hits: Girl changes at 1.0 s, mirror by 2 s, scream at 4.7 s; Boy one big absurd close-up. Sister
+  shows no event before 7 s.
+
+### Post-time test (19:01 vs Mom 13:34), PROVISIONAL, one pair, content not equal
+YouTube: Sister 1,214 at 20 h vs Mom 1,051 at 5.5 h / 1,246 at 49 h = same. Instagram: Sister 1,527 vs Mom 2,100
+already at 5.5 h = Sister -27%. Facebook: Sister 189 at 5 h vs Mom 288 at 5.5 h; Mom took off on day 2, so judge
+on 24 Dec 19:07. Sister's IG skip was worse (29.8 vs 25.8%), so the hook may explain IG, not the hour.
+
+### Comments
+New: Instagram, Friend's Phone, 22 Dec 02:15: "wake up as a cloud" (1 like). YouTube: 3 emoji-only comments on
+Sister (one viewer). Facebook: none. Answers to the last-scene question on Sister: 0.
+
+### Changes for next week's episodes (all from our own data above)
+1. The sentence at ~3 s must SHOW a gag (an event on screen), never a second premise ("And I found her secret
+   power") or world set-up ("Ghosts still have school"): that window loses 25-35 points on Sister, Mom and Ghost.
+2. No tag that tells the punchline before its scene; a tag only adds what the voice does not say.
+3. Face >= 1/4 of the width in EVERY still 0-8 s; no wide or pull-back shot before 8 s (Sister 13-18%, Ghost 10%).
+4. Keep the live last scene with the question chip (it holds 2.5x better than the end card), but chip alone: no
+   caption or "send this" tag on top of it.
+5. Keep "I Woke Up as a ___" at the start of every title (searchable).

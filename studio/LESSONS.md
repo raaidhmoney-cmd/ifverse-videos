@@ -2,7 +2,8 @@
 # it must not happen next week"). Each line needs PASS + measured proof in studio/<key>/LESSONS_CHECK.md.
 1 IDEA: from comments or a US trend found in research (what-if stickman, animals, series); never "we like it".
 2 HOOK 0-3 s: hero's face >= 1/3 frame width at 0.0 s, text hook that adds info, premise line; NOTHING covers the face.
-3 1-5 s (where we lose most, FB 23 Dec): a visible gag or big movement by 2-3 s; no explaining/setup shot.
+3 1-7 s (where we lose most: FB Sister 100->65% at 2.6-5.2 s, Mom 100->67% by 7 s; YT Ghost 114->89% at 3.9-7.3 s):
+  a visible gag or big movement by 2-3 s; the sentence at ~3 s SHOWS a gag, never a 2nd premise/world set-up line.
 4 LENGTH 45-55 s target: FB Creator Dashboard 23 Dec says OUR 45-60 s reels got 303% more reach than other lengths + 331M-Shorts study. Shorter only if the story is truly better short (owner allows); never pad, never rush; new small question every 10-15 s; best gag before 15 s; story turn by ~21 s.
 5 ENDING: no end card; question chip on the live last scene; last line/frame loops into frame 0.
 6 PICTURE: 1440 YouTube / 1080 IG+FB; bright, saturated; character stands out; no dark/blurry frame; NEVER a flat
@@ -60,15 +61,19 @@ moment worth saving/sending (a rewatch gag, a true-life line people tag a siblin
 2. Relatable real-life comedy wins; comments prove it ("that's how we live", "no pocket"). Comedy first; emotion only
    in the last scene.
 3. The 4.5-10 s window loses the most viewers on every video: never a setup-only line there; a true-life gag by 3 s
-   and every 3-4 s after. (all retention curves; Mom FB hold 97% -> 67% at 4-6 s)
+   and every 3-4 s after. (all retention curves; Mom FB hold 97% -> 67% at 4-6 s; 23 Dec: Sister FB 100->65% at
+   2.6-5.2 s on "And I found her secret power"; Ghost YT 114->89% at 3.9-7.3 s on "Ghost World... ghosts still have")
 4. The end card loses 15-22 points. No separate end card; the comment question sits on the last story scene.
+   (23 Dec: Sister's live last scene + chip kept 55% of those still there over the last 4 s; Mom's end card 22%)
 5. Frame 0 must show the character's face big and clear with a unique curiosity text; nothing covering it (Mom: a
    poof cloud covered her), nothing important cut by the frame edge (Mom: the 5:00 clock).
 6. Openers that failed: a recap title card (Cat), a pocket close-up + list line (Boy on YouTube), "I WOKE UP / AS A"
    text on four videos in a row, list formats ("Problem 1, 2..."), objects/fantasy without a real-life hook
    (Superhero: views on YouTube but 0 shares on IG).
 7. The character small in frame early = swipe. First 10 s: face at least a quarter of the frame width.
-8. On-screen tags must add something the voice does not say (Mom repeated "EVERYONE: ASLEEP").
+   (23 Dec: Sister 18% at 0 s, 13% at 2 s after a pull-back; Ghost 10% at 4 s in a wide shot: both at the biggest loss)
+8. On-screen tags must add something the voice does not say (Mom repeated "EVERYONE: ASLEEP"; Sister 8 s
+   "TOUCHED EVERYTHING" under the same spoken words).
 9. Speech bubbles + captions + labels at once = clutter (owner, Sister). One text layer at a time; speaker-coloured
    captions instead of bubbles.
 10. Punch-zooms must hit each episode's own punch words (bug until 21 Dec: Friend's Phone indices reused).
@@ -81,10 +86,10 @@ Every new episode is checked against ALL of these before posting (in LESSONS_CHE
 | # | cause | seen on | check |
 |---|---|---|---|
 | 1 | Face hidden or small at frame 0 (poof, far camera) | Mom | still at 0.0 s: face clear, >= 1/4 frame width |
-| 2 | Setup-only seconds, no gag before ~10 s | Mom, Sister v1 | first visible gag by 3-4 s, then every 3-4 s |
+| 2 | Setup-only seconds, no gag before ~10 s | Mom, Sister v1, Sister (posted, 2.6-5.2 s), Ghost (3.9-7.3 s) | first visible gag by 3-4 s, then every 3-4 s |
 | 3 | Dark end card / long outro | all to Mom (FB 22->5%) | question chip on the live last scene |
-| 4 | Text repeats the voice | Mom | every tag adds new info |
-| 5 | Clutter: bubbles + captions + labels | Sister v1 | one text layer at a time |
+| 4 | Text repeats the voice | Mom, Sister (8 s) | every tag adds new info |
+| 5 | Clutter: bubbles + captions + labels | Sister v1, Sister (8 s, 48-52 s) | one text layer at a time |
 | 6 | Prop/set not readable (car not a car) | Sister v1 | each set/prop recognisable in 1 s at phone size |
 | 7 | Wrong or mismatched voices | Sister v1 | voice fits age/sex; one voice per character all episode |
 | 8 | Soft picture on YouTube | Mom (1080 upload) | 1440 master, ffprobe + stills |
@@ -97,19 +102,43 @@ Every new episode is checked against ALL of these before posting (in LESSONS_CHE
 | 16 | Flat one-colour background behind the hero (Santa hook: plain blue) | Santa 23 Dec | every shot has depth: light source, 2+ colours, a background object; check in stills |
 | 17 | Static first 2-3 s (hero just stands) | Santa 23 Dec | something moves/lands by 1 s, gag by 2-3 s |
 | 13 | Same look as the last episode | rule 13 house | new world, new first frame |
+| 18 | Spoiler tag: text gives the punchline before its scene ("1 FAKE TEAR = THE REMOTE" at 4 s, fake cry at 9.6 s) | Sister 23 Dec | every tag shows only what is happening now |
+| 19 | Wide or pull-back shot in 1-8 s makes the hero tiny | Sister (13% at 2 s), Ghost (10% at 4 s) | face >= 1/4 width in every still 0-8 s; establishing shots after 8 s |
+| 20 | Text pile-up on the last scene (caption + chip + "send this" tag) | Sister 48-52 s | chip alone on the last scene |
 New causes found by the daily analysis are added here the same day.
 
 ## PROVISIONAL (being tested)
 - Post time 19:01 Colombo (US 8:31 AM ET) from 22 Dec vs 13:31 (3 AM ET) for Mom. Compare first 24 h per platform.
+  23 Dec, Sister at 20 h: YouTube same (1,214 vs Mom 1,051 at 5.5 h / 1,246 at 49 h); Instagram -27% (1,527 vs Mom
+  2,100 at 5.5 h); Facebook judge 24 Dec 19:07 (Mom took off on day 2). Sister's IG skip was worse (29.8 vs 25.8%),
+  so the hook, not the hour, may explain IG. Not proven either way.
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
+- Search: a title that starts "I Woke Up as a <thing people search>" brings search views: Ghost 288 (21% of its
+  views), other Shorts 35-52. Sister's title dropped "I Woke Up as" (23 Dec). Keep the words in every title.
+- Canada swipes (YT 16-20 Dec): 183 views, 17% stayed, 14% avg viewed vs US 61% / 106%. One week only; watch it.
+- Sister's middle held flat on FB (31% from 31 s to 48.5 s, best of all) after the 14.6-18.7 s re-cut (new jokes
+  every ~3 s). One video: check the same on Santa and the next ones.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- 23 Dec 15:00, Sister (posted 22 Dec 19:06, 19.7 h): YT 1,214 views (Analytics not in yet); IG 1,527 (stuck since
+  ~8 h), skip 29.8%, avg 20.5 s, 2 shares, 2 saves; FB 268 plays, hold 3/5/10 s 94/67/49%, avg 12.6 s. People left at
+  2.6-5.2 s (FB 100->65%): calm sofa shot, face 18% wide, voice "And I found her secret power" (2nd premise, no event),
+  tag "1 FAKE TEAR = THE REMOTE" giving the joke away; first spoken joke only at 7.3 s. 0-1 s static, 1-2 s pull-back
+  to 13%. 8 s: 3 text layers repeating the voice. Middle flat 31% (31-48.5 s); end 31->17% on the live last scene.
+- 23 Dec 15:00, Ghost YT (newest curve, to 20 Dec): 1,362 views, 60.8% stayed in feed (baseline 61.6%), 63% avg
+  viewed, 0 subs, 0 shares, 288 search views. 114->89% at 3.9-7.3 s, relative retention 44-45% (worse than most
+  Shorts of its length): wide "GHOST WORLD" shot, face 10% wide, world set-up line, no gag. End card 42->24%.
+- 23 Dec 15:00, Mom final (49 h): YT 1,246 (stuck since ~6 h); IG 2,173, skip 25.8%, 2 shares; FB 5,117 plays =
+  the only Facebook hit (19x the median 271), 504 replays, 2 new followers; FB hold 4.2 s 84%, 7 s 67%.
+- CORRECTION 23 Dec 15:00: the 00:10 Facebook line below read retention points as seconds. A point is 1/40 of the
+  video (Mom 1.40 s, Sister 1.31 s) and the graph counts 3-second viewers. Its "3 s / 5 s / 10 s" are really
+  Mom 4.2 / 7.0 / 14 s and Sister 3.9 / 6.6 / 13 s; the loss window is ~3-7 s, and its "40 s" is the END.
 - STALL 23 Dec 03:40 (owner: "views stop and stand still"): Sister at ~14 h: IG 1,519 views, reach 1,267, skip 29.9%,
   avg watch 20.5 s, 2 shares, 2 saves (Mom final: 2,173 / skip 25.8% / 24.7 s / 2 / 3). FB 225 (Mom stopped at 5,111).
   Why it stops: every platform shows a new post to a test group, then stops unless hold + shares are high. Our
   skip 26-30% and ~2 shares per post are not enough to unlock the next wave. Lever = the NEXT video's first
   5 s (skip under 20%) and a share moment (shares > 10). Never edit/re-upload the live post; never buy views.
-- FACEBOOK 23 Dec 00:10 (owner screenshot: only Mom went 5K): FB API, plays / avg watch / replays:
+- FACEBOOK 23 Dec 00:10 [seconds misread: see CORRECTION 23 Dec 15:00] (owner screenshot: only Mom went 5K): FB API, plays / avg watch / replays:
   Mom 5,106 / 13.7 s / 501 (posted 21 Dec 13:34 Colombo, 1.5 days old); Sister 189 / 11.0 s / 24 (5 h old);
   Boy 517; Billionaire 325; others 200-280; Friend's Phone 5. Mom at 5.5 h had only 288 -> it took off LATER,
   so Sister (189 at 5 h) is on a similar start; judge at 48 h.

@@ -4,7 +4,7 @@ Next week's episodes are made from this file, most-asked first. One line per com
 Colombo time. "id" = last 6 characters of the comment id (YouTube top comments all end the same, so they have none).
 No user names here: this repo is public. Likes are from the day of the last update.
 
-## Most asked, not made yet (updated 21 Dec 2026; accounts on the owner's side are not counted)
+## Most asked, not made yet (updated 23 Dec 2026; accounts on the owner's side are not counted)
 
 | wake up as | viewers | likes | note |
 |---|---|---|---|
@@ -12,6 +12,7 @@ No user names here: this repo is public. Likes are from the day of the last upda
 | a TV or a game console | 1 | 2 | not in the plan yet; no real brands (PlayStation, Xbox) |
 | a vampire | 1 | 1 | episode 1 in the plan |
 | a german | 1 | 1 | new 21 Dec; owner decides. Only warm everyday details, no jokes about a nationality |
+| a cloud | 1 | 1 | new 22 Dec (Instagram, Friend's Phone); not in the plan yet |
 
 Asked and already made: ghost (2), baby (2), cat (2, Part 2 planned), dog (1, puppy posts this week), billionaire (1),
 grandpa (1, Old Man made, Grandma posts this week).
@@ -37,6 +38,7 @@ grandpa (1, Old Man made, Grandma posts this week).
 | 19 Dec | YouTube | Friend's Phone | wake up as a  Balloon | 1 | - | probably owner's side, not counted |
 | 20 Dec | Instagram | Ghost | wake up as a vampire😍 | 1 | 088588 | open |
 | 21 Dec | Instagram | Old Man | wake up as a german | 1 | 273665 | open, owner decides |
+| 22 Dec | Instagram | Friend's Phone | wake up as a cloud | 1 | 403458 | open |
 
 ## True-life details people wrote (use them inside the stories)
 
@@ -62,7 +64,8 @@ grandpa (1, Old Man made, Grandma posts this week).
 | Baby | 2 | 1 | 0 |
 | Billionaire | 0 | 0 | 0 |
 | Superhero | 0 | 1 | 0 |
-| Friend's Phone | 1 | 0 | 0 |
+| Friend's Phone | 1 | 1 | 0 |
 | Ghost | 0 | 1 | 0 |
-| Mom (21 Dec, 1 h 27 min) | 0 | 0 | 0 |
-| total | 8 | 5 | 0 |
+| Mom (21 Dec, 49 h) | 0 | 0 | 0 |
+| Sister (22 Dec, 20 h) | 0 | 0 | 0 |
+| total | 8 | 6 | 0 |
