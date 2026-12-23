@@ -133,3 +133,110 @@ Next candidate (one change, after 13:30 on 22 Dec, if the exact views confirm it
 - 11:58 PM skip rate and average watch against 42.2% and 11.0 s.
 - "Who's Draining You?" at 25 h on all three platforms.
 - After 13:30: exact views of the Simply Animated Shorts and the channel medians (uploads lists cost 1 unit each).
+
+---
+
+## 23 Dec 2026 (Wed), read 20:40-21:00 Colombo. Day 3: three Shorts live on Instagram and Facebook. PROVISIONAL
+
+**In one line:** the best Short so far (11:58 PM) skipped 31% and was watched for 55% of its length. The newest (Comparing, 14 h old) skips 41%. YouTube numbers could not be read: its quota is used up until 13:30.
+
+**Needs the owner (before the 06:28 post tomorrow):**
+1. **Rejected will most likely fail on YouTube at 06:28 on 24 Dec.** The quota used on 23 Dec stays spent until 13:30 Colombo. That is also why 22 and 23 Dec went live on YouTube at 13:35-13:37. Options: in YouTube Studio, set Rejected to publish at 06:28 (Studio does not use the API quota), or move the YouTube step of the posting task to 13:35.
+2. **Salary Day (25 Dec) starts quiet.** Its music is -17 to -28 dB for the first 5 s; 11:58 PM stays at -10 to -14. Comparing's quiet stretch (5-11 s) is the same kind of mistake. Decide before 06:28 on 25 Dec whether to re-mix those 5 s (no new videos this week).
+3. **Blindfolded (27 Dec):** the YouTube copy still has the old opening (uploaded 21 Dec 08:02). The repo file has the new close-up opening (made 21 Dec 20:01). Upload the new render to YouTube before 27 Dec.
+4. **Paid YouTube Shorts search (TikHub) is paused:** the Composio Instant wallet is empty. Without it, the views-per-day ranking has no new data.
+5. **Facebook: per-video numbers for Who's Draining You cannot be read.** Its posting connection ("Stick To It Facebook") was invalidated by the 22 Dec password change. The reconnected "Stick To It Facebook (reconnect)" and "Ultra Stickman Battles FB" connections both answer "object does not exist" for that post. Only the page count (10 plays) is available. This run reads the page through the "Ultra Stickman Battles FB" connection its brief names; check that this login is the owner's Stick To It page.
+
+### Daily post check
+Comparing (23 Dec) is live on Instagram (06:37) and Facebook (06:35). It was made public on YouTube at 13:35, after the quota reset (repo record; the quota stops a re-check today). 11:58 PM (22 Dec) was live on all three (YouTube at 13:37). Tomorrow's post (Rejected) is at risk on YouTube only.
+
+### Numbers
+
+Instagram (sticktoit_0o0): 1 follower, 0 following, 3 posts, at 20:50 Colombo.
+
+| | Who's Draining You (21 Dec, 30 s, about 50 h) | 11:58 PM (22 Dec, 24 s, about 38 h) | Comparing (23 Dec, 24 s, about 14 h, PROVISIONAL) |
+|---|---|---|---|
+| Views / reach | 143 / 116 | 158 / 122 | 129 / 108 |
+| Left in first 3 s (reels_skip_rate) | **42.5%** | **31.4%** | **40.7%** |
+| Average watch | 10.8 s (36% of length) | 13.1 s (55%) | 8.6 s (36%) |
+| Likes / comments / shares / saves | 5 / 0 / 0 / 1 | 2 / 0 / 0 / 0 | 2 / 0 / 0 / 0 |
+
+- Follows: the Instagram API refuses follows for Reels, so the account's follower count (1) is the only follow figure.
+- Who's Draining You: 29.7% skip at 71 reach and 41.9% at 114 (brief). Now 42.5% at 116, so it has settled. The IFVERSE benchmark is 20.8-37.2%; all three Stick To It Shorts are above 30%.
+
+Facebook (page 1559315623921945):
+
+| | Who's Draining You | 11:58 PM | Comparing |
+|---|---|---|---|
+| Plays | 10 (page list) | 287 | 91 |
+| Average watch | not readable | 6.0 s (25%) | 5.3 s (22%) |
+| Still watching at 5 s / 10 s / 20 s / 24 s * | not readable | 71% / 46% / 26% / 17% | 82% / 53% / 21% / 9% |
+
+\* Share of the viewers who got past the scroll-past (API retention curve). The curve starts after the scroll-past, so it looks better than real viewing. These 24 s videos give 25-29 points, so the seconds are approximate.
+
+- Page total since 20 Dec: 388 plays (245 + 118, plus 25 so far today). 146 of them went past 3 s, which is 38%. Instagram keeps 58-69% past 3 s on the same videos. **Facebook's first 3 seconds are the bigger problem.**
+- Page follows: no new follows 21-24 Dec.
+
+YouTube (Stick To It channel):
+- Data API quota exceeded (403 quotaExceeded) at 20:42, so there are no public views, likes or subscriber counts today. The public channel page shows no Short list and no subscriber count either.
+- YouTube Analytics (lagged; the last date in the report is 20 Dec): Who's Draining You has 1 view, 1 engaged view, 71% average view (22 s), 0 likes, 0 shares. Subscribers 15-20 Dec: 0 gained, 1 lost on 20 Dec. 11:58 PM and Comparing have no rows yet.
+- The YouTube copies are the owner's own uploads, so their music is his, not our phonk (21 Dec workflow). Judge YouTube on views and watch time only.
+
+### Where people leave, and why
+
+- **First 3 seconds (all three, 31-43% skip on Instagram).** Who's Draining You barely moves there: 0.7% of the picture changes per second, and no cut in its 30 s. 11:58 PM moves 5.8%, shows its clock changing, and has its topic in big words from frame 0.
+- **Seconds 3-7 on Facebook (both readable videos lose about 40% of the viewers who got past 3 s).** Comparing: no words in frame 0 (first chip at 0.5 s); a cut at 4.2 s pulls the camera back, so YOU is smaller on screen; the word chips pile up on a seated figure that does not act until 11.5 s. 11:58 PM loses at the same rate in the same window, where a purple figure walks to the bed and the 8:00 bus is missed. This window is the weak spot of both; it does not separate them.
+- **Seconds 10-24.** By 11 s both have lost 56-59%. By 24 s Comparing keeps 9% of its viewers and 11:58 PM keeps 17%.
+- **Story and realism.** 11:58 PM is the only one with a concrete everyday before-and-after: phone in bed, 6:00 AM, bus missed on night 1, phone on the shelf and bus caught on night 2. It held 55% of its length. Who's Draining You is an abstract battery. Comparing is word chips and a desk, with no bed, bus or alarm; it held 36%.
+
+### Measured on the repo files
+
+Same method for all seven. A hard cut = more than a quarter of the picture changes between two frames. Quiet = a 0.5 s window at -18 dB or lower, lasting at least 1 s.
+
+| Video | Picture moving, first 3 s (% per s) | Hard cuts, first 12 s (first at) | Music, first 5 s (dB) | Quiet music | Loudest moment | Frame 0 brightness (of 255) | Skip on Instagram |
+|---|---|---|---|---|---|---|---|
+| Who's Draining You | 0.7 | 0 | -12 to -10 | 11-19 s | 20.0 s | 33 | 42.5% |
+| 11:58 PM | 5.8 | 8 (2.2 s) | -14 to -10 | none | 10.0 s | 30 | 31.4% |
+| Comparing | 2.5 | 4 (4.2 s) | -23 to -12 | 3-4 s, 5-11 s | 18.5 s (also 11.5 s) | 36 | 40.7% |
+| Rejected (24 Dec) | 4.6 | 7 (1.6 s) | -10 to -8 | none | 13.0 s | 57 | - |
+| Salary Day (25 Dec) | 3.7 | 5 (2.1 s) | -28 to -17 | 1.5-5 s, 7.5-8.5 s, 10-12 s, 15-16 s | 12.0 s | 43 | - |
+| Gym Day 1 (26 Dec) | 7.8 | 5 (2.0 s) | -13 to -8 | none | 12.5 s | 58 | - |
+| Blindfolded (27 Dec) | 12.8 | 2 (6.7 s) | -18 to -11 | none | 15.0 s | 33 | - |
+
+- Skip against motion and cuts, for the three posted: 0.7% and no cut → 42.5%; 2.5% and 4 cuts → 40.7%; 5.8% and 8 cuts → 31.4%. Three points only, but the same order each time.
+- Brightness does not follow the skip: the darkest video (11:58 PM, 30) skipped least.
+- Loudest moment: only 11:58 PM hits it at 8-10 s, as the 21 Dec rule asks. Every other video peaks after 11 s.
+- No black edge strips in any of the seven files (checked 4 frames a second, all four edges).
+
+### Checks on the rest
+
+- **Colour / darkness:** the three posted are equally dark (frame 0: 30-36). Not the cause.
+- **Title:** not measurable on Instagram or Facebook (they use captions), and there are no YouTube views yet. Not the cause on the 21 Dec evidence.
+- **Tags:** the Instagram captions use the same five hashtags on all three. YouTube: no tags on Who's Draining You, eight on each of the other two. Neither explains the gap.
+- **Posting time:** 11:58 PM and Comparing both went up at about 06:35 Colombo and skipped 31% and 41%. Not the cause.
+- **Shares:** none on 430 views. Nothing in the three asks to be sent.
+
+### Changes made today
+None. No title, description or tag change was possible (YouTube quota used up), and the numbers do not yet point at any of them. Instagram and Facebook captions were not touched.
+
+### Trends (3 searches: titles and links only; no view counts came back)
+- The labelled-mindset race is still on top: "Motivation vs Ego vs Obsession vs Discipline: Who Escapes ...", "Who Stays In The Ice Longest?", "Who Escapes The Water Tank?" (several channels).
+- The "A vs B" split screens too: "Perfectionist vs Action Taker", "Delay vs. Rush vs. Precision: Who Survives the Storm?", "Discipline vs. Talent | Who wins?".
+- A views-per-day ranking was not possible today (no view counts; TikHub paused). The last ranked list is from 22 Dec (RESEARCH.md). LifeInMotion's 19 s room-and-enemy Short (725K a day) is still the closest to us.
+- Music cannot be read from search results.
+
+### For next week's 7 videos (list grows daily)
+1. Something moves from frame 0 and again every 2-3 s; the first loss before 1 s (21 Dec).
+2. The labelled enemy fights with his body; a question or topic in big words on frame 0 (21 Dec).
+3. Phonk loud from the first second and the main beat by 8-10 s. Quiet starts (Comparing 3-11 s, Salary Day 1.5-5 s) are the same mistake.
+4. Every video is an everyday before-and-after with a person who acts (11:58 PM: 55% watched; word chips with nobody acting: 36%).
+5. Nothing has been sent yet (0 shares on 430 views): the story needs a "you and your friend" moment, and the caption says who to send it to.
+6. Facebook keeps only 38% past 3 s: the first 3 s must work with the words and the movement in frame 0, not the sound alone.
+7. Check all four edges of every shot. Today's seven files have no black edges; keep it that way.
+
+### Check on 24 Dec
+- Rejected: YouTube public at 06:28 (expected to fail, see above)? Instagram and Facebook posted?
+- Rejected's first-3-s skip against 31-43%. Its frame 0 is brighter (57) than the other three, so it also tests the darkness question.
+- Comparing's final skip (40.7% now, provisional).
+- After 13:30 on 24 Dec: YouTube views, likes and subscribers, and Analytics for all posted Shorts. The views-per-day ranking only if the TikHub wallet is topped up.
+- Facebook per-video numbers for Who's Draining You: retry only once the owner confirms which connection to use.
