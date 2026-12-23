@@ -53,3 +53,11 @@ reference screenshots per world when asked (mood, colour, camera only; never cop
 | 2 Jan | I Woke Up as a Girl Again… The Bathroom Line 😩 | 6 people banging on the bathroom door | send to your sister |
 | 3 Jan | I Woke Up as a Boy Again… Ready in 5 Minutes ⏱️ | alarm 7:55, bus 8:00, cut to him already dressed | send to your brother |
 | extra | I Woke Up Inside a Video Game (6 worlds, <2 min, 3D backgrounds) | "PRESS START" over the bed, health bar | send to your gamer friend |
+
+## STYLE CHOSEN (owner 23 Dec 20:15): the Kaz Studio "stick-figure" engine look - big white head, bold outline,
+bright detailed cartoon world, depth blur, sun rays, warm grade (test images: Giant at sea v2, Pirate Captain v2).
+Engine: /tmp/kaz_plugin/skills/stick-figure/engine (from Kaz-Studio-Free.zip), kit at /home/claude/kazkit,
+test shots in studio/style/kaz_shots_test.js. Improve a little more per owner. Old IFVERSE engine retired.
+## 7 + 1 (proposed 23 Dec 20:16, research-based)
+1 Giant | 2 Principal | 3 British Accent | 4 Giraffe | 5 President (fictional) | 6 My Dog Woke Up as a Human | 7 Vampire
++ 2-min: I Woke Up Inside a Video Game (6 worlds)
