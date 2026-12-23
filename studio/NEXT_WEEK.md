@@ -67,3 +67,9 @@ test shots in studio/style/kaz_shots_test.js. Improve a little more per owner. O
 2. STORY: which story shape keeps them watching longest? (length vs views, our retention curves, comment themes)
 3. ENDING: which endings bring shares, comments, subscribers? (comment/like ratios, part-2 requests, our shares/subs per post)
 Verify every number (API reset is no guarantee: check errors, counts, missing videos). Goal: a REPEATABLE formula, not one hit.
+PRINCIPLE (owner 23 Dec 21:58): Guess -> Research -> Verify -> Test -> Improve -> Repeat.
+Separate evidence per part: Hook = swipe-stop; Story = retention / avg % viewed; Ending = shares, comments, subs.
+NEVER fill a missing metric by guessing: competitors' retention, avg % viewed, swipe rate and shares are private -
+for them use only public signals (views/day vs channel median, likes, comments, comment themes, title, length,
+first frame) and label them as proxies. Our own private metrics come from our analytics only.
+Scale production (7 Shorts + 2-min) only after the system exists.
