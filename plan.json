@@ -227,7 +227,11 @@
   "yt_publishAt_utc": "2026-12-24T08:01:00Z",
   "ig_caption": "I woke up as Santa for one day… on Christmas Eve 🎅\nDear Santa letters, one screw left over, and Mom's wish: 8 hours of sleep.\n\nSend this to your mom ❤️ 👇 Comment what I should wake up as next!\n\n#iwokeupas #christmas #funny #animation #momlife",
   "ig_publish": "2026-12-24 13:31 Colombo",
-  "yt_language": "en-US"
+  "yt_language": "en-US",
+  "ig_media_id": "18018907665005909",
+  "ig_story_id": "17962541589264665",
+  "fb_video_id": "3044721595862782",
+  "posted_note": "Posted 23 Dec 2026 19:07-19:09 Colombo (post-time test slot 19:01) on Instagram (Reel + Story) and Facebook (Reel, published at once): ids above, never post them again. YouTube NOT yet: quotaExceeded (403) at 19:02 Colombo (shared quota already used up). Upload after the 13:30 reset on 24 Dec (send_later 13:31 Colombo in the posting session; the puppy task CATCH-UP covers it if that fails), then add yt_id here."
  },
  "puppy": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/puppy_1440.mp4",
