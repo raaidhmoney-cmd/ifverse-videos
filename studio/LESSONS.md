@@ -120,6 +120,9 @@ New causes found by the daily analysis are added here the same day.
   every ~3 s). One video: check the same on Santa and the next ones.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- MISTAKE 23 Dec: Santa did NOT reach YouTube - the daily quota ran out before the 19:01 upload (research searches
+  at 100 units each + other uses). RULE 18: on a posting day, no YouTube research (search/list) before the upload
+  has succeeded; research runs after it. Santa YouTube upload retried 24 Dec 13:40.
 - OWNER VERDICT 23 Dec 19:27: Santa "not good at all". Patching an old episode (re-cut) is not enough. From now:
   full YouTube analysis BEFORE making; Claude decides the style from data. STYLE DECISION (from COMPETITORS_23Dec):
   keep the same recognisable hero, but upgrade every frame to the look of today's outliers - warm, detailed,
