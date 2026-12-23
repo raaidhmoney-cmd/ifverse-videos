@@ -193,3 +193,7 @@ Every episode is compared to studio/NEXT_WEEK.md "COMPETITOR BENCHMARK" on camer
 
 ### OWNER ORDER (24 Dec 01:27): we compete with 200+ channels of this level
 Script, hook, camera, colour, voice, sound, editing, cover, title: EVERY part must beat the best of them, not just one part. Script gate before animating: premise in line 1, stake by 3 s, every beat causes the next, best gag last, loop ending; compared against the top outliers from the Saturday research. Anything only "as good as" a competitor = redo.
+
+### OWNER INPUT (24 Dec 02:10): monetization roadmap video (summary)
+Applies to us: (1) Shorts = subscribers, long videos = watch hours; next week's 2-min video starts this. (2) Cut 2-3 Shorts from each long video and set its Related Video to the long one (owner's Studio step). (3) Retention graph every analysis: find hook strength, dips, skips (already in daily analysis). (4) Topics for our audience's age/interests; check what they watch (Saturday research). (5) Strong thumbnails/covers (rule 14). (6) Community/image posts for browse reach: propose to owner after Saturday research. Ignored: product ads (earbuds).
+Note: YPP thresholds change from 1 Feb 2027 per earlier notes (20M Shorts views / 8,000 h for new creators): re-verify on Saturday.
