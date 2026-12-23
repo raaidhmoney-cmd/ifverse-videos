@@ -301,6 +301,8 @@ Every idea must pass 3 questions before it is made, answered with data (comments
 3. COME BACK / SEARCH US: same named hero and family in every episode, numbered parts, the same title shape
    ("I Woke Up as ___"), the series playlist, a pinned comment to the previous part (owner), and a reason to
    follow ("tomorrow I wake up as ___", only once the owner agrees).
+Competitor proof (23 Dec): POV 2nd-person transformations and cozy, detailed day-in-the-life animation
+are today's outliers (up to 686x their channel median); viewers ask for series/part 2.
 Hero name proposal (owner decides): one short American first name used in every episode and the channel text.
 
 ## WHAT EVERY DECISION MUST COME FROM (owner 22 Dec 21:33: "everything from full YouTube analysis")

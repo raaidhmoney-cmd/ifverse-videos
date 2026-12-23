@@ -38,3 +38,7 @@ Owner 22 Dec 11:49: 6 game worlds, each must FEEL like really being inside that 
 reference screenshots per world when asked (mood, colour, camera only; never copy art, characters, logos, HUD).
 6 levels, ~16 s each, total <= 1:59: 1 hill climb (school run), 2 kart race (rest of the way), 3 team shooter
 (lunch), 4 block building (science fair), 5 impostor (dinner, last cookie), 6 shrinking zone (bedtime) + ending.
+
+## From the competitor analysis (23 Dec, studio/COMPETITORS_23Dec.md)
+- Test A on 2 of the 7 Shorts: title + first line "POV: You woke up as ___" (2nd person), the rest keep "I Woke Up as".
+- Every home set gets warmer, detailed backgrounds (food, lights, objects) like the cozy day-in-life hits.
