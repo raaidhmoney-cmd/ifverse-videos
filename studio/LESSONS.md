@@ -187,3 +187,6 @@ New causes found by the daily analysis are added here the same day.
     loop every 10-15 s + an ending that loops into frame 0 (Friend's Phone pattern), same style. Then test 2nd person "What if YOU woke up as..." title/hook. Then a country episode.
 - 21 Dec, Mom (posted 13:34, 5.5 h): YT 1,051 views 17 likes; IG 2,100 views, skip 25.5%, avg 24.8 s of 56 s, 2 shares,
   3 saves; FB 288 plays, hold 97->67% at 4-6 s, 22->5% on the end card. Best first-hours start so far, but shares low.
+
+### RULE 19 (24 Dec): beat the competitor benchmark
+Every episode is compared to studio/NEXT_WEEK.md "COMPETITOR BENCHMARK" on camera moves, places/colour, explainer insert, audio level and resolution. Any item worse than the benchmark = FAIL, no upload.

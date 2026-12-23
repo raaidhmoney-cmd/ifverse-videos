@@ -92,3 +92,18 @@ Used for Saturday's research/production planning (26 Dec).
 CAPTIONS (owner 24 Dec 01:05: "put captions where the reference has them"): 1-2 words at a time, centred, at ~70% of the
 frame height (lower-middle, under the face, above the feet), white bold lowercase with a dark outline, no box.
 Never cover a face; move up a little only if a face is there.
+
+## COMPETITOR BENCHMARK (24 Dec 01:25, owner sent "The Scientist's Insane Time Test", 40 s)
+Measured (ffmpeg), not guessed:
+- 1080x1920, 30 fps, 4 Mbps, 40.05 s. Audio mean -16.8 dB, peak -2.8 dB (loud, punchy).
+- Hard location cuts: only 3 (7.4 s, 23.7 s, 35.9 s). Everything else = ONE continuous 3D camera that never stops: fly-through, extreme low angle up a tower, top-down fall POV, dutch tilt, fast push-in, orbit.
+- Places per 40 s: 4-5 (tower/park, interior with round windows, support-group room, blueprint insert, golden-hour street). Each place has its own colour: blue sky + orange steel, warm rainbow interior, golden sunset at the end.
+- Characters: round white heads, simple faces, outfits/hats/glasses/props; 3D world, flat characters with soft shadow.
+- Explanation shown as an in-world BLUEPRINT insert (no text card).
+- Captions: one word, white bold with dark outline, ~70% height, case as spoken.
+OUR TARGET (beat it, measured per episode in LESSONS_CHECK.md):
+1. Camera never static > 1.0 s; at least 8 distinct camera moves; first move inside 0.3 s.
+2. 4+ places, each with its own colour mood; ending in a warmer/golden grade.
+3. One in-world explainer insert (blueprint / screen / sign).
+4. Audio mean -16 to -14 dB, no clipping; SFX on every impact.
+5. 1440p master (they are 1080p) at higher bitrate.
