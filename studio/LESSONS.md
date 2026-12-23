@@ -14,7 +14,9 @@
 10 SHARE/SAVE moment: one gag worth rewatching or tagging Mom/sister in.
 11 COVER opened and looked at: face >= 1/3 width, title readable, nothing blank.
 12 VIEWER TEST: stills every 0.5 s for 0-5 s, then every 2 s + audio: "would I swipe here?" any yes = fix.
-13 TITLE/DESC: "I Woke Up as ___" + "What If" words; playlist; American English; no real brands/people.
+13 TITLE/DESC (studio/PLATFORM_RESEARCH_23Dec.md): YT title = transformation + one specific funny consequence,
+  ~45-50 chars, number where natural; IG/FB caption first line <= 40 chars with keywords, 1-2 hashtags only;
+  playlist; American English; no real brands/people.
 14 POST TIME: current test 19:01 Colombo; next test weekdays 00:31 / weekends 19:31 (see POST TIME finding).
 15 JUDGE per platform at 48 h (FB took off after day 1 on Mom) - never call a post dead at 5 h.
 # <<<
