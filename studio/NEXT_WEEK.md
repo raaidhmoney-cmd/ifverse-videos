@@ -82,3 +82,10 @@ free, /home/claude/k3d, render --stills --size 1080x1920 with CHROME=/usr/bin/go
 drawn on top (Kaz stick-figure engine, background loaded as web/bg3d.jpg). First test: night street + vampire
 (studio/style/3d/night_street_shots.js). To improve before production: brighter sets, nicer houses/props, colour mood
 per place, rim light on characters from the 3D lights, character-scale vs set, weather. Build sets once, reuse.
+
+## MAIN VISUAL DIRECTION (owner 24 Dec 01:05, reference video 65 s, strip in studio/style/ref/)
+Reference = 2D stick characters (hats, outfits, expressive faces) placed in photoreal/3D landscapes (railway, canyon,
+cliffs) with dynamic camera: extreme low angles, wide lens, fast push-ins and flying moves, bright saturated grade,
+word captions. OUR TARGET: same format but clearly ABOVE it - our own clean 2D character design, sharper and more
+cinematic 3D backgrounds, smooth camera moves, richer colour grading. Never settle at the reference level.
+Used for Saturday's research/production planning (26 Dec).
