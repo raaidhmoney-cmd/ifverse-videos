@@ -89,3 +89,6 @@ cliffs) with dynamic camera: extreme low angles, wide lens, fast push-ins and fl
 word captions. OUR TARGET: same format but clearly ABOVE it - our own clean 2D character design, sharper and more
 cinematic 3D backgrounds, smooth camera moves, richer colour grading. Never settle at the reference level.
 Used for Saturday's research/production planning (26 Dec).
+CAPTIONS (owner 24 Dec 01:05: "put captions where the reference has them"): 1-2 words at a time, centred, at ~70% of the
+frame height (lower-middle, under the face, above the feet), white bold lowercase with a dark outline, no box.
+Never cover a face; move up a little only if a face is there.
