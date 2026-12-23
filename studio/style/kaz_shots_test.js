@@ -197,3 +197,75 @@ SHOTS.push({ start: 6, end: 9, tr: 'cut', draw(ctx, lt, t) {
   grade(ctx,.7);
   titleTag(ctx, 'I WOKE UP AS', 'A SNOWMAN');
 }});
+
+// C: vampire, night street in the rain
+SHOTS.push({ start: 9, end: 12, tr: 'cut', draw(ctx, lt, t) {
+  const cam = { x: 540, y: 900, z: 1, r: 0 };
+  applyCam(ctx, cam, .08); drawSky(ctx, '#0f1640', '#3a3f8a');
+  moon(ctx, 160, 520, 62);
+  applyCam(ctx, cam, .14); drawCloud(ctx, 760, 520, 110, 1, .4);
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle='#2b3566'; ctx.beginPath(); ctx.moveTo(0,1180); ctx.quadraticCurveTo(450,1110,1080,1170); ctx.lineTo(1080,1400); ctx.lineTo(0,1400); ctx.fill();
+  ctx.save(); ctx.filter='blur(2px)';
+  house2(ctx,-80,1330,300,230,'#8a7fb0','#4a3a6a'); house2(ctx,640,1340,320,240,'#7d8fb8','#3a3f6a');
+  ctx.restore();
+  for(const [x,y] of [[-40,1180],[100,1180],[690,1185],[850,1185]]){ const g=ctx.createRadialGradient(x+30,y+30,5,x+30,y+30,120); g.addColorStop(0,'rgba(255,210,120,.55)'); g.addColorStop(1,'rgba(255,210,120,0)'); ctx.fillStyle=g; circle(ctx,x+30,y+30,120); ctx.fill(); }
+  ctx.fillStyle='#3d4470'; ctx.fillRect(0,1330,W,600); ctx.fillStyle='#2a2f52'; ctx.fillRect(0,1500,W,420);
+  // street lamp + light cone
+  line(ctx,170,1500,170,820,22,'#1d2040'); rrect(ctx,120,780,110,60,14); fillStroke(ctx,'#ffd98a',6,'#1d2040');
+  ctx.save(); ctx.globalCompositeOperation='screen'; const lg=ctx.createLinearGradient(170,840,170,1700); lg.addColorStop(0,'rgba(255,215,140,.55)'); lg.addColorStop(1,'rgba(255,215,140,0)'); ctx.fillStyle=lg; path(ctx,[[130,840],[210,840],[520,1720],[-160,1720]]); ctx.fill(); ctx.restore();
+  // puddle reflections
+  ctx.fillStyle='rgba(255,215,140,.25)'; ellipse(ctx,200,1640,170,24); ctx.fill(); ctx.fillStyle='rgba(200,210,255,.18)'; ellipse(ctx,760,1700,220,26); ctx.fill();
+  // vampire hero with cape, umbrella
+  const hx=560, hy=1660, hs=1000;
+  ctx.beginPath(); ctx.moveTo(hx-150,hy-560); ctx.quadraticCurveTo(hx-330,hy-200,hx-260,hy-60); ctx.lineTo(hx+260,hy-60); ctx.quadraticCurveTo(hx+330,hy-200,hx+150,hy-560); ctx.closePath(); fillStroke(ctx,'#2a0f2e',7);
+  ctx.beginPath(); ctx.moveTo(hx-120,hy-540); ctx.quadraticCurveTo(hx-260,hy-220,hx-200,hy-90); ctx.lineTo(hx+200,hy-90); ctx.quadraticCurveTo(hx+260,hy-220,hx+120,hy-540); ctx.closePath(); ctx.fillStyle='#b01e3c'; ctx.fill();
+  drawStick(ctx,Object.assign({},HERO,{cols:['#1f2235','#1f2235'],x:hx,y:hy,s:hs,hat:'none',limbW:.04,lw:.02,face:{eyes:'wide',mouth:'teeth',browUp:1,look:[.3,-.4]},arms:{L:[.3,-.1],R:[2.0,.9]}}));
+  hair(ctx,hx,hy,hs,'boy','#141020'); blush(ctx,hx,hy,hs);
+  const fx=hx, fy=hy-.765*hs+.19*hs*.45; ctx.fillStyle='#fff'; path(ctx,[[fx-22,fy],[fx-12,fy+26],[fx-4,fy]]); ctx.fill(); path(ctx,[[fx+4,fy],[fx+12,fy+26],[fx+22,fy]]); ctx.fill();
+  ctx.save(); ctx.translate(hx+190,hy-1060); ctx.beginPath(); ctx.arc(0,0,240,Math.PI,0); ctx.quadraticCurveTo(160,-30,80,0); ctx.quadraticCurveTo(0,-30,-80,0); ctx.quadraticCurveTo(-160,-30,-240,0); ctx.closePath(); fillStroke(ctx,'#1b1b24',7); line(ctx,0,0,0,330,10,'#1b1b24'); ctx.restore();
+  rim(ctx,hx,hy-.765*hs,.19*hs,.7);
+  rain(ctx,t); moodTint(ctx,'night'); grade(ctx,.2);
+  titleTag(ctx,'I WOKE UP AS','A VAMPIRE');
+}});
+// D: ghost in Sister's bedroom, warm lamp at night
+SHOTS.push({ start: 12, end: 15, tr: 'cut', draw(ctx, lt, t) {
+  const cam = { x: 540, y: 900, z: 1, r: 0 }; applyCam(ctx, cam, 1);
+  const wg=ctx.createLinearGradient(0,0,0,1350); wg.addColorStop(0,'#5b4a7a'); wg.addColorStop(1,'#8a6a8a'); ctx.fillStyle=wg; ctx.fillRect(0,0,W,1350);
+  ctx.globalAlpha=.12; ctx.fillStyle='#fff'; for(let x=20;x<W;x+=120) for(let y=40;y<1300;y+=120){ star5(ctx,x+(y%240?60:0),y,10,0,'#fff'); } ctx.globalAlpha=1;
+  rrect(ctx,640,260,340,420,14); ctx.fillStyle='#141a48'; ctx.fill(); ctx.lineWidth=12; ctx.strokeStyle='#4a3050'; ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.rect(640,260,340,420); ctx.clip(); moon(ctx,880,380,46); ctx.restore();
+  line(ctx,810,260,810,680,9,'#4a3050'); line(ctx,640,470,980,470,9,'#4a3050');
+  ctx.fillStyle='#6a4a5a'; ctx.fillRect(0,1350,W,600); ellipse(ctx,560,1700,430,100); ctx.fillStyle='#e9a0b8'; ctx.fill();
+  // lamp with warm glow
+  rrect(ctx,70,1080,150,250,10); fillStroke(ctx,'#8a5a3a',6); path(ctx,[[90,900],[210,900],[240,1040],[60,1040]]); fillStroke(ctx,'#ffd98a',6);
+  ctx.save(); ctx.globalCompositeOperation='screen'; const lg=ctx.createRadialGradient(150,980,20,150,980,900); lg.addColorStop(0,'rgba(255,200,120,.7)'); lg.addColorStop(1,'rgba(255,200,120,0)'); ctx.fillStyle=lg; ctx.fillRect(0,0,W,H); ctx.restore();
+  // bed + sister under blanket
+  rrect(ctx,240,1120,800,420,30); fillStroke(ctx,'#6e3f2a',7); rrect(ctx,270,1190,740,280,26); fillStroke(ctx,'#fff3f6',6);
+  drawStick(ctx,{cols:['#ff7fb0','#ff7fb0'],x:760,y:1500,s:600,shadow:false,hat:'none',limbW:.04,lw:.02,face:{eyes:'wide',mouth:'o',browUp:1,look:[-.8,-.6]},arms:{L:[2.4,.6],R:[2.4,.6]}});
+  hair(ctx,760,1500,600,'mom','#7a3f22'); blush(ctx,760,1500,600);
+  rrect(ctx,300,1300,730,240,60); fillStroke(ctx,'#ff9fc0',7);
+  // ghost hero floating
+  const gx=360, gy=760; ctx.save(); ctx.globalAlpha=.92;
+  ctx.beginPath(); ctx.arc(gx,gy,190,Math.PI,0); ctx.lineTo(gx+190,gy+330); for(let k=0;k<5;k++){ const x0=gx+190-k*76; ctx.quadraticCurveTo(x0-19,gy+380+Math.sin(t*4+k)*14,x0-38,gy+330); ctx.quadraticCurveTo(x0-57,gy+290,x0-76,gy+330); } ctx.closePath();
+  const gg=ctx.createLinearGradient(gx,gy-190,gx,gy+360); gg.addColorStop(0,'#ffffff'); gg.addColorStop(1,'#dfe6ff'); ctx.fillStyle=gg; ctx.fill(); ctx.lineWidth=8; ctx.strokeStyle=INK; ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(gx,gy); ctx.scale(190/.19,190/.19); ctx.lineCap='round'; drawFace(ctx,0,0,.19,{eyes:'happy',mouth:'grin',look:[.8,.4]},{},null); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation='screen'; const gl=ctx.createRadialGradient(gx,gy+80,60,gx,gy+80,420); gl.addColorStop(0,'rgba(200,220,255,.35)'); gl.addColorStop(1,'rgba(200,220,255,0)'); ctx.fillStyle=gl; circle(ctx,gx,gy+80,420); ctx.fill(); ctx.restore();
+  grade(ctx,.5);
+  titleTag(ctx,'I WOKE UP AS','A GHOST');
+}});
+// E: 3D background + 2D vampire
+SHOTS.push({ start: 15, end: 18, tr: 'cut', draw(ctx, lt, t) {
+  ctx.save(); ctx.setTransform(1,0,0,1,0,0); const im=document.getElementById('bg3d'); ctx.drawImage(im,0,0,W,H); ctx.restore();
+  const hx=540, hy=1700, hs=1050;
+  ctx.save(); ctx.fillStyle='rgba(0,0,10,.35)'; ellipse(ctx,hx,hy+10,300,40); ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(hx-160,hy-590); ctx.quadraticCurveTo(hx-350,hy-210,hx-275,hy-60); ctx.lineTo(hx+275,hy-60); ctx.quadraticCurveTo(hx+350,hy-210,hx+160,hy-590); ctx.closePath(); fillStroke(ctx,'#2a0f2e',7);
+  ctx.beginPath(); ctx.moveTo(hx-130,hy-570); ctx.quadraticCurveTo(hx-275,hy-230,hx-210,hy-95); ctx.lineTo(hx+210,hy-95); ctx.quadraticCurveTo(hx+275,hy-230,hx+130,hy-570); ctx.closePath(); ctx.fillStyle='#b01e3c'; ctx.fill();
+  drawStick(ctx,Object.assign({},HERO,{cols:['#1f2235','#1f2235'],x:hx,y:hy,s:hs,hat:'none',limbW:.04,lw:.02,shadow:false,face:{eyes:'wide',mouth:'teeth',browUp:1,look:[-.5,-.6]},arms:{L:[.3,-.1],R:[2.0,.9]}}));
+  hair(ctx,hx,hy,hs,'boy','#141020'); blush(ctx,hx,hy,hs);
+  ctx.save(); ctx.translate(hx+200,hy-1110); ctx.beginPath(); ctx.arc(0,0,250,Math.PI,0); ctx.quadraticCurveTo(170,-30,85,0); ctx.quadraticCurveTo(0,-30,-85,0); ctx.quadraticCurveTo(-170,-30,-250,0); ctx.closePath(); fillStroke(ctx,'#1b1b24',7); line(ctx,0,0,0,340,10,'#1b1b24'); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation='screen'; ctx.lineWidth=14; ctx.strokeStyle='rgba(255,200,120,.5)'; ctx.beginPath(); ctx.arc(hx,hy-.765*hs,.19*hs*.95,-.6,.9); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation='screen'; ctx.lineWidth=14; ctx.strokeStyle='rgba(150,170,255,.45)'; ctx.beginPath(); ctx.arc(hx,hy-.765*hs,.19*hs*.95,2.3,3.9); ctx.stroke(); ctx.restore();
+  rain(ctx,t); grade(ctx,.15);
+  titleTag(ctx,'I WOKE UP AS','A VAMPIRE');
+}});

@@ -77,3 +77,8 @@ STYLE ADD (owner 23 Dec 23:14, 4 reference frames of a soft stick-figure reel): 
 mood - dusk = purple sky + peach glow; night = navy, moon, stars, rain; day = warm golden; interior = warm lamp.
 Plus: blush cheeks, wood/sand texture, weather FX, soft glow on faces. Helpers: moodTint/rain/moon/blush in
 studio/style/kaz_shots_test.js. Quality must be ABOVE the reference.
+STYLE DIRECTION (owner 23 Dec 23:19: "improve more, make it next week"): REAL 3D BACKGROUNDS (Kaz 3D studio, three.js r160,
+free, /home/claude/k3d, render --stills --size 1080x1920 with CHROME=/usr/bin/google-chrome) + 2D stick characters
+drawn on top (Kaz stick-figure engine, background loaded as web/bg3d.jpg). First test: night street + vampire
+(studio/style/3d/night_street_shots.js). To improve before production: brighter sets, nicer houses/props, colour mood
+per place, rim light on characters from the 3D lights, character-scale vs set, weather. Build sets once, reuse.
