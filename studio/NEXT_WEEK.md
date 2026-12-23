@@ -61,3 +61,9 @@ test shots in studio/style/kaz_shots_test.js. Improve a little more per owner. O
 ## 7 + 1 (proposed 23 Dec 20:16, research-based)
 1 Giant | 2 Principal | 3 British Accent | 4 Giraffe | 5 President (fictional) | 6 My Dog Woke Up as a Human | 7 Vampire
 + 2-min: I Woke Up Inside a Video Game (6 worlds)
+
+## RESEARCH FRAME FOR 24 DEC (owner 23 Dec 21:57) - no idea is final before the data
+1. HOOK: which first frame / first line makes people stop (not swipe)? (competitor outliers' first 2 s + titles; our viewed-vs-swiped)
+2. STORY: which story shape keeps them watching longest? (length vs views, our retention curves, comment themes)
+3. ENDING: which endings bring shares, comments, subscribers? (comment/like ratios, part-2 requests, our shares/subs per post)
+Verify every number (API reset is no guarantee: check errors, counts, missing videos). Goal: a REPEATABLE formula, not one hit.
