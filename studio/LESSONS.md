@@ -122,6 +122,10 @@ New causes found by the daily analysis are added here the same day.
   every ~3 s). One video: check the same on Santa and the next ones.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- YT STUDIO 23 Dec 22:10 (owner screenshot, last 28 days, Shorts): 10.6K views, 6.3K engaged, stayed 59.3% /
+  SWIPED 40.7% (21 Dec: 61.6% / 38.4% -> got WORSE). Top: Girl 1.4K, Superhero 1.4K, Ghost 1.3K, Old Man 1.3K.
+  OWNER RULE: swiped-away must never go above 40.7% again. Targets: next week under 35%, then under 30%.
+  Every new Short is judged on its own viewed-vs-swiped vs 40.7%; one above it = find the cause the same day.
 - MISTAKE 23 Dec: Santa did NOT reach YouTube - the daily quota ran out before the 19:01 upload (research searches
   at 100 units each + other uses). RULE 18: on a posting day, no YouTube research (search/list) before the upload
   has succeeded; research runs after it. Santa YouTube upload retried 24 Dec 13:40.
