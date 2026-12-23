@@ -42,3 +42,14 @@ reference screenshots per world when asked (mood, colour, camera only; never cop
 ## From the competitor analysis (23 Dec, studio/COMPETITORS_23Dec.md)
 - Test A on 2 of the 7 Shorts: title + first line "POV: You woke up as ___" (2nd person), the rest keep "I Woke Up as".
 - Every home set gets warmer, detailed backgrounds (food, lights, objects) like the cozy day-in-life hits.
+
+## FINAL 7 + 1 (proposed to owner 23 Dec 19:35; built from research + comments)
+| date | title (YT) | frame 0 / gag by 3 s | share line |
+| 28 Dec | I Woke Up as a Giraffe… Every Door Hates Me 😭 | head bursts through the bedroom ceiling, Mom screams | send to your tallest friend |
+| 29 Dec | I Woke Up as a Goldfish… 3-Second Memory 🐟 | forgets mid-sentence; ending loops to frame 0 | send to your forgetful friend |
+| 30 Dec | I Woke Up as a Vampire… School Starts at 7 AM ☀️ | sun hits him at the bus stop - he sizzles | send to your friend who hates mornings |
+| 31 Dec | POV: You Woke Up as Your Cat… Mom's Allergic 🐱 | you push Mom's coffee off the table at 2 s | send to a cat owner |
+| 1 Jan | POV: You Woke Up as the Family TV 📺 | the whole family stares into you, remote war | send to whoever hogs the remote |
+| 2 Jan | I Woke Up as a Girl Again… The Bathroom Line 😩 | 6 people banging on the bathroom door | send to your sister |
+| 3 Jan | I Woke Up as a Boy Again… Ready in 5 Minutes ⏱️ | alarm 7:55, bus 8:00, cut to him already dressed | send to your brother |
+| extra | I Woke Up Inside a Video Game (6 worlds, <2 min, 3D backgrounds) | "PRESS START" over the bed, health bar | send to your gamer friend |
