@@ -231,3 +231,6 @@ Owner rule stays: script + plan to the owner first, make after OK.
 
 ## 25 Dec 01:12 — owner order
 - RULE 23: Never be behind Ricks Clips (277K subs) in anything: camera energy (punch-in on key words), character motion, editing (sound on every cut), music, voice. Every video must beat the previous one.
+
+## RULE 24 (25 Dec 2026): clean, readable faces
+Owner: the laugh and facial features were not good. A laugh is bold closed "^ ^" arcs, raised brows, a soft blush and a wide open smile with upper teeth and a tongue; the jaw goes "ha-ha" and the head bobs. No tear marks, crease lines or dimple ticks: small extra marks read as dirt on a phone. Show a face close-up before any full render.
