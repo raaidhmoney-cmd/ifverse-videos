@@ -122,3 +122,11 @@ FILM 8 v2 "Life Knocked Him Down. He Got Up at 9.": boxing LIFE; every glove wor
 - Length (90 s or less against longer): no difference.
 - Nothing found with one lit window as the story.
 
+## Pass 13 - 24 Dec 2026, 22:55: WHERE people replay and WHAT they like (public replay curves and like counts already collected)
+- 60 story films of 65 s to 7 min: replay is highest at the start, falls to 0.9 of the film's own average, then climbs from 60% and peaks at 70-75% (1.26); the last 5% drops to 0.35. So: the strongest scene at 42-47 s of a 60 s film, nothing important in the last 3 s.
+- A second peak sits on the low point / first small step: The Choice 40%, DOPAMINE 47% (the crash), Doomer 38%, I'll Start Tomorrow 37%, 1 MINUTE 60% (the first run).
+- Likes per view, 120 videos above 80K views: stories with somebody who loves him (father, mother, friend) 2.0% median (21), races 1.0% (31), habit/discipline 1.0% (50), comeback 1.1% (8). If I Raised My Mother 13%, Father 5.0% (replay peak 71%), Regret 4.3%.
+- 1 MINUTE grew from one tiny doable act ("can you run one minute?"), not from a super effort.
+- Not visible: comments, shares, real retention.
+RULE: loved one + mystery that pays off at 70-78% + one tiny first step.
+
