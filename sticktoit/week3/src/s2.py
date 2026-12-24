@@ -115,6 +115,13 @@ def gait(dist, h, run=False, lean=None, power=1.):
     if run:
         return P(hip=.435 + .035*bob, lean=.26 if lean is None else lean, n=(.02 - .24*sw, .17 - .09*max(0, -sw)), f=(.02 + .24*sw, .17 - .09*max(0, sw)), nf=a, ff=b, head=-.08)
     return P(hip=.445 + .012*bob, lean=.06 if lean is None else lean, n=(.02 - .15*sw*power, .31), f=(.02 + .15*sw*power, .31), nf=a, ff=b)
+def keep_in(c, s, x, y, size, sp=3, m=30, font="Montserrat"):
+    """a name is never cut by the edge of the picture while the head under it is visible"""
+    X, Y = c.user_to_device(x, y); k = math.hypot(*c.user_to_device_distance(1, 0)); c.save(); c.select_font_face(font, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(size); w = sum(c.text_extents(q)[4] + sp for q in s)*k/2 + m; c.restore()
+    if 2*w > W: return x
+    X2 = max(X, w) if X >= 0 else w + 3*X if X > -w else X
+    if X2 == X: X2 = min(X, W - w) if X <= W else W - w + 3*(X - W) if X < W + w else X
+    return x + (X2 - X)/k
 def man(c, x, y, h, p, face=1, col=WHITE, label=None, lab_col=None, a=1., lw=.058, far=None, lsize=None, eyes=None, prop=None, outline=True, lab_dy=0, armband=None):
     """x,y = ground point under the hip. returns joints in world px"""
     far = far or mixc(col, (.30, .32, .42, 1), .55); w = h * lw
@@ -153,7 +160,7 @@ def man(c, x, y, h, p, face=1, col=WHITE, label=None, lab_col=None, a=1., lw=.05
     limb([s0, ne, nh], col)
     if a < 1: c.pop_group_to_source(); c.paint_with_alpha(a)
     m = c.get_matrix(); c.restore()
-    if label and abs(p['rot']) < 1.1: text(c, label, x + face*head[0]*(0 if p['rot'] else 1), y + head[1] - hr*1.75 + lab_dy, lsize or h*.066, lab_col or (1, 1, 1, 1), sp=3, a=a)
+    if label and abs(p['rot']) < 1.1: lx_, ly_, ls_ = x + face*head[0]*(0 if p['rot'] else 1), y + head[1] - hr*1.75 + lab_dy, lsize or h*.066; text(c, label, keep_in(c, label, lx_, ly_, ls_), ly_, ls_, lab_col or (1, 1, 1, 1), sp=3, a=a)
     f = lambda q: (x + face*q[0], y + q[1])
     return dict(head=f(head), nh=f(nh), fh=f(fh), sh=f(sh), hip=f(hip), nf=f(nft), ff=f(fft))
 def shadow(c, x, y, h, a=.45): shade(c, x, y + 4, h*.26, (0, 0, 0), a, ry=h*.035)

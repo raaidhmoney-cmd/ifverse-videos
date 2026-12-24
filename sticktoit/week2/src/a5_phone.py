@@ -99,7 +99,7 @@ def draw(c, t):
         bx = 850
         if t > 11.8: g = back(seg(t, 11.8, 12.1)); lid = 1 - ease(seg(t, 13.85, 14.05))
         shadow(c, x, y, HM, .5 if p['hip'] < .6 else .2)
-        if t < 13.0: phone_big(c, px, 30 + hop, t, rot=.05*math.sin(t*7) + (.18 if t > 11.6 else 0), mad=1 if t > 9 else 0); text(c, "JUST 5 MINUTES", px + 62, -600 + hop, 48, rgb('#ffd0e2'), sp=3) if t < 11.4 else None
+        if t < 13.0: phone_big(c, px, 30 + hop, t, rot=.05*math.sin(t*7) + (.18 if t > 11.6 else 0), mad=1 if t > 9 else 0); text(c, "JUST 5 MINUTES", keep_in(c, "JUST 5 MINUTES", px + 62, -600 + hop, 48, m=44), -600 + hop, 48, rgb('#ffd0e2'), sp=3) if t < 11.4 else None
         f = face(t)
         def body(): return man(c, x, y, HM, p, f, label="YOU" if not t < 1.2 else None)
         # arms: 1 foot, 2 waist, 3 head

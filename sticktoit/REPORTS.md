@@ -240,3 +240,15 @@ None. No title, description or tag change was possible (YouTube quota used up), 
 - Comparing's final skip (40.7% now, provisional).
 - After 13:30 on 24 Dec: YouTube views, likes and subscribers, and Analytics for all posted Shorts. The views-per-day ranking only if the TikHub wallet is topped up.
 - Facebook per-video numbers for Who's Draining You: retry only once the owner confirms which connection to use.
+
+## 24 Dec 2026, 21:10-22:20: viewer check of all 19 videos still to be posted (every frame measured, sheets watched)
+Views so far (21:06): Instagram 143/158/131/123, Facebook 10/288/92/240, YouTube public feed 1/0/0/0. Rejected was skipped by 61% on Instagram (107 reached), the worst so far, but it brought the first share.
+Found and fixed:
+- Names cut by the edge (YOUR MIND, FRIEND) or on top of each other (SPENDER under $100, FEAR + YOU): the engine now keeps a name inside the picture while its head is visible (keep_in in s2.py).
+- She Only Came at 2 AM: a black strip on the right for about 16 frames near the end (blurred background slid away); fixed. Captions removed (owner's rule). A 2 s still shot cut.
+- The Closer He Got, Now Zoom Out: thin dark line on the left during shakes; fixed.
+- Dead seconds cut: Closer 1.6 s, Stairs end 1.5 s, Put It Down end 1.7 s, One Brick end 0.7 s, Dad's Shoes end 1.0 s, Your Mind start 0.45 s.
+- Sound peaks above -1 dB in week 2: lowered.
+Old-style videos of 25-27 Dec: Salary Day stood still for its first 2 s with quiet music, Gym Day 1 held its last picture 5.5 s, Blindfolded stood 5 s at the door. Shorter cuts made (17.1, 13.5, 18.3 s, phonk from frame 1): waiting for the owner's OK before they replace the scheduled files.
+CHECK BEFORE EVERY SEND: tools/scan.py (every frame) + edge check at full size + watch the sheet: a still second needs a reason.
+

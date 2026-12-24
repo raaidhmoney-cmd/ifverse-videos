@@ -50,7 +50,7 @@ T5 = HB(3) - .75                                             # 19.97 it rides on
 def ride_(c, t):
     q = t - T5; X = q*330; valley(c, t, 1400 + X, dawn=lerp(.6, 1., ease(q/4))); ground(c, GYY, 1.); road(c, 1400 + X); c.save(); dx, dy = hh(t, 3); z = lerp(1.32, 1.05, ease(q/3.6)); c.translate(W/2 + dx, 1240 + dy); c.scale(z, z); c.translate(-W/2, -1240)
     def grp(k):
-        [pal(k, i, 540 - 260 - 175*j, GYY + 20 + 10*(j % 2), gait(X*1.1 + 80*j, 430), F(o=1.05, m=.6, mo=.0), 1, 430, t) for j, i in enumerate((0, 5, 3, 1))]; J = me(k, 540, GYY + 40, gait(X*1.1, 520), F(o=1.05, m=.6, b=-.3), 1, 520, t, sh=False); sx, sy = J['sh']; fear(k, sx - 62, sy + 8, 150, t, .0, .0, (1., -.2), 1., name=False, pose=P(SIT, hip=.10, nf=(.24, -.18), ff=(.18, -.20), n=(.14, .16), f=(-.10, .18)), face_=1); text(k, 'FEAR', sx - 92, sy - 118, 30, rgb('#ff8f9c'), sp=3)
+        [pal(k, i, 540 - 260 - 175*j, GYY + 20 + 10*(j % 2), gait(X*1.1 + 80*j, 430), F(o=1.05, m=.6, mo=.0), 1, 430, t) for j, i in enumerate((0, 5, 3, 1))]; J = me(k, 540, GYY + 40, gait(X*1.1, 520), F(o=1.05, m=.6, b=-.3), 1, 520, t, sh=False); sx, sy = J['sh']; fear(k, sx - 62, sy + 8, 150, t, .0, .0, (1., -.2), 1., name=False, pose=P(SIT, hip=.10, nf=(.24, -.18), ff=(.18, -.20), n=(.14, .16), f=(-.10, .18)), face_=1); text(k, 'FEAR', sx - 150, sy - 92, 30, rgb('#ff8f9c'), sp=3)
     act(c, grp, rim=(1, .9, .6, 1), d=(7, -6), cast=(1240 + (GYY + 44 - 1240)*z, -.9, .22, .4)); c.restore(); cap(c, t, [("It still comes ", W1), ("with him.", GOLD)], T5 + .3, T5 + 2.9, 1700, 92)
 T6 = HB(3) + 3.1                                             # 23.8 the next door is bigger
 def next_(c, t):

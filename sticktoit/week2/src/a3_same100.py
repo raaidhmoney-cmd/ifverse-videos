@@ -11,7 +11,7 @@ def bill(c, x, y, s=1., rot=0., txt="$100"):
 def plate(c, s, x, y, size, a=1.):
     c.select_font_face("Anton"); c.set_font_size(size); w = sum(c.text_extents(q)[4] + 3 for q in s) + size*.5
     if a > 0: box(c, x - w/2, y - size*1.06, w, size*1.28, (.03, .035, .08, .88*a), size*.22, (1, 1, 1, .16*a), 4)
-def purse(c, x, y, v, col): plate(c, f"${v:,.0f}", x, y, 104); text(c, f"${v:,.0f}", x, y, 104, col, font="Anton", sp=3, out=.09)
+def purse(c, x, y, v, col): x = 132 if v < 1000 else x; plate(c, f"${v:,.0f}", x, y, 78); text(c, f"${v:,.0f}", x, y, 78, col, font="Anton", sp=3, out=.09)
 def shopfront(c, x, w, name, col, h=430):
     box(c, x, -50 - h, w, h, mixc(col, (0, 0, 0, 1), .25), 10, INK, 8); box(c, x + 22, -50 - h + 118, w - 44, h - 175, (.92, .96, 1, .55), 8, INK, 6); box(c, x - 14, -50 - h + 70, w + 28, 46, col, 8, INK, 7); text(c, name, x + w/2, -50 - h + 54, 50, font="Anton", sp=4)
 def person(c, x, p, col, h=460, face=1, y=6, **k): shadow(c, x, y, h); return man(c, x, y, h, p, face, col=col, **k)
