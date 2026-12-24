@@ -1,15 +1,19 @@
 """WHO CAN ESCAPE THE SNAKE'S STOMACH? 9:16, 33.8 s. Four men, four snakes seen through the skin; the same things happen to all four."""
 from body import *
 import s2
-BT = .4688; b = lambda k: k*BT; DUR = b(73); OF = BT; GR = rgb('#3f9a4e'); GRD = rgb('#1f5a35'); GRL = rgb('#8fd66a'); FL = rgb('#7c2438'); FLD = rgb('#3a0d1e'); ACID = rgb('#a8e63a')
+BT = .4688; b = lambda k: k*BT; DUR = b(75); OF = BT; GR = rgb('#3f9a4e'); GRD = rgb('#1f5a35'); GRL = rgb('#8fd66a'); FL = rgb('#7c2438'); FLD = rgb('#3a0d1e'); ACID = rgb('#a8e63a')
 LN = ['MOTIVATION', 'DISCIPLINE', 'OBSESSION', 'LATER']; LC = [rgb('#ffcf3d'), rgb('#ffffff'), rgb('#ff5f4f'), rgb('#7fb2ff')]
 PX = 46.; LW, LH, LX0, LY0, GAP = 1000, 350, 40, 150, 16; MH = 200.
-KP = {0: [(4, 0.), (4.6, 1.), (7, 20.), (12.2, 46.), (13.4, 20.), (15.2, 26.), (17, 27.), (20.4, 27.), (22.6, 36.), (24.4, 7.), (31, 8.), (32.2, 9.), (35.6, 2.), (39.5, 5.), (45.6, 21.), (46.9, 6.), (52, 6.), (60, 9.), (66, 12.), (72, 14.)],
-      1: [(4, 0.), (13.0, 14.), (14.2, 14.), (23.2, 28.5), (25.2, 28.5), (32.0, 40.), (36.2, 40.), (44.4, 60.), (45.3, 60.), (55.4, 98.4), (72, 98.4)],
-      2: [(4, 0.), (8, 22.), (12.5, 37.), (13.6, 21.), (18, 46.), (22.2, 66.), (24.0, 41.), (28, 60.), (32, 77.), (35.6, 58.), (40, 82.), (43.3, 92.), (45.0, 71.), (50, 85.), (55, 98.), (57.4, 98.), (59, 89.), (64, 90.), (67.5, 98.), (70, 98.), (71, 95.), (72, 95.)],
-      3: [(4, 0.), (22, 0.5), (24.2, 0.), (32, .5), (36, 0.), (50, 1.), (56, 2.), (68, 3.), (69, 4.), (72, 6.)]}
+KP = {0: [(4, 0.), (4.6, 1.), (7, 20.), (12.2, 46.), (13.4, 20.), (15.2, 26.), (17, 27.), (20.4, 27.), (22.6, 36.), (24.4, 7.), (31, 8.), (32.2, 9.), (35.6, 2.), (39.5, 5.), (43.9, 19.), (47.6, 19.), (54, 1.), (80, 1.)],
+      1: [(4, 0.), (13.0, 14.), (14.2, 14.), (23.2, 28.5), (25.2, 28.5), (32.0, 40.), (36.2, 40.), (44.4, 60.), (45.3, 60.), (55.4, 98.4), (80, 98.4)],
+      2: [(4, 0.), (8, 22.), (12.5, 37.), (13.6, 21.), (18, 46.), (22.2, 66.), (24.0, 41.), (28, 60.), (32, 77.), (35.6, 58.), (40, 82.), (43.3, 92.), (45.0, 71.), (50, 85.), (55, 98.), (57.4, 98.), (59, 89.), (63, 97.), (66.9, 98.), (67.3, 98.), (69.4, .4), (80, .4)],
+      3: [(4, 0.), (22, 0.5), (24.2, 0.), (32, .5), (36, 0.), (80, 0.)]}
+AX = {0: [(4, -3.5), (54, -1.4), (58, 3.2), (76, 4.)], 1: [(4, -3.5), (76, 0.)], 2: [(4, -3.5), (66, -1.2), (68.8, 3.4), (76, 4.)], 3: [(4, -3.5), (46.5, -2.3), (49.4, -1.2), (52.0, 3.2), (76, 4.4)]}
+DEAD = {0: 46.25, 1: 999, 2: 69.45, 3: 51.7}
 def P_(i, t): return K(t/BT, KP[i], lin if i == 1 else ease)
-def camP(i, t): return sum(P_(i, t + d*BT) for d in (-.8, -.5, -.25, 0, .25, .5, .8))/7
+def camP(i, t):
+    if i == 2 and t > b(66): return P_(2, t) + .30*(P_(2, t - .1) - P_(2, t))
+    return sum(P_(i, t + d*BT) for d in (-.8, -.5, -.25, 0, .25, .5, .8))/7
 # the same three things happen in all four
 RING = lambda k: 104 - 40*(k - 10.9)                         # a squeeze runs from the mouth to the stomach
 WAVE = lambda k: 104 - 42*(k - 21.4)
@@ -46,10 +50,12 @@ def runner(c, i, t, x, yf, Hh):
         if hold: cyy = yf - Hh/2; c.save(); c.translate(x, cyy); c.rotate(a); man(c, 0, Hh/2 - 16, MH, alive(BRACE, t), 1, col=col, lw=.074); c.restore(); return (x, cyy)
         cyy = yf - Hh/2; r = Hh/2 - 58; c.save(); c.translate(x + 30*math.sin(a*.7), cyy); c.rotate(a + i); c.translate(0, r*.5); c.rotate(a*.6); man(c, 0, .42*MH, MH, FLYB if i != 3 else LAZ, 1, col=col, lw=.074); c.restore(); return (x, cyy)
     if i == 0:
-        if e_(4, 12.1) or e_(20.4, 22.5) or e_(39.5, 45.4): p = gait(X, MH, True)
-        elif e_(12.1, 13.6) or e_(22.5, 24.6) or e_(45.4, 47.0): p = FLYB; y -= 26*abs(math.sin(k*5)); rot = -(k*3 % 6.28)*.35
+        if e_(4, 12.1) or e_(20.4, 22.5) or e_(39.5, 43.9): p = gait(X, MH, True)
+        elif e_(12.1, 13.6) or e_(22.5, 24.6): p = FLYB; y -= 26*abs(math.sin(k*5)); rot = -(k*3 % 6.28)*.35
         elif e_(15.2, 17.2): p = P(hip=.42, lean=.65, n=(.16, .28), f=(.12, .30), nf=(.10, 0), ff=(-.10, 0), head=.4)   # out of breath
-        elif e_(17.2, 20.4) or e_(24.6, 31) or e_(47, 52): p = SITT
+        elif e_(17.2, 20.4) or e_(24.6, 31) or e_(44.2, 46.2): p = SITT
+        elif k >= 46.2: c.save(); c.translate(x, y + 4); u = eout(seg(k, 46.2, 46.36)); c.scale(lerp(1, 1.7, u), lerp(1, .20 + .05*math.sin(t*22)*math.exp(-3*max(0, t - b(46.3))), u)); man(c, 0, 0, MH, P(UP, n=(.27, .02), f=(-.27, .02), nf=(.20, 0), ff=(-.20, 0)), 1, col=col, lw=.13); c.restore(); return (x, y)
+        elif e_(43.9, 44.2): p = P(hip=.42, lean=.65, n=(.16, .28), f=(.12, .30), nf=(.10, 0), ff=(-.10, 0), head=.4)
         elif e_(13.6, 15.2): p = gait(X, MH, True, power=1.)
         else: p = P(gait(X, MH), lean=.30, head=.35)
     elif i == 1:
@@ -59,19 +65,31 @@ def runner(c, i, t, x, yf, Hh):
         elif 36.0 <= k < 36.4: p = BRACE
         else: q = (k % 1.); p = P(gait(X*1.0, MH), lean=.16)
     elif i == 2:
-        if e_(12.4, 13.7) or e_(22.1, 24.1) or e_(43.2, 45.1): p = FLYB; y -= 30*abs(math.sin(k*5)); rot = -(k*3 % 6.28)*.4
-        elif e_(55, 57.4) or e_(66.4, 68.2): p = P(BEAT, n=(.34 - .14*(math.sin(t*26) > 0), -.10), f=(.20 + .14*(math.sin(t*26) > 0), -.06)); sx = 3*math.sin(t*50)
-        elif e_(57.4, 61): p = P(hip=.20, lean=1.0, n=(.22, .14), f=(.18, .16), nf=(.10, 0), ff=(-.22, .02), head=.5)
+        if k > 70.4: return (x, y)
+        if k > 69.4: p = P(UP, n=(.12, -.33), f=(-.12, -.33), head=-.3); y += 150*ein(seg(k, 69.4, 70.4))
+        elif e_(12.4, 13.7) or e_(22.1, 24.1) or e_(43.2, 45.1) or e_(67.35, 69.4): p = FLYB; y -= 30*abs(math.sin(k*5)); rot = -(k*3 % 6.28)*.4
+        elif e_(55, 57.4) or e_(64.5, 66.5): p = P(BEAT, n=(.34 - .14*(math.sin(t*26) > 0), -.10), f=(.20 + .14*(math.sin(t*26) > 0), -.06)); sx = 3*math.sin(t*50)
+        elif e_(57.4, 61) or e_(66.5, 67.35): p = P(hip=.20, lean=1.0, n=(.22, .14), f=(.18, .16), nf=(.10, 0), ff=(-.22, .02), head=.5)
         else: p = P(gait(X, MH, True), lean=.52, n=(.30 + .06*math.sin(t*30), -.10), f=(.26 - .06*math.sin(t*30), .0))
     else:
+        if k > 52.4: return (x, y)
         if e_(22.8, 24.6): p = LAZ; y -= 40 + 10*math.sin(t*9)
-        elif k >= 68.6: p = P(gait(X*2, MH, True), lean=-.1, n=(.1, -.32), f=(-.1, -.32))
-        else: p = LAZ
+        elif k > 51.0: p = P(UP, n=(.16, -.32 + .04*math.sin(t*40)), f=(-.14, -.32 - .04*math.sin(t*40)), head=-.2); y += 165*ein(seg(k, 51.3, 52.3)); sx = 4*math.sin(t*55)      # now he looks up. too late
+        else: p = P(STAND, n=(.20, -.05), f=(.0, .32), head=.62, lean=.06)                                  # standing, still on the phone
     c.save(); c.translate(x + sx, y)
     if rot: c.translate(0, -.4*MH); c.rotate(rot); c.translate(0, .4*MH)
     J = man(c, 0, 0, MH, alive(p, t, i), f, col=col, lw=.074)
-    if p is LAZ or (i == 3 and k < 68.6): hx, hy = J['nh']; box(c, hx - 7, hy - 24, 17, 32, INK, 4); box(c, hx - 4, hy - 20, 11, 23, (.75, .92, 1, 1), 2)
+    if i == 3 and k < 51.0: hx, hy = J['nh']; box(c, hx - 7, hy - 24, 17, 32, INK, 4); box(c, hx - 4, hy - 20, 11, 23, (.75, .92, 1, 1), 2)
     c.restore(); return (x, y - .5*MH)
+def remains(c, i, t, x, ys):
+    """what is left of the ones who stopped"""
+    k = t/BT; bob = 5*math.sin(t*5)
+    if i == 3 and k > 52.1:                                  # bones, and the phone is still on
+        u = back(seg(k, 52.1, 52.6)); y = ys + lerp(90, 0, u) + bob; ln(c, [(x + 22, y + 34), (x + 34, y - 30)], 17, INK); ln(c, [(x + 22, y + 34), (x + 34, y - 30)], 8, rgb('#e8dcc4')); box(c, x + 22, y - 78, 34, 54, INK, 6); box(c, x + 27, y - 72, 24, 42, (.75, .92, 1, 1), 3); skull(c, x - 14, y + 12, 1.25)
+    if i == 2 and 70.3 < k < 73:                             # his fist goes under last
+        u = seg(k, 70.3, 72.6); y = ys + lerp(0, 90, ease(u)) + bob; ln(c, [(x + 6, y + 60), (x + 10, y - 44)], 28, INK); ln(c, [(x + 6, y + 60), (x + 10, y - 44)], 16, LC[2]); circ(c, x + 10, y - 50, 18, INK); circ(c, x + 10, y - 50, 13, LC[2])
+    t0 = {2: 69.45, 3: 51.8}.get(i)
+    if t0 and 0 < k - t0 < 1.6: e = (k - t0)*BT; r = random.Random(i); [circ(c, x + r.uniform(-1, 1)*420*e, ys - r.uniform(300, 760)*e + 1300*e*e, r.uniform(5, 13)*(1 - .5*e), (*ACID[:3], 1)) for _ in range(20)]
 def lane(c, i, t, x0, y0, w, h, big_=False):
     """one snake, cut open"""
     k = t/BT; cp = camP(i, t); cam = cp*PX - w*.36; c.save(); c.rectangle(x0, y0, w, h); c.clip(); c.translate(x0, y0); m = 24; Hh = h - 2*m; mid = h/2
@@ -85,12 +103,13 @@ def lane(c, i, t, x0, y0, w, h, big_=False):
     if mx < w + 200:
         op = (0 if k < 55.4 or k >= 60 or i != 1 else sum(6*eout(seg(k, a, a + .35)) - 3.5*ease(seg(k, a + .5, a + .95)) for a in (56, 57, 58, 59))); c.save(); c.move_to(mx - 34, 0); c.curve_to(mx - 104, h*.3, mx - 104, h*.7, mx - 34, h); c.line_to(mx + 1400, h); c.line_to(mx + 1400, 0); c.close_path(); c.set_source_rgba(0, 0, 0, .35); c.set_line_width(16); c.stroke_preserve(); c.clip(); vgrad(c, mx - 120, 0, 1600, h, [(0, rgb('#c8485e')), (.5, rgb('#7c1f33')), (1, rgb('#c8485e'))]); box(c, mx + 34, mid - 5 - op, 1300, 10 + 2*op, (1, .93, .7, .95)); [poly(c, [(mx + 8 + 34*q, 14), (mx + 34 + 34*q, 14), (mx + 21 + 34*q, mid + 8 - op)], W1) or ln(c, [(mx + 8 + 34*q, 14), (mx + 21 + 34*q, mid + 8 - op), (mx + 34 + 34*q, 14)], 5, INK) for q in range(5)]; [poly(c, [(mx + 25 + 34*q, h - 14), (mx + 51 + 34*q, h - 14), (mx + 38 + 34*q, mid - 8 + op)], W1) or ln(c, [(mx + 25 + 34*q, h - 14), (mx + 38 + 34*q, mid - 8 + op), (mx + 51 + 34*q, h - 14)], 5, INK) for q in range(5)]; c.restore()
         poly(c, [(mx + 34, mid - 5), (mx + 34, mid + 5), (mx - 420, h), (mx - 420, 0)], (1, .92, .65, .10 + .012*op))
-    # acid
-    ax = (K(k, [(4, -3.5), (50, -1.6), (72, 3.6)], lin))*PX - cam
-    if ax > -30: lv = h*.52; pts = [(-20, h)] + [(x, h - m - lv + 7*math.sin(x*.035 + t*6)) for x in np.arange(-20, ax, 24)] + [(ax, h - m - lv*.6), (ax + 46, h - m - 6), (ax + 70, h)]; c.set_source_rgba(*ACID[:3], .82); c.move_to(*pts[0]); [c.line_to(*q) for q in pts[1:]]; c.close_path(); c.fill_preserve(); c.set_source_rgba(.92, 1, .6, 1); c.set_line_width(6); c.stroke(); [circ(c, ax - 30 - (q*53) % max(60, ax + 20), h - m - 14 - ((t*70 + q*37) % (lv*.8)), 4 + q % 5, (.95, 1, .7, .7)) for q in range(9)]
     X = P_(i, t)*PX; x = X - cam; yf = h - m - wall(X, k) + 2
     if 22 < k < 26 or 0: pass
     pos = runner(c, i, t, x, yf, h - 2*m)
+    # acid
+    ax = K(k, AX[i], lin)*PX - cam
+    if ax > -30: lv = h*.52; pts = [(-20, h)] + [(x, h - m - lv + 7*math.sin(x*.035 + t*6)) for x in np.arange(-20, ax, 24)] + [(ax, h - m - lv*.6), (ax + 46, h - m - 6), (ax + 70, h)]; c.set_source_rgba(*ACID[:3], .86); c.move_to(*pts[0]); [c.line_to(*q) for q in pts[1:]]; c.close_path(); c.fill_preserve(); c.set_source_rgba(.92, 1, .6, 1); c.set_line_width(6); c.stroke(); [circ(c, ax - 30 - (q*53) % max(60, ax + 20), h - m - 14 - ((t*70 + q*37) % (lv*.8)), 4 + q % 5, (.95, 1, .7, .7)) for q in range(9)]
+    remains(c, i, t, x, h - m - h*.52)
     # water
     wf = WAVE(k)*PX - cam
     if 21 < k < 26.4 and wf < w + 60:
@@ -98,14 +117,14 @@ def lane(c, i, t, x0, y0, w, h, big_=False):
     if 16.2 < k < 21: [fish(c, (104 - 40*(k - 16.2 - .13*j))*PX - cam, h - m - 34 - 70*abs(math.sin(k*3.3 + j*1.7)), .5*math.sin(k*9 + j)) for j in range(8)]
     # pig
     pk_ = PIG(k)
-    if 42.6 < k < 47.2 or (i == 3 and 47.2 <= k < 68.6):
-        stop = i == 3 and k >= 46.9; Xp = (pk_*PX if not stop else (P_(3, t)*PX + 96)) - cam; pig(c, Xp, h - m - 46 - (0 if stop else 26*abs(math.sin(k*4))), 0 if stop else -k*7, .92 if not stop else .85)
+    if 42.6 < k < 47.2 or (i == 3 and 47.2 <= k < 53.5):
+        stop = i == 3 and k >= 46.9; go = max(0., k - 49.7); Xp = (pk_*PX if not stop else (P_(3, t)*PX + 104 + 330*go**1.5)) - cam; hop_ = 40*abs(math.sin(go*9)) if go > 0 else 0; pig(c, Xp, h - m - 46 - (hop_ if stop else 26*abs(math.sin(k*4))), (.12*math.sin(go*18) if go > 0 else 0) if stop else -k*7, .92 if not stop else .85)
     if 10.6 < k < 14.5: xr = RING(k)*PX - cam; shade(c, xr, mid, 260, (1, .5, .5), .30)
     # skin
     scales(c, 0, 0, w, m - 2, cam); scales(c, 0, h - m + 2, w, m, cam); ln(c, [(0, m - 1), (w, m - 1)], 6, INK); ln(c, [(0, h - m + 1), (w, h - m + 1)], 6, INK)
     c.restore(); return pos
 def hud(c, i, t, x0, y0, lead):
-    p = max(0, P_(i, t)); done = i == 1 and t >= b(62); p = 100 if done else p; col = LC[i]; text(c, LN[i], x0 + 24, y0 + 70, 44, col, sp=2, align=0., out=.16); text(c, f'{int(p)}%', x0 + 24, y0 + 146, 80, W1 if not done else rgb('#6dff9a'), font='Anton', sp=2, align=0., out=.10)
+    p = max(0, P_(i, t)); done = i == 1 and t >= b(62); dead = t/BT >= DEAD[i]; p = 100 if done else p; col = LC[i]; text(c, LN[i], x0 + 24, y0 + 70, 44, col, sp=2, align=0., out=.16); text(c, f'{int(p)}%', x0 + 24, y0 + 146, 80, rgb('#ff5548') if dead else W1 if not done else rgb('#6dff9a'), font='Anton', sp=2, align=0., out=.10)
 def frame_(c, x0, y0, w, h, col, lw): box(c, x0, y0, w, h, (0, 0, 0, 0), 14, col, lw)
 def title(c, t, big=1., a=1.):
     s_ = lerp(1., 1.14, big); y = lerp(168, 225, big); text(c, 'WHO CAN ESCAPE', W/2, y, 88*s_, W1, font='Anton', sp=4, out=.07, a=a); text(c, "THE SNAKE'S STOMACH?", W/2, y + 104*s_, 88*s_, rgb('#8dff5a'), font='Anton', sp=4, out=.07, a=a)
@@ -171,9 +190,9 @@ def s_hook(c, t):
     title(c, t, 1., 1 - seg(k, 4.5, 4.7))
 def spd_(c, t): r = random.Random(int(t*30)); [ln(c, [(x, y), (x + L_, y)], 5, (1, 1, 1, .16)) for x, y, L_ in [(r.uniform(-200, W), r.uniform(560, 1800), r.uniform(200, 620)) for _ in range(12)]]
 def s_race(c, t):
-    k = t/BT; c.set_source_rgba(*rgb('#07120d')); c.paint(); a_ = ease(seg(k, 4, 4.4)); sx, sy = shks(t, [(b(12.4), 12, 7), (b(22), 12, 6), (b(43.3), 10, 8), (b(46.2), 10, 8), (b(4), 16, 7)]); sh_ = 5*math.sin(t*37)*(32.2 < k < 36); fy = lambda i: LY0 + i*(LH + GAP) + LH/2; mid_ = fy(1.5); zf, yf_ = K(k, [(11.5, (1., mid_)), (12.2, (1.24, fy(.8))), (14.0, (1.24, fy(1.))), (15.0, (1., mid_)), (21.6, (1., mid_)), (22.3, (1.22, fy(2))), (23.5, (1.26, fy(1))), (25.0, (1.26, fy(1))), (26., (1., mid_)), (32.2, (1., mid_)), (33.2, (1.10, mid_)), (35.4, (1.10, mid_)), (36.2, (1., mid_)), (42.7, (1., mid_)), (43.2, (1.26, fy(2))), (44.2, (1.26, fy(1.1))), (45.4, (1.26, fy(1.))), (46.2, (1.26, fy(.4))), (47.2, (1.30, fy(2.5))), (49.6, (1.34, fy(2.5))), (50.6, (1., mid_)), (53.8, (1., mid_)), (55.4, (1.20, fy(1.4))), (60, (1., mid_)), (72, (1., mid_))]); c.save(); c.translate(sx + sh_, sy + sh_*.5); c.translate(230, 870); c.rotate(.02*math.sin(t*22)*(32.2 < k < 36)); c.scale(zf, zf); c.translate(-230, -870 - (yf_ - mid_)*clamp((zf - 1)*4)); PP = [P_(i, t) for i in range(4)]; lead = max(range(4), key=lambda i: PP[i])
+    k = t/BT; c.set_source_rgba(*rgb('#07120d')); c.paint(); a_ = ease(seg(k, 4, 4.4)); sx, sy = shks(t, [(b(12.4), 12, 7), (b(22), 12, 6), (b(43.3), 10, 8), (b(46.2), 10, 8), (b(4), 16, 7)]); sh_ = 5*math.sin(t*37)*(32.2 < k < 36); fy = lambda i: LY0 + i*(LH + GAP) + LH/2; mid_ = fy(1.5); zf, yf_ = K(k, [(11.5, (1., mid_)), (12.2, (1.24, fy(.8))), (14.0, (1.24, fy(1.))), (15.0, (1., mid_)), (21.6, (1., mid_)), (22.3, (1.22, fy(2))), (23.5, (1.26, fy(1))), (25.0, (1.26, fy(1))), (26., (1., mid_)), (32.2, (1., mid_)), (33.2, (1.10, mid_)), (35.4, (1.10, mid_)), (36.2, (1., mid_)), (42.7, (1., mid_)), (43.2, (1.26, fy(2))), (44.2, (1.26, fy(1.1))), (45.6, (1.32, fy(.5))), (47.0, (1.34, fy(.5))), (48.0, (1.36, fy(2.35))), (52.9, (1.50, fy(2.4))), (53.8, (1., mid_)), (54.2, (1., mid_)), (55.4, (1.20, fy(1.4))), (60, (1., mid_)), (66.2, (1., mid_)), (67.0, (1.28, fy(1.8))), (70.4, (1.34, fy(1.9))), (71.6, (1., mid_)), (80, (1., mid_))]); c.save(); c.translate(sx + sh_, sy + sh_*.5); c.translate(230, 870); c.rotate(.02*math.sin(t*22)*(32.2 < k < 36)); c.scale(zf, zf); c.translate(-230, -870 - (yf_ - mid_)*clamp((zf - 1)*4)); PP = [P_(i, t) for i in range(4)]; lead = max((j for j in range(4) if k < DEAD[j]), key=lambda i: PP[i])
     for i in range(4):
-        y = LY0 + i*(LH + GAP) + 700*(1 - eout(seg(k, 4 + .12*i, 4.7 + .12*i))); lane(c, i, t, LX0, y, LW, LH); g = i == lead; frame_(c, LX0, y, LW, LH, INK, 14); frame_(c, LX0, y, LW, LH, (rgb('#ffe066') if g else rgb('#2f6a40')), 6 if g else 5); hud(c, i, t, LX0, y, g)
+        y = LY0 + i*(LH + GAP) + 700*(1 - eout(seg(k, 4 + .12*i, 4.7 + .12*i))); sun = i == 1 and k >= 66; dead = k >= DEAD[i]; sunny(c, t, y) if sun else lane(c, i, t, LX0, y, LW, LH); g = (i == lead and k < 66) or sun; dead and box(c, LX0, y, LW, LH, (0, 0, 0, .34*seg(k, DEAD[i] + .6, DEAD[i] + 1.4)), 14); frame_(c, LX0, y, LW, LH, INK, 14); frame_(c, LX0, y, LW, LH, (rgb('#6dff9a') if sun else rgb('#ffe066') if g else rgb('#c0392f') if dead else rgb('#2f6a40')), 6 if g else 5); hud(c, i, t, LX0, y, g)
     c.restore()
 def s_close(c, t):                                           # one snake fills the picture
     k = t/BT; z = 3.6; h = LH*z; w = LW; c.set_source_rgba(*rgb('#07120d')); c.paint(); sx, sy = shk(t, b(55.4), 18, 5); y0 = 330; px, py = shks(t, [(b(j), 15, 7) for j in (56, 57, 58, 59)]); c.save(); c.translate(sx + px, y0 + sy + py); zz = z*(1 + .10*(k - 55.4)/4.6); c.translate(W/2, h/2); c.scale(zz, zz); c.translate(-LW*.36 - 62, -LH/2); lane(c, 1, t, 0, 0, LW, LH); c.restore(); c.save(); c.translate(60, y0 + 110); c.scale(1.7, 1.7); hud(c, 1, t, -22, -30, True); c.restore(); d = ease(seg(k, 56, 58))*.16; c.set_source_rgba(0, 0, 0, d); c.paint()
@@ -184,9 +203,10 @@ def s_out(c, t):
         if u >= 1: x = 800
         p = P(hip=.42, lean=.2, n=(.2, -.3), f=(-.2, -.3), nf=(.2, .15), ff=(-.2, .1)) if u < 1 else blend(P(hip=.24, lean=.5, n=(.2, .2), f=(.1, .2), nf=(.14, 0), ff=(-.14, 0), head=0), P(hip=.46, lean=-.05, n=(.17, -.33), f=(-.17, -.33), nf=(.08, 0), ff=(-.08, 0), head=-.1), ease(seg(k, 62.9, 63.5))); h_ = lerp(330, 430, u); u >= 1 and shadow(c, x, 1770, 430, .4); J = man(c, x, y, h_, alive(p, t), 1, col=W1, lw=.066); text(c, 'DISCIPLINE', J['head'][0] - 60, J['head'][1] - 168*(.4 if u < 1 else 1), 62, W1, sp=4)
     c.restore(); burst(c, 760, 1050, t, b(60), rgb('#fff0b0'), 900, 26, 3, .4)
-def s_last(c, t):                                            # 66 the others
-    k = t/BT; s_race(c, t); y = LY0 + 1*(LH + GAP); c.save(); rr(c, LX0, y, LW, LH, 14); c.clip(); vgrad(c, LX0, y, LW, LH, [(0, rgb('#6fb7ef')), (.6, rgb('#ffe3ae')), (1, rgb('#ffe3ae'))]); circ(c, LX0 + 800, y + 70, 34, (1, .95, .75, 1)); box(c, LX0, y + LH - 46, LW, 60, rgb('#6f9a52')); ln(c, [(LX0, y + LH - 46), (LX0 + LW, y + LH - 46)], 7, INK); X = (k - 66)*150; x = LX0 + 330 + X*.45
-    [(box(c, LX0 + (q*230 - X) % 1150 - 60, y + 90, 20, 140, rgb('#7a5a44'), 0, INK, 5), circ(c, LX0 + (q*230 - X) % 1150 - 50, y + 76, 46, INK), circ(c, LX0 + (q*230 - X) % 1150 - 50, y + 76, 41, rgb('#5a9a62'))) for q in range(5)]; man(c, x, y + LH - 44, MH, gait(X*1.4, MH), 1, col=W1, lw=.074); c.restore(); frame_(c, LX0, y, LW, LH, INK, 14); frame_(c, LX0, y, LW, LH, rgb('#6dff9a'), 7); hud(c, 1, t, LX0, y, True)
+def sunny(c, t, y):
+    k = t/BT; X = (k - 66)*150; x = LX0 + 330 + X*.40; c.save(); rr(c, LX0, y, LW, LH, 14); c.clip(); vgrad(c, LX0, y, LW, LH, [(0, rgb('#6fb7ef')), (.6, rgb('#ffe3ae')), (1, rgb('#ffe3ae'))]); circ(c, LX0 + 800, y + 80, 38, (1, .95, .75, 1)); box(c, LX0, y + LH - 46, LW, 60, rgb('#6f9a52')); ln(c, [(LX0, y + LH - 46), (LX0 + LW, y + LH - 46)], 7, INK)
+    [(box(c, LX0 + (q*230 - X) % 1150 - 60, y + 120, 20, 190, rgb('#7a5a44'), 0, INK, 5), circ(c, LX0 + (q*230 - X) % 1150 - 50, y + 100, 52, INK), circ(c, LX0 + (q*230 - X) % 1150 - 50, y + 100, 47, rgb('#5a9a62'))) for q in range(5)]; man(c, x, y + LH - 44, MH, gait(X*1.4, MH), 1, col=W1, lw=.074); c.restore()
+s_last = s_race
 L8 = lambda f: (lambda c, t: f(c, t - OF))
 SH_ = [(-1, s_hook), (b(5), L8(s_race)), (b(56.4), L8(s_close)), (b(61), L8(s_out)), (b(67), L8(s_last))]
 draw = timed(shots(SH_)); ED.HITS = []; ED.BEAT = BT; ED.DROP = b(5); ED.END = b(56); ED.SPEED = lambda t: 0.
