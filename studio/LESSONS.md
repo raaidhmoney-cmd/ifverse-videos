@@ -200,3 +200,6 @@ Note: YPP thresholds change from 1 Feb 2027 per earlier notes (20M Shorts views 
 
 ### RULE 18 BROKEN (24 Dec 15:15) -> RULE 18b
 Owner ordered research at 15:11. I ran 30 searches (3,000 units) assuming ~8,000 left; the quota was nearly gone (earlier calls today) and Puppy's 19:01 YouTube upload will fail. Fix: catch-up task 25 Dec 13:36. RULE 18b: on an upload day NEVER spend YouTube quota before the upload, even when ordered; tell the owner and do the YouTube part right after the upload, or use free sources first. Quota spent today must be counted, never assumed.
+
+### OWNER ORDER (24 Dec 15:23): IFVERSE = "I Woke Up as ___" ONLY
+Every Short on IFVERSE must be an "I woke up as a ___" first-person story. Data-winning patterns (family skit, twist, pick-one, seasonal POV) go INSIDE that format, never replace it. Standalone episodes (no Ep numbers). The 2-min "I Woke Up Inside a Video Game" is approved.

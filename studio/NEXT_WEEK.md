@@ -107,3 +107,13 @@ OUR TARGET (beat it, measured per episode in LESSONS_CHECK.md):
 3. One in-world explainer insert (blueprint / screen / sign).
 4. Audio mean -16 to -14 dB, no clipping; SFX on every impact.
 5. 1440p master (they are 1080p) at higher bitrate.
+
+## 7 SHORTS v2 (24 Dec 15:25, all "I Woke Up as", standalone, 30-45 s; final data check 25 Dec)
+1. I woke up as... YOU pick (giant / giraffe / vampire, comment 1-2-3)  [pick-one: top likes+comments]
+2. I woke up as a Giant  [style test]
+3. I woke up as the Wi-Fi Router (family fights over me, Dad "fixes" me; twist: unplugged)  [dad/family skit]
+4. I woke up as the Last Pizza Slice (sibling war; twist: dog)  [family skit + twist]
+5. I woke up as Mom's Cookie Jar (hero guards it; twist: she saved them for him)  [emotional twist, share]
+6. I woke up as the New Year's Countdown (Dec 31; Dad sleeps at 11:59)  [seasonal POV]
+7. I woke up as Dad's Game Controller (bridge to the 2-min video)  [family + game]
+Big: I Woke Up Inside a Video Game (2 min, 6 original worlds). APPROVED.
