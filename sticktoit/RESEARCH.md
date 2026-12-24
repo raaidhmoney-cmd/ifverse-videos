@@ -225,3 +225,13 @@ FILM 15 "The Wind Blew Him Away": 20 s. New figure buff(): the lines of the stic
 - Our Instagram: 143/158/131/123 views, skip 42.5/31.4/41.3/61%, 1 share in total.
 - Rule: our own stories, never their objects, titles or scenes.
 - Owner, 25 Dec 03:36 and 03:38: every Stick To It video from now on keeps the look of film 21. Check before a full render: nobody cut by the frame edge in any scene, close-ups round, 30 fps, about 40-60 MB.
+
+## Pass 26 (25 Dec 2026, 05:05-05:15): why ours do not MOTIVATE (owner on Rich Dad and She Left: "motivation is not big")
+- Sample: 651 short videos (440 since 20 Aug + this week), top comments of 28 videos, one-second frames of 24 winners reread. Limits: YouTube does not play in the cloud browser (no sound heard), comments of 36 videos closed to the API, Instagram accounts not readable (Composio wallet empty).
+- She Left failed because: no visible enemy, sadness only, one man in one quiet room, no pain in the body, no explosive turn. Do not make films like that again.
+- What the strong ones have: a huge visible enemy that hits him; every blow bigger than the last; the body pays and he still rises; one man against a mass; one explosion after which the whole world changes; one short order at the end (LOOK UP, DROP THE MASK, CUT THE STRINGS).
+- Comments: viewers name laziness and starting again after quitting (5 each), laughed at/pressure (4), school (4). They dislike unfair or impossible powers and unclear lessons.
+- Moving now (views per day, last 8 days, 416 videos): Don't Follow the Crowd 12.1M, You never said no (doormat) 10.1M, Who are you smiling for? 10.0M, Nobody Checked If The Door Was Locked 4.6M, What If You Were the Only One Who Looked Up 3.2M. One man against the crowd, dark + red light.
+- Our door film (27) is too close to "Nobody Checked If The Door Was Locked" (1 day old): DROPPED, do not post.
+- FILM 30 "GET UP." built on this: thousands kneel before a stone giant; FAILED, REJECTED, TOO LATE are the blows; he lifts the fist; it breaks; all stand up.
+RULE for every film from now on: enemy you can see, three rising blows, a body that pays, an explosion on the drop, the world changes, two or three words at the end.
