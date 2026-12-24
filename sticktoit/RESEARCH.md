@@ -98,3 +98,11 @@ Owner's rulings today (they stand): the look is week 1's ("Your Mind Fights Dirt
 - Instagram: @stickmanimated "Level 1 to Level 4" reel 3.3M views, 19.8K shares, 2 other reels 2.7M and 1.6M (postreadygo.com, 12 Nov). A public stick-figure workflow (github shauan666) reports: text-card endings are not watched, silent videos do worse, the same file posted to all places in one burst got 0 on Facebook -> show the payoff, stagger the posts.
 - Not reachable: Instagram/Facebook numbers of other pages (paid lookup, wallet empty), comments, skip rate, shares.
 WEEK 3 devices, one each: 1 names on the car door; 2 words on the stones; 3 the post frame; 4 wall calendar; 5 FEAR's height; 6 price tags; 7 the name over a friend's head changes when he lets go.
+
+## Pass 10 - 24 Dec 2026, 20:15: animated motivation films of 40-420 s, last 12 months (YouTube search)
+- Strongest theme outside fandoms is putting things off: "I'll Start Tomorrow" 9.87M (265 s), another film with that title 776K, "Just 5 More Minutes" 318K. Then discipline 7.7M, lust 3.66M and 2.9M, "The Courage to be Loved" 1.88M (96 s), "1 MINUTE" 1.52M. Note: in Shorts the same theme was weak (6.2% reach 3x), so it belongs in the long film, not in a Short.
+- What they share: a dark set with one accent colour, the problem shown as a second person, a thumbnail with one big figure and 1-3 words.
+- Carried over from earlier passes: the turn at 35-60% of the film is what people replay; no slow ending; one gesture that returns flipped.
+- Uniqueness: "future self" films exist but the ones found are small; none found where the days are the carriages of a train.
+- Limits: search results are a sample, not the whole of YouTube; skip rate and shares of other channels are not visible.
+FILM 8 "He Left It for Tomorrow. Tomorrow Was Him.": 16:9, 60 s, no subtitles, no counter. Days are carriages; the plate (MON ... SOMEDAY, then TODAY) and the name over a head tell the story. The turn (TOMORROW becomes YOU) is at 28.6 s; the second drop at 32.8 s. The first box, RUN, comes back in the last three seconds and this time he opens it.
