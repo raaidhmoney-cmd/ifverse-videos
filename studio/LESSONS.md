@@ -203,3 +203,6 @@ Owner ordered research at 15:11. I ran 30 searches (3,000 units) assuming ~8,000
 
 ### OWNER ORDER (24 Dec 15:23): IFVERSE = "I Woke Up as ___" ONLY
 Every Short on IFVERSE must be an "I woke up as a ___" first-person story. Data-winning patterns (family skit, twist, pick-one, seasonal POV) go INSIDE that format, never replace it. Standalone episodes (no Ep numbers). The 2-min "I Woke Up Inside a Video Game" is approved.
+
+### OWNER ORDER (24 Dec 17:01): tell first, then make
+Before making any episode: send the owner the script + the plan (places, shots, what is better than the last one) and wait for his OK. Never start rendering a new episode silently.
