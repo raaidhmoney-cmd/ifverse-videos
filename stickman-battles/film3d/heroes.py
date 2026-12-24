@@ -8,7 +8,7 @@ def rig(J,fire):
         a,b,c=V(a,z0),V(b,z1),V(c,z2); m=lp(a,b,.35); P.extend([cap(a,m,19,20,B,6.),cap(m,b,20,13,B,6.)]); q=lp(b,c,.28); P.extend([cap(b,q,13,15,B,5.),cap(q,c,15,9.5,B,5.)])
         P.extend([cap(lp(b,c,.24),lp(b,c,.80),17.5,12.5,G,3.),cap((*lp(b,c,.22)[:2],b[2]+7),(*lp(b,c,.62)[:2],b[2]+6),11,7,A,3.),cap((b[0]+s*3,b[1],b[2]+5),(b[0]+s*6,b[1]+3,b[2]+7),14.5,12,A,3.)])
         for u in(.30,.50,.70): P.append(cap(lp(b,c,u),lp(b,c,u+.02),18.5-u*7,18.5-u*7,A))
-        an=(c[0]+s*32,898-11.,c[2]+4); P.extend([cap(c,an,12.5,10,G,6.),cap((c[0]-s*8,c[1]+4,c[2]),(c[0]+s*10,c[1]-3,c[2]+3),12,12,G,3.)])
+        dx,dy=c[0]-b[0],c[1]-b[1]; Ld=math.hypot(dx,dy); gr=max(0,min(1,(898-c[1]-14)/40.)); fl=(s*32*1.,898-11.-c[1] if gr<.02 else 4.); pp=(dy/Ld*s*32,-dx/Ld*s*32); an=(c[0]+fl[0]*(1-gr)+pp[0]*gr,c[1]+fl[1]*(1-gr)+pp[1]*gr,c[2]+4); P.extend([cap(c,an,12.5,10,G,6.),cap((c[0]-s*8,c[1]+4,c[2]),(c[0]+s*10,c[1]-3,c[2]+3),12,12,G,3.)])
     def arm(a,b,c,z0,z1,z2):
         a,b,c=V(a,z0),V(b,z1),V(c,z2); m=lp(a,b,.4); P.extend([cap(a,m,15.5,16,B,6.),cap(m,b,16,11.5,B,6.)]); q=lp(b,c,.3); P.extend([cap(b,q,11.5,13.5,B,5.),cap(q,c,13.5,9,B,5.)])
         P.extend([cap(lp(b,c,.30),lp(b,c,.88),15.5,12,G,3.)]+[cap(lp(b,c,u),lp(b,c,u+.02),17.2-u*4,17.2-u*4,A) for u in(.30,.58,.86)])
@@ -27,7 +27,9 @@ def rig(J,fire):
     P.append(sh(3,A,(hip[0]+s*8,hip[1]-6,24),rot(0,.3*s,a),(12,6,0)))
     leg(J['hip'],J['kN'],J['aN'],15,26,28); hx,hy=J['hd']; P.append(cap((hx,hy,0),(hx+1,hy,0),45,45,B)); q=J['hq']*s*.8; c_,s_=math.cos(q),math.sin(q); T=lambda x,y,z:(hx+x*c_-y*s_,hy+x*s_+y*c_,z)
     n=22                                                                                                                  # head band
-    for i in range(n): g=lambda w:T(math.cos(w)*42,-17,math.sin(w)*42); P.append(cap(g(6.2832*i/n),g(6.2832*(i+1)/n),7,7,'fa' if fire else 'id',2.))
+    for yb in(-25,-20,-15,-10):
+        rb=math.sqrt(45.6**2-yb*yb)-2.4
+        for i in range(n): g=lambda w:T(math.cos(w)*rb,yb,math.sin(w)*rb); P.append(cap(g(6.2832*i/n),g(6.2832*(i+1)/n),4.3,4.3,'fa' if fire else 'id',2.))
     P.append(cap(T(-s*43,-17,8),T(-s*46,-16,9),9,8,'fa' if fire else 'id',2.))
     if not fire:
         for ax,ay,ln,an,zz,w_ in((-30,-30,46,-1.15,10,8),(-20,-38,58,-.85,-12,9),(-8,-42,50,-.5,14,8),(4,-43,36,-.2,-4,7),(-36,-14,40,-1.45,-14,7)): P.append(sh(4,'ic',(T(s*ax,ay,zz)[0]+s*math.sin(an)*ln*.4,T(s*ax,ay,zz)[1]-math.cos(an)*ln*.4,zz),rot(0,.5,math.pi+s*an),(w_,ln*.6,w_*.8,ln*.8)))
@@ -46,9 +48,9 @@ def cloth(a,dx,dy,L,w,ph,n=16,m=5,amp=14):   # a strip of cloth streaming back
         for i in range(m): v=(i/(m-1)-.5)*w*(1-.35*t); g[j,i]=(a[0]+dx*L*t+math.sin(t*7+ph)*amp*t*.5,a[1]+dy*L*t+v+math.sin(t*8+ph+1)*amp*t,a[2]+math.sin(t*6+ph*2)*amp*1.6*t+v*.3)
     return g
 def pose(x,s,h,le,hN,hF,fN,fF,hd): return [x,h,le,*hN,*hF,x+s*fN,0,x+s*fF,0,.5,hd,.5]
-def make(fire):
-    s=1 if fire else -1; p=pose(960,s,204,.20,(182,22),(34,40),112,-140,-.05) if fire else pose(960,s,192,.24,(182,26),(-84,64),116,-132,-.03)
-    J=D.solve(p,fire); J['k']='h'; P,kN,kF=rig(J,fire); inv={v:k for k,v in MI.items()}; pr=[(int(q[0]),inv[int(q[1])],[float(v) for v in q[2:24]]+[0]*(24-len(q))) for q in P]; hx,hy=J['hd']; hp=J['hip']
-    st=[cloth((hx-s*46,hy-16,10),-s*.98,-.10,150,17,0),cloth((hx-s*46,hy-13,4),-s*.95,.16,118,15,2),cloth((hp[0]-s*20,hp[1]-4,14),-s*.86,.42,170,30,1,amp=18),cloth((hp[0]-s*20,hp[1]-2,-8),-s*.92,.26,140,26,3.,amp=16)]
-    return dict(k='h',s=s,prims=pr,cape=None,x=960.,strips=st,hand=(kN[0],kN[1]),back=(kF[0],kF[1]),head=(hx,hy),hip=hp)
+def make(fire,p=None,wind=(1,0),frz=0):
+    s=1 if fire else -1; p=p or (pose(960,s,204,.20,(182,22),(34,40),112,-140,-.05) if fire else pose(960,s,192,.24,(182,26),(-84,64),116,-132,-.03))
+    J=D.solve(p,fire); J['k']='h'; P,kN,kF=rig(J,fire); inv={v:k for k,v in MI.items()}; pr=[(int(q[0]),inv[int(q[1])],[float(v) for v in q[2:24]]+[0]*(24-len(q))) for q in P]; hx,hy=J['hd']; hp=J['hip']; X0=p[0]; wx,wy=wind
+    st=[cloth((hx-s*46,hy-16,10),-s*.98*wx,-.10+wy,150,17,0),cloth((hx-s*46,hy-13,4),-s*.95*wx,.16+wy,118,15,2),cloth((hp[0]-s*20,hp[1]-4,14),-s*.86*wx,.42+wy,170,30,1,amp=18),cloth((hp[0]-s*20,hp[1]-2,-8),-s*.92*wx,.26+wy,140,26,3.,amp=16)]
+    return dict(k='h',s=s,prims=pr,cape=None,x=float(X0),J={k:tuple(map(float,J[k])) for k in('hip','ch','sh','eN','wN','eF','wF','kN','aN','kF','aF')},strips=st,hand=(kN[0],kN[1]),back=(kF[0],kF[1]),head=(hx,hy),hip=hp)
 if __name__=='__main__': pickle.dump((make(True),make(False)),open('f3/heroes.pkl','wb')); print('ok')
