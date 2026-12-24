@@ -1,7 +1,7 @@
 """WHO CAN ESCAPE THE SNAKE'S STOMACH? 9:16, 33.8 s. Four men, four snakes seen through the skin; the same things happen to all four."""
 from body import *
 import s2
-BT = .4688; b = lambda k: k*BT; DUR = b(72); GR = rgb('#3f9a4e'); GRD = rgb('#1f5a35'); GRL = rgb('#8fd66a'); FL = rgb('#7c2438'); FLD = rgb('#3a0d1e'); ACID = rgb('#a8e63a')
+BT = .4688; b = lambda k: k*BT; DUR = b(73); OF = BT; GR = rgb('#3f9a4e'); GRD = rgb('#1f5a35'); GRL = rgb('#8fd66a'); FL = rgb('#7c2438'); FLD = rgb('#3a0d1e'); ACID = rgb('#a8e63a')
 LN = ['MOTIVATION', 'DISCIPLINE', 'OBSESSION', 'LATER']; LC = [rgb('#ffcf3d'), rgb('#ffffff'), rgb('#ff5f4f'), rgb('#7fb2ff')]
 PX = 46.; LW, LH, LX0, LY0, GAP = 1000, 350, 40, 150, 16; MH = 200.
 KP = {0: [(4, 0.), (4.6, 1.), (7, 20.), (12.2, 46.), (13.4, 20.), (15.2, 26.), (17, 27.), (20.4, 27.), (22.6, 36.), (24.4, 7.), (31, 8.), (32.2, 9.), (35.6, 2.), (39.5, 5.), (45.6, 21.), (46.9, 6.), (52, 6.), (60, 9.), (66, 12.), (72, 14.)],
@@ -111,18 +111,20 @@ def title(c, t, big=1., a=1.):
     s_ = lerp(1., 1.14, big); y = lerp(168, 225, big); text(c, 'WHO CAN ESCAPE', W/2, y, 88*s_, W1, font='Anton', sp=4, out=.07, a=a); text(c, "THE SNAKE'S STOMACH?", W/2, y + 104*s_, 88*s_, rgb('#8dff5a'), font='Anton', sp=4, out=.07, a=a)
 # ---- the outside
 def bez(c, P): c.move_to(*P[0]); [c.curve_to(*P[i], *P[i + 1], *P[i + 2]) for i in range(1, len(P) - 2, 3)]
+SCR = [0.]
 def jungle(c, t, dawn=0.):
     n_, d_ = [rgb(q) for q in ('#07162a', '#12384a', '#1d5a52')], [rgb(q) for q in ('#3a5fa0', '#f0a070', '#ffe0a0')]; q = [mixc(a, b_, dawn) for a, b_ in zip(n_, d_)]; c.save(); c.identity_matrix(); vgrad(c, 0, 0, W, H, [(0, q[0]), (.5, q[1]), (.75, q[2]), (1, q[2])]); r = random.Random(4); dawn > .3 and circ(c, 540, 700, 210, (1, .95, .75, dawn))
     for lay, cc in enumerate((mixc(rgb('#0f3040'), rgb('#6a7a70'), dawn), mixc(rgb('#0a2230'), rgb('#3f5a48'), dawn))):
-        for i in range(9): x = -60 + i*150 + lay*70; w = 34 + 22*lay; box(c, x, 300 + 120*lay, w, 1500, cc); [(c.save(), c.translate(x + w/2, 330 + 120*lay), c.rotate(a_ + .03*math.sin(t*1.5 + i)), poly(c, [(0, 0), (90, -46), (230, 10), (90, 30)], cc), c.restore()) for a_ in (-.9, -.2, .5, 2.4, 3.2, 4.0)]
-    G = mixc(rgb('#0c2a22'), rgb('#4f6a34'), dawn); c.set_source_rgba(*G); c.rectangle(0, 1560, W, 400); c.fill(); [poly(c, [(x, 1575), (x + r.uniform(-30, 30), 1575 - r.uniform(40, 130)), (x + 26, 1575)], mixc(G, W1, r.uniform(0, .12))) for x in [r.uniform(-20, W) for _ in range(90)]]; c.restore()
-def serpent(c, t, op, man_=None, sway=0., tongue=1., eye=1.):
+        for i in range(9): x = (-60 + i*150 + lay*70 - SCR[0]*(.30 + .30*lay) + 200) % 1350 - 200; w = 34 + 22*lay; box(c, x, 300 + 120*lay, w, 1500, cc); [(c.save(), c.translate(x + w/2, 330 + 120*lay), c.rotate(a_ + .03*math.sin(t*1.5 + i)), poly(c, [(0, 0), (90, -46), (230, 10), (90, 30)], cc), c.restore()) for a_ in (-.9, -.2, .5, 2.4, 3.2, 4.0)]
+    G = mixc(rgb('#0c2a22'), rgb('#4f6a34'), dawn); c.set_source_rgba(*G); c.rectangle(0, 1560, W, 400); c.fill(); [poly(c, [(x, 1575), (x + r.uniform(-30, 30), 1575 - r.uniform(40, 130)), (x + 26, 1575)], mixc(G, W1, r.uniform(0, .12))) for x in [(r.uniform(-20, W) - SCR[0]) % (W + 60) - 30 for _ in range(90)]]; c.restore()
+def serpent(c, t, op, man_=None, sway=0., tongue=1., eye=1., pos=None, chase=False, lumps=()):
     """the head from the side, looking right. op 0 shut .. 1 wide"""
-    hx, hy = 330, 1150 + 8*math.sin(t*2); c.save(); c.translate(hx, hy); c.scale(1.12, 1.12); c.rotate(-.05 + sway)
+    (hx, hy), sc = pos or (330, 1150 + 8*math.sin(t*2)), 1.12; c.save(); c.translate(hx, hy); c.scale(sc, sc); c.rotate(-.05 + sway)
     # body
-    def body_(w, cc): c.set_source_rgba(*cc); c.set_line_width(w); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); c.move_to(60, 0); c.curve_to(-330, -60, -330, 330, 0, 400); c.curve_to(330, 460, 700, 420, 1000, 560); c.stroke()
+    def body_(w, cc): c.set_source_rgba(*cc); c.set_line_width(w); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND); chase or (c.move_to(60, 0), c.curve_to(-330, -60, -330, 330, 0, 400), c.curve_to(330, 460, 700, 420, 1000, 560)); chase and (c.move_to(60, 20), c.curve_to(-160, 10 + 40*math.sin(t*9), -300, -260 + 60*math.sin(t*9 + 1), -900, -420 + 90*math.sin(t*9 + 2))); c.stroke()
     body_(318, INK); body_(296, GRD); body_(230, GR); body_(120, mixc(GR, GRL, .45))
-    c.save(); c.set_line_cap(cairo.LINE_CAP_BUTT); [(c.save(), (lambda u: (c.translate(*u[0]), c.rotate(u[1])))(bzp(q/26.)), [ln(c, [(-13, y), (13, y + 24), (-13, y + 48)], 6, (0, .12, .05, .42)) for y in range(-130, 100, 50)], c.restore()) for q in range(1, 26)]; c.restore()
+    for u_ in lumps: x_, y_ = lerp(-20, -620, u_), lerp(10, -330, u_**1.4) + 26*math.sin(t*9 + 1 + u_); circ(c, x_, y_, 206*(1 - .2*u_), INK); circ(c, x_, y_, 194*(1 - .2*u_), GR); shade(c, x_ - 40, y_ - 60, 150, GRL[:3], .6)
+    c.save(); c.set_line_cap(cairo.LINE_CAP_BUTT); chase or [(c.save(), (lambda u: (c.translate(*u[0]), c.rotate(u[1])))(bzp(q/26.)), [ln(c, [(-13, y), (13, y + 24), (-13, y + 48)], 6, (0, .12, .05, .42)) for y in range(-130, 100, 50)], c.restore()) for q in range(1, 26)]; c.restore()
     ua, la = -op*.44, op*.36
     # inside of the mouth
     ur = lambda x, y: (x*math.cos(ua) - y*math.sin(ua), x*math.sin(ua) + y*math.cos(ua)); lr = lambda x, y: (x*math.cos(la) - y*math.sin(la), x*math.sin(la) + y*math.cos(la)); M = [(0, -90), ur(300, -80), ur(560, -70), lr(540, 40), lr(300, 60), (0, 90)]; shp(c, M, rgb('#5a1024'), 10); poly(c, [(20, -50), ur(260, -60), lr(260, 50), (20, 60)], rgb('#2a0610'))
@@ -142,11 +144,32 @@ def holder(t, u, col, h=330., tr=1.):
     def f(c, lr, ur):
         fx, fy = lr(430, 34); ux, uy = ur(455, -34); d = fy - uy; hip = clamp((d/h - .27)*.62, .16, .47); r_ = 3.2*tr*math.sin(t*58); sh = hip + .27; p = P(hip=hip, lean=.02, n=((ux - fx)/h + .05, sh - d/h), f=((ux - fx)/h - .10, sh - d/h), nf=(.12, 0), ff=(-.13, 0), head=.15); p['ab'] = 1; p['kb'] = -1; return man(c, fx + r_, fy, h, p, 1, col=col, lw=.066)
     return f
+act0 = lambda k: next((j for j in range(4) if k < BT_[j]), None)
+GY_ = 1640.; BT_ = (.62, 1.62, 2.62, 4.62)                  # a bite on every beat
 def s_hook(c, t):
-    k = t/BT; op = K(k, [(0, .92), (1.1, .74), (1.6, .86), (2.55, .60), (2.8, .66), (3.02, .0)], ease); jungle(c, t); z = K(k, [(0, 1.0), (2.8, 1.12), (3.05, 1.24), (4, 1.0)]); sx, sy = shk(t, b(3.0), 44, 6); c.save(); c.translate(W/2 + sx, 1060 + sy); c.scale(z, z); c.translate(-W/2 - 20, -1060); serpent(c, t, op, holder(t, op, W1) if k < 3.0 else None); c.restore()
-    if k >= 3.0:                                             # the lump goes down
-        u = (k - 3.0)/1.; c.set_source_rgba(0, 0, 0, .86*ease(clamp(u*1.5 - .4))); c.paint()
-    title(c, t, 1., 1 - seg(k, 3.05, 3.5))
+    k = t/BT; SCR[0] = 1500*t if k < 3.2 else 1500*b(3.2); jungle(c, t); SCR_ = SCR[0]; SCR[0] = 0.
+    op = K(k, [(0, 1.0), (.40, .96), (.62, 0.), (.80, 0.), (1.25, 1.), (1.44, .96), (1.62, 0.), (1.80, 0.), (2.25, 1.), (2.44, .96), (2.62, 0.), (2.80, 0.), (3.12, 1.05), (3.3, .92), (3.62, .72), (3.9, .82), (4.3, .60), (4.42, .64), (4.62, 0.)]); hx = K(k, [(0, 40.), (.62, 150.), (1.0, -120.), (1.35, -90.), (1.62, 150.), (2.0, -120.), (2.35, -90.), (2.62, 150.), (3.0, -60.), (3.3, 160.), (4.62, 190.), (5, 190.)])
+    z = K(k, [(0, 1.12), (.62, 1.28), (1, 1.13), (1.62, 1.28), (2, 1.13), (2.62, 1.28), (3.2, 1.24), (4.6, 1.44), (5, 1.50)]); sx, sy = shks(t, [(b(x), 34, 8) for x in BT_]); rn = 5*math.sin(t*46)*(k < 3.2); c.save(); c.translate(W/2 + sx, 1330 + sy + rn); c.scale(z, z); c.translate(-560, -1330); bob = 16*math.sin(k*2*PI)*(k < 3.1); sc = 1.12
+    XM = [K(k, [(0, 560.), (.62, 570.)]), K(k, [(0, 735.), (.62, 800.), (1.35, 580.), (1.62, 570.)]), K(k, [(0, 830.), (.62, 890.), (1.62, 860.), (2.3, 580.), (2.62, 570.)]), K(k, [(0, 915.), (.62, 960.), (1.62, 940.), (2.62, 870.), (3.25, 628.), (5, 650.)])]; gu = 0. if act0(k) is None or act0(k) == 3 else ein(seg(k, BT_[act0(k)] - .22, BT_[act0(k)])); cc = [LC[3], LC[0], LC[2], LC[1]]; h = 330.; D = SCR_
+    def pose(j):
+        e = k - BT_[j]
+        if j == 0: return P(gait(D*.55, h), n=(.20, -.08), f=(.0, .3), head=.45, lean=-.02), 1, 0.   # still on his phone
+        if j == 1: return (P(FLYB, lean=.9, rot=0) if e > -.30 else P(gait(D, h, True), head=-.2)), 1, -60*math.sin(PI*clamp((e + .3)/.3)) if e > -.3 else 0.
+        if j == 2: return (P(BEAT, lean=.25, n=(.34 - .16*(math.sin(t*34) > 0), -.12), f=(.18 + .16*(math.sin(t*34) > 0), -.08)) if e > -.45 else gait(D, h, True)), (-1 if e > -.45 else 1), 0.
+        return gait(D, h, True), 1, 0.
+    def one(q, j, X, Y, H_): p, f_, dy = pose(j); J = man(q, X, Y + dy*H_/h, H_, alive(p, t, j), f_, col=cc[j], lw=.070); j == 0 and (box(q, J['nh'][0] - 9*H_/h, J['nh'][1] - 34*H_/h, 24*H_/h, 46*H_/h, INK, 5), box(q, J['nh'][0] - 5*H_/h, J['nh'][1] - 29*H_/h, 16*H_/h, 34*H_/h, (.75, .92, 1, 1), 2)); return J
+    hy = 1400 + bob; act_ = act0(k); near = act_ is not None and (act_ == 0 or k > BT_[act_ - 1] + .42)
+    for j in range(3, -1, -1):
+        if k < BT_[j] and (j != act_ or not near): shadow(c, XM[j], GY_, h, .4); one(c, j, XM[j], GY_, h)
+    def inside(q, lr, ur):
+        if act_ is None or not near: return None
+        if act_ == 3 and k > 3.25: return holder(t, op, cc[3], h=330/sc)(q, lr, ur)
+        return one(q, act_, (XM[act_] - hx)/sc - 90*gu, (GY_ - hy)/sc - 190*gu, h/sc*(1 - .42*gu))
+    act_ is not None and shadow(c, XM[act_], GY_, h, .4); lum = [clamp((k - x)/1.1) for x in BT_ if 0 < k - x < 1.1]; serpent(c, t, op, inside, sway=.10*(1 - op)*(k < 3.2) - .04, tongue=1. if op > .5 else 0., pos=(hx, hy), chase=True, lumps=lum)
+    [dust(c, XM[j] - 10 if j else 640, GY_, t, b(x), 12, j, (.55, .62, .45, 1), 170, .5) for j, x in enumerate(BT_)]; [burst(c, 640, 1430, t, b(x), W1, 420, 16, j, .22) for j, x in enumerate(BT_)]; c.restore()
+    k < 3.2 and spd_(c, t); k >= 4.62 and (c.set_source_rgba(0, 0, 0, .9*seg(k, 4.66, 4.95)), c.paint())
+    title(c, t, 1., 1 - seg(k, 4.5, 4.7))
+def spd_(c, t): r = random.Random(int(t*30)); [ln(c, [(x, y), (x + L_, y)], 5, (1, 1, 1, .16)) for x, y, L_ in [(r.uniform(-200, W), r.uniform(560, 1800), r.uniform(200, 620)) for _ in range(12)]]
 def s_race(c, t):
     k = t/BT; c.set_source_rgba(*rgb('#07120d')); c.paint(); a_ = ease(seg(k, 4, 4.4)); sx, sy = shks(t, [(b(12.4), 12, 7), (b(22), 12, 6), (b(43.3), 10, 8), (b(46.2), 10, 8), (b(4), 16, 7)]); sh_ = 5*math.sin(t*37)*(32.2 < k < 36); fy = lambda i: LY0 + i*(LH + GAP) + LH/2; mid_ = fy(1.5); zf, yf_ = K(k, [(11.5, (1., mid_)), (12.2, (1.24, fy(.8))), (14.0, (1.24, fy(1.))), (15.0, (1., mid_)), (21.6, (1., mid_)), (22.3, (1.22, fy(2))), (23.5, (1.26, fy(1))), (25.0, (1.26, fy(1))), (26., (1., mid_)), (32.2, (1., mid_)), (33.2, (1.10, mid_)), (35.4, (1.10, mid_)), (36.2, (1., mid_)), (42.7, (1., mid_)), (43.2, (1.26, fy(2))), (44.2, (1.26, fy(1.1))), (45.4, (1.26, fy(1.))), (46.2, (1.26, fy(.4))), (47.2, (1.30, fy(2.5))), (49.6, (1.34, fy(2.5))), (50.6, (1., mid_)), (53.8, (1., mid_)), (55.4, (1.20, fy(1.4))), (60, (1., mid_)), (72, (1., mid_))]); c.save(); c.translate(sx + sh_, sy + sh_*.5); c.translate(230, 870); c.rotate(.02*math.sin(t*22)*(32.2 < k < 36)); c.scale(zf, zf); c.translate(-230, -870 - (yf_ - mid_)*clamp((zf - 1)*4)); PP = [P_(i, t) for i in range(4)]; lead = max(range(4), key=lambda i: PP[i])
     for i in range(4):
@@ -164,8 +187,9 @@ def s_out(c, t):
 def s_last(c, t):                                            # 66 the others
     k = t/BT; s_race(c, t); y = LY0 + 1*(LH + GAP); c.save(); rr(c, LX0, y, LW, LH, 14); c.clip(); vgrad(c, LX0, y, LW, LH, [(0, rgb('#6fb7ef')), (.6, rgb('#ffe3ae')), (1, rgb('#ffe3ae'))]); circ(c, LX0 + 800, y + 70, 34, (1, .95, .75, 1)); box(c, LX0, y + LH - 46, LW, 60, rgb('#6f9a52')); ln(c, [(LX0, y + LH - 46), (LX0 + LW, y + LH - 46)], 7, INK); X = (k - 66)*150; x = LX0 + 330 + X*.45
     [(box(c, LX0 + (q*230 - X) % 1150 - 60, y + 90, 20, 140, rgb('#7a5a44'), 0, INK, 5), circ(c, LX0 + (q*230 - X) % 1150 - 50, y + 76, 46, INK), circ(c, LX0 + (q*230 - X) % 1150 - 50, y + 76, 41, rgb('#5a9a62'))) for q in range(5)]; man(c, x, y + LH - 44, MH, gait(X*1.4, MH), 1, col=W1, lw=.074); c.restore(); frame_(c, LX0, y, LW, LH, INK, 14); frame_(c, LX0, y, LW, LH, rgb('#6dff9a'), 7); hud(c, 1, t, LX0, y, True)
-SH_ = [(-1, s_hook), (b(4), s_race), (b(55.4), s_close), (b(60), s_out), (b(66), s_last)]
-draw = timed(shots(SH_)); ED.HITS = []; ED.BEAT = BT; ED.DROP = b(4); ED.END = b(55); ED.SPEED = lambda t: 0.
+L8 = lambda f: (lambda c, t: f(c, t - OF))
+SH_ = [(-1, s_hook), (b(5), L8(s_race)), (b(56.4), L8(s_close)), (b(61), L8(s_out)), (b(67), L8(s_last))]
+draw = timed(shots(SH_)); ED.HITS = []; ED.BEAT = BT; ED.DROP = b(5); ED.END = b(56); ED.SPEED = lambda t: 0.
 if __name__ == "__main__":
     m = sys.argv[1]
     if m == 'pv':
