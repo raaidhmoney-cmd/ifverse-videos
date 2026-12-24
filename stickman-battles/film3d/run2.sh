@@ -1,0 +1,1 @@
+for x in "C1 0 29 1" "C2 0 29 1" "B 0 82 1" "A 0 62 2"; do set -- $x; for try in 1 2 3; do python3 film3d.py $1 $2 $3 $4 8 .667 fr 2>&1 | grep --line-buffered -E "Error|line [0-9]|fr/.*[0-9]$" >> run.log; done; done; echo ALLDONE >> run.log

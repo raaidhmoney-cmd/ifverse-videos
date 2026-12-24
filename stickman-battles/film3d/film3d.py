@@ -98,7 +98,7 @@ for f in range(F0,F1,STEP):
     t=f/24.+{'A':0,'B':2.6,'C1':6,'C2':7.2,'D':8.4}[SHN]; info={}; hold=lambda a,k:a*(math.sin(t*1.1*k)*.6+math.sin(t*2.3*k+1)*.4); wave(t)
     for o,yw,s,ph in WAIT: o.scale=(s,s,s*(1+.007*math.sin(t*2.4+ph))); o.rotation_euler=(.012*math.sin(t*1.3+ph),.010*math.sin(t*1.7+ph*2),yw+.03*math.sin(t*.9+ph))
     if SHN=='A': u=sm(min(1,f/61)); K_=FD['A'][f]; xs,ya=(-1.55,1.55),(-.10,.10); camset((.95-.45*u+hold(.01,1),-8.9+1.9*u,2.75-.85*u+hold(.01,1.3)),(.05,6,1.75+.30*u),24,5.6,8.9-1.9*u)
-    if SHN=='B': u=f/81.; K_=FD['B'][f]; xs,ya=(-.80,.80),(-.30,.30); camset((.34-.22*u+hold(.006,1),-4.75+.50*u,1.80+hold(.006,1.4)),(0,0,2.06),45,2.0,4.5-.5*u)
+    if SHN=='B': u=f/81.; K_=FD['B'][f]; sb=sm(max(0,min(1,(f-44)/14.))); hx_=.80+.52*sb; bob_=.030*math.sin(math.pi*2*max(0,min(1,(f-44)/14.)))*(1 if f<58 else 0); xs,ya=(-hx_,hx_),(-.30,.30); camset((.34-.22*u+hold(.006,1),-4.75+.50*u,1.80+hold(.006,1.4)),(0,0,2.06),45,2.0,4.5-.5*u)
     st=0.
     if SHN in('C1','C2'):
         s=-1 if SHN=='C1' else 1; K_=None; st=f; u=f/29.; b=.035*math.sin(f*1.25); camset((s*(1.0+.9*(1-u))*-1*1.0+s*0,-.35+hold(.03,3),.92+b*.5+.12*u),(s*9,.15,1.30),25,3.2,5.6)
@@ -123,6 +123,7 @@ for f in range(F0,F1,STEP):
     bpy.context.view_layer.update(); info['shot']=SHN; info['f']=f; info['t']=t
     for k in('fire','ice'):
         if k in info: info[k+'2']=[P2(v) for v in info[k]]
+    if SHN=='B': info['hd']=[P2((x_,0,2.06)) for x_ in xs]
     if 'hit' in info: info['hit2']=P2(info['hit'])
     info['sun']=P2(c.location+sdv*4000); info['gnd']=[P2((x,0,z)) for x in(-1.5,1.5) for z in(0,1,2.5)]; info['cam']=[tuple(c.location),tuple(c.rotation_euler),cd.lens]
     print('prep',round(time.time()-t1,1));

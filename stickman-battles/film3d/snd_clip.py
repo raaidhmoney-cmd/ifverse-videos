@@ -19,7 +19,7 @@ bus['vo']=np.zeros_like(bus['sfx']);
 put('sfx',B+.10,fire(1.3,.1,.5),.16,-.3); put('sfx',B+1.95,ice(1.1,40),.13,.3)
 put('sfx',B+.0,boom(.9,90,34,1.4),.28)
 put('sfx',B+2.42,whoosh(.42,500,5200,.7),.32,-.25); put('sfx',B+2.62,metal(1.5,1500,18),.26,-.25); put('sfx',B+2.62,fire(.85,.06,.3),.42,-.3); put('sfx',B+2.55,whoosh(.42,900,7000,.7),.28,.25); put('sfx',B+2.80,metal(1.5,2100,18),.24,.25); put('sfx',B+2.80,ice(.6,50),.24,.3)
-put('sfx',B+2.3,riser(1.1,80,900),.42)
+put('sfx',B+2.50,metal(1.6,1750,20),.20,.0); put('sfx',B+1.95,step(1.1),.5,-.3); put('sfx',B+2.12,step(1.1),.5,.3); put('sfx',B+2.3,riser(1.1,80,900),.42)
 # --- C: the armies
 def army(t0,pan,g=1.):
     put('sfx',t0,boom(1.4,130,34,2.2),.75*g); put('sfx',t0,horn(110 if pan<0 else 146.8,1.25,.05,1.6),.42,pan); put('sfx',t0,horn(55 if pan<0 else 73.4,1.25,.05,1.4),.34,-pan)
