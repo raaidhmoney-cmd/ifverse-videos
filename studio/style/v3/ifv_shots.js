@@ -203,7 +203,7 @@ K.shot({ dur: 1, hud: false, vignette: false, setup(K) {
   const cam = K.camera(72); cam.position.set(.6, 1.0, 3.2); cam.lookAt(-1.6, 8.2, -14);
   stand(sc, person({ hair: 'boy', hairCol: '#5a3420', pocket: 1, face: { eyes: 'wide', mouth: 'grin', brow: 'up', look: [-.3, .7] }, arms: { L: [2.6, 3.0], R: [.5, -.4] }, legs: [-.12, .12] }), 20, -3.4, 0, -16, cam, { lit: .55 });
   const car = K.car(0xd04a5a); car.position.set(2.2, 0, -9); car.rotation.y = .3; sc.add(car);
-  stand(sc, person({ shirt: '#a77fd6', pants: '#3e3a5a', hair: 'mom', hairCol: '#5a3420', collar: '#f3ece0', face: { eyes: 'wide', mouth: 'o', brow: 'up', look: [.2, -1] }, arms: { L: [2.4, 2.9], R: [2.4, 2.9] } }), 1.6, .75, 0, -.6, cam, { lit: .5 });
+  stand(sc, person({ shirt: '#a77fd6', pants: '#3e3a5a', hair: 'mom', hairCol: '#5a3420', collar: '#f3ece0', face: { eyes: 'wide', mouth: 'o', brow: 'up', look: [.2, -1] }, arms: { L: [2.4, 2.9], R: [2.4, 2.9] } }), 1.5, .95, 0, -.2, cam, { lit: .5 });
   return { scene: sc, camera: cam, update() {} };
 }});
 
