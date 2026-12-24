@@ -228,3 +228,6 @@ Owner rule stays: script + plan to the owner first, make after OK.
 ## 25 Dec 00:51 — owner order
 - 7 true-story Shorts for next week, made now, in order: Roman, Egypt, Magellan, Persian ice (yakhchal), Inca grass bridge, medieval eye salve vs superbug, Antikythera. FULL quality (keep the depth-of-field). Already scheduled posts (Dad 25, Grandma 26, Teacher 27) stay.
 - RULE 22: Never run Chatterbox voice + a render + stills at once: the 8 GB box ran out of memory and killed the voice job. Max two heavy jobs.
+
+## 25 Dec 01:12 — owner order
+- RULE 23: Never be behind Ricks Clips (277K subs) in anything: camera energy (punch-in on key words), character motion, editing (sound on every cut), music, voice. Every video must beat the previous one.
