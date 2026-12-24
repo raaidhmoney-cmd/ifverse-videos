@@ -133,3 +133,11 @@ RULE: loved one + mystery that pays off at 70-78% + one tiny first step.
 FILM 11 "His Friend Was Winning. Then He Stopped." (24 Dec, 42 s, 16:9): built on passes 8, 12 and 13. Hook = a question (why stop one step before the line?); low point 53%; drop 63%; the fall and the one step 80-86%; friend story; the same gesture twice (open arms at the bars and at the line). The two exam scripts stay in week4 as spares.
 
 Film 11 v2 (24 Dec, 44 s, owner's notes): the friend never lifts him; they cross hand in hand (friend steps behind: "you first"); from the grab to the end the phonk is soft and the footsteps and breathing lead; the "next race" loop shot was dropped. Message: winning is making sure your friend doesn't cross alone.
+
+## Pass 14 - 24 Dec 2026, 23:40: the multi-million motivation STORY films (owner: take one, make a much better script)
+36 new searches x 3 filters + earlier passes = 3,992 videos; 381 of 25 s-12 min above 3M (most are songs and kids' films); 24 story films read (likes, public replay curve, stills). Not full viewings; paid promotion of brand films cannot be separated.
+- Pip 559M (smallest one fails the test, wins in real life), MVP 240M, Unsung Hero 133M (likes 1.2%), Heart of a Lio 56M, One Small Step 50M (1.9%), Umbrella 50M, The Choice 26M (3.9%).
+- Replay peak outside the opening and the last seconds: Umbrella 70%, One Small Step 75%, Too Quick To Judge 75%, Unsung Hero 80%, GCash Sheila 80%. All five are "now you see what it was for" scenes. (Over all 21 curves only 6 peak at 65-85%: it belongs to this kind of story, not to every film.)
+- MODEL CHOSEN: Unsung Hero - the same small good act again and again, nobody thanks him, then the result walks in. What it lacks and ours adds: a wound, danger, an enemy, a low point, a hook in the first second.
+- DROPPED: my first idea (lighthouse keeper). A stickman film "The Lighthouse" (1 month old) already has the log book and "light it even when no one is watching". Always check uniqueness before showing a script.
+- The gate idea: 10 searches, no big animated film found; one small clay film (Purana Gateman, Nayi Takneek) also has an old gateman and new technology. The kite, the horns and the other-side-of-the-gate reveal are ours.
