@@ -148,3 +148,10 @@ Film 11 v2 (24 Dec, 44 s, owner's notes): the friend never lifts him; they cross
 - The cleaner who lifts what the strong ones cannot is proven outside animation (Anatoly's channel). 6 searches: no animated story of it found.
 RULE: after the film the viewer must want to get up and work. Humiliation -> alone -> one centimetre -> work -> public fail -> back the same night -> win. Do not put "gym" in the title.
 FILM 12 "He Cleaned the Floor. Then He Took the Stage." 34 s (owner asked for shorter): insults are iron plates; he carries them, then lifts them.
+
+## Pass 16 - 24 Dec 2026, 23:55: fresh public feeds of 506 motivation channels (6,435 videos; owner: next one, better, short, good reach)
+- 1-30 days old, 3,501 videos: 12.0% reach 3x their channel's median. Friend/family 22.1%, alone against the crowd 20.9% (10x: 14.0%), fall and start again 20.9%, money/hard work 17.7%, he/she stories 17.2%, dig/climb/escape 15.9%; time/age 8.9%, phone 7.4%.
+- Seen in the stills of 15 winners: a dark set, one white man against a mass of muted men, one big object, one word on it, danger understood in one look.
+- "They fired him. He bought the building" was dropped: many videos already, none big.
+- Door stories exist but small (Everyone Was Locked In. The Door Was Open. 8K; 3 Panicked at the Door. 5K); door-says-PULL jokes exist. Ours: danger, a sign that can be read only from close, and it opens only when all pull.
+FILM 13 "100 People Were Trapped. Nobody Tried the Door." 28 s: crowd + escape + try again + everybody together.
