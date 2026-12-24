@@ -231,7 +231,8 @@
   "ig_media_id": "18018907665005909",
   "ig_story_id": "17962541589264665",
   "fb_video_id": "3044721595862782",
-  "posted_note": "Posted 23 Dec 2026 19:07-19:09 Colombo (post-time test slot 19:01) on Instagram (Reel + Story) and Facebook (Reel, published at once): ids above, never post them again. YouTube NOT yet: quotaExceeded (403) at 19:02 Colombo (shared quota already used up). Upload after the 13:30 reset on 24 Dec (send_later 13:31 Colombo in the posting session; the puppy task CATCH-UP covers it if that fails), then add yt_id here."
+  "posted_note": "Posted 23 Dec 2026 19:07-19:09 Colombo (post-time test slot 19:01) on Instagram (Reel + Story) and Facebook (Reel, published at once). YouTube answered quotaExceeded (403) at 19:02 Colombo on 23 Dec, so the Short went up on 24 Dec 13:32 Colombo right after the quota reset (public, processed, HD, playlist PLIrbjk7HkgaQ). Ids above: never post it again.",
+  "yt_id": "A-WuwfkmPuk"
  },
  "puppy": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/puppy_1440.mp4",
