@@ -1,0 +1,59 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1440
+PlayResY: 2560
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Poppins,138,&H00FFFFFF,&H00FFFFFF,&H0024151B,&H64000000,-1,0,0,0,100,100,0,0,1,11,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.08,0:00:00.68,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}I woke up
+Dialogue: 0,0:00:00.66,0:00:01.23,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}as Dad's
+Dialogue: 0,0:00:01.21,0:00:01.90,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}phone battery
+Dialogue: 0,0:00:01.88,0:00:03.10,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}for one day.
+Dialogue: 0,0:00:03.09,0:00:04.67,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}four percent.
+Dialogue: 0,0:00:04.65,0:00:05.12,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}and Dad
+Dialogue: 0,0:00:05.10,0:00:06.00,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}never charges
+Dialogue: 0,0:00:05.97,0:00:07.16,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}his phone.
+Dialogue: 0,0:00:07.14,0:00:07.84,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}so I switched
+Dialogue: 0,0:00:07.82,0:00:08.56,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}to low-power
+Dialogue: 0,0:00:08.54,0:00:09.54,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}mode.
+Dialogue: 0,0:00:09.52,0:00:10.22,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}then Dad
+Dialogue: 0,0:00:10.20,0:00:11.76,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}opened a game.
+Dialogue: 0,0:00:11.75,0:00:13.35,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}three percent.
+Dialogue: 0,0:00:13.33,0:00:14.13,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}then fishing
+Dialogue: 0,0:00:14.11,0:00:15.32,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}videos.
+Dialogue: 0,0:00:15.30,0:00:16.84,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}two percent.
+Dialogue: 0,0:00:16.82,0:00:17.71,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}then Mom said,
+Dialogue: 0,0:00:17.69,0:00:18.41,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}"the school play
+Dialogue: 0,0:00:18.39,0:00:19.60,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}is starting!"
+Dialogue: 0,0:00:19.58,0:00:20.05,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}Dad didn't
+Dialogue: 0,0:00:20.03,0:00:21.53,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}even look up.
+Dialogue: 0,0:00:21.52,0:00:23.09,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}one percent.
+Dialogue: 0,0:00:23.07,0:00:23.59,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}so I did
+Dialogue: 0,0:00:23.57,0:00:24.37,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}the only thing
+Dialogue: 0,0:00:24.35,0:00:25.49,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}I could.
+Dialogue: 0,0:00:25.48,0:00:26.85,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}I died.
+Dialogue: 0,0:00:26.83,0:00:27.57,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}Dad finally
+Dialogue: 0,0:00:27.55,0:00:28.14,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}looked up,
+Dialogue: 0,0:00:28.12,0:00:28.44,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}and saw
+Dialogue: 0,0:00:28.42,0:00:28.94,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}my sister
+Dialogue: 0,0:00:28.92,0:00:29.67,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}on stage,
+Dialogue: 0,0:00:29.65,0:00:30.09,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}forgetting
+Dialogue: 0,0:00:30.07,0:00:31.24,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}her lines.
+Dialogue: 0,0:00:31.22,0:00:31.94,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}so he cheered
+Dialogue: 0,0:00:31.92,0:00:32.34,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}louder
+Dialogue: 0,0:00:32.32,0:00:33.65,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}than anyone...
+Dialogue: 0,0:00:33.63,0:00:33.95,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}and she
+Dialogue: 0,0:00:33.93,0:00:34.63,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}remembered
+Dialogue: 0,0:00:34.61,0:00:35.97,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}every line.
+Dialogue: 0,0:00:35.95,0:00:36.32,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}best
+Dialogue: 0,0:00:36.30,0:00:37.10,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}dead battery
+Dialogue: 0,0:00:37.08,0:00:37.98,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}ever.
+Dialogue: 0,0:00:37.97,0:00:38.48,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}comment
+Dialogue: 0,0:00:38.47,0:00:38.98,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}what I should
+Dialogue: 0,0:00:38.97,0:00:39.43,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}wake up
+Dialogue: 0,0:00:39.41,0:00:40.55,Cap,,0,0,0,,{\pos(720,1792)\fscx78\fscy78\t(0,90,\fscx110\fscy110)\t(90,170,\fscx100\fscy100)}as next!
