@@ -209,3 +209,9 @@ Before making any episode: send the owner the script + the plan (places, shots, 
 
 ### OWNER ORDER (24 Dec 17:14): our quality = our brand (500+ competing channels)
 Colour, shading, camera and editing must be flawless and recognisable as IFVERSE. The IFVERSE LOOK (fixed for every episode): real 3D worlds + our 2D family; per-place colour grade with orange/teal contrast; depth of field on every shot (subject sharp, world soft); film grain + vignette; bloom on lights; camera never still > 1 s; whip cuts between places with whoosh; punch-in zooms on key words; impact shakes; lip-sync on the hero; 1-2 word white captions at 70 %; original music + SFX; 35-45 s. Any frame below this = redo. Always tell the owner the script + plan first.
+
+### OWNER DECISION (24 Dec 18:45): switch to the full "true story cartoon" format (Ricks Clips style)
+Look: flat 2D bean-head characters in lit 3D toon worlds with ink lines, DOF, gliding low cameras, flash/whip transitions.
+Script: true story with a hidden science twist, 6 beats (hook paradox / setting / mockers / escalation / "You see," / ironic payoff), ~200-220 words, 3.5-4 words/s, energetic narrator.
+Engine: open-source cartoon-3d-short skill (MIT, github mromidev/claude-animated-shorts). Never copy the reference channel's scripts, characters, shots or name; our stories and characters are original.
+Owner rule stays: script + plan to the owner first, make after OK.
