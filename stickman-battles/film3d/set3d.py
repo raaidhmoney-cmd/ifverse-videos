@@ -99,7 +99,7 @@ def build(nm,d,x0,hi=True):
             r.use_smooth_shade=True
         else:
             for p in me.polygons: p.use_smooth=mt not in('ic','ibl','edge','bl','fbl')
-            if hi and mt not in('ic','ibl','bl','fbl','edge','eyef','eyei'): bpy.context.view_layer.objects.active=o; o.select_set(True); bpy.ops.object.shade_auto_smooth(angle=.7); o.select_set(False)
+            if hi and mt not in('ic','ibl','bl','fbl','edge','eyef','eyei'): me.set_sharp_from_angle(angle=.7)
     if d['cape'] is not None:
         g=np.array(d['cape'],float); h,w=g.shape[:2]; V=[Q((g[j,i,0]-x0,g[j,i,1]-GYP,g[j,i,2]*1.6)) for j in range(h) for i in range(w)]; me=bpy.data.meshes.new('cape'); me.from_pydata([tuple(v) for v in V],[],[(j*w+i,j*w+i+1,(j+1)*w+i+1,(j+1)*w+i) for j in range(h-1) for i in range(w-1)]); uv=me.uv_layers.new()
         for lp in me.loops: j,i=divmod(lp.vertex_index,w); uv.data[lp.index].uv=(i/(w-1),j/(h-1))
