@@ -72,3 +72,10 @@ Hits: Lust Is Killing You (Day One Films) 3.65M; LUST VS LOVE (Monk Mode Films, 
 Copies with the same titles ("Lust Is Killing You", "Lust vs Love") mostly have 200-7,000 views.
 What the two big ones share: bed + phone at 3 AM; ONE hot colour (pink/red or orange) that means lust in a dark, almost grey world; a face that shows it felt good, then the price; a real person (the girl with the umbrella) against the endless screen; one short text at a time.
 Ours: "She Only Came at 2 AM." 16:9, 1 minute, phonk all through. LUST is a masked woman made of phone light who takes one thing from his shelf every night; behind the mask there is nobody. No counter. Nothing sexual on screen (YouTube limits it, and the story is stronger without it).
+
+## Pass 7 - 24 Dec 2026, 17:20: what is moving right now (public feeds of 186 niche channels, last 30 days; previews of 24 videos)
+- NEW FORMAT, 3 days old: NEVER STOP "It's Just an Old Pistol / Hat / Bag / Goggles / Painting": a child finds an object, grandpa says it is nothing, the picture shows the story behind it. 6.2M in 1 day, 1.7M, 794K, 723K, 327K in 3 hours; the same channel's other videos 60-80K. Likes 1.7-6.6%.
+- Still huge: Don't Follow the Crowd 63.6M, Hard Work Beats Money 62.9M (both Simply Animated), Bear Cave 56.5M, Fake Friend vs Real Friend 26.3M (Red Band) and a small copy with 3.1% likes at 219x its channel.
+- One strong idea beats a race on small channels: Discipline_Warriors "He Saved Everyone" 1.8M in 1 day (623x), Stick Discipline "1% Battery Saved Him" 266K (69x), ANIVEX "Who are you smiling for?" 141K (87x), ThoughtShine "What Mom Held for 20 Years" 3.8M (13.6x).
+- The "Motivation vs Discipline vs Obsession" race is copied by dozens; we do not make it.
+WEEK 3 therefore: 7 films, 7 different forms (car chase, one table, zoom-outs, a monster sofa, one walk, one line that comes back, a shop), one object or creature per film, no counters, 28-34 s, loop endings, actors lit on their own layer (rim light, cast shadows, wet-road mirror), our own cast that returns.
