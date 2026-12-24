@@ -162,3 +162,8 @@ FILM 13 "100 People Were Trapped. Nobody Tried the Door." 28 s: crowd + escape +
 - Animated talks with a younger/future self exist but are small (26K). None found where the child sits down and waits, or with a pilot.
 - Captions of other videos cannot be read from here, so speech speed was not measured.
 FILM 14 "He Quit His Dream. Then His 10-Year-Old Self Knocked.": 60 s, 25 spoken lines, longest 7 words in one breath. "Now?" / "Not yet." comes back as "Now?" / "Now." Voices: offline Kokoro (am_michael, af_sky+3, am_echo), free also for monetised videos. No subtitles.
+
+## Pass 18 - 25 Dec 2026, 00:45: skinny to strong (owner: gym motivation, a thin man gains a body, as short as possible)
+- 10 searches. Live action does well (How To Force Your Skinny Arms To Grow 8.2M in 3 months; 48-77 kg natural 2.7M); stickman versions are nearly all "Day 1 vs Day 365" and sit near 0 views. No film found where a mirror shows the future body.
+FILM 15 "The Wind Blew Him Away": 20 s. New figure buff(): the lines of the stickman grow into muscles. Food, sleep and training are shown, no shortcut. The gust returns at the end.
+- Title/caption opener from the owner: "Give me 20 seconds. I will motivate you." (a film titled "Give me 118 seconds" had 1.56M, pass 6). Add two or three words of the story behind it so titles do not repeat.

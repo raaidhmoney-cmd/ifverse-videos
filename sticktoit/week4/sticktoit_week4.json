@@ -6,8 +6,8 @@
    "slot": "long film",
    "file": "11 - His Friend Stopped (44 seconds, 16x9).mp4",
    "thumbnail": "11 - His Friend Stopped thumbnail.jpg",
-   "title": "His Friend Was Winning. Then He Stopped.",
-   "caption": "One step from the gold, he stopped.\nWait until you see who he was waiting for.\n\n🧡 Send this to the friend who would wait for you.\n\n#motivation #friendship #nevergiveup #stickman #animation #phonk",
+   "title": "Give Me 44 Seconds. I Will Motivate You. 💪 Real Friend",
+   "caption": "Give me 44 seconds. I will motivate you. 💪\n\nOne step from the gold, he stopped.\nWait until you see who he was waiting for.\n\n🧡 Send this to the friend who would wait for you.\n\n#motivation #friendship #nevergiveup #stickman #animation #phonk",
    "tags": [
     "friendship",
     "real friend",
@@ -21,15 +21,16 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting"
+   "yt_status": "waiting",
+   "title_story": "His Friend Was Winning. Then He Stopped."
   },
   {
    "day": null,
    "slot": "film",
    "file": "12 - He Took the Stage (16x9).mp4",
    "thumbnail": "12 - He Took the Stage thumbnail.jpg",
-   "title": "He Cleaned the Floor. Then He Took the Stage.",
-   "caption": "They threw words at him. He lifted them.\n\nWEAK. POOR. LOSER. NOBODY.\nWhich word did they throw at you?\n\n#motivation #nevergiveup #discipline #stickman #animation #phonk",
+   "title": "Give Me 34 Seconds. I Will Motivate You. 💪 They Laughed",
+   "caption": "Give me 34 seconds. I will motivate you. 💪\n\nThey threw words at him. He lifted them.\n\nWEAK. POOR. LOSER. NOBODY.\nWhich word did they throw at you?\n\n#motivation #nevergiveup #discipline #stickman #animation #phonk",
    "tags": [
     "motivation",
     "never give up",
@@ -43,15 +44,16 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting"
+   "yt_status": "waiting",
+   "title_story": "He Cleaned the Floor. Then He Took the Stage."
   },
   {
    "day": null,
    "slot": "film",
    "file": "13 - Nobody Tried the Door (16x9).mp4",
    "thumbnail": "13 - Nobody Tried the Door thumbnail.jpg",
-   "title": "100 People Were Trapped. Nobody Tried the Door.",
-   "caption": "Everyone said it was impossible.\nNobody had even touched it.\n\nWhich door are you afraid to try?\n\n#motivation #nevergiveup #mindset #stickman #animation #phonk",
+   "title": "Give Me 28 Seconds. I Will Motivate You. 💪 Nobody Tried",
+   "caption": "Give me 28 seconds. I will motivate you. 💪\n\nEveryone said it was impossible.\nNobody had even touched it.\n\nWhich door are you afraid to try?\n\n#motivation #nevergiveup #mindset #stickman #animation #phonk",
    "tags": [
     "motivation",
     "never give up",
@@ -65,15 +67,16 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting"
+   "yt_status": "waiting",
+   "title_story": "100 People Were Trapped. Nobody Tried the Door."
   },
   {
    "day": null,
    "slot": "talking short film",
    "file": "14 - His 10 Year Old Self Knocked (16x9).mp4",
    "thumbnail": "14 - His 10 Year Old Self Knocked thumbnail.jpg",
-   "title": "He Quit His Dream. Then His 10-Year-Old Self Knocked.",
-   "caption": "\"Did we learn to fly?\"\n\nWhat would your 10-year-old self ask you today?\n\n#motivation #nevergiveup #dreams #stickman #animation #shortfilm",
+   "title": "Give Me 60 Seconds. I Will Motivate You. 💪 He Quit His Dream",
+   "caption": "Give me 60 seconds. I will motivate you. 💪\n\n\"Did we learn to fly?\"\n\nWhat would your 10-year-old self ask you today?\n\n#motivation #nevergiveup #dreams #stickman #animation #shortfilm",
    "tags": [
     "motivation",
     "younger self",
@@ -87,7 +90,30 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
+   "yt_status": "waiting",
+   "title_story": "He Quit His Dream. Then His 10-Year-Old Self Knocked."
+  },
+  {
+   "day": null,
+   "slot": "film",
+   "file": "15 - The Wind Blew Him Away (16x9).mp4",
+   "thumbnail": "15 - The Wind Blew Him Away thumbnail.jpg",
+   "title": "Give Me 20 Seconds. I Will Motivate You. 💪 Skinny to Strong",
+   "caption": "Give me 20 seconds. I will motivate you. 💪\n\nThe wind blew him away.\nOne year later, he didn't move.\n\n#gymmotivation #skinnytostrong #motivation #discipline #stickman #phonk",
+   "tags": [
+    "gym motivation",
+    "skinny to muscular",
+    "transformation",
+    "motivation",
+    "discipline",
+    "stickman animation",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
    "yt_status": "waiting"
   }
- ]
+ ],
+ "caption_rule": "Owner, 25 Dec: title and caption under the video open with 'Give me N seconds. I will motivate you.' (N = real length). Never inside the picture."
 }
