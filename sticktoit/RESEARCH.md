@@ -155,3 +155,10 @@ FILM 12 "He Cleaned the Floor. Then He Took the Stage." 34 s (owner asked for sh
 - "They fired him. He bought the building" was dropped: many videos already, none big.
 - Door stories exist but small (Everyone Was Locked In. The Door Was Open. 8K; 3 Panicked at the Door. 5K); door-says-PULL jokes exist. Ours: danger, a sign that can be read only from close, and it opens only when all pull.
 FILM 13 "100 People Were Trapped. Nobody Tried the Door." 28 s: crowd + escape + try again + everybody together.
+
+## Pass 17 - 25 Dec 2026, 00:40: TALKING motivation films (owner: a short film that speaks, full motivation)
+- 17 searches, 538 videos, 12 opened. A Conversation With My 12 Year Old Self: 35.4M, likes 4.9%, one of its replay peaks at 87%. This Race Called Life 4.8M (2.8%), DISCIPLINE 7.7M (1.7%), a grandfather's lesson 1.9M (1.8%).
+- NEVER STOP: child and grandpa talk over an old object, 2.9M in 16 hours. Short talks between two people of different age work now.
+- Animated talks with a younger/future self exist but are small (26K). None found where the child sits down and waits, or with a pilot.
+- Captions of other videos cannot be read from here, so speech speed was not measured.
+FILM 14 "He Quit His Dream. Then His 10-Year-Old Self Knocked.": 60 s, 25 spoken lines, longest 7 words in one breath. "Now?" / "Not yet." comes back as "Now?" / "Now." Voices: offline Kokoro (am_michael, af_sky+3, am_echo), free also for monetised videos. No subtitles.
