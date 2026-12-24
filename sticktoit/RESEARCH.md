@@ -173,3 +173,11 @@ FILM 15 "The Wind Blew Him Away": 20 s. New figure buff(): the lines of the stic
 - 'The Wind Blew Him Away' was rejected by the owner: a wind gag reads as comedy, and the room was empty.
 - Replacement 'They Filmed Him' (36 s): real humiliation (pinned under an empty bar, filmed), 5 AM alone, one year on one bench, stuck again, lifts it, then helps the next thin boy.
 - Rules kept: phones and the pinned man visible from frame one; the body change shown from the front in the same place, three times; name tags never cover the bar.
+
+## Pass 20 (25 Dec, 01:00): what next (fresh feeds of 506 channels, 6,438 videos; last 5 days = 1,432)
+- NEW YEAR is NOT it: 18 New Year/2027 titles in the last 5 days on these channels, 0 reached 3x (all titles: 14.4%). Long 2027 speeches do well (1.0-0.05M), short animated ones sit near 1K.
+- DOWN ESCALATOR dropped: 40+ stickman versions already, best small-animation one about 140K, most 1-5K.
+- Working now, small channels: He Saved Everyone But Who Saved Him 1.87M (channel median 3.6K, 27 s), The More We Scroll 1.05M (2.4K), Fake vs Real Friend in the mud 731K (2.0K), Keep Digging 967K (4.5K), Just Wake Up 735K, 1% Battery 401K. All 12 opened hits are vertical, 15-46 s.
+- Crowd / wake up / scroll titles, last 10 days: 23.2% reach 3x (n=95) against 13.6% overall (n=2,504). But they are becoming copies of each other (white man against a blindfolded crowd); our week-1 film 7 already does it.
+- Own numbers, Instagram: views 143 / 158 / 131 / 123, skip 42.5 / 31.4 / 41.3 / 61.0% (Rejected is the worst). YouTube public pages: 1 / 0 / 0 / 0 views.
+- IDEA CHOSEN to propose: "They Told Him to Cut the Rope". He climbs with his family and his dream tied to him; the free climbers laugh; he falls, and the weight he carried is what holds him. 20 searches: rope films exist (they cut his rope, who holds longest), this turn was not seen in the titles.
