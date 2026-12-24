@@ -138,6 +138,35 @@
   {
    "day": "2027-01-10",
    "slot": "long film, evening",
+   "file": "8 - He Got Up at 9 (1 minute film).mp4",
+   "thumbnail": "8 - He Got Up at 9 thumbnail.jpg",
+   "title": "Life Knocked Him Down. He Got Up at 9.",
+   "caption": "Fired. Broke. Alone. Then he lost his dad.\nEveryone left. One seat didn't.\n\n🥊 Send this to someone who is on the floor right now.\n\n#motivation #nevergiveup #stickman #animation #phonk",
+   "tags": [
+    "never give up",
+    "get back up",
+    "motivation",
+    "boxing motivation",
+    "stickman animation",
+    "animated short film",
+    "comeback",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "waiting"
+  }
+ ],
+ "running_gags": "The same world every week: ANGER, FEAR, the SOFA, TIME, LUST, FRIENDS. The yellow boy is hidden or present in every film.",
+ "spare": [
+  "2 - The Bill Came.mp4 (owner: not motivational enough)",
+  "He Sold His Hours For Candy (candy.py; time/phone themes are weak, not rendered in the new look)"
+ ],
+ "spare_films": [
+  {
+   "day": "2027-01-10",
+   "slot": "long film, evening",
    "file": "8 - Tomorrow Was Him (1 minute film).mp4",
    "thumbnail": "8 - thumbnail.jpg",
    "title": "He Left It for Tomorrow. Tomorrow Was Him.",
@@ -156,12 +185,8 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting"
+   "yt_status": "waiting",
+   "note": "owner: not motivating enough, 24 Dec"
   }
- ],
- "running_gags": "The same world every week: ANGER, FEAR, the SOFA, TIME, LUST, FRIENDS. The yellow boy is hidden or present in every film.",
- "spare": [
-  "2 - The Bill Came.mp4 (owner: not motivational enough)",
-  "He Sold His Hours For Candy (candy.py; time/phone themes are weak, not rendered in the new look)"
  ]
 }

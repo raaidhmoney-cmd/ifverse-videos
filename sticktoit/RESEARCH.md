@@ -106,3 +106,12 @@ WEEK 3 devices, one each: 1 names on the car door; 2 words on the stones; 3 the 
 - Uniqueness: "future self" films exist but the ones found are small; none found where the days are the carriages of a train.
 - Limits: search results are a sample, not the whole of YouTube; skip rate and shares of other channels are not visible.
 FILM 8 "He Left It for Tomorrow. Tomorrow Was Him.": 16:9, 60 s, no subtitles, no counter. Days are carriages; the plate (MON ... SOMEDAY, then TODAY) and the name over a head tell the story. The turn (TOMORROW becomes YOU) is at 28.6 s; the second drop at 32.8 s. The first box, RUN, comes back in the last three seconds and this time he opens it.
+
+## Pass 11 - 24 Dec 2026, 20:45: what makes a film MOTIVATE (YouTube, 36 searches, 1,049 videos, 600 between 20 s and 7 min, 521 channels; frames of 18)
+Owner on film 8 v1 (Train of Days): "does not have big motivation". Right: a clever idea, but nobody was hurt and the win came free.
+- Biggest story films: MVP/Kobe 240M, Heart of a Lio 56M, Resilience 11M, Overcomer 11M. One person, one real wound, tested in front of people.
+- Last 12 months: I'll Start Tomorrow 9.9M, DISCIPLINE 7.7M, LUST VS LOVE 2.9M; plain boxing animations 1.2M and 1.4M in two months.
+- Seen in the frames: many falls before the win, a parent or childhood dream that lifts him, his own voice as the enemy. (Limit: 4 stills per film, titles and views; not full viewings.)
+RULE FOR EVERY FILM: real loss -> alone -> a reason -> hard work shown -> one more fall -> win. A clever device alone is not enough.
+FILM 8 v2 "Life Knocked Him Down. He Got Up at 9.": boxing LIFE; every glove word cuts to the real event. The same hand three times: DAD to the boy, the boy to YOU, YOU to LIFE.
+
