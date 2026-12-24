@@ -150,5 +150,20 @@
  "posting_time_proposal": {
   "time": "20:30 Asia/Colombo, every day",
   "why": "136 channels: no hour is better, but the big ones use one fixed hour; 20:30 = 10:00 New York, after the 13:30 YouTube quota reset"
+ },
+ "minute": {
+  "file": "9 - Now (1 minute film).mp4",
+  "title": "He Waited 20 Years for One Word.",
+  "caption": "\"Now?\"\n\"Tomorrow.\"\n\nHe asked the same question for 20 years. 🟡\n👇 What did YOU want to be at 8?\n📩 Send this to someone who keeps saying tomorrow.\n\n#motivation #shortfilm #animation",
+  "tags": [
+   "animated short film",
+   "emotional animation",
+   "younger self",
+   "start today",
+   "never too late",
+   "motivation",
+   "stickman animation"
+  ],
+  "status": "test before the 2-minute film; waiting for owner's OK"
  }
 }

@@ -34,7 +34,7 @@ def s_years(c, t):                                           # 6.0 - 8.4   one w
     u = seg(t, 6.0, 8.4); x, y = hh(t, 2); c.save(); ca(c, lerp(256, 330, ease(u)) + x, lerp(-300, -285, u) + y, 1.80); cyc = (t - 6.0)*2.6; L = lerp(1., 0., ease(u))*.75 + .25*(.5 + .5*math.cos(cyc*2*PI))*(1 - u)
     sag = ease(seg(t, 6.7, 7.0)); fall = seg(t, 7.35, 7.95)
     if fall <= 0: pc = pic_at(PX + 8*sag, PY + 26*sag, -.03 + .42*sag + .05*math.sin(t*11)*sag, tape=(1, sag < .1), dusty=.8*u); pp = None
-    else: pc = None; pp = lambda c_: paper(c_, lerp(PX + 8, 482, ease(fall)), PY + 26 + 330*fall*fall, .95, .39 + .55*fall, dusty=.8)
+    else: pc = None; pp = lambda c_: paper(c_, lerp(PX + 8, 482, ease(fall)), PY + 26 + 245*fall*fall, .95, .39 + .55*fall, dusty=.8)
     hall(c, t, L, 0, 'day' if L > .5 else 'night', pc, mark=t > 7.2, lamp=0, pap=pp)
     c.restore(); dark(c, .75*ease(seg(t, 8.0, 8.4)))
     a = min(seg(t, 6.9, 7.2), 1 - seg(t, 8.15, 8.4)); text(c, "20 YEARS LATER", W/2, 908, 54, (1, 1, 1, 1), sp=16, out=.05, a=a)
