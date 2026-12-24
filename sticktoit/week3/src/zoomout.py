@@ -68,7 +68,7 @@ def bed(c, t):
         q = t - D; c.save(); sx, sy = shk(t, D, 30, 6); X = 330*ein(seg(q, .5, 1.6)); ca(c, 40 + sx, -350 + sy, 1.42); vgrad(c, -1500, -1700, 3000, 1700, [(0, rgb('#1a2140')), (1, rgb('#3a3560'))]); vgrad(c, -1500, 0, 3000, 900, [(0, rgb('#2a2340')), (1, rgb('#0d0b18'))]); box(c, -1500, -14, 3000, 20, rgb('#1a1630'), 0, INK, 5); box(c, 180, -640, 230, 650, rgb('#ffcf8a'), 4, INK, 10); poly(c, [(180, 5), (410, 5), (330, 400), (-330, 400)], (1, .82, .5, .30)); box(c, -520, -150, 520, 90, rgb('#4a5a8a'), 24, INK, 9); box(c, -540, -70, 560, 70, rgb('#4a3040'), 6, INK, 9)
         act(c, lambda k: me(k, -40 + X, 20, P(KNEE, n=(.18, .28), f=(.16, .28), head=.3) if q < .9 else gait(X*1.4 + 300, 560, True), F(o=1., b=-1.1, m=-.3), 1, 560, t, sh=False, shoes=rgb('#ff6a3c')), rim=(1, .82, .5, .95), d=(7, -6)); tel(c, -300, -170 - 60*math.sin(PI*seg(q, 0, .4)), 1.1, 1.5); flash(c, t, D, .7, .14); c.restore(); cap(c, t, [("So he made ", W1), ("one real thing.", GOLD)], D + .15, b(36) - .03, 1640, 88)
 # ---- 6 one honest photo; and what stands behind it
-RT = b(36); ZT = b(39); ZE = b(49.5)
+RT = b(36); ZT = b(39); ZE = b(52)
 def _word(s_="REAL"):
     im = np.zeros((420, 900), np.uint8); sf = cairo.ImageSurface(cairo.FORMAT_A8, 900, 420); k = cairo.Context(sf); k.select_font_face("Anton"); k.set_font_size(360); e = k.text_extents(s_); k.move_to(450 - e[2]/2 - e[0], 380); k.show_text(s_); a = np.frombuffer(sf.get_data(), np.uint8).reshape(420, sf.get_stride())[:, :900]; r = random.Random(4); P_ = []
     for y in range(6, 414, 13):
@@ -105,9 +105,9 @@ def real(c, t):
     if hot > 0:
         c.save(); c.rectangle(-FW/2, FY - FH/2, FW, FH); c.clip(); c.push_group(); vgrad(c, -FW/2, FY - FH/2, FW, FH, [(0, rgb('#5a4a8c')), (.55, rgb('#f0896a')), (.82, rgb('#ffd59a'))]); circ(c, 170, -150, 74, rgb('#fff0c4')); vgrad(c, -FW/2, -96, FW, 200, [(0, rgb('#5f4a63')), (1, rgb('#30263c'))]); [ln(c, [(-40 + 60*k, -60 + 40*k), (-20 + 90*k, -40 + 40*k)], 9, (1, 1, 1, .5)) for k in range(4)]; c.pop_group_to_source(); c.paint_with_alpha(1 - seg(u, .10, .34)); c.restore(); J = me(c, -10, 0, P(UP, n=(.17, -.10), head=-.04), F(o=.85, m=1., b=.3, sw=1., mo=.45), 1, 560, t, shoes=rgb('#ff6a3c')); mx, my = J['sh'][0] + 6, J['sh'][1] + 96; ln(c, [(J['sh'][0] - 16, J['sh'][1]), (mx, my - 20)], 12, rgb('#3f7fe0')); ln(c, [(J['sh'][0] + 26, J['sh'][1]), (mx, my - 20)], 12, rgb('#3f7fe0')); circ(c, mx, my, 32, INK); circ(c, mx, my, 26, GOLD); text(c, "10K", mx, my + 9, 23, INK, font="Anton", sp=0, out=0)
     u < .75 and card(c, "just_him", "3 likes", t, max(0, q - .4), av=GOLD); c.restore(); flash(c, t, RT, .9, .22)
-    cap(c, t, [("3 likes.", W1)], RT + .25, ZT - .02, 1560, 1) if False else None; t >= ZT and zo(c, t, ZT, ZT + 1.5); cap(c, t, [("Every ", W1), ("single", GOLD), (" morning.", W1)], b(42.6), b(47), 1680, 92)
+    cap(c, t, [("3 likes.", W1)], RT + .25, ZT - .02, 1560, 1) if False else None; t >= ZT and zo(c, t, ZT, ZT + 1.5); cap(c, t, [("Every ", W1), ("single", GOLD), (" morning.", W1)], b(42.6), b(49), 1680, 92)
 # ---- 7 it was in your hand all the time; the next post is the beach again
-LT = b(51.5); SCR = b(58)
+LT = b(53); SCR = b(58.6)
 _RL = {}
 def last(c, t):
     q = t - LT; u = ease(seg(q, 0, 1.3)); pw, ph_ = 560, 1010; z = lerp(1080/pw*1.06, 1., u); back_ = ease(seg(t, b(61), DUR)); z = lerp(z, 1080/pw*1.06, back_); vgrad(c, 0, 0, W, H, [(0, rgb('#0b0d1c')), (1, rgb('#1c1a30'))]); outside(c, 640, 180, 300, 340, 'night', t); [box(c, *k, rgb('#1a1c30'), 0, INK, 8) for k in ((622, 162, 336, 20), (622, 520, 336, 24), (622, 162, 20, 370), (940, 162, 20, 370))]; side(c, BLU2, .10, True, 900); c.save(); c.translate(W/2, 930); c.scale(z, z); c.rotate(-.03*u*(1 - back_)); an = (170, 1000)
@@ -116,16 +116,17 @@ def last(c, t):
     sc = ease(seg(t, SCR, SCR + .55)); g_ = pw/1080.; hh_ = 1920*g_
     for n_, im in ((0, _RL['im']), (1, _RL['b'])): c.save(); c.translate(-pw/2, -ph_/2 + (ph_ - hh_)/2 + (n_ - sc)*hh_); c.scale(g_, g_); c.set_source_surface(im, 0, 0); c.get_source().set_filter(cairo.FILTER_GOOD); c.rectangle(0, 0, W, H); c.clip(); c.paint(); c.restore()
     c.restore(); c.save(); poly(c, [(-pw/2 + 40, -ph_/2), (60, -ph_/2), (-200, ph_/2), (-pw/2, ph_/2)], (1, 1, 1, .035)); ou = 330*ease(seg(back_, .1, .8)); c.translate(ou, ou*.7); tx, ty = lerp(230, 150, ease(seg(t, SCR - .35, SCR))), lerp(330, 380, 0) - 330*sc*(1 - ease(seg(t, SCR + .5, SCR + .9))); [ln(c, [(390, 640), (330, ty + 120), (tx, ty)], w_, cc) for w_, cc in ((122, INK), (98, rgb('#e9b99a')))]; rr(c, tx - 34, ty - 40, 48, 44, 18); c.set_source_rgba(*rgb('#f7d5c0')); c.fill(); c.restore(); [ln(c, [(-pw/2 - 60 - 120*back_, 60 + 120*i), (-pw/2 + 6 - 120*back_, 70 + 120*i)], w_, cc) for i in range(4) for w_, cc in ((96, INK), (74, rgb('#e9b99a')))]; c.restore()
-    cap(c, t, [("Next time you scroll,", W1)], LT + 1.2, SCR + 1.2, 250, 84); cap(c, t, [("zoom out.", GOLD)], LT + 1.7, SCR + 1.2, 360, 110)
+    cap(c, t, [("Next time you scroll,", W1)], LT + .7, SCR + 1.0, 250, 84); cap(c, t, [("zoom out.", GOLD)], LT + 1.1, SCR + 1.0, 360, 110)
 def seg_(t0, tz, scene, zout, cxy, name, likes, c1, **k):
     def f(c, t): post_(c, t, t0, tz, scene, zout, cxy, name, likes, **k); zo(c, t, tz, tz + 1.35); cap(c, t, c1, tz + 1.15, k_end[t0] - .03, 1700, 92)
     return f
 k_end = {b(0): b(7), b(7): b(14), b(14): b(20), b(20): b(26)}
 SH = [(-1, seg_(b(0), b(2), beach, .98, (110, -440), "best_life_ever", "48,201 likes", [("The beach was a ", W1), ("poster.", GOLD)])), (b(7), seg_(b(7), b(9), car2, .80, (-60, -390), "boss_mindset", "92,556 likes", [("The car was ", W1), ("cardboard.", GOLD)], roll=.04)), (b(14), seg_(b(14), b(16), party, .92, (90, -440), "my_whole_squad", "120K likes", [("So were the ", W1), ("friends.", GOLD)], roll=-.04)), (b(20), seg_(b(20), b(21.5), couple, .88, (0, -430), "couple_goals", "310K likes", [("They hadn't ", W1), ("talked", GOLD), (" in days.", W1)])), (b(26), bed), (RT, real), (LT, last)]
+CUTS[:] = [(b(7), 'l'), (b(14), 'l'), (b(20), 'l'), (b(26), 'z'), (RT, 'z')]
 draw = shots(SH); ED.HITS = [b(12.4)]; ED.BEAT = B; ED.DROP = .02; ED.END = 999
 def snd(out):
     s = Snd(DUR)
     for t0, tz in ((b(0), b(2)), (b(7), b(9)), (b(14), b(16)), (b(20), b(21.5))): s.evs([('pop', t0 + .33, .8), ('whoosh', tz, .9), ('swoosh_up', tz + .1, .5), ('whoosh', t0, .4)])
-    s.evs([('clank', b(2) + 1.0, .3), ('whoosh', b(11.3), .6), ('impact', b(12.4), .8), ('thud', b(12.4), .9), ('thud', b(18.8), .9), ('thud', b(19.2), .8), ('click', b(22.6), .6), ('whoosh', b(26), .4)]); [s.heart(b(26.5) + .9*i, .8) for i in range(3)]; s.evs([('riser', D - .9, .7), ('impact', D, 1.), ('clank', D + .4, .4)]); [s.ev('step', D + .95 + .16*i, .7) for i in range(5)]; s.evs([('click', RT, 1.), ('pop', RT + .4, .6), ('whoosh', ZT, 1.), ('riser', ZT + .3, .6), ('impact', b(48), .8), ('whoosh', LT, .7), ('swoosh_up', SCR, .7), ('riser', DUR - 1.1, .5)]); [s.ev('step', ZT + .3 + .12*i, .35 + .010*i) for i in range(38)]
+    s.evs([('clank', b(2) + 1.0, .3), ('whoosh', b(11.3), .6), ('impact', b(12.4), .8), ('thud', b(12.4), .9), ('thud', b(18.8), .9), ('thud', b(19.2), .8), ('click', b(22.6), .6), ('whoosh', b(26), .4)]); [s.heart(b(26.5) + .9*i, .8) for i in range(3)]; s.evs([('riser', D - .9, .7), ('impact', D, 1.), ('clank', D + .4, .4)]); [s.ev('step', D + .95 + .16*i, .7) for i in range(5)]; s.evs([('click', RT, 1.), ('pop', RT + .4, .6), ('whoosh', ZT, 1.), ('riser', ZT + .3, .6), ('impact', b(50), .8), ('whoosh', LT, .7), ('swoosh_up', SCR, .7), ('riser', DUR - 1.1, .5)]); [s.ev('step', ZT + .3 + .12*i, .35 + .010*i) for i in range(38)]
     s.mix('81938', .0, out, [(0, 1.), (27.2, 1.), (28.2, 1.25), (DUR, 1.3)])
 main(draw, DUR, '3 - Now Zoom Out', snd)

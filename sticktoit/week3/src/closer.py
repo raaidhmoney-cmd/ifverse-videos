@@ -73,6 +73,7 @@ def next_(c, t):
     def grp(k): J = me(k, 300, GYY + 50, gait(X*1.1, 340) if q < 1.6 else P(UP, head=-.25), F(o=1.1, m=lerp(.5, -.1, u), b=-.8*u, lx=1., ly=-u), 1, 340, t, sh=False); sx_, sy_ = J['sh']; fear(k, sx_ - 50, sy_ + 10, 82, t, .0 if t < HB(4) + .7 else .9, .0 if t < HB(4) + .7 else 1., (.6, -1.), 1., bob=2.)
     act(c, grp, rim=(1, .6, .6, 1), d=(6, -5)); c.restore(); cap(c, t, [("The next one was ", W1), ("bigger.", RED)], T6 + 1.0, HB(4) - .1, 1700, 84); cap(c, t, [("So was ", W1), ("he.", GOLD)], HB(4) + .25, DUR - .1, 1700, 120)
 SH = [(0, s1), (3.5, s2_), (HB(1), walk), (HB(2), meet), (T5, ride_), (T6, next_)]
+CUTS[:] = [(3.5, 'z'), (5.6, 'o'), (HB(1), 'z'), (HB(2), 'z'), (HB(2) + 2.7, 'z'), (T5, 'r'), (T6, 'r')]
 draw = shots(SH); ED.HITS = [HB(2) + 0.]; ED.BEAT = None; ED.DROP = None
 def snd(out):
     s = Snd(DUR); roar = lambda t0, d, g: (s.noise(t0, t0 + d, g, 60, 420, .1, .4), s.tone(t0, d, 90, 58, g*.9, 'sq', .8)); roar(.1, 2.3, .55); s.ev('impact', H0, 1.); [s.ev('step', .1 + .13*i, .5) for i in range(16)]; roar(3.55, .5, .35); roar(4.0, 1.3, .45); [s.heart(5.6 + .62*i, 1.) for i in range(3)]; s.ev('riser', HB(1) - .9, .6); s.evs([('impact', HB(1), 1.), ('thud', HB(1), 1.)]); [s.evs([('thud', x, .9), ('pop', x + .06, .5), ('swoosh_up', x + .04, .3)]) for x in ST[1:]]

@@ -154,6 +154,7 @@ def s10(c, t):                                               # the same driver a
 def s11(c, t):                                               # close on the back seat: belted, sulking ... and the loop
     q = t - 32.2; inside(c, t, red=.2, seats=(230,)); act(c, lambda k: (k.save(), ca(k, 60, -1740, .74), anger(k, 0, 0, 2150, P(STAND, head=.10), t, 1, ANGF(o=.55 if q < 1. else 1.1, b=-.9, m=-.7, lx=-1. if q < 1. else 1., ly=.2), fl=.45, sh=False), k.restore()), rim=(1, .8, .4, .8), d=(9, -7), sweep=sweep(t, 0, .3)); ln(c, [(230, 1080), (860, 1800)], 90, INK); ln(c, [(230, 1080), (860, 1800)], 70, rgb('#4a5470')); cap(c, t, [("Who drives ", W1), ("yours?", GOLD)], 32.35, 34.12, 1560, 96)
 SH = [(0, s3), (T1, s1), (T2, s2_), (T2B, s2b), (HIT[0] - 3*B, s4), (HIT[1] - 3*B, s5), (b(-12), s6), (D, s7), (b(8), s8), (b(12), s9), (b(20), s10), (32.2, s11)]
+CUTS[:] = [(T1, 'l'), (T2, 'z'), (T2B, 'o'), (HIT[0] - 3*B, 'r'), (HIT[0] - CUTIN, 'z'), (HIT[1] - 3*B, 'r'), (HIT[1] - CUTIN, 'z'), (b(-7), 'r'), (b(-3.5), 'z'), (b(9.6), 'o'), (b(16), 'z'), (b(20), 'r'), (32.2, 'z')]
 draw = shots(SH); ED.HITS = [IGN, HIT[0], HIT[1], b(2), b(6)]; ED.BEAT = B; ED.DROP = 0.; ED.END = b(12)
 def snd(out):
     s = Snd(DUR); s.horn(T1 + .12, .5, .30); s.horn(b(20) + 1.35, .5, .26); s.horn(HIT[0] - .8, .4, .14); s.horn(HIT[1] - .8, .4, .14); s.noise(0, T1, .10, 70, 800, .01, .05); s.noise(T1, T2, .05, 80, 600); s.noise(IGN, b(9.6), .09, 70, 700, .5, .2); s.noise(b(9.6), b(12), .34, 1400, 5200, .03, .05); s.noise(b(20), DUR, .04, 80, 500)

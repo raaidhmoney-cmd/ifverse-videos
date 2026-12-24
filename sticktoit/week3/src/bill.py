@@ -123,6 +123,7 @@ def send(c, t):                                              # and the bill come
     e = seg(t, DUR - .22, DUR)
     if e > 0: c.save(); c.translate(W/2, 700); k = lerp(.5, 2.2, ein(e)); receipt(c, 0, -330*k, k, -.05*e, 1.); c.restore()
 SH = [(0, s1), (1.62, sb2), (QU, sb3), (CO, sb4), (D, sk), (T3, years), (T4, sback), (b(27), send)]
+CUTS[:] = [(1.62, 'u'), (QU, 'o'), (CO, 'z'), (D, 'l'), (T3, 'l'), (T4, 'z'), (b(22), 'z'), (b(27), 'z')]
 draw = shots(SH); ED.HITS = [RIP]; ED.BEAT = B; ED.DROP = 0.; ED.END = 999
 def snd(out):
     s = Snd(DUR); s.noise(.2, QU, .05, 250, 2400); s.evs([('impact', SL, 1.), ('clank', SL + .02, .9), ('thud', SL, 1.)]); [s.evs([('pop', TG[i] - .05, .6), ('whoosh', TG[i], .7), ('step', TG[i] + .12, .7), ('step', TG[i] + .26, .7)]) for i in range(7)]

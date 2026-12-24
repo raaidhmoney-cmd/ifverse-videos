@@ -15,11 +15,11 @@ def hat_(kind, col):
     return f
 PH = [('cap', rgb('#c23a3a')), ('glasses', None), ('beanie', rgb('#3a7f6a')), ('shades', None), ('top', rgb('#2b2f45')), ('bun', rgb('#7a2f4a')), (None, None), ('cap', rgb('#e8e8f0'))]
 def pal(c, i, x, y, p, f, face_=1, h=500, t=0., a=1.):
-    i %= 8; k, cc = PH[i]; f = dict(f); f['o'] *= bl(t, i*.37) if t else 1; J = guy(c, x, y, h, p, face_, col=PC[i], lw=.070, hk=.112, fc=f, hair=None if k in ('cap', 'top', 'beanie') else mixc(PC[i], INK, .72), shoes=OFF, a=a)
+    i %= 8; k, cc = PH[i]; f = dict(f); f['o'] *= bl(t, i*.37) if t else 1; p = alive(p, t, i*1.3); J = guy(c, x, y, h, p, face_, col=PC[i], lw=.070, hk=.112, fc=f, hair=None if k in ('cap', 'top', 'beanie') else mixc(PC[i], INK, .72), shoes=OFF, a=a)
     if k and a > .5: c.save(); c.translate(J['head'][0], J['head'][1]); c.scale(face_, 1); c.translate(-J['head'][0], -J['head'][1]); hat_(k, cc)(c, J, h); c.restore()
     return J
 def buddy(c, x, y, p, f, face_=1, h=520, t=0., hat='beanie', a=1.):      # the one who stays
-    f = dict(f); f['o'] *= bl(t, 1.9) if t else 1; J = guy(c, x, y, h, p, face_, col=rgb('#8fd8a6'), lw=.070, hk=.112, fc=f, hair=None if hat else rgb('#3a2a20'), shoes=rgb('#a5552f'), a=a)
+    f = dict(f); f['o'] *= bl(t, 1.9) if t else 1; p = alive(p, t, 2.); J = guy(c, x, y, h, p, face_, col=rgb('#8fd8a6'), lw=.070, hk=.112, fc=f, hair=None if hat else rgb('#3a2a20'), shoes=rgb('#a5552f'), a=a)
     if hat: c.save(); c.translate(J['head'][0], J['head'][1]); c.scale(face_, 1); c.translate(-J['head'][0], -J['head'][1]); hat_(hat, rgb('#d8783a') if hat != 'chef' else W1)(c, J, h); c.restore()
     return J
 def kid_(c, x, y, s=1., face_=1, t=0., f=None, p=None): return boy(c, x, y, p or STANDK, f or F(o=1.1*bl(t, .2), m=.6), 1., face_, h=300*s)

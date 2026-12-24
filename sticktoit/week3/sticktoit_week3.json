@@ -4,7 +4,7 @@
   {
    "day": "2027-01-04",
    "file": "1 - He Let Anger Drive.mp4",
-   "title": "He Let ANGER Drive.",
+   "title": "He Let ANGER Drive. Then He Took the Wheel.",
    "caption": "One driver cut him off.\nHe lost a job, a friend, and almost his home.\n\nAnger still rides with him. It just doesn't drive.\n📩 Send this to someone who drives angry.\n\n#motivation #discipline #stickman #animation #phonk",
    "tags": [
     "anger",
@@ -22,13 +22,13 @@
   },
   {
    "day": "2027-01-05",
-   "file": "2 - The Bill Came.mp4",
-   "title": "The Bill Came. Seven Friends Left.",
-   "caption": "Eight friends at the table. Then the bill came. 🧾\nOne stayed. He had 12 dollars.\n\n📩 Send this to the one who stayed for yours.\n\n#motivation #discipline #stickman #animation #phonk",
+   "file": "2 - He Built Stairs.mp4",
+   "title": "They Threw Stones. He Built Stairs.",
+   "caption": "LOSER. TOO LATE. GIVE UP.\nHe kept every stone they threw, and used it.\n\n👇 Which word did they throw at you?\n\n#motivation #discipline #stickman #animation #phonk",
    "tags": [
-    "fake friends",
-    "real friend",
-    "friendship",
+    "never give up",
+    "haters",
+    "they laughed",
     "stickman animation",
     "motivation",
     "discipline",
@@ -42,7 +42,7 @@
   {
    "day": "2027-01-06",
    "file": "3 - Now Zoom Out.mp4",
-   "title": "Perfect Life. Now Zoom Out.",
+   "title": "He Envied Their Life. Then He Zoomed Out.",
    "caption": "The beach was a poster. The car was cardboard.\n3 likes. But it was real.\n\n👀 Next time you scroll, zoom out.\n\n#motivation #discipline #stickman #animation #phonk",
    "tags": [
     "social media vs reality",
@@ -61,7 +61,7 @@
   {
    "day": "2027-01-07",
    "file": "4 - The Sofa Was Eating Him.mp4",
-   "title": "The Sofa Was Eating Him.",
+   "title": "He Sat for 5 Minutes. The Sofa Ate Him.",
    "caption": "\"Just 5 more minutes.\" 🛋️\nHe wasn't the first one in there.\n\n📩 Send this to the friend who starts on Monday.\n\n#motivation #discipline #stickman #animation #phonk",
    "tags": [
     "procrastination",
@@ -80,8 +80,8 @@
   {
    "day": "2027-01-08",
    "file": "5 - The Closer He Got.mp4",
-   "title": "The Closer He Got, the Smaller It Got.",
-   "caption": "Everyone ran. His legs shook too.\nThen he took one step.\n\n👇 What did you walk towards this year?\n\n#motivation #discipline #stickman #animation #phonk",
+   "title": "Everyone Ran. He Took One Step.",
+   "caption": "The closer he got, the smaller it got.\nHis legs shook too.\n\n👇 What did you walk towards this year?\n\n#motivation #discipline #stickman #animation #phonk",
    "tags": [
     "fear",
     "courage",
@@ -99,8 +99,8 @@
   {
    "day": "2027-01-09",
    "file": "6 - Dads Shoes.mp4",
-   "title": "He Was Ashamed of His Dad's Shoes.",
-   "caption": "\"Stop here, Dad. Not at the gate.\"\nYears later he saw what those shoes had paid for.\n\n📩 Send this to him. You know who.\n\n#motivation #discipline #stickman #animation #phonk",
+   "title": "He Was Ashamed of Dad's Shoes. Then He Looked.",
+   "caption": "\"Stop here, Dad. Not at the gate.\"\nThat night he finally saw them. So he made every step count.\n\n📩 Somebody paid for you. Send this to him.\n\n#motivation #discipline #stickman #animation #phonk",
    "tags": [
     "dad",
     "father and son",
@@ -117,13 +117,14 @@
   },
   {
    "day": "2027-01-10",
-   "file": "7 - He Sold His Hours For Candy.mp4",
-   "title": "He Sold His Hours for Candy.",
-   "caption": "\"One hour for one candy?\" 🍬\nHe was 20. He had plenty.\n\n👇 What did you sell today?\n\n#motivation #discipline #stickman #animation #phonk",
+   "file": "7 - One Friend Held On.mp4",
+   "title": "Four Friends Let Go. One Didn't.",
+   "caption": "Five friends held his rope. 🪢\nThe smallest one was the last one holding.\n\n📩 Send this to the one who held yours.\n\n#motivation #discipline #stickman #animation #phonk",
    "tags": [
-    "time",
-    "screen time",
-    "stop wasting time",
+    "real friend",
+    "fake friends",
+    "friendship",
+    "loyalty",
     "stickman animation",
     "motivation",
     "discipline",
@@ -135,5 +136,9 @@
    "yt_status": "waiting"
   }
  ],
- "running_gags": "The same world every week: ANGER, FEAR, the SOFA, TIME, LUST, FRIENDS. The yellow boy is hidden or present in every film."
+ "running_gags": "The same world every week: ANGER, FEAR, the SOFA, TIME, LUST, FRIENDS. The yellow boy is hidden or present in every film.",
+ "spare": [
+  "2 - The Bill Came.mp4 (owner: not motivational enough)",
+  "He Sold His Hours For Candy (candy.py; time/phone themes are weak, not rendered in the new look)"
+ ]
 }

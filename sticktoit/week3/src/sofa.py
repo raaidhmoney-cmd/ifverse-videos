@@ -121,6 +121,7 @@ def s9(c, t):
     def who(k): pal(k, 0, (X - 210)/.92, (lerp(0, -196 + 30 + 120*g, sit) - 230*math.sin(PI*sit))*1., blend(gait(1000 - X, 540), SOF, sit), F(o=1.2 if q < .9 else .7, m=.9, mo=.4*(.2 < q < .8), ly=.8 if sit >= 1 else 0), -1 if sit < .9 else 1, 560, t)
     act(c, lambda k: (sofa(k, 210, 40, .92, t, 0 if q < 2.9 else .5*seg(q, 2.9, 3.3), 1.05 if q > 1.6 else (.1 if q < 1. else .5), 1. if q > 1.5 else 0, who, 1, look=(0, -.9 if q < 2.3 else .9), sq=math.exp(-5*max(0, q - 1.4))*math.cos((q - 1.4)*16) if q > 1.4 else 0), free_(k)), rim=(1, .9, .7, .85), d=(6, -6)); c.restore(); cap(c, t, "\"Ooh. Free sofa.\"", T9 + .1, T9 + 1.35, 1560, 96); cap(c, t, [("\"Just ", W1), ("5 minutes.", TNG), ("\"", W1)], T9 + 1.6, DUR - .05, 1560, 104)
 SH = [(0, s1), (S2, s2_), (T3, s3), (T4, s4), (T5, s5), (D, sD), (T7, s7), (T8, s8), (T9, s9)]
+CUTS[:] = [(S2, 'l'), (T3, 'z'), (STEP[1], 'r'), (STEP[2], 'l'), (STEP[3], 'z'), (T5, 'u'), (T5 + 1.7, 'l'), (b(3), 'u'), (T7, 'l'), (T8, 'l'), (T9, 'l')]
 draw = shots(SH); ED.HITS = [T4 + .45, b(10), b(17.3)]; ED.BEAT = B; ED.DROP = 0.; ED.END = 999
 def snd(out):
     s = Snd(DUR); [s.evs([('thud', 2*B*i + .3, .6), ('click', 2*B*i + .32, .5)]) for i in range(2)]; s.evs([('whoosh', S2 + .1, .6), ('thud', S2 + .55, .8), ('pop', S2 + .57, .6)]); [s.evs([('whoosh', x, .5), ('pop', x + .1, .4)]) for x in STEP]; s.ev('door', STEP[1] + .2, .6)

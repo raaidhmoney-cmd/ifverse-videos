@@ -21,8 +21,9 @@ def shks(t, L): v = [shk(t, *q) for q in L]; return sum(q[0] for q in v), sum(q[
 def dot(c, t, x0, x1, y0, y1, n=34, col=(1, .93, .8), a=.45, up=20, seed=12):
     r = random.Random(seed)
     for i in range(n): x = r.uniform(x0, x1) + 24*math.sin(t*r.uniform(.2, .6) + i); y = y0 + (r.uniform(0, y1 - y0) - t*r.uniform(.3, 1.3)*up) % (y1 - y0); circ(c, x, y, r.uniform(1.4, 4.2), (*col, a*r.uniform(.25, 1)))
+def alive(p, t, s=0.): return P(p, hip=p['hip'] + .0045*math.sin(t*2.9 + s), head=p['head'] + .022*math.sin(t*1.7 + s*2), lean=p['lean'] + .008*math.sin(t*1.3 + s)) if t else p
 def me(c, x, y, p, f, face_=1, h=AH, t=0., w=0., shoes=RUN, col=None, hair=None, sh=True, **k):
-    f = dict(f); f['o'] *= bl(t, .5) if t else 1
+    f = dict(f); f['o'] *= bl(t, .5) if t else 1; p = alive(p, t)
     if sh: shadow(c, x, y, h, .35)
     return guy(c, x, y, h, p, face_, col=col or mixc(MAN, rgb('#7d8294'), w), lw=lerp(.068, .054, w), hk=.112, fc=f, hair=hair or HAIR, shoes=shoes, **k)
 def cu(c, t, f, face_=1, head=0., z=1., x0=40, y0=-1880, col=None, hair=None, lean=0., prop=None, far=None):
@@ -62,13 +63,35 @@ class Snd:
         if len(q) < s.N: q = np.vstack([q, np.zeros((s.N - len(q), 2), np.float32)])
         q *= np.interp(np.arange(s.N)/SR, [k for k, _ in gain], [v for _, v in gain])[:, None]; q *= rms/np.sqrt((q**2).mean()); X = q + np.stack([s.S, s.S], 1)*sg; X = np.tanh(X*1.1)/np.tanh(1.1); n = int(.04*SR); X[-n:] *= np.linspace(1, 0, n)[:, None]; wavfile.write(out, SR, (np.clip(X, -1, 1)*32000).astype(np.int16)); w = q.mean(1); print('music rms/2s', [round(float(np.sqrt((w[i*SR:(i + 2)*SR]**2).mean())), 2) for i in range(0, int(s.d) - 1, 2)])
 OUT = '/home/claude/neon2/out3/'; os.makedirs(OUT, exist_ok=True)
+CUTS = []                                                   # [(time, kind)] kinds: 'l' 'r' 'u' whip, 'z' punch in, 'o' punch out
+def _mb(a, n, ax):
+    k = np.zeros((1, n) if ax == 0 else (n, 1), np.float32); k[:] = 1./n; return cv2.filter2D(a, -1, k, borderType=cv2.BORDER_REFLECT)
+_post0 = s2.post
+def post2(a, t):
+    a = _post0(a, t)
+    for t0, kd in CUTS:
+        d = t - t0; A, Z = .10, .20
+        if not -A < d < Z: continue
+        u = 1 - ((d + A)/A) if d < 0 else 1 - eout(d/Z); u = (1 + d/A)**2.2 if d < 0 else (1 - d/Z)**2.6
+        if u < .01: continue
+        if kd in 'lru':
+            sg = {'l': -1, 'r': 1, 'u': -1}[kd]*(1 if d < 0 else -1); ax = 1 if kd == 'u' else 0; D_ = (H if ax else W)*.42*u*sg; M = np.float32([[1, 0, 0 if ax else D_], [0, 1, D_ if ax else 0]]); a = cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); n = int(150*u)*2 + 1; a = _mb(a, n, ax) if n > 3 else a
+        else:
+            k = 1 + (.55*u if (d < 0) == (kd == 'z') else -.0) + (.30*u if (d >= 0) and kd == 'z' else 0) + (.30*u if d < 0 and kd == 'o' else 0); acc = np.zeros_like(a, dtype=np.uint16)
+            for i in range(5): M = cv2.getRotationMatrix2D((W/2, H*.46), 0, 1 + (k - 1)*(1 - .14*i)); acc += cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+            a = (acc//5).astype(np.uint8)
+    return a
+s2.post = post2
+_one0 = s2.one
+def one2(draw, t): _dof['done'] = False; return _one0(draw, t)
+s2.one = one2
 def shots(SH): return lambda c, t: SH[max(k for k in range(len(SH)) if t >= SH[k][0] - 1e-6)][1](c, t)
 def main(draw, dur, name, snd):
     """pv t1,t2.. -> /tmp/pv.jpg ; au ; go"""
     m = sys.argv[1]; tag = name.split(' ')[0]
     if m == 'pv':
         T = [float(x) for x in sys.argv[2].split(',')] if ',' in sys.argv[2] else list(np.arange(.05, dur, float(sys.argv[2]))); n = int(sys.argv[3]) if len(sys.argv) > 3 else 8; w = 1920//n; ims = []
-        for t in T: s_, c_ = surf(W, H); draw(c_, t); im = cv2.resize(finish(s_), (w, w*16//9), interpolation=cv2.INTER_AREA); cv2.putText(im, f'{t:.1f}', (5, 18), 0, .55, (0, 255, 255), 2); ims.append(im)
+        for t in T: im = cv2.resize(s2.frame(draw, t), (w, w*16//9), interpolation=cv2.INTER_AREA); cv2.putText(im, f'{t:.1f}', (5, 18), 0, .55, (0, 255, 255), 2); ims.append(im)
         while len(ims) % n: ims.append(np.zeros_like(ims[0]))
         cv2.imwrite('/tmp/pv.jpg', np.vstack([np.hstack(ims[i:i + n]) for i in range(0, len(ims), n)]), [1, 88])
     if m in ('au', 'go'): snd(OUT + tag + '.wav')
@@ -76,9 +99,15 @@ def main(draw, dur, name, snd):
         render(draw, dur, OUT + tag + '_v.mp4')
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT + tag + '_v.mp4', "-i", OUT + tag + '.wav', "-c:v", "copy", "-af", "volume=-1.2dB,alimiter=limit=0.76:level=false", "-c:a", "aac", "-b:a", "224k", "-movflags", "+faststart", OUT + name + '.mp4'], check=True); print('done', name)
 # ---------- light: actors live on their own layer, so they can catch light, throw shadows and mirror in wet ground ----------
+DOF = _dof = {'on': True, 'done': False, 'r': 3.2}
+def soften(c, r=None):
+    """blur everything painted so far (the set), so the people stand in front of it"""
+    r = r or _dof['r']; q = c.get_target(); q.flush(); b_ = np.frombuffer(q.get_data(), np.uint8).reshape(H, W, 4); sm = cv2.resize(b_, (W//2, H//2), interpolation=cv2.INTER_AREA); sm = cv2.GaussianBlur(sm, (0, 0), r/2); a = cv2.resize(sm, (W, H), interpolation=cv2.INTER_LINEAR); a[:, :, 3] = 255; im = cairo.ImageSurface.create_for_data(bytearray(a.tobytes()), cairo.FORMAT_ARGB32, W, H); c.save(); c.identity_matrix(); c.new_path(); c.reset_clip() if False else None; c.set_source_surface(im, 0, 0); c.paint(); c.restore()
 def act(c, fn, rim=None, d=(-6, -5), cast=None, refl=None, tint=None, sweep=None):
     """fn(c) draws the actors with the current matrix. rim colour on the side d points to; cast=(ground_y_screen, shear, squash, alpha); refl=(ground_y_screen, alpha, length)"""
-    m = c.get_matrix(); s, q = surf(W, H); q.set_matrix(m); r = fn(q); q.identity_matrix(); q.new_path(); c.save(); c.identity_matrix(); c.new_path()
+    m = c.get_matrix()
+    if _dof['on'] and not _dof['done']: _dof['done'] = True; soften(c)
+    s, q = surf(W, H); q.set_matrix(m); r = fn(q); q.identity_matrix(); q.new_path(); c.save(); c.identity_matrix(); c.new_path()
     if cast:
         gy, sx, sy, a = cast; c.save(); c.rectangle(0, gy - 30, W, H); c.clip(); c.transform(cairo.Matrix(1, 0, sx, -sy, -sx*gy, gy + sy*gy)); c.set_source_rgba(0, 0, .02, a); c.mask_surface(s, 0, 0); c.restore()
     if refl:
@@ -86,7 +115,7 @@ def act(c, fn, rim=None, d=(-6, -5), cast=None, refl=None, tint=None, sweep=None
     if tint: q.set_operator(cairo.OPERATOR_ATOP); q.set_source_rgba(*tint); q.paint(); q.set_operator(cairo.OPERATOR_OVER)
     if sweep: q.set_operator(cairo.OPERATOR_ATOP); q.set_source(sweep); q.paint(); q.set_operator(cairo.OPERATOR_OVER)
     if rim:
-        s2_, k = surf(W, H); k.set_source_rgba(*rim); k.paint(); k.set_operator(cairo.OPERATOR_DEST_OUT); k.set_source_surface(s, -d[0], -d[1]); k.paint(); q.set_operator(cairo.OPERATOR_ATOP); q.set_source_surface(s2_, 0, 0); q.paint(); q.set_operator(cairo.OPERATOR_OVER)
+        s2_, k = surf(W, H); k.set_source_rgba(*rim); k.paint(); k.set_operator(cairo.OPERATOR_DEST_OUT); k.set_source_surface(s, -d[0], -d[1]); k.get_source().set_extend(cairo.EXTEND_PAD); k.paint(); q.set_operator(cairo.OPERATOR_ATOP); q.set_source_surface(s2_, 0, 0); q.paint(); q.set_operator(cairo.OPERATOR_OVER)
     c.set_source_surface(s, 0, 0); c.paint(); c.restore(); return r
 def mirror(c, gy, a=.35, L=520, wob=0., t=0.):
     """everything already on the frame, mirrored in wet ground below gy"""

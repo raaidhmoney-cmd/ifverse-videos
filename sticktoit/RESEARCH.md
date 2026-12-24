@@ -79,3 +79,14 @@ Ours: "She Only Came at 2 AM." 16:9, 1 minute, phonk all through. LUST is a mask
 - One strong idea beats a race on small channels: Discipline_Warriors "He Saved Everyone" 1.8M in 1 day (623x), Stick Discipline "1% Battery Saved Him" 266K (69x), ANIVEX "Who are you smiling for?" 141K (87x), ThoughtShine "What Mom Held for 20 Years" 3.8M (13.6x).
 - The "Motivation vs Discipline vs Obsession" race is copied by dozens; we do not make it.
 WEEK 3 therefore: 7 films, 7 different forms (car chase, one table, zoom-outs, a monster sofa, one walk, one line that comes back, a shop), one object or creature per film, no counters, 28-34 s, loop endings, actors lit on their own layer (rim light, cast shadows, wet-road mirror), our own cast that returns.
+
+## Pass 8 - 24 Dec 2026, 18:10: 879 niche channels, 9,073 videos (public feeds; owner asked for 500)
+Measure: views against the channel's own median. Normal: 10.0% of videos reach 3x, 3.3% reach 10x (last 60 days, 4,588 videos on channels with a real audience).
+- FRIEND stories: 28% reach 3x, 24% reach 10x, best like rate 1.4% (only 25 videos, so a strong hint, not proof). Earlier pass: also first.
+- He/She story told in TWO SHORT SENTENCES ("They Laughed. He Kept Going."): 18.6% reach 3x (102 videos). Family 16.7%, one-person story 14.1%, climbing/digging/wall 13.9%.
+- Weak: "Day N"/attempt counters 6.2%, time/tomorrow 6.2%, phone/scroll 4.7%, comfort/lazy/morning in the title 3.8%.
+- Motivation vs Discipline races: 12.8%, little above normal; the big numbers belong to the first few, copies sit at 1-5K.
+- First frames of 36 hits against 36 flops: they look alike in quality. Hits more often show ONE person with ONE clear danger or load (boulder, hole, storm, rope); flops more often open on 3-4 small lanes, a counter at zero, or an empty/black screen.
+- Posting hour (Colombo): 03-06 13.0%, 15-21 about 11%, 09-15 about 7%. Differences are small; keep the evening.
+- Not possible: other channels' skip rate, shares, saves (private), and comments (403 for our connection).
+DONE WITH IT: film 7 is now a friend story (rope), Candy is a spare; every title is two short sentences; no counters; each film opens on one person and one problem.
