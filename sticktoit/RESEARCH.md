@@ -224,3 +224,4 @@ FILM 15 "The Wind Blew Him Away": 20 s. New figure buff(): the lines of the stic
 - Another channel is also called STICK TO IT (@ivo-d5u5e, 34.8K subs, "Overthinker vs Doer" 14M).
 - Our Instagram: 143/158/131/123 views, skip 42.5/31.4/41.3/61%, 1 share in total.
 - Rule: our own stories, never their objects, titles or scenes.
+- Owner, 25 Dec 03:36 and 03:38: every Stick To It video from now on keeps the look of film 21. Check before a full render: nobody cut by the frame edge in any scene, close-ups round, 30 fps, about 40-60 MB.

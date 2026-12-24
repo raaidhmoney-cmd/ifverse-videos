@@ -18,7 +18,7 @@ export function inked(geo,mat,o=.012,line=true){const g=new T.Group(),m=new T.Me
 export const bx=(w,h,d,mat,x=0,y=0,z=0,o=.012)=>{const g=inked(new T.BoxGeometry(w,h,d),mat,o,o>0);g.position.set(x,y,z);return g};
 export const cyl=(r0,r1,h,mat,x=0,y=0,z=0,o=.012,n=28)=>{const g=inked(new T.CylinderGeometry(r0,r1,h,n),mat,o,o>0);g.position.set(x,y,z);return g};
 // ---------- the stickman, same proportions as in 2D
-const UC=new T.CylinderGeometry(1,1,1,16),US=new T.SphereGeometry(1,24,18),UP=new T.Vector3(0,1,0);
+const UC=new T.CylinderGeometry(1,1,1,32),US=new T.SphereGeometry(1,56,40),UP=new T.Vector3(0,1,0);
 export const POSE={hip:.46,lean:.04,head:0,n:[.05,-.33],f:[0,-.33],nf:[.05,0],ff:[-.05,0],hx:0,roll:0};
 export const P=(o,b=POSE)=>({...b,...o});
 export const mix=(a,b,u)=>{u=clamp(u);const r={};for(const k in a)r[k]=Array.isArray(a[k])?a[k].map((v,i)=>lerp(v,(b[k]??a[k])[i],u)):lerp(a[k],b[k]??a[k],u);return r};
