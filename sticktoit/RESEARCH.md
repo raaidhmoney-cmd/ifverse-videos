@@ -181,3 +181,6 @@ FILM 15 "The Wind Blew Him Away": 20 s. New figure buff(): the lines of the stic
 - Crowd / wake up / scroll titles, last 10 days: 23.2% reach 3x (n=95) against 13.6% overall (n=2,504). But they are becoming copies of each other (white man against a blindfolded crowd); our week-1 film 7 already does it.
 - Own numbers, Instagram: views 143 / 158 / 131 / 123, skip 42.5 / 31.4 / 41.3 / 61.0% (Rejected is the worst). YouTube public pages: 1 / 0 / 0 / 0 views.
 - IDEA CHOSEN to propose: "They Told Him to Cut the Rope". He climbs with his family and his dream tied to him; the free climbers laugh; he falls, and the weight he carried is what holds him. 20 searches: rope films exist (they cut his rope, who holds longest), this turn was not seen in the titles.
+
+- 00:50: the rope idea was dropped. It repeats our own week-3 film 7 (One Friend Held On): rope, cliff, a friend. RULE: check a new idea against our own finished films before proposing it, not only against YouTube.
+- FILM 16 'They Used Him as a Ladder' (34 s, 9:16): the crowd climbs over him, the friend takes his hand back, a chalk hand higher every day, a second wall twice as high where they are stuck. 16 searches (132 titles): ladder films exist (He Held Everyone's Ladder Except His Own), this turn was not seen.
