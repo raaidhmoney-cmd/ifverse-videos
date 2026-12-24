@@ -206,3 +206,6 @@ Every Short on IFVERSE must be an "I woke up as a ___" first-person story. Data-
 
 ### OWNER ORDER (24 Dec 17:01): tell first, then make
 Before making any episode: send the owner the script + the plan (places, shots, what is better than the last one) and wait for his OK. Never start rendering a new episode silently.
+
+### OWNER ORDER (24 Dec 17:14): our quality = our brand (500+ competing channels)
+Colour, shading, camera and editing must be flawless and recognisable as IFVERSE. The IFVERSE LOOK (fixed for every episode): real 3D worlds + our 2D family; per-place colour grade with orange/teal contrast; depth of field on every shot (subject sharp, world soft); film grain + vignette; bloom on lights; camera never still > 1 s; whip cuts between places with whoosh; punch-in zooms on key words; impact shakes; lip-sync on the hero; 1-2 word white captions at 70 %; original music + SFX; 35-45 s. Any frame below this = redo. Always tell the owner the script + plan first.
