@@ -137,7 +137,7 @@
    "yt_status": "waiting"
   },
   {
-   "day": null,
+   "day": "2026-12-29",
    "slot": "short",
    "file": "16 - They Used Him as a Ladder.mp4",
    "thumbnail": "16 - They Used Him as a Ladder thumbnail.jpg",
@@ -155,10 +155,10 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting"
+   "yt_status": "sent to the owner 25 Dec 02:17 for a private upload"
   },
   {
-   "day": null,
+   "day": "2026-12-30",
    "slot": "film",
    "series": "RICH vs POOR 1",
    "file": "17 - Rich Dad vs Poor Dad (16x9).mp4",
@@ -178,10 +178,10 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting"
+   "yt_status": "sent to the owner 25 Dec 02:17 for a private upload"
   },
   {
-   "day": null,
+   "day": "2026-12-28",
    "slot": "short",
    "series": "WHO CAN ESCAPE 1",
    "file": "18 - Who Can Escape the Snakes Stomach.mp4",
@@ -200,8 +200,9 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting"
+   "yt_status": "sent to the owner 25 Dec 02:17 for a private upload"
   }
  ],
- "caption_rule": "Owner, 25 Dec: title and caption under the video open with 'Give me N seconds. I will motivate you.' (N = real length). Never inside the picture."
+ "caption_rule": "Owner, 25 Dec: title and caption under the video open with 'Give me N seconds. I will motivate you.' (N = real length). Never inside the picture.",
+ "batch_rule": "Owner, 25 Dec 02:17: send him 2-3 videos at a time, he uploads them to YouTube as Private and says Done; then one goes public every day. Send the next 2-3 before the last one is used."
 }
