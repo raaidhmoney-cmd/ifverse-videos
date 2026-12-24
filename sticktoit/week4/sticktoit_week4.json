@@ -155,7 +155,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "Claude uploads it to YouTube as Private on 25 Dec after 13:30",
+   "yt_status": "waiting: the owner uploads it as Private with his own song, then says Done",
    "repo_file": "sticktoit/week4/yt/16_ladder.mp4",
    "music": "kiravale phonk 593656 (free track the owner sent), full quality file"
   },
@@ -180,7 +180,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "Claude uploads it to YouTube as Private on 25 Dec after 13:30",
+   "yt_status": "waiting: the owner uploads it as Private with his own song, then says Done",
    "repo_file": "sticktoit/week4/yt/17_richpoor.mp4",
    "music": "kiravale phonk 593656 (free track the owner sent), full quality file"
   },
@@ -204,11 +204,11 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "Claude uploads it to YouTube as Private on 25 Dec after 13:30",
+   "yt_status": "waiting: the owner uploads it as Private with his own song, then says Done",
    "repo_file": "sticktoit/week4/yt/18_snake.mp4",
    "music": "kiravale phonk 593656 (free track the owner sent), full quality file"
   }
  ],
  "caption_rule": "Owner, 25 Dec: title and caption under the video open with 'Give me N seconds. I will motivate you.' (N = real length). Never inside the picture.",
- "batch_rule": "Owner, 25 Dec 02:20: the files are too big for him to download and upload, and the quality must NOT be lowered. So Claude uploads them to YouTube as Private (batches of 2-3), full quality; then one goes public every day. He may swap the song in YouTube Studio (computer only)."
+ "batch_rule": "Owner, 25 Dec 02:24 (final): HE adds the song and uploads as Private, 3 videos at a time for 3 days. Not this week: posting starts Monday 28 Dec, one a day. Claude sends 3 videos per batch in full quality, sets title/caption/tags after Done, publishes one a day."
 }
