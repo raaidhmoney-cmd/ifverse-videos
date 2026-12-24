@@ -39,8 +39,9 @@ Rules for all: something hits him in frame 0; big figures; one place, one direct
 9 DROP: DAY 100, 200, 300: the house rises. 20 DAY 365: the storm hits. TOMORROW's sofa flies away.
 25 The door opens; TODAY waves him in. TOMORROW picks up a brick.
 
-## LONG. DAY 1. | An Animated Short Film (2:00)
-0:00 Alarm 5:00. COMFORT pulls him back into bed. He falls out of the bed. DAY 1.
+## LONG. The Boy He Used to Be Is Still Waiting | Animated Short Film (2:00)
+0:00 YOU AT 8 leaps off the bed holding his drawing (himself, a medal) and tapes it to the wall.
+0:02.6 Cut: 20 YEARS LATER. Same room, night. Only a pale mark on the wall. Alarm 5:00. COMFORT pulls him back into bed. He falls out. DAY 1.
 0:12 Can't do one push-up. Runs 200 m, sits down. They laugh from a bus.
 0:30 DAY 9, 21: small wins, one after another in the same street, same camera. 0:45 DAY 47: he skips. DAY 48: skips. The number falls back to 0.
 1:00 Night. He finds a drawing he made as a child: himself with a medal. The little boy sits beside him.

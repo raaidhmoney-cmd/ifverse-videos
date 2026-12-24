@@ -32,3 +32,14 @@ What the hits share (from titles, thumbnails and the one file watched; not from 
 4. Copying a hit does not work: the 7 look-alikes of "Who Wins at 5 AM" that search shows have 1K-2.5K views; the original 7.7M. So: borrow the shape, never the scene or title.
 5. Short statement titles do better than hashtag-stuffed "X vs Y vs Z" at Simply Animated; the race format is crowded (30+ of the top 50 search results).
 Not known: their swipe rate, watch time and where viewers leave (private to each channel).
+
+## Pass 3 - 24 Dec 2026: ALL channels of this kind (public feeds: exact publish time + views)
+24 searches -> 281 channels read -> 136 in the niche, 959 videos (2+ days old, channel median 300+). Multiple = views / that channel's own median of its latest ~15.
+Data: Composio workbench /mnt/files/sti_feeds.json. Titles/hours are correlations inside public data; skip rate and watch time of others are private.
+- HOUR (Colombo): no hour is better. Median multiple 0.97-1.05 in every 3-hour block; share of 3x hits 10-17%. Weekday: the same.
+- But the big ones post at ONE fixed hour every day: Simply Animated 21, Red Band Films 19, DeepThought 17, Varkyn 16, ThoughtTheory 15, The Mind Race 14.
+- TITLE: he/they story titles 1.27 median, 21% hits (n=62) vs 1.00, 14%. Question 17% vs 13%. "Who..." 18% vs 13%. "You/Your" 0.93, 11%. Emoji, hashtags, short/long, "vs", numbers: no difference. Small edges, not magic.
+- Biggest hits: race format (Bear Cave 56M DeepThought, 17M ThoughtTheory, 11M Mind Race; prison 31M Varkyn; fake vs real friend 26M Red Band), Simply Animated Don't Follow the Crowd 63M / Hard Work Beats Money 62M, MindFrame He Wasn't Better. He Just Started Again 11.5M.
+- LONG (2-4 min) Day One Films (128K subs, 32 films in 2 months): first film DISCIPLINE 7.6M, Lust Is Killing You 3.6M, DOPAMINE 705K, YOUR BRAIN IS FRIED 446K, Quit Lust 388K, Motivation Will Fail You 370K; the other films mostly 19K-130K. Most copies titled "DISCIPLINE | An Animated Short Film" have 0-700 views (best seen 8.5K; one 85K).
+  -> our film must not look like it: own title, own first scene (the boy and his drawing), own thumbnail.
+- Fake friend vs real friend is the strongest story topic not yet made by us (26M) - candidate for week 3.
