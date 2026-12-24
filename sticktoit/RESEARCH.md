@@ -184,3 +184,8 @@ FILM 15 "The Wind Blew Him Away": 20 s. New figure buff(): the lines of the stic
 
 - 00:50: the rope idea was dropped. It repeats our own week-3 film 7 (One Friend Held On): rope, cliff, a friend. RULE: check a new idea against our own finished films before proposing it, not only against YouTube.
 - FILM 16 'They Used Him as a Ladder' (34 s, 9:16): the crowd climbs over him, the friend takes his hand back, a chalk hand higher every day, a second wall twice as high where they are stuck. 16 searches (132 titles): ladder films exist (He Held Everyone's Ladder Except His Own), this turn was not seen.
+
+## Pass 21 (25 Dec 01:10): RICH vs POOR (owner's order: many 'vs' films, 16:9, under 50 s, motivation)
+- Search showed 257 short rich/poor titles; the readable ones are lists of habits or the same $100, mostly under 100 views. The view counts of most Shorts could not be read, so this is a weak sample. Titles with 'vs' on the 506 tracked channels: 14.8% reach 3x (all 13.1%), so 'vs' alone gives little: the story must carry it.
+- FILM 17 'Rich Dad vs Poor Dad' (44 s): split screen, the same moment on both sides (fall, exam, stairs, storm). It does not mock the poor or the rich: the gesture 'again' is the inheritance. The white line breaks when YOU comes back for the other one.
+- Music: kiravale phonk, uncut from 0:00 (BT .4612, holes at beats 29-32 and 60-64, drops 32, 64, 96).
