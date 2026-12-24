@@ -1,5 +1,6 @@
 """3. NOW ZOOM OUT. Every perfect post is a card; the camera pulls back and shows what stands around it. Kiravale phonk 130 bpm, drop at 14.79, 64 beats = a perfect loop."""
-from people import *
+from classic import *
+ca = ca_plain; TOPCAP[0] = False
 B = .46155; b = lambda k: .02 + k*B; DUR = 29.54; D = b(32); GRADE.update(sh=(.0, .0, .04), hi=(.06, .02, -.04), sat=1.12)
 FW, FH, FY = 620., 760., -350.                               # the photo, in world px
 ZIN = 1080/FW
@@ -14,7 +15,8 @@ def post_(c, t, t0, tz, scene, zout, cxy, name, likes, big=True, roll=0., dz=.85
     q = t - t0; u = ease(seg(t, tz, tz + dz)); z = math.exp(lerp(math.log(ZIN*(1.0 + .03*q)), math.log(zout), u))*(1 - .02*max(0, t - tz - dz)); c.save(); dx, dy = hh(t, 3); ca(c, lerp(0, cxy[0], u) + dx*.6, lerp(FY + 2, cxy[1], u) + dy*.6, z, roll*math.sin(PI*u)); scene(c, t, u); c.save(); c.rectangle(-FW/2, FY - FH/2, FW, FH); c.clip(); c.set_operator(cairo.OPERATOR_SOFT_LIGHT); c.set_source_rgba(1, .82, .55, .42*(1 - seg(t, tz + dz + .12, tz + dz + .5))); c.paint(); c.set_operator(cairo.OPERATOR_OVER); c.restore(); dr = seg(t, tz + dz + .12, tz + dz + .55); c.save(); c.translate(-60*dr, 1700*dr*dr); c.rotate(-.25*dr); dr < 1 and card(c, name, likes, t, max(0, q - .35), av=av); c.restore()
     if .30 < q < 1.0: k = back(seg(q, .30, .48))*(1 - ease(seg(q, .8, 1.0))); k > 0 and (heart_(c, 0, FY, 95*k, (0, 0, 0, .25)), heart_(c, 0, FY - 8, 90*k, W1))
     c.restore()
-def zo(c, t, a, bb, w="ZOOM OUT"): text(c, w, W/2, 300, 150*lerp(1.25, 1, eout(seg(t, a, a + .2))), W1, font="Anton", sp=8, out=.07, a=min(seg(t, a, a + .05), 1 - seg(t, bb - .12, bb)))
+def zo(c, t, a, bb, w="ZOOM OUT"): return
+def zo_(c, t, a, bb, w="ZOOM OUT"): text(c, w, W/2, 300, 150*lerp(1.25, 1, eout(seg(t, a, a + .2))), W1, font="Anton", sp=8, out=.07, a=min(seg(t, a, a + .05), 1 - seg(t, bb - .12, bb)))
 # ---- 1 the beach
 def beach(c, t, u):
     # his room
@@ -66,7 +68,7 @@ def bed(c, t):
         q = t - b(26); vgrad(c, 0, 0, W, H, [(0, rgb('#080a16')), (1, rgb('#141c34'))]); act(c, lambda k: cu(k, t, F(o=.8, b=1.0, m=-.6, ly=.6, lx=.5, tear=clamp((q - .8)/2.)), 1, head=.10, z=1.0 + .05*q, x0=70, y0=-1850), rim=(.55, .75, 1, .95), d=(10, 6)); side(c, BLU2, .22 + .06*math.sin(t*8), True, 800); [box(c, 790 + 14*i, 1290 - ((t*420 + 260*i) % 1100), 170, 200, ([rgb('#5fd3cf'), rgb('#d8202c'), rgb('#e0508a'), rgb('#ff9aa6')][i])[:3] + (.16,), 14) for i in range(4)]; cap(c, t, "And he compared", b(26) + .15, D - .04, 1600, 88); cap(c, t, [("his ", W1), ("real life", GOLD), (" to that.", W1)], b(26) + .9, D - .04, 1710, 92)
     else:                                                    # drop: he gets up and goes
         q = t - D; c.save(); sx, sy = shk(t, D, 30, 6); X = 330*ein(seg(q, .5, 1.6)); ca(c, 40 + sx, -350 + sy, 1.42); vgrad(c, -1500, -1700, 3000, 1700, [(0, rgb('#1a2140')), (1, rgb('#3a3560'))]); vgrad(c, -1500, 0, 3000, 900, [(0, rgb('#2a2340')), (1, rgb('#0d0b18'))]); box(c, -1500, -14, 3000, 20, rgb('#1a1630'), 0, INK, 5); box(c, 180, -640, 230, 650, rgb('#ffcf8a'), 4, INK, 10); poly(c, [(180, 5), (410, 5), (330, 400), (-330, 400)], (1, .82, .5, .30)); box(c, -520, -150, 520, 90, rgb('#4a5a8a'), 24, INK, 9); box(c, -540, -70, 560, 70, rgb('#4a3040'), 6, INK, 9)
-        act(c, lambda k: me(k, -40 + X, 20, P(KNEE, n=(.18, .28), f=(.16, .28), head=.3) if q < .9 else gait(X*1.4 + 300, 560, True), F(o=1., b=-1.1, m=-.3), 1, 560, t, sh=False, shoes=rgb('#ff6a3c')), rim=(1, .82, .5, .95), d=(7, -6)); tel(c, -300, -170 - 60*math.sin(PI*seg(q, 0, .4)), 1.1, 1.5); flash(c, t, D, .7, .14); c.restore(); cap(c, t, [("So he made ", W1), ("one real thing.", GOLD)], D + .15, b(36) - .03, 1640, 88)
+        act(c, lambda k: me(k, -40 + X, 20, P(KNEE, n=(.18, .28), f=(.16, .28), head=.3) if q < .9 else gait(X*1.4 + 300, 560, True), F(o=1., b=-1.1, m=-.3), 1, 560, t, sh=False, shoes=None), rim=(1, .82, .5, .95), d=(7, -6)); tel(c, -300, -170 - 60*math.sin(PI*seg(q, 0, .4)), 1.1, 1.5); flash(c, t, D, .7, .14); c.restore(); cap(c, t, [("So he made ", W1), ("one real thing.", GOLD)], D + .15, b(36) - .03, 1640, 88)
 # ---- 6 one honest photo; and what stands behind it
 RT = b(36); ZT = b(39); ZE = b(52)
 def _word(s_="REAL"):
@@ -82,9 +84,9 @@ def sprite(kind, ph):
     key = (kind, ph)
     if key not in SPR:
         s, q = surf(150, 170); q.translate(68, 158); f = F(o=1., b=-.8, m=-.1)
-        if kind == 'run': guy(q, 0, 0, 140, gait(ph/12.*1.75*140, 140, True), 1, col=MAN, lw=.078, hk=.112, fc=f, hair=HAIR, shoes=rgb('#ff6a3c'))
-        if kind == 'fall': guy(q, -10, 0, 140, P(KNEE, head=.3), 1, col=mixc(MAN, rgb('#7d8294'), .5), lw=.078, hk=.112, fc=F(o=.6, b=1., m=-.5), hair=HAIR, shoes=rgb('#ff6a3c'))
-        if kind == 'push': guy(q, -6, 0, 140, PUSHUP, 1, col=MAN, lw=.078, hk=.112, fc=f, hair=HAIR, shoes=rgb('#ff6a3c'))
+        if kind == 'run': guy(q, 0, 0, 140, gait(ph/12.*1.75*140, 140, True), 1, col=MAN, lw=.078, hk=.112, fc=f, hair=HAIR, shoes=None)
+        if kind == 'fall': guy(q, -10, 0, 140, P(KNEE, head=.3), 1, col=mixc(MAN, rgb('#7d8294'), .5), lw=.078, hk=.112, fc=F(o=.6, b=1., m=-.5), hair=HAIR, shoes=None)
+        if kind == 'push': guy(q, -6, 0, 140, PUSHUP, 1, col=MAN, lw=.078, hk=.112, fc=f, hair=HAIR, shoes=None)
         if kind == 'kid': guy(q, 0, 0, 104, gait(ph/12.*1.75*104, 104, True), 1, col=YEL, lw=.08, hk=.14, fc=F(o=1.1, m=1.), hair=HAIR, shoes=KS)
         SPR[key] = s
     return SPR[key]
@@ -103,7 +105,7 @@ def real(c, t):
     # him, now, with a paper medal and three likes
     hot = 1 - seg(u, .5, .7)
     if hot > 0:
-        c.save(); c.rectangle(-FW/2, FY - FH/2, FW, FH); c.clip(); c.push_group(); vgrad(c, -FW/2, FY - FH/2, FW, FH, [(0, rgb('#5a4a8c')), (.55, rgb('#f0896a')), (.82, rgb('#ffd59a'))]); circ(c, 170, -150, 74, rgb('#fff0c4')); vgrad(c, -FW/2, -96, FW, 200, [(0, rgb('#5f4a63')), (1, rgb('#30263c'))]); [ln(c, [(-40 + 60*k, -60 + 40*k), (-20 + 90*k, -40 + 40*k)], 9, (1, 1, 1, .5)) for k in range(4)]; c.pop_group_to_source(); c.paint_with_alpha(1 - seg(u, .10, .34)); c.restore(); J = me(c, -10, 0, P(UP, n=(.17, -.10), head=-.04), F(o=.85, m=1., b=.3, sw=1., mo=.45), 1, 560, t, shoes=rgb('#ff6a3c')); mx, my = J['sh'][0] + 6, J['sh'][1] + 96; ln(c, [(J['sh'][0] - 16, J['sh'][1]), (mx, my - 20)], 12, rgb('#3f7fe0')); ln(c, [(J['sh'][0] + 26, J['sh'][1]), (mx, my - 20)], 12, rgb('#3f7fe0')); circ(c, mx, my, 32, INK); circ(c, mx, my, 26, GOLD); text(c, "10K", mx, my + 9, 23, INK, font="Anton", sp=0, out=0)
+        c.save(); c.rectangle(-FW/2, FY - FH/2, FW, FH); c.clip(); c.push_group(); vgrad(c, -FW/2, FY - FH/2, FW, FH, [(0, rgb('#5a4a8c')), (.55, rgb('#f0896a')), (.82, rgb('#ffd59a'))]); circ(c, 170, -150, 74, rgb('#fff0c4')); vgrad(c, -FW/2, -96, FW, 200, [(0, rgb('#5f4a63')), (1, rgb('#30263c'))]); [ln(c, [(-40 + 60*k, -60 + 40*k), (-20 + 90*k, -40 + 40*k)], 9, (1, 1, 1, .5)) for k in range(4)]; c.pop_group_to_source(); c.paint_with_alpha(1 - seg(u, .10, .34)); c.restore(); J = me(c, -10, 0, P(UP, n=(.17, -.10), head=-.04), F(o=.85, m=1., b=.3, sw=1., mo=.45), 1, 560, t, shoes=None); mx, my = J['sh'][0] + 6, J['sh'][1] + 96; ln(c, [(J['sh'][0] - 16, J['sh'][1]), (mx, my - 20)], 12, rgb('#3f7fe0')); ln(c, [(J['sh'][0] + 26, J['sh'][1]), (mx, my - 20)], 12, rgb('#3f7fe0')); circ(c, mx, my, 32, INK); circ(c, mx, my, 26, GOLD); text(c, "10K", mx, my + 9, 23, INK, font="Anton", sp=0, out=0)
     u < .75 and card(c, "just_him", "3 likes", t, max(0, q - .4), av=GOLD); c.restore(); flash(c, t, RT, .9, .22)
     cap(c, t, [("3 likes.", W1)], RT + .25, ZT - .02, 1560, 1) if False else None; t >= ZT and zo(c, t, ZT, ZT + 1.5); cap(c, t, [("Every ", W1), ("single", GOLD), (" morning.", W1)], b(42.6), b(49), 1680, 92)
 # ---- 7 it was in your hand all the time; the next post is the beach again
@@ -123,7 +125,7 @@ def seg_(t0, tz, scene, zout, cxy, name, likes, c1, **k):
 k_end = {b(0): b(7), b(7): b(14), b(14): b(20), b(20): b(26)}
 SH = [(-1, seg_(b(0), b(2), beach, .98, (110, -440), "best_life_ever", "48,201 likes", [("The beach was a ", W1), ("poster.", GOLD)])), (b(7), seg_(b(7), b(9), car2, .80, (-60, -390), "boss_mindset", "92,556 likes", [("The car was ", W1), ("cardboard.", GOLD)], roll=.04)), (b(14), seg_(b(14), b(16), party, .92, (90, -440), "my_whole_squad", "120K likes", [("So were the ", W1), ("friends.", GOLD)], roll=-.04)), (b(20), seg_(b(20), b(21.5), couple, .88, (0, -430), "couple_goals", "310K likes", [("They hadn't ", W1), ("talked", GOLD), (" in days.", W1)])), (b(26), bed), (RT, real), (LT, last)]
 CUTS[:] = [(b(7), 'l'), (b(14), 'l'), (b(20), 'l'), (b(26), 'z'), (RT, 'z')]
-draw = shots(SH); ED.HITS = [b(12.4)]; ED.BEAT = B; ED.DROP = .02; ED.END = 999
+CUTS.clear(); draw = timed(shots(SH)); ED.HITS = [b(12.4)]; ED.BEAT = B; ED.DROP = .02; ED.END = 999
 def snd(out):
     s = Snd(DUR)
     for t0, tz in ((b(0), b(2)), (b(7), b(9)), (b(14), b(16)), (b(20), b(21.5))): s.evs([('pop', t0 + .33, .8), ('whoosh', tz, .9), ('swoosh_up', tz + .1, .5), ('whoosh', t0, .4)])

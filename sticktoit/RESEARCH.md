@@ -90,3 +90,11 @@ Measure: views against the channel's own median. Normal: 10.0% of videos reach 3
 - Posting hour (Colombo): 03-06 13.0%, 15-21 about 11%, 09-15 about 7%. Differences are small; keep the evening.
 - Not possible: other channels' skip rate, shares, saves (private), and comments (403 for our connection).
 DONE WITH IT: film 7 is now a friend story (rope), Candy is a spare; every title is two short sentences; no counters; each film opens on one person and one problem.
+
+## Pass 9 - 24 Dec 2026, 18:45: how the winners look (previews of 192 hits, 24 biggest channels; Instagram/Facebook only from public pages)
+Owner's rulings today (they stand): the look is week 1's ("Your Mind Fights Dirty"): plain round-headed men, names over heads, sharp painted sets, no faces, no blur, no whip cuts. NO SUBTITLES: the picture must motivate by itself. The running number on top must not be in every film; every film its own device.
+- The two biggest films of the niche (Don't Follow the Crowd 63.6M, Hard Work Beats Money 62.9M) have no counter and no subtitle: plain white man, dark set, small names, 3-4 places in 30 s.
+- Six shapes that win: one man against a crowd; two lanes with the same obstacles; a true family story in 3-4 scenes; two-panel life comparison; "who escapes" with one big danger; one object that yields (rock, wall, tree).
+- Instagram: @stickmanimated "Level 1 to Level 4" reel 3.3M views, 19.8K shares, 2 other reels 2.7M and 1.6M (postreadygo.com, 12 Nov). A public stick-figure workflow (github shauan666) reports: text-card endings are not watched, silent videos do worse, the same file posted to all places in one burst got 0 on Facebook -> show the payoff, stagger the posts.
+- Not reachable: Instagram/Facebook numbers of other pages (paid lookup, wallet empty), comments, skip rate, shares.
+WEEK 3 devices, one each: 1 names on the car door; 2 words on the stones; 3 the post frame; 4 wall calendar; 5 FEAR's height; 6 price tags; 7 the name over a friend's head changes when he lets go.

@@ -1,21 +1,19 @@
 """2. THEY THREW STONES. HE BUILT STAIRS. FUNK DE BELEZA 106 bpm: loud while they throw, the music sinks while he lies under them, drop at 12.0."""
-from people import *
-B = .5662; D = 12.0; b = lambda k: D + k*B; DUR = b(35.5); DOF['r'] = 1.9; GRADE.update(sh=(-.02, .0, .06), hi=(.09, .03, -.07), sat=1.12)
+from classic import *
+B = .5662; D = 12.0; b = lambda k: D + k*B; DUR = b(35.5); MODE[:] = [(-1, 'night'), (6.72, 'night'), (6.8, 'rain'), (D, 'rain'), (D + .1, 'night'), (b(2) - .3, 'night'), (b(2), 'snow'), (b(4) - .4, 'snow'), (b(4), 'rain'), (b(6) - .4, 'rain'), (b(6), 'sunset'), (b(14), 'sunset'), (b(17), 'dawn'), (999, 'dawn')]
 WORDS = ["LOSER", "TOO SLOW", "GIVE UP", "TOO POOR", "YOU'LL FAIL", "NOBODY", "TOO LATE", "NOT YOU", "DREAMER", "TOO YOUNG", "CRAZY", "WHO ARE YOU?", "TOO WEAK", "GO HOME", "NO TALENT", "IMPOSSIBLE"]
 N = 16; SW, SH_ = 150, 132; WX = 1500; X0 = WX - N*SW; HT = N*SH_ + 40        # step i: x from X0 + i*SW, top at -(i + 1)*SH_
 def stone(c, x, y, s=1., word="LOSER", seed=0, gold=0., rot=0., a=1.):
     """block with a word cut into it; x, y = middle"""
     r = random.Random(seed*7 + 3); w, h = SW*1.02, SH_*1.0; pts = [(-w/2 + r.uniform(0, 12), -h/2 + r.uniform(0, 8)), (r.uniform(-20, 20), -h/2 - r.uniform(-4, 4)), (w/2 - r.uniform(0, 12), -h/2 + r.uniform(0, 8)), (w/2 - r.uniform(-3, 5), r.uniform(-14, 14)), (w/2 - r.uniform(0, 12), h/2 - r.uniform(0, 6)), (r.uniform(-20, 20), h/2 - r.uniform(-3, 3)), (-w/2 + r.uniform(0, 12), h/2 - r.uniform(0, 6)), (-w/2 + r.uniform(-3, 5), r.uniform(-14, 14))]
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); c.set_line_join(cairo.LINE_JOIN_ROUND); c.move_to(*pts[0]); [c.line_to(*p) for p in pts[1:]]; c.close_path(); k = r.uniform(.9, 1.1); base = tuple(min(1, v*k) for v in rgb('#7b8296')[:3]) + (1,); g = cairo.LinearGradient(0, -h/2, 0, h/2); g.add_color_stop_rgba(0, *mixc(mixc(base, W1, .25), rgb('#ffe08a'), gold)); g.add_color_stop_rgba(1, *mixc(mixc(base, INK, .30), rgb('#d9822c'), gold)); c.set_source(g); c.fill_preserve(); c.set_source_rgba(*INK); c.set_line_width(8); c.stroke(); ln(c, [(-w*.36, -h*.36), (w*.1, -h*.38)], 5, (1, 1, 1, .35)); ln(c, [(w*.20, h*.36), (w*.30, h*.16), (w*.38, h*.24)], 4, (0, 0, 0, .28)); c.select_font_face("Anton"); sz = 58; c.set_font_size(sz); tw = c.text_extents(word)[4] + 2*len(word); sz = min(58, 58*(w*.86)/tw); text(c, word, 0, sz*.42, sz, mixc(rgb('#e9ecf5'), rgb('#5a2a08'), gold), font="Anton", sp=1.2, out=.07 if gold < .5 else 0); c.restore()
-def sky_(c, t, dawn=0., dy=0.):
-    m = lambda a, b_: mixc(rgb(a), rgb(b_), dawn); vgrad(c, 0, 0, W, H, [(0, m('#10162c', '#3f62b0')), (.55, m('#2f3a5c', '#ff9f6a')), (1, m('#4a4a68', '#ffe0a0'))]); dawn > .3 and (circ(c, 760, 760 + dy, 150, (1, .95, .78, .9*(dawn - .3)/.7))); r = random.Random(3)
-    for i in range(7): x = (r.uniform(0, 1500) + t*r.uniform(4, 14)) % 1500 - 200; y = r.uniform(200, 1000) + dy*.5; [shade(c, x + 60*k, y + r.uniform(-10, 10), 150, m('#5a6484', '#ffd0a8'), .16, ry=34) for k in range(4)]
+def sky_(c, t, dawn=0., dy=0.): pass
 def wall_(c, t, dawn=0.):
     m = lambda a, b_: mixc(rgb(a), rgb(b_), dawn); r = random.Random(5); box(c, WX, -HT, 1400, HT + 60, m('#3a4058', '#8f6f74'), 0, INK, 12)
     for j in range(int(HT/110) + 1):
         for i in range(6): x = WX + 14 + 210*i - (105 if j % 2 else 0); y = -HT + 14 + 110*j; k = r.uniform(.88, 1.1); q = m('#4a5170', '#a8848a'); box(c, max(WX + 6, x), y, 198, 98, tuple(min(1, v*k) for v in q[:3]) + (1,), 8, (*INK[:3], .55), 5)
     box(c, WX - 34, -HT - 44, 1500, 60, m('#5a6384', '#c9a094'), 8, INK, 11)
-def land(c, dawn=0.): m = lambda a, b_: mixc(rgb(a), rgb(b_), dawn); vgrad(c, -3500, 0, 9000, 1500, [(0, m('#4a5068', '#b58a72')), (.25, m('#232840', '#6f5048')), (1, m('#0b0e1a', '#2a1c20'))]); box(c, -3500, -8, 9000, 18, m('#626a86', '#e0b594'), 0, INK, 6); r = random.Random(8); [ln(c, [(x_, y_), (x_ + r.uniform(30, 90), y_)], 5, (0, 0, 0, .22)) for x_, y_ in ((r.uniform(-1800, 1800), r.uniform(40, 330)) for _ in range(40))]
+def land(c, dawn=0.): pass
 def stairs(c, n, t, t_place=None, lit=None):
     """n columns are up (float: the last one is dropping in). column i holds i + 1 stones, the top one carries the word"""
     for i in range(min(N, int(math.ceil(n)))):
@@ -26,7 +24,7 @@ CR = [(0, -520), (1, -380), (3, -250), (4, -640), (5, -760), (6, -880), (2, -120
 def throwp(q): return blend(P(UP, lean=-.22, n=(-.22, -.24), f=(.18, -.02)), P(UP, lean=.34, n=(.34, -.04), f=(-.16, .10)), eout(seg(q, .0, .16)))
 def crowd(c, t, xs=0., beat=None, laugh=1., face_=1, tired=0.):
     for j, (i, x) in enumerate(CR):
-        ph = ((t - (beat or 0))/B + j*.37) % 2.; p = throwp((ph - .9)*B*1.0) if beat is not None and ph > .5 else (P(UP, lean=-.10, n=(.10, .18), f=(.05, .22), head=-.16 + .05*math.sin(t*14 + j)) if not tired else P(UP, lean=.16, n=(.06, .34), f=(.0, .34), head=.2)); pal(c, i, x + xs, 20 + 12*(j % 3), p, F(o=1., m=1. if not tired else -.4, mo=(.4 + .4*math.sin(t*15 + j))*laugh*(not tired), happy=float(j % 2) if not tired else 0, b=0 if not tired else .7), face_, 500, t)
+        ph = ((t - (beat or 0))/B + j*.37) % 2.; p = throwp((ph - .9)*B*1.0) if beat is not None and ph > .5 else (P(UP, lean=-.14 + .06*math.sin(t*15 + j), n=(.14, .06), f=(.05, .20), head=-.18 + .08*math.sin(t*15 + j)) if not tired else P(UP, lean=.16, n=(.06, .34), f=(.0, .34), head=.5)); pal(c, i, x + xs, 40 + 12*(j % 3), p, None, face_, 520, t, label="THEM" if j == 1 else None)
 def fly(c, t, t0, d, x0, y0, x1, y1, word, seed, hgt=260, s=.8):
     u = (t - t0)/d
     if 0 <= u < 1: stone(c, lerp(x0, x1, u), lerp(y0, y1, u) - hgt*math.sin(PI*u), s, word, seed, 0, u*5 + seed)
@@ -52,9 +50,10 @@ def pile_(c, t, breathe=0., n=13, gap=False):
 def s3(c, t):                                                # silence. rain. only a hand
     q = t - S3; sky_(c, t); c.save(); dx, dy = hh(t, 3); ca(c, lerp(0, 20, q/3) + dx, -330 + dy, lerp(1.08, 1.34, ease(q/3.))); land(c); act(c, lambda k: [pal(k, i, -330 - 60*j - 330*max(0, q - .5) + 80, 10, gait(4000 - 330*q*1.2 + 90*j, 500), F(o=1., m=.8, mo=.4*(math.sin(t*12 + j) > 0)), -1, 500, t) for j, i in enumerate((0, 3, 5))], rim=(.75, .85, 1, .7), d=(-5, -6)); tw = seg(q, 2.2, 2.35); hy = -200; [ln(c, [(205, -150), (232, -300 - 30*tw), (222 + 6*math.sin(t*2), -390 - 40*tw)], w_, cc) for w_, cc in ((50, INK), (38, MAN))]; glove(c, 222 + 6*math.sin(t*2), -392 - 40*tw, -PI/2 + .08*math.sin(t*2), 1.05, [lerp(.2, 1.1, tw)]*4, MAN); pile_(c, t, .5 + .5*math.sin(t*2.2)); c.restore(); rain(c, t, .8, 130); mirror(c, 1420, .22, 360, 5, t); dark(c, .22*ease(q/1.2)); cap(c, t, "\"He's done.\"", S3 + .25, S3 + 1.9, 1640, 108)
 S4 = 9.75
-def s4(c, t):                                                # under the stones: two eyes, and a word to read
-    q = t - S4; vgrad(c, 0, 0, W, H, [(0, rgb('#04050c')), (.5, rgb('#0d1120')), (1, rgb('#04050c'))]); op = eout(seg(q, .35, .6)); c.save(); z = 1 + .05*q; c.translate(540, 900); c.scale(z, z); c.translate(-540, -900); act(c, lambda k: (k.save(), ca(k, 130, -1800, 1.05), guy(k, 0, 0, 2150, P(STAND), 1, col=mixc(MAN, rgb('#4a5170'), .55), lw=.068, hk=.112, fc=F(o=1.05*op*(.05 if 1.0 < q < 1.08 else 1.), b=lerp(.6, -1.1, seg(q, 1.2, 1.5)), m=lerp(-.4, .55, seg(q, 1.35, 1.7)), lx=1., ly=.4), hair=None), k.restore()), rim=(1, .75, .4, .35 + .6*seg(q, 1.2, 1.7)), d=(9, -8)); gl = seg(q, 1.25, 1.8)
-    [stone(c, x_, y_, s_, WORDS[k], k + 40, 0, r_) for x_, y_, s_, r_, k in ((40, 260, 2.6, .2, 2), (430, 130, 2.4, -.2, 5), (860, 210, 2.7, .1, 7), (60, 1560, 2.8, -.1, 6), (560, 1740, 2.8, .15, 3), (1040, 1700, 2.6, -.2, 4), (1080, 480, 2.2, .3, 10))]; stone(c, 850, 1110, 2.35, "LOSER", 0, gl, -.06 + .02*math.sin(t*3)); shade(c, 540, 960, 1500, (0, 0, 0), 0) ; c.restore(); cap(c, t, [("Then he had an ", W1), ("idea.", GOLD)], S4 + .9, D - .04, 1500, 96)
+def s4(c, t):                                                # under the stones: one of them is in his hands
+    q = t - S4; vgrad(c, 0, 0, W, H, [(0, rgb('#0a0d1c')), (.55, rgb('#1d2546')), (1, rgb('#070a16'))]); c.save(); z = lerp(1., 1.14, ease(q/2.2)); c.translate(540, 1050); c.scale(z, z); c.translate(-540, -1050); gl = seg(q, 1.25, 1.7); u = ease(seg(q, .55, 1.15))
+    [stone(c, x_, y_, s_, WORDS[k], k + 40, 0, r_) for x_, y_, s_, r_, k in ((90, 330, 2.5, .2, 2), (470, 230, 2.5, -.12, 5), (900, 320, 2.6, .1, 7), (-10, 720, 2.3, -.3, 10), (1120, 760, 2.3, .25, 12), (60, 1640, 2.8, -.1, 6), (540, 1700, 2.8, .06, 3), (1020, 1640, 2.7, -.15, 4))]; cone(c, 560, 420, 1500, 30, 330, (.75, .85, 1), .16 + .10*gl)
+    p = P(KNEE, lean=lerp(.55, .16, u), head=lerp(.7, .12, u), n=(lerp(.16, .25, u), lerp(.25, .08, u)), f=(lerp(.02, .23, u), lerp(.30, .13, u))); J = me(c, 470, 1460, p, None, 1, 900, t); hx, hy = J['nh']; stone(c, hx + 62, hy - 30, 1.25, "LOSER", 0, gl, -.05 + .02*math.sin(t*3)); gl > 0 and burst(c, hx + 62, hy - 30, t, S4 + 1.3, (1, .85, .45, 1), 330, 16, 3, .5); c.restore(); cap(c, t, [("Then he had an ", W1), ("idea.", GOLD)], S4 + .9, D - .04, 1399, 104)
 # ---- D : every beat one stone goes down
 def placed(t):                                               # how many steps stand at time t
     if t < D: return 0.
@@ -84,19 +83,40 @@ def speed_dn(c, t, a):
     for i in range(22): x = r.uniform(30, W - 30); y = (t*r.uniform(2200, 3800) + r.uniform(0, 2400)) % 2500 - 300; ln(c, [(x, y), (x, y + r.uniform(120, 300))], r.uniform(2, 4), (1, 1, 1, a))
 T7 = b(19)                                                   # 22.76 on top
 def sT(c, t):
-    q = t - T7; sky_(c, t, 1., -60); c.save(); dx, dy = hh(t, 4); ca(c, WX + 160 + dx, -HT - 400 + dy, lerp(1.0, 1.28, ease(q/2.6))); r = random.Random(7)
-    for lay, (y, cc) in enumerate(((-HT - 120, '#c98a8a'), (-HT - 40, '#a56f7c'))): c.move_to(-1500, 0); x = -1500; [c.line_to(x + 300*k, y - r.uniform(20, 240)) or c.line_to(x + 300*k + 150, y + 20) for k in range(16)]; c.line_to(3600, 0); c.close_path(); c.set_source_rgba(*rgb(cc)); c.fill()
-    wall_(c, t, 1.); w = math.sin(t*1.8); act(c, lambda k: me(k, WX + 160, -HT - 40, P(UP, lean=-.05, n=(.12, .24), f=(-.13, .22), head=-.2), F(o=.05 if .9 < q < 1.7 else 1.05, m=.8, ly=-.4, bh=.3), 1, 560, t, sh=False), rim=(1, .92, .65, 1), d=(8, -7)); dot(c, t, WX - 500, WX + 900, -HT - 1100, -HT, 34, (1, .95, .8), .6, 40); c.restore()
-T8 = b(23.5)                                                 # 25.3 now everybody can use them
-def sK(c, t):
-    q = t - T8; sky_(c, t, 1., 60); c.save(); dx, dy = hh(t, 3); pr = q*2.6 + 3.2; X = lambda p_: step(int(p_) - 1)[0] + (step(int(p_))[0] - step(int(p_) - 1)[0])*(p_ % 1); Y = lambda p_: lerp(step(int(p_) - 1)[1], step(int(p_))[1], ease(p_ % 1)) - 30*math.sin(PI*(p_ % 1)); ca(c, X(pr) - 40 + dx, Y(pr) - 170 + dy, 1.16); wall_(c, t, 1.); land(c, 1.); stairs(c, 16, t); act(c, lambda k: (kid_(k, X(pr + 1.2), Y(pr + 1.2) + 6, 1.05, 1, t, F(o=1.1, m=1., mo=.5), gait(pr*150, 315, True)), pal(k, 0, X(pr - 1.1), Y(pr - 1.1) + 6, P(gait(pr*230, 500), head=.2), F(o=1., m=.1, b=.8, ly=.6), 1, 500, t)), rim=(1, .9, .6, 1), d=(7, -6)); c.restore(); cap(c, t, [("Now ", W1), ("anyone", GOLD), (" can climb.", W1)], T8 + .1, b(28) - .55, 1660, 92); cap(c, t, "Even them.", b(28) - .5, T9 - .03, 1660, 104)
+    q = t - T7; c.save(); dx, dy = hh(t, 4); ca(c, WX + 120 + dx, -HT - 330 + dy, lerp(.92, 1.16, ease(q/1.7))); wall_(c, t, 1.); u = eout(seg(q, .15, .5)); me(c, WX + 160, -HT - 40, blend(P(UP, lean=.1), P(CHEER, head=-.35), u), None, 1, 560, t, sh=False, label=None if q > .2 else 'YOU'); dot(c, t, WX - 500, WX + 900, -HT - 1100, -HT, 34, (1, .95, .8), .6, 40); c.restore()
+T8 = b(22); T8B = b(25.3)                                    # 24.46 they want up as well. is it raining?
+ME_ = (WX + 40, -HT - 40)
+def pee(c, t, t0, x0, y0, L, up=70, seed=1):
+    """a cartoon stream: it leaves (x0, y0), climbs a little, falls on the points in L"""
+    for j, (x1, y1) in enumerate(L):
+        g = clamp((t - t0 - .1*j)/.45)
+        if g <= 0: continue
+        P_ = [(lerp(x0, x1, u) , lerp(y0, y1, u**2.1) - up*4*u*(1 - u)*.5 + 5*math.sin(u*14 - t*26 + j)*u) for u in [k*g/22. for k in range(23)]]; ln(c, P_, 19, INK); ln(c, P_, 11, rgb('#ffd84a')); ln(c, [(a - 2, b_ - 3) for a, b_ in P_[:-2]], 3.5, (1, 1, .85, .8))
+        if g >= 1:
+            r = random.Random(seed + j)
+            for k in range(11): v = (t*2.3 + r.random()) % 1.; a = r.uniform(-1, 1); circ(c, x1 + a*110*v, y1 - 70*v*(1 - abs(a)*.4) + 230*v*v, 9*(1 - .5*v) + 3, INK); circ(c, x1 + a*110*v, y1 - 70*v*(1 - abs(a)*.4) + 230*v*v, 9*(1 - .5*v), rgb('#ffd84a'))
+WHO = [(12, 0), (11, 3), (10, 2), (9, 5)]
+def mob(c, t, wet=0., climb=1.):
+    H_ = []
+    for j, (st_, i) in enumerate(WHO):
+        q = (1 - climb)*2.4; pr = st_ - q; k = math.floor(pr); fr = pr - k; a_, b_ = step(int(k)), step(int(k) + 1); X, Y = (lerp(a_[0], b_[0], ease(fr)), lerp(a_[1], b_[1], ease(clamp(fr*1.6))) - 26*math.sin(PI*fr)) if climb < 1 else step(st_); up_ = seg(wet, .15, .5)
+        p = blend(gait(pr*230, 500, False), P(UP, lean=-.06, n=(.27, .02 + .01*math.sin(t*9 + j)), f=(-.06, .30), head=-.50), up_) if j != 1 else blend(gait(pr*230, 500, False), P(UP, lean=.10, n=(.10, -.33), f=(-.02, -.31), head=.1), up_); J = pal(c, i, X, Y + 6, p, F(o=1.05, b=lerp(-1.1, .9, up_), m=lerp(-.5, -.2, up_), mo=.35*up_, lx=.6, ly=lerp(0, -1.1, up_)), 1, 500, t); H_.append((J['head'][0], J['head'][1] - 60))
+    return H_
+def drops(c, t, x0, x1, y0, y1, a, seed=4):
+    r = random.Random(seed)
+    for k in range(15): x = r.uniform(x0, x1); v = (t*r.uniform(1.5, 2.2) + r.random()) % 1.; y = lerp(y0, y1, v); k < 15*a and (ln(c, [(x, y), (x + 5, y - 34)], 15, INK), ln(c, [(x, y), (x + 5, y - 34)], 8, rgb('#ffd84a')))
+def sK(c, t):                                                # they climb his stairs. something falls on them
+    q = t - T8; sky_(c, t, 1., 60); c.save(); dx, dy = hh(t, 3); wet = q - .95; ca(c, step(11)[0] + 10 + dx, step(11)[1] - 330 + dy, lerp(1.16, 1.28, ease(q/1.9))); wall_(c, t, 1.); stairs(c, 16, t); act(c, lambda k: mob(k, t, wet, clamp(q/.95)), rim=(1, .9, .6, 1), d=(7, -6)); wet > -.1 and drops(c, t, step(9)[0] - 40, step(12)[0] + 70, step(12)[1] - 1050, step(11)[1] - 330, seg(wet, -.1, .5)); c.restore(); cap(c, t, "Now they wanted up.", T8 + .06, T8 + .98, 1660, 92); cap(c, t, "\"Is it raining?\"", T8 + 1.08, T8B - .03, 1660, 112)
+def sW(c, t):                                                # the camera goes up to where it comes from
+    q = t - T8B; sky_(c, t, 1., lerp(60, -60, ease(q/.6))); u = ease(q/.62); c.save(); dx, dy = hh(t, 3); ca(c, lerp(step(11)[0], WX - 250, u) + dx, lerp(step(11)[1] - 330, -HT - 300, u) + dy, lerp(1.28, 1.12, u) + .05*ease(seg(q, .7, 2.4))); wall_(c, t, 1.); stairs(c, 16, t); hx, hy = ME_[0] - .13*560, ME_[1] - .44*560
+    def fn(k): H_ = mob(k, t, 2., 1.); pee(k, t, T8B - 1., hx + 6, hy, [H_[0], H_[1]]); me(k, ME_[0], ME_[1], P(UP, lean=-.16, n=(.125, .245), f=(.115, .235), nf=(.11, 0), ff=(-.13, 0), head=-.10 + .05*math.sin(t*5)), F(o=.05, m=.9, happy=1., mo=0.), -1, 560, t, sh=False)
+    act(c, fn, rim=(1, .92, .65, 1), d=(8, -7)); [text(c, "\u266a", ME_[0] - 150 + 30*math.sin(t*3 + i*2) - 62*i, ME_[1] - 560 - 90*v, 60, (1, 1, 1, 1), font="DejaVu Sans", out=.12, a=min(1, 4*v, 3*(1 - v))) for i in range(3) for v in (((t*.8 + i*.33) % 1.),)]; c.restore(); cap(c, t, [("\"Nope.\"", GOLD)], T8B + .75, T9 - .03, 1660, 150)
 T9 = b(29.5)                                                 # 28.7 "got any more?"
 def sL(c, t):
-    q = t - T9; sky_(c, t, 1., -40); hit = t > DUR - .12; act(c, lambda k: cu(k, t, fmix(F(o=1.05, b=-.4, m=.3, lx=-.9, ly=.5), F(o=1.05, b=-1., m=1., lx=.0, ly=.05, cx=.12), seg(q, .5, .9)), 1, head=lerp(.10, -.02, ease(seg(q, .4, .9))), z=1.02 + .10*ease(q/3.2), x0=30, y0=-1850), rim=(1, .9, .6, 1), d=(9, -8)); cap(c, t, "\"Is that", T9 + .7, DUR - .3, 1560, 116); cap(c, t, [("all", GOLD), (" you've got?\"", W1)], T9 + 1.15, DUR - .3, 1690, 116); u = seg(t, DUR - .55, DUR); u > 0 and stone(c, lerp(-200, 560, u), lerp(1200, 900, u) - 200*math.sin(PI*u), lerp(1.4, 9., u**2.4), "LOSER", 0, 0, lerp(-2.2, 0, u))
-SH = [(-1, s1), (S2, s2_), (S3, s3), (S4, s4), (D, sB), (T5, sC), (T6, sR), (T7, sT), (T8, sK), (T9, sL)]
-CUTS[:] = [(S2, 'o'), (S3, 'o'), (S4, 'z'), (T5, 'r'), (T6, 'u'), (T7, 'z'), (T8, 'u'), (T9, 'z')]
-draw = shots(SH); ED.HITS = [CT[0], CT[1], CT[2]]; ED.BEAT = B; ED.DROP = 0.; ED.END = 999
+    q = t - T9; c.save(); dx, dy = hh(t, 3); ca(c, WX + 40 + dx, -HT - 380 + dy, lerp(1.34, 1.62, ease(q/3.2))); wall_(c, t, 1.); u = eout(seg(q, .55, .85)); me(c, WX + 90, -HT - 40, blend(P(UP, lean=-.05, n=(.12, .24), f=(-.13, .22), head=-.1), P(UP, lean=-.10, n=(.36, -.03), f=(-.34, .02), head=-.25), u), None, -1, 560, t, sh=False); c.restore(); cap(c, t, [("\"Is that ", W1), ("all", GOLD), (" you've got?\"", W1)], T9 + .7, DUR - .3, 1600, 122); u = seg(t, DUR - .55, DUR); u > 0 and stone(c, lerp(-200, 560, u), lerp(1200, 900, u) - 200*math.sin(PI*u), lerp(1.4, 9., u**2.4), "LOSER", 0, 0, lerp(-2.2, 0, u))
+SH = [(-1, s1), (S2, s2_), (S3, s3), (S4, s4), (D, sB), (T5, sC), (T6, sR), (T7, sT), (T8, sK), (T8B, sW), (T9, sL)]
+draw = timed(shots(SH)); ED.HITS = [CT[0], CT[1], CT[2]]; ED.BEAT = B; ED.DROP = 0.; ED.END = 999
 def snd(out):
-    s = Snd(DUR); s.evs([('impact', .10, 1.), ('thud', .10, 1.), ('clank', .12, .4)]); [s.evs([('whoosh', h_ - .4, .45), ('thud', h_, 1.), ('clank', h_ + .02, .25)]) for h_ in HI]; [s.noise(x, x + .5, .06, 600, 2600, .05, .2) for x in np.arange(.3, S3, .6)]; s.noise(S3, D, .14, 800, 7000, .3, .1); s.evs([('step', S3 + .5 + .3*i, .4) for i in range(6)]); [s.heart(S4 + .2 + .62*i, 1.) for i in range(3)]; s.evs([('ding', S4 + 1.3, .4), ('riser', D - .9, .8), ('impact', D, 1.)]); [s.evs([('thud', b(j) + .13, 1.), ('clank', b(j) + .14, .35)]) for j in range(8)]; [s.evs([('whoosh', x - .45, .6), ('punch' if 'punch' in stk.SFX else 'thud', x, 1.), ('coin', x + .05, .5), ('thud', x + .5*B, .8)]) for x in CT]; [s.ev('step', T6 + .1 + .13*i, .6) for i in range(17)]; s.evs([('riser', T6 + 1., .6), ('impact', T7, .7), ('whoosh', T8, .6)]); [s.ev('step', T8 + .19*i, .4) for i in range(16)]; s.evs([('whoosh', T9, .5), ('whoosh', DUR - .5, 1.)])
+    s = Snd(DUR); s.evs([('impact', .10, 1.), ('thud', .10, 1.), ('clank', .12, .4)]); [s.evs([('whoosh', h_ - .4, .45), ('thud', h_, 1.), ('clank', h_ + .02, .25)]) for h_ in HI]; [s.noise(x, x + .5, .06, 600, 2600, .05, .2) for x in np.arange(.3, S3, .6)]; s.noise(S3, D, .14, 800, 7000, .3, .1); s.evs([('step', S3 + .5 + .3*i, .4) for i in range(6)]); [s.heart(S4 + .2 + .62*i, 1.) for i in range(3)]; s.evs([('ding', S4 + 1.3, .4), ('riser', D - .9, .8), ('impact', D, 1.)]); [s.evs([('thud', b(j) + .13, 1.), ('clank', b(j) + .14, .35)]) for j in range(8)]; [s.evs([('whoosh', x - .45, .6), ('punch' if 'punch' in stk.SFX else 'thud', x, 1.), ('coin', x + .05, .5), ('thud', x + .5*B, .8)]) for x in CT]; [s.ev('step', T6 + .1 + .13*i, .6) for i in range(17)]; s.evs([('riser', T6 + 1., .6), ('impact', T7, .7), ('whoosh', T8, .6)]); [s.ev('step', T8 + .16*i, .5) for i in range(6)]; s.noise(T8 + .9, T9, .16, 1500, 6500, .15, .1); [s.ev('pop', T8 + 1. + .21*i, .22) for i in range(15)]; [s.tone(T8B + .7 + .19*i, .17, f_, f_*1.02, .16, dec=3) for i, f_ in enumerate((1318, 1568, 1760, 1568, 1318, 1175, 1318))]; s.evs([('whoosh', T9, .5), ('whoosh', DUR - .5, 1.)])
     s.mix('816f2', 54.41 - D, out, [(0, 1.), (6.4, 1.), (7.2, 1.2), (10.6, 1.2), (11.9, 1.), (12, 1.), (DUR, 1.)])
 main(draw, DUR, '2 - He Built Stairs', snd)
