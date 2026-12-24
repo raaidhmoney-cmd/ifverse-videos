@@ -39,12 +39,19 @@ Rules for all: something hits him in frame 0; big figures; one place, one direct
 9 DROP: DAY 100, 200, 300: the house rises. 20 DAY 365: the storm hits. TOMORROW's sofa flies away.
 25 The door opens; TODAY waves him in. TOMORROW picks up a brick.
 
-## LONG. The Boy He Used to Be Is Still Waiting | Animated Short Film (2:00)
-0:00 YOU AT 8 leaps off the bed holding his drawing (himself, a medal) and tapes it to the wall.
-0:02.6 Cut: 20 YEARS LATER. Same room, night. Only a pale mark on the wall. Alarm 5:00. COMFORT pulls him back into bed. He falls out. DAY 1.
-0:12 Can't do one push-up. Runs 200 m, sits down. They laugh from a bus.
-0:30 DAY 9, 21: small wins, one after another in the same street, same camera. 0:45 DAY 47: he skips. DAY 48: skips. The number falls back to 0.
-1:00 Night. He finds a drawing he made as a child: himself with a medal. The little boy sits beside him.
-1:12 DROP. DAY 1 again. The same street; the boy runs with him. DAY 60, 120, 200, 300: rain, snow, sun.
-1:38 DAY 365: race. He is last at the start, passes the ones who laughed. 1:50 The boy waits at the line and hands him the medal.
-1:56 Next morning, alarm 5:00. He is already up. DAY 366.
+## LONG. DID WE WIN? (2:01, wide bars, no counter, no labels)
+Accent colour: only the boy is yellow. His yellow fades every time the man says no.
+0:00 Close: a small hand draws with a crayon: a stick man with a medal. 0:03 The boy (8) tapes it above the shoe bench: "When I'm big, I'll win."
+0:06 Same wall. Light sweeps, years pass. The drawing slips behind the cabinet. 20 years later.
+0:08 The man comes home from work. The boy stands up from the bench, shoes on: "Now?" - "Tomorrow." Close: his smile drops.
+0:14-0:26 The same door, again and again: "It's raining." "Monday." "After New Year." "I'm too old." Each time the boy asks more quietly; then he doesn't ask.
+0:26 The man comes home. Nobody asks. He stops for the first time. The bench is empty.
+0:33 A corner of paper behind the cabinet. He pulls it out, blows the dust off. 0:41 On the back, in crayon: "To me when I'm big: DID WE WIN?" 0:46 Close: his face.
+0:50 The door is open. The boy is walking away into the dark, grey. "WAIT!"
+0:55 Close: old laces pulled tight. "Now." 1:00 DROP: the yellow comes back, they run into the rain.
+1:00-1:20 One lamp post, then two. The boy marks each one with his crayon. Snow. A hill. A fall, a small hand.
+1:20 The race. Everybody leaves him behind. 1:27 The finish, evening: people go home, chairs are folded.
+1:31 Two small shapes on the road. He crosses alone, falls on his knees.
+1:40 "Did we win?" - "We came last." - the boy thinks, then smiles: "We CAME."
+1:47 He hangs the paper medal on him. A hug; the boy is gone, the man's hair is yellow now.
+1:52 Morning. The drawing is back on the wall. He ties his shoes and goes. 1:57 Black: "The kid you were is still at the door." - "Now?"

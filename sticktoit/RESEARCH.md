@@ -43,3 +43,16 @@ Data: Composio workbench /mnt/files/sti_feeds.json. Titles/hours are correlation
 - LONG (2-4 min) Day One Films (128K subs, 32 films in 2 months): first film DISCIPLINE 7.6M, Lust Is Killing You 3.6M, DOPAMINE 705K, YOUR BRAIN IS FRIED 446K, Quit Lust 388K, Motivation Will Fail You 370K; the other films mostly 19K-130K. Most copies titled "DISCIPLINE | An Animated Short Film" have 0-700 views (best seen 8.5K; one 85K).
   -> our film must not look like it: own title, own first scene (the boy and his drawing), own thumbnail.
 - Fake friend vs real friend is the strongest story topic not yet made by us (26M) - candidate for week 3.
+
+## Pass 4 - 24 Dec 2026: how the 1-7 minute animated films are made (owner: analyse ALL film channels before making ours)
+Source: 25 searches -> 395 films of 1:15-7:00; 22 of the biggest relevant ones read in detail (public "most replayed" curve, chapters, chapter pictures, thumbnails, description, top comments). Playback itself is not available from here, so camera and cutting notes come from chapter pictures, not from watching. Data: workbench /mnt/files/sti_long.json, sti_watch.json. 258 of 395 have under 1,000 views.
+MOST REPLAYED (after the first seconds, which are always high):
+- DISCIPLINE 7.6M (2:38): 0:52-1:02 "Rock bottom / Day 1" 0.51, summit 2:18 0.38; the grind 1:12-1:49 is the LOWEST part (0.01-0.08).
+- DOPAMINE 705K (2:41): 1:12-1:20 "Every high has a crash" 1.0. YOUR BRAIN IS FRIED 446K: 1:29-1:35.
+- 1 MINUTE (Last Soul, 23K subs) 1.5M (4:59): 2:57-3:03, the first small success. Just 5 More Minutes 318K: 1:52-1:58, just before "You can start now".
+- Life in the Comfort Zone 3.9M: 2:28-2:35. THE CHOICE 26M: 1:17-1:25 (the two paths split). Doomer's Path 4.7M: 1:01-1:06. Slow Growth 278K in 6 days: the last 5 seconds.
+=> the TURN (lowest point -> first change) at about 35-60% of the film is what people go back to; long training/running montage is what they skip over. Keep a montage under ~20 s.
+LOOK of the winners: cinematic wide bars, near-black or muted palette with ONE accent colour, close-ups of a face with eyes and brows, few words on screen (inner voice), no big counter. One small object carries the story (running shoes with the tag on; a phone). Thumbnail = one big emotional face/figure + 1-3 words.
+COMMENTS on DISCIPLINE: people quote LINES back (8.1K, 3.4K, 3.6K likes on one-line quotes) and name the device they liked (white subtitles answering the red voice). => write one line worth quoting.
+Small channel proof: 1 MINUTE did ~200x its channel's normal views with a small, specific, true-to-life story, not with a bigger fight.
+OUR FILM therefore: no counter, no labels, wide bars, faces, one accent colour (the boy's yellow), one place (the hall by the door), one object (the drawing), turn at 41-60 s, running only ~20 s, quotable ending.
