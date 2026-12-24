@@ -9,6 +9,7 @@ _J=J
 def J(f):
     if have(f): return json.load(open(f'{DD}/{SH}{f:03d}.json'))
     a,b=near(f)
+    if a<0: return {}
     if not have(b): return json.load(open(f'{DD}/{SH}{a:03d}.json'))
     A,B=[json.load(open(f'{DD}/{SH}{q:03d}.json')) for q in(a,b)]; ha,hb=A.pop('hits'),B.pop('hits'); u=(f-a)/(b-a); o={k:mixu(A[k],B[k],u) for k in A}; o['hits']=[[x[0],x[1],mixu(x[2],y[2],u)] for x,y in zip(ha,hb)] if len(ha)==len(hb) else ha; return o
 def mixu(a,b,u): return [mixu(x,y,u) for x,y in zip(a,b)] if isinstance(a,(list,tuple)) else a+(b-a)*u
