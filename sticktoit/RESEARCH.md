@@ -197,3 +197,10 @@ FILM 15 "The Wind Blew Him Away": 20 s. New figure buff(): the lines of the stic
 - Outside the niche, wordless films with DEATH as a person travel far: Dji. Death Fails 26M, The Life of Death 16M, a Short 'When death gifts you time' 3M in 5 days.
 - 12 checks for our turn (DEATH takes the lazy copy on the sofa, not him): not seen in 173 titles. Near ones: Death Knocked on His Door But Not to Take Him (321 views), LAST DAY (25).
 - Limit: titles and view counts, not full viewings.
+
+## Pass 23 (25 Dec 02:15): the most viewed format right now (owner: look at what got the most views and make that)
+- 'Motivation vs Discipline vs Obsession: who gets out of X first' on the 506 tracked channels: bear cave 56.5M, 17.7M (polar bear), 11.3M (channel median 11K), 3.9M (13K); T-Rex 11.4M; shark 3.6M; buried alive 3.5M; gorilla 3.4M. Volcano 0.7-1.9M, wolves 0.4M, dragon 0.3M, sand worm 0.3M: a real animal and being shut in beat fantasy.
+- Anatomy (stills of 10, length of 4): 35-36 s, vertical; about 1 s close-up of the animal's mouth with a man in it and a two-line question; then four stacked lanes with a live %; comic things happen to all of them.
+- Lion, tiger, crocodile, snake pit, spider, well, flood: already copied by many. Race out of a snake's STOMACH: not seen in 8 searches (a giant's stomach exists, small).
+- FILM 18: DISCIPLINE never runs and never loses ground; OBSESSION leads and burns out at 98%; LATER sits on his phone with a pig.
+- OWNER RULE (25 Dec 01:56): no unnecessary words in a video, only what is needed. Here: the question for the first 1.5 s, then only names and %. No 'which one are you' on screen; it goes in the caption.
