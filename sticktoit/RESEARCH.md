@@ -132,3 +132,4 @@ RULE: loved one + mystery that pays off at 70-78% + one tiny first step.
 
 FILM 11 "His Friend Was Winning. Then He Stopped." (24 Dec, 42 s, 16:9): built on passes 8, 12 and 13. Hook = a question (why stop one step before the line?); low point 53%; drop 63%; the fall and the one step 80-86%; friend story; the same gesture twice (open arms at the bars and at the line). The two exam scripts stay in week4 as spares.
 
+Film 11 v2 (24 Dec, 44 s, owner's notes): the friend never lifts him; they cross hand in hand (friend steps behind: "you first"); from the grab to the end the phonk is soft and the footsteps and breathing lead; the "next race" loop shot was dropped. Message: winning is making sure your friend doesn't cross alone.

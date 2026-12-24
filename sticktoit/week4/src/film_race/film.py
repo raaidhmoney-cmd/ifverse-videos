@@ -1,7 +1,7 @@
-"""HIS FRIEND WAS WINNING. THEN HE STOPPED. 16:9, 41.7 s, no subtitles. ELECTROSOULS: loud from frame 1, silence b-8, the big drop b0 = 26.26 s."""
+"""HIS FRIEND WAS WINNING. THEN HE STOPPED. 16:9, 44 s, no subtitles. ELECTROSOULS: loud from frame 1, silence b-8, the big drop b0 = 26.26 s."""
 from classic import *
 from world import ridge
-ca = ca_plain; BT = .46893; D = 56*BT; b = lambda k: D + k*BT; DUR = b(33); LS[0] = 42.; Hm = 430; STEEL = rgb('#aebad2'); SKY0 = {}
+ca = ca_plain; BT = .46893; D = 56*BT; b = lambda k: D + k*BT; DUR = b(38); LS[0] = 42.; Hm = 430; STEEL = rgb('#aebad2'); SKY0 = {}
 KNEEL = P(hip=.27, lean=.10, n=(.32, -.02), f=(.28, .06), nf=(.20, 0), ff=(-.24, .02), head=0)
 LYING = P(hip=.075, lean=1.53, n=(.33, .02), f=(.20, .06), nf=(-.44, .015), ff=(-.43, .0), head=.0)
 SKID = P(hip=.38, lean=-.42, n=(.20, -.10), f=(-.24, -.06), nf=(.36, 0), ff=(.04, .02), head=.15)
@@ -159,9 +159,25 @@ def s_drop(c, t):                                            # up
         q = t - b(6); X = 1150*q; view(c, t, X + 80, -310, 1.3); vgrad(c, X - 1500, -1300, 4000, 1300, [(0, rgb('#05060e')), (1, rgb('#1a2038'))]); [(box(c, x, -1300, 40, 1290, rgb('#2a3150'), 0, INK, 8), box(c, x + 160, -860, 180, 20, (1, .9, .65, 1), 8), cone(c, x + 250, -840, 0, 90, 330, (1, .88, .6), .22)) for x in np.arange(-1600, 3400, 520)]; vgrad(c, X - 1500, 0, 4000, 1000, [(0, rgb('#7a3a2c')), (1, rgb('#120a10'))]); ln(c, [(X - 1500, 0), (X + 2500, 0)], 9, INK); you(c, X, P(gait(X, Hm, True), lean=.32), t, 1, 40); c.restore(); shade(c, 1920, 480, 700 + 700*q, (1, .95, .8), .5*seg(k, 6, 9)); spd(c, t, .22)
     else:                                                    # he sees him
         q = t - b(9); X = -1500 + 345*q; view(c, t, lerp(-850, -640, ease(q/1.9)), -330, lerp(.92, 1.10, ease(q/2.2))); stadium(c, t, 'night', 0., tape=False); jp = abs(math.sin((t - b(9.6))*7))*(t > b(9.6)); J = fr(c, -130, P(STANDL, n=(.13, -.33), f=(-.13, -.33)), t, -1, 24 - 50*jp); light(c, J['nh'][0], J['nh'][1] - 18, 1.); you(c, X, P(gait(X, Hm, True), lean=.34), t, 1, 40); c.restore()
-FL = b(14); UPS = b(18.5); STEP1 = b(20); GRAB_ = b(22); LINE = b(24)
+FL = b(14); UPS = b(18.5); STEP1 = b(20); GRAB_ = b(22); LINE = b(30); ST_ = .42; WD = .92*Hm*ST_; GAP = 204.
+WX = lambda t: K(t, [(GRAB_, -300.), (b(23.6), -296.), (LINE, -40., lin), (b(33), 290.)])      # his last steps: slow, short
+FX = lambda t: K(t, [(GRAB_, -130.), (b(24.2), -296. - GAP)]) if t < b(24.2) else WX(t) - GAP     # the friend goes behind him: you first
+breath = lambda t: math.sin(2*PI*(t - b(22.4))/(2.5*BT))
+def pace(x): g = gait(x + 40., Hm*ST_); return P(g, nf=(g['nf'][0]*ST_, g['nf'][1]*ST_*1.3), ff=(g['ff'][0]*ST_, g['ff'][1]*ST_*1.3))
+def s0_(x, y, p, f): return x + f*math.sin(p['lean'])*.27*Hm, y - p['hip']*Hm - math.cos(p['lean'])*.27*Hm
+def hold(x1, p1, f1, x2, p2, f2, dy, k=1.):                  # one pair of hands
+    a, d = s0_(x1, 24, p1, f1), s0_(x2, 40, p2, f2); mx, my = (a[0] + d[0])/2, (a[1] + d[1])/2 + dy*Hm; mk = lambda o, p, f: P(p, n=(lerp(p['n'][0], f*(mx - o[0])/Hm, k), lerp(p['n'][1], (my - o[1])/Hm, k))); return mk(a, p1, f1), mk(d, p2, f2)
+def s_walk(c, t):                                            # hand in hand
+    lit = eout(seg(t, LINE, LINE + .7)); cr = t >= LINE; sx, sy = shks(t, [(GRAB_, 14, 6), (LINE, 6, 5)]); view(c, t, K(t, [(GRAB_, -230.), (b(24.6), -375.), (LINE, -110.), (b(33), 230.)]) + sx, K(t, [(GRAB_, -280.), (b(24.6), -262.), (LINE, -275.), (b(33), -400.)]) + sy, K(t, [(GRAB_, 1.75), (b(24.6), 1.86), (LINE, 1.62), (b(33), 1.02)]))
+    stadium(c, t, 'lit' if cr else 'night', .9*seg(t, LINE, b(32)) if cr else 0., .6*seg(t, LINE, b(32)) if cr else 0, tape=False, on=lit if cr else None)
+    x, xf = WX(t), FX(t); br_ = breath(t); back = t < b(24.2); fc = -1 if back else 1; up = ease(seg(t, b(31.2), b(32.6))); go = ease(seg(t, b(23.4), b(24.)))*(1 - ease(seg(t, b(32.2), b(32.9))))
+    py = blend(P(BARS, lean=.24, nf=(.16, 0), ff=(-.18, 0), n=(.34, -.02), f=(-.10, .10), head=-.1), pace(x), go); py = P(py, lean=lerp(.20, .03, up) + .035*br_, head=lerp(.10, -.22, up) + .05*br_, f=(lerp(.02, .06, up), .30 + .015*br_))
+    pf = blend(P(HAND, lean=.18, n=(.33, 0)), pace(xf if not back else -xf), ease(seg(t, GRAB_, b(22.5)))); pf = blend(pf, STANDL, ease(seg(t, b(32.2), b(32.9)))); pf = P(pf, lean=lerp(pf['lean'], .06, ease(seg(t, b(22.3), b(24)))), head=-.05 - .15*up, f=(-.06, .32))
+    pf, py = hold(xf, pf, fc, x, py, 1, lerp(K(t, [(GRAB_, .0), (b(23), .34), (b(24.2), .265)]), -.27, up), ease(seg(t, GRAB_, b(22.4)))); light(c, -60, 10, .9*(1 - lit)); fr(c, xf, pf, t, fc, 24); you(c, x, py, t, 1, 40)
+    burst(c, (x + xf)/2, -300, t, GRAB_, (1, .93, .7, 1), 380, 18, 5, .4); c.restore(); cr and conf(c, t, LINE + .3); flash(c, t, LINE, .22, .16)
 def s_last(c, t):                                            # one step. again
-    sx, sy = shks(t, [(FL, 34, 6), (STEP1, 18, 6), (GRAB_, 16, 6)]); X = K(t, [(b(13), -820.), (FL, -520., lin), (UPS, -480.), (b(19.4), -480.), (STEP1, -390.), (b(21), -390.), (GRAB_, -300.), (b(23), -300.), (LINE, 70., lin), (b(25.6), 190.)]); lit = eout(seg(t, LINE, LINE + .35)); cr = t >= LINE; view(c, t, K(t, [(b(13), -540.), (FL, -430.), (b(18), -330.), (GRAB_, -230.), (LINE, -30.), (b(26), 60.)]) + sx, K(t, [(b(13), -320.), (FL, -250.), (b(18.4), -190.), (GRAB_, -280.), (LINE, -330.), (b(27), -400.)]) + sy, K(t, [(b(13), 1.1), (FL, 1.3), (b(18.4), 1.75), (GRAB_, 1.75), (LINE, 1.35), (b(27), 1.0)])); stadium(c, t, 'lit' if cr else 'night', .9*seg(t, LINE, b(26)) if cr else 0., 1. if cr else 0, tape=False, on=lit if cr else None)
+    if t >= GRAB_: return s_walk(c, t)
+    sx, sy = shks(t, [(FL, 34, 6), (STEP1, 18, 6), (GRAB_, 16, 6)]); X = K(t, [(b(13), -820.), (FL, -520., lin), (UPS, -480.), (b(19.4), -480.), (STEP1, -390.), (b(21), -390.), (GRAB_, -300.), (b(23), -300.), (LINE, 70., lin), (b(25.6), 190.)]); lit = eout(seg(t, LINE, LINE + .35)); cr = t >= LINE; view(c, t, K(t, [(b(13), -540.), (FL, -430.), (b(18), -330.), (GRAB_, -230.)]) + sx, K(t, [(b(13), -320.), (FL, -250.), (b(18.4), -190.), (GRAB_, -280.)]) + sy, K(t, [(b(13), 1.1), (FL, 1.3), (b(18.4), 1.75), (GRAB_, 1.75)])); stadium(c, t, 'lit' if cr else 'night', .9*seg(t, LINE, b(26)) if cr else 0., 1. if cr else 0, tape=False, on=lit if cr else None)
     d_ = ein(seg(t, FL - .20, FL + .06)); u1 = ease(seg(t, b(17), UPS)); u2 = ease(seg(t, UPS, b(19.4))); stp = seg(t, b(19.4), STEP1); p = P(gait(X, Hm, True), lean=.36); p = blend(p, LYING, d_); p = blend(p, P(KNEE, lean=.60, head=.2, n=(.18, .24)), u1); p = blend(p, P(BARS, lean=.30, n=(.16, .10), f=(-.12, .14), head=0), u2)
     if t > b(19.4): p = blend(p, P(BARS, lean=.14, nf=(.30, 0), ff=(-.12, 0), n=(.22, -.02), f=(-.12, .05), head=-.05), ease(stp))
     if t > b(21): p = P(BARS, lean=.24, nf=(.16, 0), ff=(-.22, 0), n=(.34, -.02), f=(-.10, .08), head=-.1)
@@ -176,11 +192,9 @@ def s_last(c, t):                                            # one step. again
     dust(c, X + 60, 40, t, FL, 16, 3, (.9, .6, .5, 1), 150, .9); burst(c, X + 120, 30, t, STEP1, (1, .92, .6, 1), 520, 24, 2, .45); burst(c, -215, -300, t, GRAB_, (1, .93, .7, 1), 420, 20, 5, .4); burst(c, 30, -330, t, LINE, (1, .95, .75, 1), 1000, 30, 6, .5); c.restore(); cr and conf(c, t, LINE); flash(c, t, LINE, .55, .12)
 def conf(c, t, t0): r = random.Random(5); [(c.save(), c.translate(r.uniform(0, W) + 40*math.sin(t*3 + i), (r.uniform(-1100, 0) + (t - t0)*r.uniform(420, 700))), c.rotate(t*r.uniform(-6, 6)), box(c, -9, -5, 18, 10 + 6*math.sin(t*9 + i), CP[i % 8]), c.restore()) for i in range(130)]
 def s_board(c, t):                                           # who came last?
-    q = t - b(27); FL2 = b(28); sx, sy = shk(t, FL2, 14, 7); view(c, t, lerp(560, 600, q/1.4) + sx, lerp(-430, -470, ease(q/1.4)) + sy, lerp(1.02, 1.12, ease(q/1.4))); stadium(c, t, 'lit', .9, 1., tape=False, board='99   YOU|100   FRIEND' if t >= FL2 else '99|100', gold=True); fr(c, 170, P(CHEER, n=(.22, -.02), f=(-.12, -.33), head=-.2), t, 1, 24); you(c, 340, P(CHEER, n=(.12, -.33), f=(-.16, .02), head=-.25), t, 1, 40); burst(c, 750, -680, t, FL2, (1, .93, .6, 1), 620, 24, 4, .4); c.restore(); conf(c, t, LINE)
-def s_again(c, t):                                           # the next race: nobody waits any more
-    q = t - b(30); v = 1150.; X = -300 - v*max(0, b(33) - t); view(c, t, lerp(-1500, -330, clamp(q/(3*BT))), -330, lerp(1.05, 1.25, q/1.4)); stadium(c, t, 'day', 1., 1., tape=True); fr(c, X + 215, gait(X, Hm, True), t, 1, -4); you(c, X, P(gait(X + 200, Hm, True), lean=.28), t, 1, 40); c.restore(); spd(c, t, .26)
-SH = [(-1, s_hook), (b(-49), s_us), (b(-45), s_crash), (CR, s_bed), (b(-38), s_bars), (b(-30), s_grind), (b(-22), s_start), (b(-16), s_alone), (b(-8), s_quiet), (b(0), s_drop), (b(13), s_last), (b(27), s_board), (b(30), s_again)]
-draw = timed(shots(SH)); ED.HITS = [b(0), LINE]; ED.BEAT = BT; ED.DROP = 0.; ED.END = 999; ED.SPEED = lambda t: 0.
+    q = ease((t - b(33))/(5*BT)); FL2 = b(34.4); view(c, t, lerp(560, 530, q), lerp(-430, -400, q), lerp(1.04, 1.19, q)); stadium(c, t, 'lit', .9, .6, tape=False, board='99   YOU|100   FRIEND' if t >= FL2 else '99|100', gold=True); br_ = breath(t); pf, py = hold(190., P(STANDL, f=(-.06, .32), lean=.06, head=-.2), 1, 190. + GAP, P(BARS, nf=(.08, 0), ff=(-.10, 0), f=(.06, .30), lean=.03 + .03*br_, head=-.22 + .04*br_), 1, -.27); fr(c, 190., pf, t, 1, 24); you(c, 190. + GAP, py, t, 1, 40); burst(c, 750, -680, t, FL2, (1, .93, .6, 1), 560, 20, 4, .4); c.restore(); conf(c, t, LINE + .3)
+SH = [(-1, s_hook), (b(-49), s_us), (b(-45), s_crash), (CR, s_bed), (b(-38), s_bars), (b(-30), s_grind), (b(-22), s_start), (b(-16), s_alone), (b(-8), s_quiet), (b(0), s_drop), (b(13), s_last), (b(33), s_board)]
+draw = timed(shots(SH)); ED.HITS = [b(0)]; ED.BEAT = BT; ED.DROP = 0.; ED.END = FL; ED.SPEED = lambda t: 0.
 if __name__ == "__main__":
     m = sys.argv[1]
     if m == 'pv':
