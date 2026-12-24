@@ -125,42 +125,95 @@ function lamp(sc, x, z, dir = 1) {
   sc.add(K.box(.9, .2, .45, 0xfff1c4, x - dir * .4, 5.05, z, { emissive: 0xffd08a, emissiveIntensity: 3 }));
   const l = new T.PointLight(0xffb868, 14, 12, 1.5); l.position.set(x - dir * .5, 4.6, z); sc.add(l);
 }
-function street(sc, { walls, roofs, windowsLit = 1.4, n = 7, gap = 9, seed = 1 }) {
-  sc.add(K.road({ width: 7, length: 220, z: -90 }));
-  for (const s of [-1, 1]) { const sw = K.box(2.2, .18, 220, 0xcfc7b8, s * 4.6, .09, -90); sw.receiveShadow = true; sc.add(sw); }
+function street(sc, { walls, roofs, windowsLit = 1.4, n = 7, gap = 10, seed = 1, grass }) {
+  ground(sc, { grass });
   for (let i = 0; i < n; i++) for (const side of [-1, 1]) {
-    const z = -3 - i * gap, x = side * 9;
-    sc.add(K.house(x, z, { wall: walls[(i * 2 + (side > 0)) % walls.length], roof: roofs[(i + side + 4) % roofs.length], rot: side > 0 ? -Math.PI / 2 : Math.PI / 2 }));
-    for (const dz of [-1.9, 1.9]) sc.add(K.box(.12, 1, 1.2, 0xffcf7a, x - side * 2.55, 1.7, z + dz, { emissive: 0xffb84a, emissiveIntensity: windowsLit }));
-    sc.add(K.tree(side * 5.9, z - 4.5, 1, i * 3 + side + seed));
-    sc.add(K.fence(side * 5.4, z + 1.5, 3));
+    const z = -3 - i * gap, x = side * 9.6;
+    sc.add(house2(x, z, { wall: walls[(i * 2 + (side > 0)) % walls.length], roof: roofs[(i + side + 4) % roofs.length], rot: side > 0 ? -Math.PI / 2 : Math.PI / 2, lit: windowsLit, seed: i * 2 + side }));
+    sc.add(tree2(side * 6.4, z - 5, 1 + (i % 3) * .15, i * 3 + side + seed));
+    sc.add(bush(side * 6.2, z + 2, .45, i + seed));
   }
 }
 function birds(sc, n, cx, cy, cz, seed) { const r = K.rng(seed); for (let i = 0; i < n; i++) { const b = new T.Mesh(new T.BufferGeometry().setFromPoints([new T.Vector3(-.5, .25, 0), new T.Vector3(0, 0, 0), new T.Vector3(.5, .25, 0)]), new T.MeshBasicMaterial({ color: 0x2a1e3a, side: T.DoubleSide, fog: false })); b.geometry.setIndex([0, 1, 1, 1, 2, 1]); const l = new T.Line(b.geometry, new T.LineBasicMaterial({ color: 0x2a1e3a, fog: false })); l.position.set(cx + (r() - .5) * 14, cy + r() * 5, cz + r() * 4); l.scale.setScalar(.6 + r() * .8); sc.add(l); } }
+
+
+// ---------- v4 quality kit: textures, smooth trees, detailed houses ----------
+function noiseTex(w, h, base, specks, rep, { lines = 0, seed = 1 } = {}) {
+  const c = cv(w, h), g = c.getContext('2d'); g.fillStyle = base; g.fillRect(0, 0, w, h); const r = K.rng(seed);
+  for (let i = 0; i < w * h / 18; i++) { const [col, a] = specks[i % specks.length]; g.globalAlpha = a * r(); g.fillStyle = col; const s = 1 + r() * 3; g.fillRect(r() * w, r() * h, s, s); }
+  g.globalAlpha = 1; for (let i = 0; i < lines; i++) { g.strokeStyle = 'rgba(0,0,0,.08)'; g.lineWidth = 1 + r() * 2; g.beginPath(); const y = r() * h; g.moveTo(0, y); g.bezierCurveTo(w * .3, y + (r() - .5) * 40, w * .6, y + (r() - .5) * 40, w, y); g.stroke(); }
+  const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(...rep); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 16; return t;
+}
+const smat = (c, o = {}) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: .85, metalness: 0 }, o));
+function sm(geo, m, x = 0, y = 0, z = 0) { const o = new T.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; return o; }
+function lumpy(r, seed, amp = .12) { const g = new T.IcosahedronGeometry(r, 4), p = g.attributes.position, rr = K.rng(seed), v = new T.Vector3(); const ph = [rr() * 9, rr() * 9, rr() * 9];
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = Math.sin(v.x * 3.1 + ph[0]) * Math.sin(v.y * 2.7 + ph[1]) * Math.sin(v.z * 3.3 + ph[2]); v.multiplyScalar(1 + n * amp); p.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; }
+function tree2(x, z, s = 1, seed = 1, cols = [0x3f8f3a, 0x55a845, 0x6cbf52]) {
+  const g = new T.Group(), r = K.rng(seed);
+  const tr = sm(new T.CylinderGeometry(.13 * s, .22 * s, 1.9 * s, 14), smat(0x6b4a2f), 0, .95 * s, 0); g.add(tr);
+  for (let i = 0; i < 5; i++) { const rr = (.55 + r() * .4) * s; g.add(sm(lumpy(rr, seed * 7 + i), smat(cols[i % 3], { roughness: .9 }), (r() - .5) * 1.1 * s, (2 + r() * 1.1) * s, (r() - .5) * 1.1 * s)); }
+  g.position.set(x, 0, z); return g;
+}
+function bush(x, z, s = .5, seed = 1) { return sm(lumpy(s, seed, .18), smat([0x3f8f3a, 0x4f9e40][seed % 2]), x, s * .6, z); }
+const SIDING = {}, ROOFT = {};
+function sidingTex(hex) { if (SIDING[hex]) return SIDING[hex]; const c = cv(256, 256), g = c.getContext('2d'); g.fillStyle = '#' + hex.toString(16).padStart(6, '0'); g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 16) { g.fillStyle = 'rgba(0,0,0,.10)'; g.fillRect(0, y + 13, 256, 3); g.fillStyle = 'rgba(255,255,255,.08)'; g.fillRect(0, y, 256, 2); }
+  const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(2, 1.5); t.colorSpace = T.SRGBColorSpace; return SIDING[hex] = t; }
+function roofTex(hex) { if (ROOFT[hex]) return ROOFT[hex]; const c = cv(256, 256), g = c.getContext('2d'); g.fillStyle = '#' + hex.toString(16).padStart(6, '0'); g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 256; y += 21) for (let x = (y / 21 % 2) * 16; x < 256; x += 32) { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(x, y + 18, 30, 3); g.fillRect(x + 29, y, 3, 21); g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(x + 2, y + 2, 26, 6); }
+  const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(3, 3); t.colorSpace = T.SRGBColorSpace; return ROOFT[hex] = t; }
+function house2(x, z, { wall = 0xe9dcc0, roof = 0x4a4a5a, trim = 0xffffff, door = 0x2f5e86, rot = 0, lit = 1.2, seed = 1 } = {}) {
+  const g = new T.Group(), W = 6.4, D = 5.2, H = 3.2;
+  g.add(sm(new T.BoxGeometry(W, H, D), smat(0xffffff, { map: sidingTex(wall) }), 0, H / 2, 0));
+  const shape = new T.Shape(); shape.moveTo(-W / 2 - .35, 0); shape.lineTo(0, 2.3); shape.lineTo(W / 2 + .35, 0); shape.lineTo(-W / 2 - .35, 0);
+  const rg = new T.ExtrudeGeometry(shape, { depth: D + .7, bevelEnabled: false }); rg.translate(0, 0, -(D + .7) / 2);
+  g.add(sm(rg, smat(0xffffff, { map: roofTex(roof), roughness: .95 }), 0, H, 0));
+  g.add(sm(new T.BoxGeometry(.7, 1.6, .7), smat(0x9a5a44), W * .25, H + 1.7, -.6));
+  const wm = smat(0xffd890, { emissive: 0xffb84a, emissiveIntensity: lit, roughness: .3 }), tm = smat(trim);
+  for (const wx of [-1.9, 1.9]) { g.add(sm(new T.BoxGeometry(1.25, 1.05, .08), wm, wx, 1.85, D / 2 + .02)); for (const [w, h, dx, dy] of [[1.45, .12, 0, .58], [1.55, .14, 0, -.6], [.12, 1.2, -.68, 0], [.12, 1.2, .68, 0], [.07, 1.05, 0, 0]]) g.add(sm(new T.BoxGeometry(w, h, .14), tm, wx + dx, 1.85 + dy, D / 2 + .05));
+    for (const s of [-1, 1]) g.add(sm(new T.BoxGeometry(.35, 1.15, .06), smat(roof), wx + s * .92, 1.85, D / 2 + .04)); }
+  g.add(sm(new T.BoxGeometry(.95, 1.95, .1), smat(door), 0, 1.0, D / 2 + .04)); g.add(sm(new T.SphereGeometry(.05, 12, 8), smat(0xd8b040, { metalness: .8, roughness: .3 }), .3, 1, D / 2 + .12));
+  g.add(sm(new T.BoxGeometry(1.25, .1, .12), tm, 0, 2.02, D / 2 + .06));
+  g.add(sm(new T.BoxGeometry(2.4, .18, 1.2), smat(0xc9bfae), 0, .09, D / 2 + .6));
+  const pl = new T.PointLight(0xffb060, 3.5 * lit, 6, 1.6); pl.position.set(0, 2, D / 2 + 1.2); g.add(pl);
+  g.add(bush(-2.6, D / 2 + .6, .55, seed)); g.add(bush(2.6, D / 2 + .6, .5, seed + 1));
+  g.position.set(x, 0, z); g.rotation.y = rot; return g;
+}
+function ground(sc, { grass = '#5a9e3a', asphalt = true, len = 240 } = {}) {
+  const gt = noiseTex(512, 512, grass, [['#3f7f2a', .9], ['#7fc05a', .7], ['#4f8f30', .8]], [60, 60], { seed: 3 });
+  const gp = new T.Mesh(new T.PlaneGeometry(400, 400), smat(0xffffff, { map: gt, roughness: 1 })); gp.rotation.x = -Math.PI / 2; gp.position.y = .004; gp.receiveShadow = true; sc.add(gp);
+  if (!asphalt) return;
+  const at = noiseTex(512, 512, '#4a4a54', [['#2e2e36', .9], ['#6a6a76', .6], ['#3a3a44', .8]], [2, len / 7], { lines: 6, seed: 5 });
+  const rd = new T.Mesh(new T.PlaneGeometry(7, len), smat(0xffffff, { map: at, roughness: .9 })); rd.rotation.x = -Math.PI / 2; rd.position.set(0, .02, -len / 2 + 20); rd.receiveShadow = true; sc.add(rd);
+  for (let z = 15; z > -len + 20; z -= 4) { const ln = new T.Mesh(new T.PlaneGeometry(.16, 2), smat(0xf3ecd8)); ln.rotation.x = -Math.PI / 2; ln.position.set(0, .03, z); ln.receiveShadow = true; sc.add(ln); }
+  const st = noiseTex(256, 256, '#cfc7b8', [['#a89f90', .6], ['#e8e0d0', .5]], [1, len / 2], { seed: 8 });
+  for (const s of [-1, 1]) { const sw = sm(new T.BoxGeometry(2.2, .16, len), smat(0xffffff, { map: st })); sw.position.set(s * 4.6, .08, -len / 2 + 20); sc.add(sw); sc.add(sm(new T.BoxGeometry(.18, .2, len), smat(0xe6dfd0), s * 3.55, .1, -len / 2 + 20)); }
+}
 
 // ---------- 1. GIANT: golden dusk suburb, worm's-eye ----------
 K.shot({ dur: 1, hud: false, vignette: false, setup(K) {
   const sc = K.outdoor({ skyTop: '#33306e', skyBottom: '#ffab61', fog: 0xf0a070, fogNear: 30, fogFar: 140, grass: 0x5f9e3e, sunPos: [-10, 9, -30], range: 40 });
   street(sc, { walls: [0xf0d9b5, 0xc9d6ea, 0xe8c4b8, 0xd8e3c6, 0xe6d0ef], roofs: [0x5b3a6e, 0x2f4f7a, 0x7a3a3a, 0x355a46], windowsLit: 1.2 });
-  for (let i = 0; i < 4; i++) lamp(sc, (i % 2 ? 1 : -1) * 4.2, -9 - i * 13, i % 2 ? 1 : -1);
+  for (let i = 0; i < 4; i++) lamp(sc, 4.2, -6 - i * 13, 1);
+  for (let i = 0; i < 6; i++) { const cl = sm(lumpy(3 + i % 3, 60 + i, .2), smat(0xffc8b0, { emissive: 0xff9a7a, emissiveIntensity: .35, roughness: 1 }), -30 + i * 12, 30 + (i % 3) * 5, -90 - (i % 2) * 20); cl.scale.y = .45; sc.add(cl); }
   const sun = new T.Sprite(new T.SpriteMaterial({ color: 0xfff0c0, fog: false })); const sv = cv(256, 256), sg = sv.getContext('2d'); const gr = sg.createRadialGradient(128, 128, 20, 128, 128, 128); gr.addColorStop(0, 'rgba(255,250,220,1)'); gr.addColorStop(.25, 'rgba(255,230,160,.95)'); gr.addColorStop(1, 'rgba(255,170,90,0)'); sg.fillStyle = gr; sg.fillRect(0, 0, 256, 256);
   sun.material.map = new T.CanvasTexture(sv); sun.material.transparent = true; sun.scale.set(60, 60, 1); sun.position.set(-30, 18, -130); sc.add(sun);
   birds(sc, 7, -6, 26, -40, 4);
   sc.add(new T.AmbientLight(0xffc8a0, .6));
-  const cam = K.camera(76); cam.position.set(-1.1, .3, 2.0); cam.lookAt(.1, 9.5, -12); cam.rotateZ(.06);
-  stand(sc, person({ hair: 'boy', hairCol: '#5a3420', pocket: 1, face: { eyes: 'wide', mouth: 'grin', brow: 'up', look: [-.3, .7] }, arms: { L: [2.6, 3.0], R: [.5, -.4] }, legs: [-.12, .12] }), 19, -3.2, 0, -12, cam, { lit: .55 });
+  const cam = K.camera(72); cam.position.set(.6, 1.0, 3.2); cam.lookAt(-1.6, 8.2, -14);
+  stand(sc, person({ hair: 'boy', hairCol: '#5a3420', pocket: 1, face: { eyes: 'wide', mouth: 'grin', brow: 'up', look: [-.3, .7] }, arms: { L: [2.6, 3.0], R: [.5, -.4] }, legs: [-.12, .12] }), 20, -3.4, 0, -16, cam, { lit: .55 });
   const car = K.car(0xd04a5a); car.position.set(2.2, 0, -9); car.rotation.y = .3; sc.add(car);
-  stand(sc, person({ shirt: '#a77fd6', pants: '#3e3a5a', hair: 'mom', hairCol: '#5a3420', collar: '#f3ece0', face: { eyes: 'wide', mouth: 'o', brow: 'up', look: [.2, -1] }, arms: { L: [2.4, 2.9], R: [2.4, 2.9] } }), 1.6, -.55, 0, -.1, cam, { lit: .5 });
+  stand(sc, person({ shirt: '#a77fd6', pants: '#3e3a5a', hair: 'mom', hairCol: '#5a3420', collar: '#f3ece0', face: { eyes: 'wide', mouth: 'o', brow: 'up', look: [.2, -1] }, arms: { L: [2.4, 2.9], R: [2.4, 2.9] } }), 1.6, .75, 0, -.6, cam, { lit: .5 });
   return { scene: sc, camera: cam, update() {} };
 }});
 
 // ---------- 2. VIDEO GAME: kart race in a toy-bright world, drone high angle ----------
 K.shot({ dur: 1, hud: false, vignette: false, setup(K) {
   const sc = K.outdoor({ skyTop: '#2f8ff0', skyBottom: '#c9f0ff', fog: 0xbfe8ff, fogNear: 40, fogFar: 160, grass: 0x58c23a, sunPos: [12, 20, 10], range: 30 });
-  const r = K.rng(7), path = z => Math.sin(z * .06) * 9;
+  ground(sc, { grass: '#58c23a', asphalt: false }); const r = K.rng(7), path = z => Math.sin(z * .06) * 9;
   { const P = [], I = []; let n = 0; for (let z = 22; z > -140; z -= .6, n++) { const x = path(z), a = Math.atan(Math.cos(z * .06) * .54), cx = Math.cos(a) * 4.5, cz = -Math.sin(a) * 4.5; P.push(x - cx, .08, z - cz, x + cx, .08, z + cz); if (n) { const b = (n - 1) * 2; I.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); } }
     const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.Float32BufferAttribute(P, 3)); tg.setIndex(I); tg.computeVertexNormals();
-    const tr = new T.Mesh(tg, new T.MeshStandardMaterial({ color: 0x3d3d50, roughness: .8, side: T.DoubleSide })); tr.receiveShadow = true; sc.add(tr); }
+    const tr = new T.Mesh(tg, new T.MeshStandardMaterial({ color: 0xffffff, map: noiseTex(512, 512, '#44444f', [['#2e2e36', .9], ['#6a6a76', .6]], [3, 40], { seed: 9 }), roughness: .85, side: T.DoubleSide })); tr.receiveShadow = true; sc.add(tr); }
   for (let z = 20; z > -140; z -= 1.2) {
     const x = path(z), a = Math.atan(Math.cos(z * .06) * .54);
     for (const s of [-1, 1]) { const curb = K.box(.6, .22, 1.25, (Math.floor(-z / 1.2) % 2) ? 0xf04040 : 0xffffff, x + s * 4.75 * Math.cos(a), .11, z - s * 4.75 * Math.sin(a)); curb.rotation.y = a; sc.add(curb); }
@@ -169,13 +222,13 @@ K.shot({ dur: 1, hud: false, vignette: false, setup(K) {
   for (const z of [-14, -38, -62]) { const ar = K.box(2.4, .03, 3, 0xff8a1a, path(z), .14, z, { emissive: 0xff7a00, emissiveIntensity: 1.6 }); ar.rotation.y = Math.atan(Math.cos(z * .06) * .54); sc.add(ar); }
   const gems = [0xff4fa8, 0x3fe0ff, 0xffe04a, 0x8a5cff];
   for (let i = 0; i < 14; i++) { const z = 6 - i * 7, gm = new T.Mesh(new T.OctahedronGeometry(.45), new T.MeshStandardMaterial({ color: gems[i % 4], emissive: gems[i % 4], emissiveIntensity: .9, roughness: .3, metalness: .2, flatShading: true })); gm.position.set(path(z) + (i % 3 - 1) * 2.5, 1.3, z); gm.rotation.set(.3, i, .2); gm.castShadow = true; sc.add(gm); }
-  for (let i = 0; i < 9; i++) { const side = i % 2 ? 1 : -1, z = -10 - i * 14; const isl = K.cyl(2 + r() * 2, 1, 1.6, 0x7a5a3a, path(z) + side * (16 + r() * 8), 8 + r() * 6, z); sc.add(isl); const top = K.cyl(2.2 + r() * 2, 2.1, .5, 0x5fd04a, isl.position.x, isl.position.y + 1, z); sc.add(top); sc.add(K.tree(isl.position.x, z, .8, i)); sc.children[sc.children.length - 1].position.y = isl.position.y + 1.2; }
-  for (let i = 0; i < 10; i++) { const side = i % 2 ? 1 : -1, z = 10 - i * 15; sc.add(K.mountain(path(z) + side * (26 + r() * 10), z - 20, 1.3 + r(), [0x6fc0a0, 0x8fb0e0, 0xe0a0c0][i % 3])); }
-  for (let i = 0; i < 12; i++) { const side = i % 2 ? 1 : -1, z = 14 - i * 9; sc.add(K.tree(path(z) + side * (7 + r() * 3), z, .9 + r() * .4, 30 + i, [0x3fb04a, 0x57c84a, 0x2f9a3e])); }
+  for (let i = 0; i < 9; i++) { const side = i % 2 ? 1 : -1, z = -10 - i * 14; const isl = sm(new T.CylinderGeometry(2 + r() * 2, .6, 2, 24), smat(0x8a6a44)); isl.position.set( path(z) + side * (16 + r() * 8), 8 + r() * 6, z); sc.add(isl); const top = sm(new T.CylinderGeometry(isl.geometry.parameters.radiusTop + .2, isl.geometry.parameters.radiusTop, .5, 24), smat(0x5fd04a)); top.position.set(isl.position.x, isl.position.y + 1.1, z); sc.add(top); { const tt = tree2(isl.position.x, z, .8, i); tt.position.y = isl.position.y + 1.2; sc.add(tt); } }
+  for (let i = 0; i < 10; i++) { const side = i % 2 ? 1 : -1, z = 10 - i * 15; { const hm = sm(lumpy(9 + r() * 6, 40 + i, .08), smat([0x7fcf8a, 0x8fbfe8, 0xe8b0d0][i % 3], { roughness: 1 }), path(z) + side * (48 + r() * 12), -4, z - 30); hm.scale.y = 1.2; sc.add(hm); } }
+  for (let i = 0; i < 12; i++) { const side = i % 2 ? 1 : -1, z = 14 - i * 9; sc.add(tree2(path(z) + side * (7 + r() * 3), z, .9 + r() * .4, 30 + i, [0x3fb04a, 0x57c84a, 0x2f9a3e])); }
   sc.add(new T.AmbientLight(0xffffff, .5));
   function kart(col) { const k = new T.Group(); k.add(K.box(1.7, .45, 2.6, col, 0, .45, 0)); k.add(K.box(1.3, .3, .9, 0x222230, 0, .82, -.2)); k.add(K.box(1.9, .1, .5, col, 0, 1.25, 1.15)); k.add(K.box(.12, .55, .12, 0x222230, -.7, .95, 1.15)); k.add(K.box(.12, .55, .12, 0x222230, .7, .95, 1.15));
     for (const [x, z] of [[-.95, -.85], [.95, -.85], [-.95, .9], [.95, .9]]) { const w = K.cyl(.38, .38, .35, 0x1a1a22, x, .38, z, 16); w.rotation.z = Math.PI / 2; k.add(w); } k.traverse(o => { o.castShadow = true; }); return k; }
-  const cam = K.camera(60); cam.position.set(path(1) + 2.4, 2.9, 5.0); cam.lookAt(path(-1) - .9, 1.0, -2.0); cam.rotateZ(-.1);
+  const cam = K.camera(60); cam.position.set(path(1) + 2.4, 2.9, 5.0); cam.lookAt(path(-1) - .9, 1.0, -2.0);
   const k1 = kart(0xff4a3a); k1.position.set(path(1) - 1.2, 0, 1); k1.rotation.y = Math.PI + .25; sc.add(k1);
   stand(sc, person({ hair: 'boy', hairCol: '#5a3420', pocket: 1, face: { eyes: 'wide', mouth: 'grin', brow: 'up', look: [.6, .2] }, arms: { L: [2.6, 3.0], R: [1.2, 1.6] } }), 2.1, path(1) - 1.2, .2, 1.25, cam, { lit: .45 });
   const k2 = kart(0x3a7aff); k2.position.set(path(-3) + 2, 0, -3.2); k2.rotation.y = Math.PI + .3; sc.add(k2);
@@ -197,7 +250,7 @@ K.shot({ dur: 1, hud: false, vignette: false, setup(K) {
   const st = []; for (let i = 0; i < 500; i++) st.push((r() - .5) * 300, 30 + r() * 80, -120 - r() * 30); const sg = new T.BufferGeometry(); sg.setAttribute('position', new T.Float32BufferAttribute(st, 3)); sc.add(new T.Points(sg, new T.PointsMaterial({ color: 0xffffff, size: .5, fog: false })));
   sc.add(new T.AmbientLight(0x6070b0, 1.1));
   const rim = new T.DirectionalLight(0x9fb4ff, 2.2); rim.position.set(0, 8, -20); sc.add(rim);
-  const cam = K.camera(64); cam.position.set(1.0, .6, 2.6); cam.lookAt(-.2, 2.3, -1.5); cam.rotateZ(.18);
+  const cam = K.camera(64); cam.position.set(1.0, .6, 2.6); cam.lookAt(-.2, 2.3, -1.5);
   { const v = new T.Vector3(-.05, 3.5, -.6).sub(cam.position).normalize(); moon.position.copy(cam.position).addScaledVector(v, 75); moon.position.x += 6; }
   stand(sc, person({ shirt: '#1d1f30', pants: '#1d1f30', skin: '#eef0fa', hair: 'slick', hairCol: '#12101c', collar: '#f3ece0', cape: 1, capeLift: 60, face: { eyes: 'wide', mouth: 'fang', brow: 'angry', look: [.3, .3] }, arms: { L: [1.7, 2.5], R: [1.7, 2.5] }, legs: [-.15, .15] }), 2.9, -.3, 0, -.6, cam, { lit: .55 });
   const cat = K.box(.5, .3, .25, 0x141420, 2.9, .4, -6); sc.add(cat);
@@ -229,7 +282,7 @@ K.shot({ dur: 1, hud: false, vignette: false, setup(K) {
   for (const [x, col] of [[-1.6, 0xff9a7a], [-.6, 0x7ab0ff]]) { sc.add(K.box(.7, .55, .04, 0x5a3a22, x, 2.2, -3.97)); sc.add(K.box(.56, .41, .05, col, x, 2.2, -3.95)); }
   sc.add(K.cyl(.25, .2, .45, 0xd0603a, 3.6, .22, -3.4, 12)); sc.add(K.ball(.5, 0x3f9a4a, 3.6, .8, -3.4, 1));
   const rug = new T.Mesh(new T.CircleGeometry(1.8, 40), new T.MeshStandardMaterial({ color: 0xd86a5a, roughness: 1 })); rug.rotation.x = -Math.PI / 2; rug.position.set(.3, .01, -1); rug.receiveShadow = true; sc.add(rug);
-  const cam = K.camera(70); cam.position.set(-.5, .95, 2.4); cam.lookAt(.5, 1.35, -2.2); cam.rotateZ(-.05);
+  const cam = K.camera(70); cam.position.set(-.5, .95, 2.4); cam.lookAt(.5, 1.35, -2.2);
   const cl = new T.PointLight(0xffe8c0, 3, 7, 1.2); cl.position.set(0, 2.1, .5); sc.add(cl);
   stand(sc, giraffe(), 3.5, .95, 0, -2.6, cam, { lit: .5, yaw: -.15 });
   stand(sc, person({ shirt: '#a77fd6', pants: '#3e3a5a', hair: 'mom', hairCol: '#5a3420', collar: '#f3ece0', face: { eyes: 'wide', mouth: 'o', brow: 'up', look: [.8, -.6] }, arms: { L: [2.5, 2.9], R: [.9, 1.9] }, legs: [-.1, .2] }), 1.55, -.5, 0, -.5, cam, { lit: .45 });
