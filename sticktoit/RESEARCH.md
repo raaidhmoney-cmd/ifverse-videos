@@ -141,3 +141,10 @@ Film 11 v2 (24 Dec, 44 s, owner's notes): the friend never lifts him; they cross
 - MODEL CHOSEN: Unsung Hero - the same small good act again and again, nobody thanks him, then the result walks in. What it lacks and ours adds: a wound, danger, an enemy, a low point, a hook in the first second.
 - DROPPED: my first idea (lighthouse keeper). A stickman film "The Lighthouse" (1 month old) already has the log book and "light it even when no one is watching". Always check uniqueness before showing a script.
 - The gate idea: 10 searches, no big animated film found; one small clay film (Purana Gateman, Nayi Takneek) also has an old gateman and new technology. The kite, the horns and the other-side-of-the-gate reveal are ours.
+
+## Pass 15 - 24 Dec 2026, 23:40: MOTIVATION channels only (owner: "this is a motivation channel"; the gate story was rejected: touching, but nobody wants to work harder after it)
+- 4,677 videos of motivation channels, 1-75 days old: 10.0% reach 3x their channel's median. Poor/rich/money 16.0%, hard work 12.8%, discipline 12.4%, laughed/underestimated 7.2% (but 10x: 4.8% against 3.2%), gym/lift words in the title 8.2% (10x only 0.7%).
+- Biggest: Hard Work Beats Money 62.9M, He Wasn't Better. He Just Started Again. 11.5M, They Laughed. He Kept Going. 9.2M.
+- The cleaner who lifts what the strong ones cannot is proven outside animation (Anatoly's channel). 6 searches: no animated story of it found.
+RULE: after the film the viewer must want to get up and work. Humiliation -> alone -> one centimetre -> work -> public fail -> back the same night -> win. Do not put "gym" in the title.
+FILM 12 "He Cleaned the Floor. Then He Took the Stage." 34 s (owner asked for shorter): insults are iron plates; he carries them, then lifts them.

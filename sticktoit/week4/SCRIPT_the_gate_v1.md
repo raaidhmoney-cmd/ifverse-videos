@@ -1,4 +1,4 @@
-# "They Hated Him for 20 Years. Then the Train Came." - 1-minute film, script v1 (waiting for the owner's GO; nothing rendered)
+# "They Hated Him for 20 Years. Then the Train Came." - 1-minute film, script v1 (DROPPED by the owner: moving, but not motivation)
 16:9, 60 s, phonk, no subtitles, no counter. Plain stickmen, names over heads, sharp painted sets. One accent colour in the whole film: RED (the kite = the flag).
 Names: YOU, SISTER, DRIVER, BOSS, FRIEND, GIRL, MOM. Words only on things: GATE, CLOSED, AUTO, SCHOOL.
 Two things return with their meaning turned round: the RED KITE (what he lost -> what saves) and the HORN (hate -> thank you).
