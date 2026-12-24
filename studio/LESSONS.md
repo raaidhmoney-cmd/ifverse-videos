@@ -224,3 +224,7 @@ Owner rule stays: script + plan to the owner first, make after OK.
 
 ## 24 Dec 23:29 — owner order
 - RULE 21: From the 2nd true-story cartoon on, keep it SHORT: about 35-40 s (about 120-140 words at the slowed narration pace). Roman (51 s) is the last long one.
+
+## 25 Dec 00:51 — owner order
+- 7 true-story Shorts for next week, made now, in order: Roman, Egypt, Magellan, Persian ice (yakhchal), Inca grass bridge, medieval eye salve vs superbug, Antikythera. FULL quality (keep the depth-of-field). Already scheduled posts (Dad 25, Grandma 26, Teacher 27) stay.
+- RULE 22: Never run Chatterbox voice + a render + stills at once: the 8 GB box ran out of memory and killed the voice job. Max two heavy jobs.
