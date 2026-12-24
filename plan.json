@@ -263,7 +263,7 @@
   "ig_media_id": "18210197209340662",
   "ig_story_id": "18002418468050727",
   "fb_video_id": "1844759206754878",
-  "posted_note": "Posted 24 Dec 2026 19:06-19:11 Colombo (post-time test slot 19:01) on YouTube (public, playlist PLIrbjk7HkgaQ), Instagram (Reel + Story) and Facebook (Reel, published at once). Ids above: never post it again."
+  "posted_note": "Posted 24 Dec 2026 19:06-19:10 Colombo (post-time test slot 19:01) on YouTube (public, playlist PLIrbjk7HkgaQ), Instagram (Reel + Story) and Facebook (Reel, published at once). VERIFY 19:12: Instagram REELS permalink OK; Facebook published, video_status ready; the YouTube Data API answered quotaExceeded (403) right after the upload, so YouTube was checked on its public page instead: public, playable, processed up to 1440p (HD). Ids above: never post it again."
  },
  "grandma": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/grandma_1440.mp4",
