@@ -56,3 +56,13 @@ LOOK of the winners: cinematic wide bars, near-black or muted palette with ONE a
 COMMENTS on DISCIPLINE: people quote LINES back (8.1K, 3.4K, 3.6K likes on one-line quotes) and name the device they liked (white subtitles answering the red voice). => write one line worth quoting.
 Small channel proof: 1 MINUTE did ~200x its channel's normal views with a small, specific, true-to-life story, not with a bigger fight.
 OUR FILM therefore: no counter, no labels, wide bars, faces, one accent colour (the boy's yellow), one place (the hall by the door), one object (the drawing), turn at 41-60 s, running only ~20 s, quotable ending.
+
+## Pass 5 - 24 Dec 2026: which videos people watch without skipping (609 videos with real length, views, likes; 175 with a replay curve)
+Owner: analyse first, then make; test a 1-minute film before a 2-minute one. Data: workbench /mnt/files/sti_det2.json. Skip rate and watch time of other channels are private; replay curves are a public hint, not retention.
+- LENGTH (289 videos of niche channels, multiple over the channel's own median): 0-20 s 0.89, 20-30 s 1.00, 30-40 s 1.07, 40-50 s 0.79, 50-60 s 1.40 (only 13 videos), 3-7 min 1.01. LIKES per view rise with length: 0.67% (0-20 s) -> 1.44% (50-60 s) -> 1.77% (3-7 min). So one minute is worth testing.
+- Simply Animated moved to ~1 minute this week: No risk, no freedom 53 s 8.8M in 3 days; Better times will come 59 s 6.9M in 4 days; The One Who Stayed 49 s 3.4M (10 Dec).
+- Their new stories are REAL LIFE, not races: a breakup text at night -> university -> running alone -> graduation; a stadium where everybody leaves and one person still cheers. No counter, small words above the head, warm light in a dark place, one set at a time.
+- Highest like rates are stories about people you love: Are You Okay? 10.5%, Father 5.0%, Best Friend 5.4%, This Kid Will Change Your Perspective 5.3% (89M, 57 s), Mother's Love 2.2% (43.5M, 49 s). Life-and-death races get views but 0.5-1.5% likes.
+- DEVICE that repeats in hits: one LINE comes back at the end with the roles or meaning flipped. "Did you eat?" (mother, for 20 years) -> "Did you eat, Mom?" 3.8M in 11 days.
+- Replay curve: Shorts always peak at the first frame (they loop). Curves that stay high in the middle: Varkyn (a deadly clock: 0.4-0.5 all the way), Are You Okay? (rises to 0.96 at 60%). Long films (47 of 100-360 s): drop to 0.4 in the first 15 s, flat, small rise at 65-75% (the turn), then fall in the credits -> no slow ending.
+RULES for our 1-minute film: feeling + question in the first 3 s; same line repeated 5 times and faster each time, new camera each time; turn at 45-55%; run <= 9 s; the line comes back flipped; last word leads into the first frame.
