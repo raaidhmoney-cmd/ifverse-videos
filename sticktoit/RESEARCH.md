@@ -189,3 +189,11 @@ FILM 15 "The Wind Blew Him Away": 20 s. New figure buff(): the lines of the stic
 - Search showed 257 short rich/poor titles; the readable ones are lists of habits or the same $100, mostly under 100 views. The view counts of most Shorts could not be read, so this is a weak sample. Titles with 'vs' on the 506 tracked channels: 14.8% reach 3x (all 13.1%), so 'vs' alone gives little: the story must carry it.
 - FILM 17 'Rich Dad vs Poor Dad' (44 s): split screen, the same moment on both sides (fall, exam, stairs, storm). It does not mock the poor or the rich: the gesture 'again' is the inheritance. The white line breaks when YOU comes back for the other one.
 - Music: kiravale phonk, uncut from 0:00 (BT .4612, holes at beats 29-32 and 60-64, drops 32, 64, 96).
+
+## Pass 22 (25 Dec 01:50): the whole of YouTube, for a different kind of script
+- 29 plain story searches (last month / last week): 571 videos up to 7 minutes. Feeds of 506 motivation channels: 3,468 videos, 1-21 days old, 13.1% reach 3x their channel's median.
+- By title word: money 26.3% (114), death/last 25.0% and the most 10x hits, 15.6% (only 32), mom/dad 25.0% (40), crowd 23.1% (91), work/boss 20.6% (165); vs 14.6% (1,099), question 13.0%, fear/overthinking 9.1%, alone/ignored 6.1%, one more/last step 5.3% (19).
+- Digging out of a bear cave (motivation vs discipline vs obsession): 56.5M, 17.7M, 11.3M from a channel with an 11K median. Already copied by several channels: skip.
+- Outside the niche, wordless films with DEATH as a person travel far: Dji. Death Fails 26M, The Life of Death 16M, a Short 'When death gifts you time' 3M in 5 days.
+- 12 checks for our turn (DEATH takes the lazy copy on the sofa, not him): not seen in 173 titles. Near ones: Death Knocked on His Door But Not to Take Him (321 views), LAST DAY (25).
+- Limit: titles and view counts, not full viewings.
