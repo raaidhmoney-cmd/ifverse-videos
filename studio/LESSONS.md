@@ -221,3 +221,6 @@ Owner rule stays: script + plan to the owner first, make after OK.
 - RULE 20: Never use `--concurrency=2` on SwiftShader here: one GPU process serves both tabs and the render stalled (11 frames in 15 min). Use concurrency 1, MSAA 2, shadow map 2048, `post.pre=false`, `--timeout=300000` (first frame needs > 30 s).
 - Speed measured: ~5-16 s per 720x1280 frame, so a 10 s test is ~45-80 min. Plan full 60 s videos as overnight renders.
 - Voice: Chatterbox (MIT, offline, default voice, exaggeration 0.7, cfg 0.35) reads the Roman script at ~4.2 words/s, 43.6 s for 183 words; ~45 s CPU per line.
+
+## 24 Dec 23:29 — owner order
+- RULE 21: From the 2nd true-story cartoon on, keep it SHORT: about 35-40 s (about 120-140 words at the slowed narration pace). Roman (51 s) is the last long one.
