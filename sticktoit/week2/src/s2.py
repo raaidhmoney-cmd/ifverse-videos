@@ -1,6 +1,7 @@
 """Stick To It engine 2: one continuous world, parallax layers, gliding camera, IK stick figures, impact FX."""
 import math, random, subprocess, os, sys
 import numpy as np, cv2, cairocffi as cairo
+cv2.setNumThreads(1)
 from multiprocessing import Process
 sys.path.insert(0, '/home/claude/neon')
 W, H, FPS = 1080, 1920, 60
@@ -132,12 +133,19 @@ def man(c, x, y, h, p, face=1, col=WHITE, label=None, lab_col=None, a=1., lw=.05
         c.new_path(); c.move_to(*pts[0]); [c.line_to(*q) for q in pts[1:]]
         if outline: c.set_source_rgba(*INK); c.set_line_width(ww + max(5, h*.014)); c.stroke_preserve()
         c.set_source_rgba(*cc); c.set_line_width(ww); c.stroke()
+        if outline and h > 200:                              # light from the upper left, soft shade on the lower right
+            lum = cc[0]*.3 + cc[1]*.59 + cc[2]*.11; o = ww*.25; c.set_line_width(ww*.44)
+            sh_ = (.36, .42, .62, .24) if lum > .8 else (0, 0, .03, .20); c.set_source_rgba(*sh_); c.move_to(pts[0][0] + o, pts[0][1] + o*.6); [c.line_to(q[0] + o, q[1] + o*.6) for q in pts[1:]]; c.stroke()
+            if lum <= .8: c.set_source_rgba(1, 1, 1, .15); c.set_line_width(ww*.36); c.move_to(pts[0][0] - o, pts[0][1] - o*.6); [c.line_to(q[0] - o, q[1] - o*.6) for q in pts[1:]]; c.stroke()
     toe = .055*h
     def lg(k, f, cc, q): limb([hip, k, f, (f[0] + toe*math.cos(q), f[1] - toe*math.sin(q))], cc)
     lg(fk, fft, far, -min(.9, p['ff'][1]*4)); limb([s0, fe, fh], far)
     limb([hip, sh], col, w*1.18); lg(nk, nft, col, -min(.9, p['nf'][1]*4))
     if outline: circ(c, *head, hr + max(2.5, h*.007), INK)
     circ(c, *head, hr, col)
+    if outline and h > 200:
+        lum = col[0]*.3 + col[1]*.59 + col[2]*.11; g = cairo.RadialGradient(head[0] - hr*.35, head[1] - hr*.4, hr*.15, head[0], head[1], hr)
+        g.add_color_stop_rgba(0, 1, 1, 1, .0 if lum > .8 else .34); g.add_color_stop_rgba(.55, 1, 1, 1, 0); g.add_color_stop_rgba(.62, .30, .36, .58, 0); g.add_color_stop_rgba(1, .30, .36, .58, .42 if lum > .8 else .30); c.set_source(g); c.arc(*head, hr, 0, 2*PI); c.fill()
     if eyes:
         for ex in (.25, .65): 
             c.set_source_rgba(*eyes); c.set_line_width(hr*.2); c.move_to(head[0] + hr*(ex-.16), head[1] - hr*.22); c.line_to(head[0] + hr*(ex+.14), head[1] - hr*.02); c.stroke()
@@ -159,7 +167,7 @@ def burst(c, x, y, t, t0, col=(1, .95, .8, 1), R=260, n=14, seed=0, life=.38):
         an = 2*PI*i/n + r.uniform(-.15, .15); L = R * r.uniform(.6, 1.15); e = eout(u)
         c.set_source_rgba(*col[:3], (1-u)); c.set_line_width(9 * (1-u) + 1)
         c.move_to(x + math.cos(an)*L*max(0, e-.35), y + math.sin(an)*L*max(0, e-.35)); c.line_to(x + math.cos(an)*L*e, y + math.sin(an)*L*e); c.stroke()
-    if u < .22: circ(c, x, y, R*.20*(1-u*3), (1, 1, 1, .9))
+    if u < .12: circ(c, x, y, R*.13*(1-u*6), (1, 1, 1, .85))
     c.new_sub_path(); c.arc(x, y, R*.9*eout(u), 0, 2*PI); c.set_source_rgba(*col[:3], .5*(1-u)); c.set_line_width(7*(1-u)+.5); c.stroke()
 def dust(c, x, y, t, t0, n=10, seed=0, col=(.75, .66, .6, 1), R=90, life=.8, vx=0., a=.4):
     u = (t - t0) / life
@@ -196,8 +204,41 @@ def finish(s, warm=1.0):
         m = np.clip(1.10 - .55*d*d, .5, 1.); _v = cv2.merge([(m*255).astype(np.uint8)]*3)
         x = np.arange(256)/255.; _v = (_v, np.clip((x + .10*(x - .5)*(1 - abs(2*x-1)))*255*1.0, 0, 255).astype(np.uint8))
     return cv2.LUT(cv2.multiply(a, _v[0], scale=1/255.), _v[1])
+class ED:                                                    # set by each film
+    HITS = []; SOFT = []; BEAT = None; DROP = None; END = 999; SPEED = None; FG = None; CAM = None; NOBLUR = []
+def warp(t):
+    """time nearly stops on every hit, then catches up: the hit itself stays on the beat"""
+    for h in ED.HITS:
+        d = (t - h)/.30
+        if -1 < d < 1: return h + .30*(.30*d + .70*d*abs(d)**1.6)
+    return t
+def one(draw, t):
+    s, c = surf(W, H); draw(c, t)
+    if ED.FG: ED.FG(c, t)
+    return s
+def post(a, t):
+    k = 0.; r = 0.; ca = 0.
+    for n, h in enumerate(ED.HITS):
+        d = t - h
+        if 0 <= d < .55: e = math.exp(-d*9); k += .085*e; r += (1.1 if n % 2 else -1.1)*e; ca = max(ca, 7*(1 - d/.12)) if d < .12 else ca
+        elif -.30 < d < 0: k += .030*ease((d + .30)/.30)
+    if ED.BEAT and ED.DROP is not None and ED.DROP <= t < ED.END: k += .011*math.exp(-((t - ED.DROP) % ED.BEAT)*14)
+    if k > .0015:
+        M = cv2.getRotationMatrix2D((W/2, H*.56), r, 1 + k + abs(r)*.012); a = cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    if ca > .8:
+        q = int(round(ca)); b_, g_, r_ = cv2.split(a); b_ = np.roll(b_, -q, 1); r_ = np.roll(r_, q, 1); a = cv2.merge([b_, g_, r_])
+    return a
 def frame(draw, t):
-    s, c = surf(W, H); draw(c, t); return finish(s)
+    tw = warp(t); n = 1
+    if ED.SPEED and not any(a <= t < b for a, b in ED.NOBLUR):
+        v = ED.SPEED(tw)/FPS; n = 4 if v > 13 else 3 if v > 7 else 1
+    if n == 1: a = finish(one(draw, tw))
+    else:                                                    # half-open shutter
+        acc = None
+        for q in range(n):
+            im = np.frombuffer(one(draw, warp(t + q*.55/FPS/n)).get_data(), np.uint8).reshape(H, W, 4).astype(np.uint16); acc = im if acc is None else cv2.add(acc, im)
+        m = (acc//n).astype(np.uint8); s = cairo.ImageSurface.create_for_data(bytearray(m.tobytes()), cairo.FORMAT_ARGB32, W, H); a = finish(s)
+    return post(a, t)
 def _part(draw, i0, i1, path):
     cv2.setNumThreads(1)
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-threads", "1", "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-pix_fmt", "yuv420p", path], stdin=subprocess.PIPE)

@@ -8,7 +8,10 @@ MS = lambda t: K(t, [(0, 100.), (1.75, 100.), (1.9, 40.), (3.0, 40.), (3.15, 15.
 MODT = [(0, 'day'), (4.3, 'day'), (5.0, 'rain'), (8.6, 'rain'), (9.1, 'day'), (10.6, 'day'), (11.1, 'night'), (11.8, 'night'), (12.3, 'sunset'), (13.2, 'sunset'), (13.7, 'snow'), (15.2, 'snow'), (15.7, 'night'), (16.4, 'night'), (16.9, 'day'), (18.2, 'day'), (19.4, 'sunset'), (27, 'sunset'), (28, 'dawn'), (99, 'dawn')]
 def bill(c, x, y, s=1., rot=0., txt="$100"):
     c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s); box(c, -62, -32, 124, 64, rgb('#7ddc9c'), 7, INK, 6); circ(c, 0, 0, 23, rgb('#4fae72')); text(c, txt, 0, 11, 30, font="Anton", sp=1, out=.12); c.restore()
-def purse(c, x, y, v, col): text(c, f"${v:,.0f}", x, y, 104, col, font="Anton", sp=3, out=.09)
+def plate(c, s, x, y, size, a=1.):
+    c.select_font_face("Anton"); c.set_font_size(size); w = sum(c.text_extents(q)[4] + 3 for q in s) + size*.5
+    if a > 0: box(c, x - w/2, y - size*1.06, w, size*1.28, (.03, .035, .08, .88*a), size*.22, (1, 1, 1, .16*a), 4)
+def purse(c, x, y, v, col): plate(c, f"${v:,.0f}", x, y, 104); text(c, f"${v:,.0f}", x, y, 104, col, font="Anton", sp=3, out=.09)
 def shopfront(c, x, w, name, col, h=430):
     box(c, x, -50 - h, w, h, mixc(col, (0, 0, 0, 1), .25), 10, INK, 8); box(c, x + 22, -50 - h + 118, w - 44, h - 175, (.92, .96, 1, .55), 8, INK, 6); box(c, x - 14, -50 - h + 70, w + 28, 46, col, 8, INK, 7); text(c, name, x + w/2, -50 - h + 54, 50, font="Anton", sp=4)
 def person(c, x, p, col, h=460, face=1, y=6, **k): shadow(c, x, y, h); return man(c, x, y, h, p, face, col=col, **k)
@@ -65,7 +68,7 @@ def store(c, x, lvl, t, grow):
         W2, H2 = (640, 520) if lvl == 2 else (820, 700); box(c, x - W2/2, -20 - H2, W2, H2, rgb('#c5643f') if lvl == 2 else rgb('#2c6e8f'), 10, INK, 9)
         for f_ in range(1 if lvl == 2 else 2):
             for i in range(4 if lvl == 2 else 5): box(c, x - W2/2 + 44 + i*(W2-60)/(4 if lvl == 2 else 5), -20 - H2 + 42 + f_*118, 96, 84, rgb('#ffe39a'), 6, INK, 6)
-        yb = -300; box(c, x - W2/2 - 18, yb - 74, W2 + 36, 84, rgb('#ffcf5c'), 12, INK, 9); text(c, "TEA HOUSE", x, yb - 8, 78, INK, font="Anton", sp=8, out=0)
+        yb = -300; box(c, x - W2/2 - 18, yb - 74, W2 + 36, 84, rgb('#ffcf5c'), 12, INK, 9); text(c, "TEA HOUSE", x, yb - 6, 60, INK, font="Anton", sp=8, out=0)
         box(c, x - W2/2 + 36, -258, W2 - 260, 170, rgb('#fff0c4'), 8, INK, 7); box(c, x + W2/2 - 200, -270, 150, 250, rgb('#ffe9b0'), 6, INK, 8); box(c, x + W2/2 - 184, -254, 118, 234, rgb('#5a3b2c'), 4, INK, 5) if lvl == 2 else box(c, x + W2/2 - 184, -254, 118, 234, rgb('#ffdf8a'), 4, INK, 5)
     c.restore()
 PB = Path([(0, 60), (.7, 90), (2.6, 500), (3.4, 520), (3.7, 540), (6.0, 990), (30, 990)], DUR)
@@ -122,11 +125,13 @@ def draw(c, t):
         box(c, 0, y0 - 74, W, 148, INK); box(c, 0, y0 - 74, W, 6, GOLD); box(c, 0, y0 + 68, W, 6, GOLD); d = DAY(t); text(c, f"DAY {d:.0f}", 540, y0 + 38, 108, font="Anton", sp=8, out=0, scale=1 + .05*max(0, 1 - (t % .45)/.15)*(t > 9))
         purse(c, 200, 330 if k == 0 else 330 - 1100*k, MS(t), mixc(rgb('#8df0ae'), RED, 1 - MS(t)/100)); 
     v = MB(t); a = 1 - seg(t, 22.4, 23.0)
+    if a > 0 and k < .4: plate(c, f"${v:,.0f}", lerp(185, 540, k), lerp(1135, 330, k), 92 + 52*k, a*(1 - k/.4))
     if a > 0: text(c, f"${v:,.0f}", lerp(185, 540, k), lerp(1135, 330, k), 92 + 52*k, rgb('#8df0ae') if v > 0 else RED, font="Anton", sp=3, out=.09, a=a)
     if t > 27.2: text(c, "DAY 1", 540, 340, 150, font="Anton", sp=8, out=.07, scale=back(seg(t, 27.2, 27.5)))
     flash(c, t, DROP)
 EV = [(0, 'whoosh', .8), (.12, 'coin', 1), (.14, 'thud', .8), (1.8, 'coin', .9), (3.05, 'coin', .9), (3.2, 'coin', .9), (4.15, 'coin', .9), (5.1, 'bus', .5), (6.5, 'bus', .5), (7.25, 'coin', 1.2), (7.6, 'riser', .8), (9, 'impact', 1), (10.9, 'impact', .9), (13.5, 'impact', .9), (16.5, 'impact', 1), (19.6, 'whoosh', 1), (25.45, 'coin', 1.2), (27.2, 'thud', .9), (27.22, 'ding', .6)] + [(9.2 + i*.3, 'coin', .35) for i in range(33)]
 TT = [0, .2, 1.2, 1.9, 2.8, 3.3, 4.3, 5.2, 6.4, 7.4, 8.4, 9.2, 10.4, 11.0, 12.2, 13.6, 14.6, 16.6, 18.4, 19.3, 20.2, 20.9, 22.5, 23.6, 24.7, 25.6, 26.8, 27.4, 28.4, 29.8]
+ED.HITS = [10.9, 13.5, 16.5, 25.45]; ED.BEAT = 60/134.; ED.DROP = 9.0; ED.END = 19.4; ED.FG = foreground('grass', CB, 21.2, 99, 1500); ED.SPEED = None
 if __name__ == "__main__":
     if sys.argv[1] == 'sheet': sheet(draw, TT, '/tmp/a.jpg')
     else: render(draw, DUR, 'out/a3_v.mp4'); mux('out/a3_v.mp4', EV, "406091c0-ELECTROSOULS.mp3", 108.5 - DROP, DUR, 'out/3 - Same 100 Dollars.mp4'); print('ok')

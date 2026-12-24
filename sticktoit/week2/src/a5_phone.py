@@ -95,7 +95,6 @@ def draw(c, t):
         paper(c, 1500, -760, .03, 1.15) if t < 7.15 or t > 8.7 else None
         for i in range(int(K(t, [(15.2, 0.), (18.2, 9., lin)]))): box(c, 1530 - (i % 2)*8, -236 - i*13, 130, 13, (1, 1, 1, 1), 2, INK, 4)      # finished pages
         t > 14.8 and box(c, 1370, -234, 140, 14, (1, 1, 1, 1), 2, INK, 4)
-        shade(c, px, -300, 560, (.75, .4, 1.), .30 + .05*math.sin(t*17), ry=620) if t < 13 else None      # light of the screen in the room
         # box that swallows the phone
         bx = 850
         if t > 11.8: g = back(seg(t, 11.8, 12.1)); lid = 1 - ease(seg(t, 13.85, 14.05))
@@ -134,6 +133,7 @@ def draw(c, t):
     flash(c, t, DROP); flash(c, t, CUT, .9, .35)
 EV = [(0, 'whoosh', 1), (.2, 'thud', .6), (.95, 'thud', .9), (2.75, 'whoosh', .9), (3.1, 'no', .7), (4.25, 'whoosh', .9), (4.65, 'no', .8), (7.2, 'swoosh_up', .8), (7.6, 'riser', .8), (9.1, 'impact', 1), (10.0, 'impact', 1), (10.9, 'impact', 1), (11.6, 'whoosh', .7), (12.0, 'thud', .7), (12.4, 'thud', .8), (13.12, 'impact', .9), (14.05, 'impact', 1), (14.06, 'clank', 1), (14.9, 'click', 1), (18.55, 'ding', .9), (22.3, 'impact', 1), (22.31, 'clank', .7), (24.45, 'ding', .7)] + [(4.8 + i*.22, 'pop', .35) for i in range(13)] + [(15.2 + i*.36, 'swoosh_up', .3) for i in range(9)]
 TT = [0, .3, .9, 1.5, 2.4, 3.2, 4.0, 4.7, 5.6, 6.8, 7.5, 8.0, 8.8, 9.15, 9.6, 10.05, 10.95, 11.6, 12.2, 12.7, 13.2, 13.6, 14.1, 15.3, 18.0, 19.2, 21.2, 22.35, 24.6, 26.8]
+ED.HITS = [9.1, 10.9, 13.12, 22.3]; ED.BEAT = 60/92.5; ED.DROP = 9.0; ED.END = 18.5; ED.FG = None; ED.SPEED = speedof(CAM)
 if __name__ == "__main__":
     if sys.argv[1] == 'sheet': sheet(draw, TT, '/tmp/a.jpg')
     else: render(draw, DUR, 'out/a5_v.mp4'); mux('out/a5_v.mp4', EV, "de28f122-Irokz_-_FUNK_UNIVERSO_Slowed.mp3", 41.35 - DROP, DUR, 'out/5 - Put It Down.mp4'); print('ok')

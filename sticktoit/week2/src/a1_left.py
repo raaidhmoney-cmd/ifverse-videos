@@ -170,7 +170,7 @@ def draw(c, t):
         tt = 9.05 + k*.24
         if tt < 20.2: dust(c, X(tt) - 40, hy, t, tt, n=5, seed=k, R=60, life=.45, col=(.6, .65, .8, 1) if tt < 17 else (.95, .75, .65, 1))
     burst(c, J['nh'][0], J['nh'][1], t, 5.38, rgb('#c9b2ff'), 300, seed=1); burst(c, DX + 60 + 700*(t-14.8), -400, t, 14.8, rgb('#c9b2ff'), 340, seed=2)
-    burst(c, WX + 60 + 700*(t-13), -360, t, 13.0, rgb('#ffd0b0'), 420, seed=3); debris(c, WX + 190, -400, t, 13.0, n=34, seed=4, col=rgb('#a5495a'), v=1250, size=62, ground=60, dirx=.9)
+    burst(c, WX + 250 + 700*(t-13), -330, t, 13.0, rgb('#ffd0b0'), 420, seed=3); [debris(c, WX + 190 + dx_, yy_, t, 13.0, n=9, seed=40 + k_, col=rgb('#a5495a'), v=1050, size=66, ground=60, dirx=.9) for k_, (dx_, yy_) in enumerate(((-60, -110), (60, -230), (-50, -350), (60, -470), (-50, -590), (50, -710)))]
     c.restore()
     st = seg(t, 5.7, 6.7)*(1 - seg(t, 8.75, 9.02))         # sandstorm in front
     if st > 0:
@@ -183,6 +183,7 @@ def draw(c, t):
     fl = max(0, .75*(1 - (t-9.0)/.16) if 9 <= t < 9.16 else 0)
     if fl: c.set_source_rgba(1, 1, 1, fl); c.paint()
 EV = [(.0, 'whoosh', 1), (.44, 'thud', 1.1), (.46, 'impact', .5), (.5, 'bus', .5), (1.65, 'step', .6), (2.2, 'step', .6), (3.75, 'thud', .7), (5.28, 'whoosh', .8), (5.38, 'impact', .9), (6.0, 'bus', .5), (7.4, 'bus', .5), (8.2, 'thud', .6), (7.6, 'riser', .8), (9.0, 'impact', 1), (10.9, 'whoosh', .8), (13.0, 'impact', 1), (13.02, 'clank', .7), (14.6, 'whoosh', .7), (14.8, 'impact', 1), (23.75, 'pop', .8), (24.7, 'whoosh', .6)] + [(9.1 + i*.24, 'step', .4) for i in range(46)] + [(3 + i*.42, 'step', .45) for i in range(12)]
+ED.HITS = [5.38, 13.0, 14.8]; ED.BEAT = .4644; ED.DROP = 9.0; ED.END = 20.2; ED.FG = foreground('grass', CAMK); ED.SPEED = speedof(CAMK)
 if __name__ == "__main__":
     if sys.argv[1] == 'sheet': sheet(draw, [0, .2, .4, 1.0, 1.9, 2.9, 3.5, 4.4, 5.2, 5.45, 5.8, 7.0, 8.3, 8.8, 9.3, 10.4, 11.15, 12.4, 13.1, 14.3, 14.85, 16.5, 18.6, 19.9, 20.8, 21.7, 23.0, 24.2, 25.4, 27.6], '/tmp/a1.jpg')
     else:

@@ -65,7 +65,7 @@ def draw(c, t):
         if q - .3 < t <= q: gift(c, J['nh'][0] + 6, J['nh'][1] - 44, .1, i)
         if i == 0 and t <= q: gift(c, J['nh'][0] + 6, J['nh'][1] - 44, .1, 0) if t <= q - .3 else None
     dust(c, 2420, 30, t, 4.6, n=18, seed=5, R=170)
-    for w in WX: burst(c, w[0] - 60 - 700*(t - w[1]), -380, t, w[1], mixc(w[3], (1, 1, 1, 1), .5), 420, seed=3); debris(c, w[0] - 160, -400, t, w[1], n=34, seed=4, col=w[3], v=1250, size=62, ground=60, dirx=-.9)
+    for w in WX: burst(c, w[0] - 230 - 700*(t - w[1]), -340, t, w[1], mixc(w[3], (1, 1, 1, 1), .5), 420, seed=3); [debris(c, w[0] - 160 + dx_, yy_, t, w[1], n=9, seed=40 + k_, col=w[3], v=1050, size=66, ground=60, dirx=-.9) for k_, (dx_, yy_) in enumerate(((-60, -110), (60, -230), (-50, -350), (60, -470), (-50, -590), (50, -710)))]
     for k in range(66):
         tt = 9.05 + k*.25; tt < t and t - tt < .5 and dust(c, X(tt) + 40, 34, t, tt, n=5, seed=k, R=60, life=.45, col=(.7, .72, .85, 1))
     c.restore()
@@ -75,6 +75,7 @@ def draw(c, t):
     flash(c, t, DROP)
 EV = [(q, 'whoosh', .8) for q in TH] + [(q + .72, 'thud', .7) for q in TH] + [(q + .72, 'no', .5) for q in TH] + [(4.6, 'impact', .9), (4.62, 'thud', 1), (5.2, 'no', .9), (7.4, 'riser', .9), (9, 'impact', 1), (11.4, 'impact', 1), (11.42, 'clank', .7), (13.1, 'whoosh', .9), (15.1, 'impact', 1), (15.12, 'clank', .7), (21.8, 'ding', .8)] + [(.1 + i*.26, 'step', .4) for i in range(16)] + [(9.1 + i*.25, 'step', .4) for i in range(66)]
 TT = [0, .3, .5, .9, 1.4, 2.35, 3.2, 3.9, 4.4, 4.8, 5.5, 6.8, 8.0, 8.8, 9.05, 9.5, 10.6, 11.35, 11.55, 13.3, 14.2, 15.2, 16.8, 18.2, 19.6, 21.0, 22.2, 23.4, 24.6, 25.9]
+ED.HITS = [4.6, 11.4, 15.1]; ED.BEAT = .4644; ED.DROP = 9.0; ED.END = 26; ED.FG = foreground('grass', CAM); ED.SPEED = speedof(CAM)
 if __name__ == "__main__":
     if sys.argv[1] == 'sheet': sheet(draw, TT, '/tmp/a.jpg')
     else: render(draw, DUR, 'out/a6_v.mp4'); mux('out/a6_v.mp4', EV, "a7f71fd9-Irokz_-_FUNK_UNIVERSO.mp3", 75.05 - DROP, DUR, 'out/6 - Stop Chasing.mp4'); print('ok')

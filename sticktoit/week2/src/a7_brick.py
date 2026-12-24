@@ -88,7 +88,7 @@ def scene(c, t):
         if t >= 27.6: brick(c, x1 + 200, 0, 7); burst(c, x1 + 200, -10, t, 27.6, GOLD, 320, n=18, seed=3)
         shadow(c, 700, 14, HM); man(c, 690, 14, HM, P(UP, head=.1, n=(.05, .30)), -1, col=TOD, label="TODAY" if t < 27.6 else None)
     b_ = lambda a, e: back(seg(t, a, a + .2))*(1 - seg(t, e - .15, e))
-    bubble(c, 175, -480, "I'LL START TOMORROW", b_(-1, 1.0), 610); bubble(c, 250, -470, "TOMORROW.", b_(2.4, 4.4)); bubble(c, 270, -470, "ONE BRICK?? LOL", b_(4.6, 5.6), 460); bubble(c, 250, -470, "TOMORROW.", b_(10.2, 12)); bubble(c, 250, -470, "TOMORROW.", b_(13.6, 15.4)); bubble(c, 250, -470, "TOMORROW.", b_(17.4, 19.1))
+    bubble(c, 222, -480, "I'LL START TOMORROW", b_(-1, 1.0), 590); bubble(c, 250, -470, "TOMORROW.", b_(2.4, 4.4)); bubble(c, 270, -470, "ONE BRICK?? LOL", b_(4.6, 5.6), 460); bubble(c, 250, -470, "TOMORROW.", b_(10.2, 12)); bubble(c, 250, -470, "TOMORROW.", b_(13.6, 15.4)); bubble(c, 250, -470, "TOMORROW.", b_(17.4, 19.1))
     c.restore(); return m, n, u
 PT = Path([(0, 120), (20.9, 80), (21.3, -95), (22.6, -95), (24.3, 850), (24.9, 870), (25.3, 1110), (31, 1110)], DUR)
 def draw(c, t):
@@ -102,6 +102,7 @@ def draw(c, t):
     flash(c, t, DROP); flash(c, t, .13, .35, .1)
 EV = [(0, 'whoosh', .6), (.13, 'impact', 1), (.14, 'clank', .9), (1.9, 'pop', .8), (4.6, 'pop', .8), (5.62, 'whoosh', .9), (5.95, 'impact', 1), (5.97, 'clank', .9), (7.6, 'riser', .8), (9, 'impact', 1), (10.2, 'pop', .7), (13.6, 'pop', .7), (17.4, 'pop', .7), (16.6, 'impact', 1), (19.7, 'impact', 1), (20.0, 'bus', .9), (20.9, 'whoosh', 1), (21.6, 'impact', .8), (22.0, 'bus', .9), (23.0, 'impact', .8), (23.2, 'door', .8), (25.3, 'door', 1), (27.6, 'impact', .9), (27.62, 'clank', .9)] + [(1.6 + .8*k + .58, 'clank', .55) for k in range(5)] + [(9 + B*k + .4, 'clank', .5) for k in range(13)]
 TT = [0, .15, .9, 2.2, 3.5, 4.9, 5.65, 5.97, 6.6, 7.7, 8.7, 9.3, 10.5, 11.8, 13.0, 14.4, 15.8, 16.7, 18.2, 19.5, 20.6, 21.1, 22.0, 23.3, 24.0, 24.7, 25.4, 26.9, 27.7, 29.5]
+ED.HITS = [.13, 5.95, 16.6, 27.6]; ED.BEAT = 60/106.; ED.DROP = 9.0; ED.END = 19.3; ED.FG = foreground('grass', CAM, 0, 99, 1900); ED.SPEED = speedof(CAM)
 if __name__ == "__main__":
     if sys.argv[1] == 'sheet': sheet(draw, TT, '/tmp/a.jpg')
     else: render(draw, DUR, 'out/a7_v.mp4'); mux('out/a7_v.mp4', EV, "816f267a-FUNK_DE_BELEZA_SLOWED.mp3", 90.65 - DROP, DUR, 'out/7 - One Brick a Day.mp4'); print('ok')
