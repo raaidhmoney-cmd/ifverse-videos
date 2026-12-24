@@ -115,3 +115,10 @@ Owner on film 8 v1 (Train of Days): "does not have big motivation". Right: a cle
 RULE FOR EVERY FILM: real loss -> alone -> a reason -> hard work shown -> one more fall -> win. A clever device alone is not enough.
 FILM 8 v2 "Life Knocked Him Down. He Got Up at 9.": boxing LIFE; every glove word cuts to the real event. The same hand three times: DAD to the boy, the boy to YOU, YOU to LIFE.
 
+## Pass 12 - 24 Dec 2026, 22:40: which subject for the next 1-minute film (76 more searches; 785 videos of 40-240 s from the last 12 months, 688 channels; stills of 12)
+- Share of videos above 100K by subject (words in the title, 606 animated/film titles): failing an exam / last attempt 26% (6 of 23), family 12%, regret 9%, lust-dopamine-phone 8%, love/lonely 8%, underdog 3%, discipline 2%, tomorrow/time 2%, fear 0%, money 0%. Small groups, and a few of the exam hits are live action or a song: a strong hint, not proof.
+- Exam films right now: POV You Got AIIMS 179K in 7 days, 50 Days Left for JEE 156K in 3 weeks, NEET Dropper's Last Attempt 96K. Mostly India.
+- One channel, same style, only the subject changes (Day One Films): DISCIPLINE 7.7M, Lust 3.7M, DOPAMINE 707K, READY 129K, Loneliness 69K, Stop Saying Later 64K. The first film on a subject wins; the repeats sink.
+- Length (90 s or less against longer): no difference.
+- Nothing found with one lit window as the story.
+
