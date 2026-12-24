@@ -66,3 +66,9 @@ Owner: analyse first, then make; test a 1-minute film before a 2-minute one. Dat
 - DEVICE that repeats in hits: one LINE comes back at the end with the roles or meaning flipped. "Did you eat?" (mother, for 20 years) -> "Did you eat, Mom?" 3.8M in 11 days.
 - Replay curve: Shorts always peak at the first frame (they loop). Curves that stay high in the middle: Varkyn (a deadly clock: 0.4-0.5 all the way), Are You Okay? (rises to 0.96 at 60%). Long films (47 of 100-360 s): drop to 0.4 in the first 15 s, flat, small rise at 65-75% (the turn), then fall in the credits -> no slow ending.
 RULES for our 1-minute film: feeling + question in the first 3 s; same line repeated 5 times and faster each time, new camera each time; turn at 45-55%; run <= 9 s; the line comes back flipped; last word leads into the first frame.
+
+## Pass 6 - 24 Dec 2026: LUST films (10 searches, 310 videos, views from the search pages)
+Hits: Lust Is Killing You (Day One Films) 3.65M; LUST VS LOVE (Monk Mode Films, thumbnail "1,000 OR 1?") 2.9M, its parts 2-9 fall from 730K to 63K; The Final Boss Every Man Must Defeat 1.7M; Give me 118 seconds 1.56M; The 7 Levels of Lust Addiction 517K.
+Copies with the same titles ("Lust Is Killing You", "Lust vs Love") mostly have 200-7,000 views.
+What the two big ones share: bed + phone at 3 AM; ONE hot colour (pink/red or orange) that means lust in a dark, almost grey world; a face that shows it felt good, then the price; a real person (the girl with the umbrella) against the endless screen; one short text at a time.
+Ours: "She Only Came at 2 AM." 16:9, 1 minute, phonk all through. LUST is a masked woman made of phone light who takes one thing from his shelf every night; behind the mask there is nobody. No counter. Nothing sexual on screen (YouTube limits it, and the story is stronger without it).
