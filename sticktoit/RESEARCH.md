@@ -167,3 +167,9 @@ FILM 14 "He Quit His Dream. Then His 10-Year-Old Self Knocked.": 60 s, 25 spoken
 - 10 searches. Live action does well (How To Force Your Skinny Arms To Grow 8.2M in 3 months; 48-77 kg natural 2.7M); stickman versions are nearly all "Day 1 vs Day 365" and sit near 0 views. No film found where a mirror shows the future body.
 FILM 15 "The Wind Blew Him Away": 20 s. New figure buff(): the lines of the stickman grow into muscles. Food, sleep and training are shown, no shortcut. The gust returns at the end.
 - Title/caption opener from the owner: "Give me 20 seconds. I will motivate you." (a film titled "Give me 118 seconds" had 1.56M, pass 6). Add two or three words of the story behind it so titles do not repeat.
+
+
+## Pass 19 (25 Dec): why the first gym film failed
+- 'The Wind Blew Him Away' was rejected by the owner: a wind gag reads as comedy, and the room was empty.
+- Replacement 'They Filmed Him' (36 s): real humiliation (pinned under an empty bar, filmed), 5 AM alone, one year on one bench, stuck again, lifts it, then helps the next thin boy.
+- Rules kept: phones and the pinned man visible from frame one; the body change shown from the front in the same place, three times; name tags never cover the bar.
