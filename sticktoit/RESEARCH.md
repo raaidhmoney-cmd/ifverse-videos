@@ -214,3 +214,13 @@ FILM 15 "The Wind Blew Him Away": 20 s. New figure buff(): the lines of the stic
 - YouTube staff (Sherman): no unlock from posting a set number per day, no best hour, no ideal length; delete + re-upload risks looking like spam.
 - 1 Oct 2026: channels that mainly re-upload others' clips get less Shorts feed reach; re-evaluated after moving to original work. UNPROVEN link to us: this channel held 4 old car videos (now private). Ask the owner whether they were his own.
 - Plan: lead with "vs" races, then "They tried to stop him" stories; vertical for the Shorts feed.
+
+## Pass 25 (25 Dec 2026, 03:25): winners read frame by frame (one frame per second)
+- LOOK (owner approved 03:36, "maintain this"): plain stickmen in real 3D sets, one warm light in a dark place, fog, rain, thin ink line. Engine: week4/src/film21_lunchbox (three.js, eng.js + film.js + run.js). The flat, many-coloured look of films 16-20 was rejected.
+- One place, one idea, understood in the first second. Films 19 and 20 jumped between four men and four gags: rejected.
+- Fastest now: NEVER STOP "Its Just an Old Pistol" 7.5M in 1 day, "Blanket" 3.3M in 19 h, "Hat" 3M (an old object, then the story behind it, 35-40 s, 2-4 short lines of speech). Alteron: 4 videos, 33M views, "Who are you smiling for?" 22M (one metaphor, one red light, a crowd).
+- Race format that works: all lanes visible the whole time, the same task, one question on top until the end (Varkyn prison 30M, MindFrame mine 26M, one bar 36M).
+- Weak on the same channels: several topics in one video, much text, abstract lessons (MindFrame 75K, 85K).
+- Another channel is also called STICK TO IT (@ivo-d5u5e, 34.8K subs, "Overthinker vs Doer" 14M).
+- Our Instagram: 143/158/131/123 views, skip 42.5/31.4/41.3/61%, 1 share in total.
+- Rule: our own stories, never their objects, titles or scenes.

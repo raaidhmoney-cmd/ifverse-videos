@@ -209,7 +209,7 @@
    "music": "kiravale phonk 593656 (free track the owner sent), full quality file"
   },
   {
-   "day": "2026-12-31",
+   "day": null,
    "slot": "short",
    "series": "WHO CAN ESCAPE 1",
    "file": "19 - Who Escapes the Phone.mp4",
@@ -228,12 +228,13 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "sent to the owner 25 Dec: he adds his song, uploads as Private, then says Done",
+   "yt_status": "rejected by the owner 25 Dec 03:18, do not post",
    "repo_file": null,
-   "music": "kiravale phonk 593656 (free track the owner sent), full quality file"
+   "music": "kiravale phonk 593656 (free track the owner sent), full quality file",
+   "old_day": "2026-12-31"
   },
   {
-   "day": "2027-01-01",
+   "day": null,
    "slot": "short",
    "series": "WHO CAN ESCAPE 1",
    "file": "20 - She Left Who Gets Up.mp4",
@@ -252,9 +253,24 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "sent to the owner 25 Dec: he adds his song, uploads as Private, then says Done",
+   "yt_status": "rejected by the owner 25 Dec 03:18, do not post",
    "repo_file": null,
-   "music": "kiravale phonk 593656 (free track the owner sent), full quality file"
+   "music": "kiravale phonk 593656 (free track the owner sent), full quality file",
+   "old_day": "2027-01-01"
+  },
+  {
+   "day": "2026-12-31",
+   "slot": null,
+   "file": "21 - Dads Lunch Box.mp4",
+   "thumbnail": null,
+   "title": "Dad's Lunch Box Was Always Empty 🥹 #shorts",
+   "caption": "He always said \"I ate.\"\n\n👇 Send this to the one who worked so you could eat.\n\n#motivation #dad #stickman #hardwork #shorts",
+   "tags": null,
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "sent to the owner 25 Dec",
+   "title_story": null
   }
  ],
  "caption_rule": "Owner, 25 Dec: title and caption under the video open with 'Give me N seconds. I will motivate you.' (N = real length). Never inside the picture.",
