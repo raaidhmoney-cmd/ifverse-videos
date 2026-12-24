@@ -87,3 +87,13 @@ Keep the family (hero, Mom, Dad, Sister) as a RECURRING SERIES with numbered epi
 656378	12279723	43s	transformation_whatif	StEvEn & Parker	Transformed Into Sprunkis! #parody #comedy #cartoon	https://youtu.be/WXsbN8CnWNs
 635759	2258145	11s	other	Nutshell Animations	I Will Find Her 😏 (Animation Meme) Anim: RedFlowerCrown #shorts	https://youtu.be/uAYqXewSQAw
 
+
+## UPDATE 24 Dec 16:00: channel baselines done (free public feeds, no API quota)
+Multiple = the Short's views/day / median views/day of the channel's other recent uploads (RSS, last 15). 287 English animated Shorts.
+Format (median multiple, n, share >=3x): cozy 41.8 (8) | TRANSFORMATION/WHAT-IF 27.9 (10, 100% >=3x) | EMOTIONAL/TWIST STORY 24.8 (39, 85%) | animal 12.3 | battle 7.2 | POV 5.6 | game 3.7 | family skit 3.4 | pick-one 2.6 (weak once channel size is removed).
+Length (median multiple): 0-20 s 5.5 | 20-35 s 4.1 | 35-50 s 10.2 | 50-62 s 6.1 | 62 s+ 11.3. => Shorts 35-50 s.
+=> The raw-views ranking earlier was channel size. Our premise format WINS when the story has a cause-effect chain and a twist that reframes it.
+Top outliers (multiple): "He Had 3 Seconds Left to Cross the Street" 2746x; "His Battery Died Just in Time" 1128x (stickman); "He Caught a Spider. Then Its Dad Showed Up" 907x; "Every Lie Makes Our House Taller" 330x; "I Wished Myself Into [a game]… As an NPC" 348x (validates the 2-min video game idea); "The Baker Who Burned His Best Bread" 274x.
+Comments (yt-dlp, top-liked): viewers praise the TWIST that reframes the story ("That ending changes the whole story", "Plot twist..."), kindness, and noticing hidden details ("Did you notice...?").
+## FINAL 7 (owner rule: all "I Woke Up as") - each: 35-50 s, cause-effect chain, kind/emotional twist ending, one hidden detail to notice
+1 Traffic Light (Grandma crossing) | 2 Dad's Phone Battery (dies so Dad sees the school play) | 3 Wi-Fi Router (unplugs itself, family talks) | 4 Spider in the house (catches the mosquito keeping the baby awake) | 5 Mom's Cookie Jar (she saved the last one for him) | 6 Giant (fixes the town Christmas tree) | 7 New Year's Countdown (slows down so Dad wakes for midnight). Big: I Woke Up Inside a Video Game.
