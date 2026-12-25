@@ -262,3 +262,12 @@ RULE for every film from now on: enemy you can see, three rising blows, a body t
 - Changed: camera closer in every wide scene, "NO." alone without the stone's letters, aerial shots lower, feet no longer inside the steps, last shot with a crowd that carries people on its shoulders.
 - Film 33: a two-frame flash of cloth inside the black at 10.0 s removed (black drawn over frames 298-303 of the finished picture, not in film.js).
 - Rule: a film moved from 9:16 to 16:9 needs its cameras about 25% closer.
+
+## Pass 29 (25 Dec 2026, 14:30): all three platforms
+YouTube: 10 searches, last 21 days, under 4 min, most viewed first; 484 videos (433 with 1,000+ views and no Indic-script title). Search returns winners, so medians are high; views per day = views / age (min 1 day).
+- 22 videos make over 1M views a day. About 14 of them are ONE story (8 seen in thumbnail frames, the rest judged from title/description): a grey crowd all doing the same thing, something red above controls them, ONE white man wakes, the others turn on him, he breaks it, the crowd is freed, the end is bright. Smiling masks (Alteron 23.8M in 3 d), heads in phones (Simply Wordless 27.0M in 3 d), puppet strings (Alteron 5.4M in 5 d), nobody tried the door (SmartMind 6.8M in 2 d).
+- A new channel is no barrier: Simply Wordless and SmartMind Studio were made on 21 Dec; Two Within on 23 Dec (3.2M).
+- Topic medians, views/day: smiling/mask 2.0M (n7), never give up 86K (19), phone 19K (31), vs races 15K (47), discipline 12K (56), friends 10K (42, best 4.2M), mum/dad 8K (43), rich/poor 5K (37). The vs race is crowded.
+- Share over 500K/day by length: 0-20 s 4%, 20-30 s 1%, 30-40 s 13%, 40-50 s 16%, 50-61 s 17%, 61-180 s 3%. Next films 42-50 s.
+- The trend is about four days old and full of copies: keep the skeleton, never the mask, phone or strings.
+Instagram and Facebook: the search tool needs a paid wallet (empty), so NO competitor view counts from there. Own numbers: REPORTS.md 25 Dec. One outside self-reported stickman workflow (github shauan666/stickman-reels-workflow): 82K in a day on Facebook for a 13 s conflict reel; identical files posted everywhere at once got zero on Facebook. Unverified.
