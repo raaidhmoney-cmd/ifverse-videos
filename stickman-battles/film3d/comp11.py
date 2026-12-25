@@ -48,6 +48,7 @@ def frame(f):
     # air: smoke in the distance, a low mist on the stage
     sx=np.clip((xx-W*.3)/(W*.4),0,1)[...,None]; far=np.clip((d-9)/16,0,1)**.8*.50; far=np.where(d>300,0,np.where(d>55,.42,far)); n=scr(T1,0,0,W,H,tm*18,40)*.6+scr(T2,0,0,W,H,-tm*26,90)*.4; k=G((far*(.7+.6*n)).astype(np.float32),2)[...,None]; AIR=np.array([.085,.050,.052],np.float32); a=a*(1-k)+AIR*k
     gy=I['ft'][0][1]; m=G((np.exp(-((yy-gy+10)/110)**2)*np.clip(n*2.5-.95,0,1)*.34*np.clip((d-dF+.9)/1.2,0,1)).astype(np.float32),4)[...,None]; a=a*(1-m)+m*np.array([.34,.34,.38],np.float32)
+    if SH=='K1': l9,e9,f9_=I['cam']; F9=f9_/36*H; R9=eul(e9); pz=R9[2,0]*(xx-W/2)/F9*d-R9[2,1]*(yy-H/2)/F9*d-R9[2,2]*d+l9[2]; kk=G(((pz>.025)&(d<3.55)&(yy>1250)).astype(np.float32),3)[...,None]; a=a*(1-.90*kk)
     BK=cv2.GaussianBlur(np.clip((d-dF-.34)/.1,0,1).astype(np.float32),(0,0),1.5)[...,None]; glow=np.zeros((H,W,3),np.float32); rnd=random.Random(17)
     def put(pts,kd,k_,rise,occ=.32,mask=None,spd=1.):
         nonlocal a
