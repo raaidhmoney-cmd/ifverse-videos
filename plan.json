@@ -271,8 +271,8 @@
   "ig_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/grandma_1080.mp4",
   "cover": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/grandma_cover.jpg",
   "yt_thumbnail": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/grandma_cover.jpg",
-  "yt_title": "Grandma's Video Calls Be Like 😂 #shorts",
-  "yt_description": "▶ Every episode: https://www.youtube.com/playlist?list=PLIrbjk7HkgaQ\n🔔 New episode every day: subscribe!\n\nI woke up as my grandma for one day 👵\nToo skinny? Four plates. Every name in the family (even the dog's). A video call of only my forehead. And a secret twenty dollars.\n\n📤 Send this to your grandma ❤️\n👇 Comment what I should wake up as next!\n🔔 Subscribe for a new one every day!\n\n#shorts #iwokeupas #grandma #funny #animation",
+  "yt_title": "I Woke Up as My Grandma… You Look Too Skinny 😂 #shorts",
+  "yt_description": "▶ Every episode: https://www.youtube.com/playlist?list=PLIrbjk7HkgaQ\n🔔 New episode every day: subscribe!\n\nI woke up as my grandma for one day 👵\nToo skinny? Four plates. Every name in the family (even the dog's). A video call of only my forehead. And a secret twenty dollars.\n\n📤 Send this to your grandma ❤️\n👇 What should I wake up as next?\n🔔 Subscribe for a new one every day!\n\n#shorts #iwokeupas #grandma",
   "yt_tags": [
    "i woke up as my grandma",
    "i woke up as",
@@ -287,18 +287,19 @@
    "ifverse"
   ],
   "yt_publishAt_utc": "2026-12-27T08:01:00Z",
-  "ig_caption": "I woke up as my grandma for one day 👵\nFour plates. Every name (even the dog's). Forehead video calls. A secret $20.\n\nSend this to your grandma ❤️ 👇 Comment what I should wake up as next!\n\n#iwokeupas #grandma #funny #animation #relatable",
+  "ig_caption": "I woke up as my grandma for one day 👵\nToo skinny? Four plates. Every name (even the dog's). Forehead video calls. A secret $20.\n\nSend this to your grandma ❤️ What should I wake up as next?\n\n#iwokeupas #grandma",
   "ig_publish": "2026-12-27 13:31 Colombo",
   "yt_language": "en-US",
-  "answers_comment": "YouTube comment \"Old Grandpa\" (closest: grandparent)"
+  "answers_comment": "YouTube comment \"Old Grandpa\" (closest: grandparent)",
+  "recut_note": "Re-cut 25 Dec 17:00 Colombo (owner: \"cut the frames where people skip\"): removed 2.65-5.05 s (\"First, my grandson came over\" = set-up in a wide shot) and the end card 39.85-42.75 s. First gag (\"So I fed him\") now at 4.2 s; 37.5 s. Old files: git history."
  },
  "teacher": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/teacher_1440.mp4",
   "ig_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/teacher_1080.mp4",
   "cover": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/teacher_cover.jpg",
   "yt_thumbnail": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/teacher_cover.jpg",
-  "yt_title": "Every Teacher Has THIS Voice 😳 #shorts",
-  "yt_description": "▶ Every episode: https://www.youtube.com/playlist?list=PLIrbjk7HkgaQ\n🔔 New episode every day: subscribe!\n\nI woke up as my teacher for one day 🍎\nThirty kids, one coffee. \"Is this on the test?\" The bathroom chain reaction. THE teacher voice. And the paper that said \"I don't know, but I love you.\"\n\n📤 Send this to your favorite teacher 🍎\n👇 Comment what I should wake up as next!\n🔔 Subscribe for a new one every day!\n\n#shorts #iwokeupas #teacher #funny #animation",
+  "yt_title": "I Woke Up as My Teacher… 30 Kids, 1 Coffee 😳 #shorts",
+  "yt_description": "▶ Every episode: https://www.youtube.com/playlist?list=PLIrbjk7HkgaQ\n🔔 New episode every day: subscribe!\n\nI woke up as my teacher for one day 🍎\nThirty kids, one coffee. \"Is this on the test?\" The bathroom chain reaction. THE teacher voice. And the paper that said \"I don't know, but I love you.\"\n\n📤 Send this to your favorite teacher 🍎\n👇 What should I wake up as next?\n🔔 Subscribe for a new one every day!\n\n#shorts #iwokeupas #teacher",
   "yt_tags": [
    "i woke up as my teacher",
    "i woke up as",
@@ -313,8 +314,9 @@
    "ifverse"
   ],
   "yt_publishAt_utc": "2026-12-28T08:01:00Z",
-  "ig_caption": "I woke up as my teacher for one day 🍎\n30 kids, 1 coffee. \"Is this on the test?\" THE teacher voice. \"I don't know, but I love you.\"\n\nSend this to your favorite teacher 🍎 👇 Comment what I should wake up as next!\n\n#iwokeupas #teacher #funny #animation #relatable",
+  "ig_caption": "I woke up as my teacher for one day 🍎\n30 kids, 1 coffee. \"Is this on the test?\" THE teacher voice. \"I don't know, but I love you.\"\n\nSend this to your favorite teacher 🍎 What should I wake up as next?\n\n#iwokeupas #teacher",
   "ig_publish": "2026-12-28 13:31 Colombo",
-  "yt_language": "en-US"
+  "yt_language": "en-US",
+  "recut_note": "Re-cut 25 Dec 17:00 Colombo: removed 4.69-8.19 s (\"I said, open your books. Nobody opened their books.\" in a wide shot without the teacher) and the end card 38.68-41.52 s. 35.2 s. Old files: git history."
  }
 }
