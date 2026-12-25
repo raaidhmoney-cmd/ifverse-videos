@@ -13,3 +13,9 @@ Test: the same film on a channel made now. If it gets hundreds in 48 h, the chan
 ## Instagram: works, small. 107-122 people reached per Reel, 1 follower, 1 share in total. The first 3 s and shares are the brake.
 ## Facebook: 10-288 plays, 0 followers on the page fields. About and description were empty; filled 25 Dec 21:45. No cover, no username: the owner's step.
 ## Shared YouTube quota: all channels use one daily quota (resets 13:30). Research empties it, so 06:28 posts fail and go public at 13:41. Research after the day's posts only.
+
+## 25 Dec 22:00: YouTube help pages read (owner: keep this channel, no new one; phone verification is refused for his number)
+- More of his channels, public feeds 25 Dec: ANIMORA (31 May 2026) 6 videos 0-1 views; Oddly True Toons (10 Jul 2026) 2 videos 0. So four channels made May-July 2026 get nothing; IFVERSE (Jan 2025) and Ultra (Dec 2026) get views. All on different Gmails (owner).
+- YouTube confirmed a platform fault on 21 Dec 2026, "Shorts show 0 views or sudden drop in views", marked fixed 22 Dec; many creators still report 0 on 23-25 Dec: https://support.google.com/youtube/thread/482113939 . This may be our cause, but does not explain why two of his channels were untouched.
+- Phone number: at most 2 channels per year; otherwise another number or voice call. Official pages do NOT say an unverified channel loses Shorts views; only community posts and blogs do.
+- Next: he verifies with another number, he posts the report text in that thread, we keep posting daily, no delete and re-upload. Settings check 26 Dec 14:05.
