@@ -42,7 +42,7 @@ class Fighter:
                 d=t-a; th=amp*(1-math.exp(-d/.028))*math.exp(-d/tau); hp=p[0].copy()
                 for j,k in((1,.45),(2,.8),(3,1.25),(4,.8),(5,.95),(6,1.2),(7,.8),(8,.95),(9,1.2)):
                     v=p[j]-hp; a_=th*k; p[j,0]=hp[0]+v[0]*math.cos(a_)-v[1]*math.sin(a_); p[j,1]=hp[1]+v[0]*math.sin(a_)+v[1]*math.cos(a_)
-        o=p.copy(); o[:,0]=s.face*p[:,0]+X; o[:,1]=-(p[:,1]+Y)-LW*.42; return o     # screen: y down, floor at 0
+        o=p.copy(); o[:,0]=s.face*p[:,0]+X; o[:,1]=-(p[:,1]+Y)-LW*.42; g=-float(o[:,1].max())-15.; o[:,1]+=g*(1-clamp((g-26)/40.)); return o     # screen: y down, floor at 0
 J={n:i for i,n in enumerate(JN)}
 TIP=dict(base=(206,212,222),shadow=(112,120,136),hi=(248,250,255),spec=(255,255,255))
 def draw_f(cv,p,mat,face,lights,alpha=255):

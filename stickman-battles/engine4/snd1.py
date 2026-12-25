@@ -53,6 +53,6 @@ for c in np.arange(hit+.2,len(mono)/SR-(TOT-hit)-.2,h_/SR):
 off=best[1]-hit; print('music from',round(off,3)); M_=m[int(off*SR):int(off*SR)+N].copy(); M_=np.pad(M_,((0,max(0,N-len(M_))),(0,0))); M_/=np.abs(M_).max()
 ax=np.arange(N)/SR; du=np.ones(N)
 for t,d in((.12,.35),(.52,.35),(1.10,.45),(2.50,.35),(3.36,.45),(4.36,.35),(5.16,.4)): c=VT(t); du*=1-d*np.where(ax>=c,np.exp(-(ax-c)/.14),0)
-lo=np.stack([flt(M_[:,c],hi=700,o=3) for c in(0,1)],1); k=np.interp(ax,[VT(2.46),VT(2.52),VT(3.0),VT(3.2)],[0,.85,.85,0]); k=np.maximum(k,np.interp(ax,[hit-.16,hit-.05,hit-.001,hit],[0,.95,.95,0])); M_=M_*(1-k[:,None])+lo*.8*k[:,None]
-X=bus['sfx']; ft=bus['ft']; X=X[:N]; ft=ft[:N]; mix=X*.62+wet(X,1)[:N]*.10+ft*1.3+M_*.66*du[:,None]; mix=mix[:N]; mix*=np.interp(ax,[0,hit-.06,hit-.055,hit-.004,hit],[1,1,.12,.12,1])[:,None]; mix=np.stack([flt(mix[:,c],32) for c in(0,1)],1); mix=np.tanh(mix*.62); mix*=np.interp(ax,[0,.005,TOT-.35,TOT],[0,1,1,0])[:,None]; mix/=np.abs(mix).max()*1.05; wf.write('r1.wav',SR,(mix*32767).astype(np.int16))
-rm=lambda x:round(20*math.log10(np.sqrt((x**2).mean())+1e-9),1); print('mix',rm(mix),'music',rm(M_*.5),'sfx',rm(X*.62),'feet',rm(ft*.5))
+lo=np.stack([flt(M_[:,c],hi=700,o=3) for c in(0,1)],1); k=np.interp(ax,[VT(2.46),VT(2.52),VT(3.0),VT(3.2)],[0,.35,.35,0]); k=np.maximum(k,np.interp(ax,[hit-.16,hit-.05,hit-.001,hit],[0,.6,.6,0])); M_=M_*(1-k[:,None])+lo*.8*k[:,None]
+X=bus['sfx']; ft=bus['ft']; X=X[:N]; ft=ft[:N]; mix=X*.36+wet(X,1)[:N]*.06+ft*.9+M_*1.75*(1-(1-du[:,None])*.45); mix=mix[:N]; mix*=np.interp(ax,[0,hit-.06,hit-.055,hit-.004,hit],[1,1,.3,.3,1])[:,None]; mix=np.stack([flt(mix[:,c],32) for c in(0,1)],1); mix=np.tanh(mix*.62); mix*=np.interp(ax,[0,.005,TOT-.35,TOT],[0,1,1,0])[:,None]; mix/=np.abs(mix).max()*1.05; wf.write('r1.wav',SR,(mix*32767).astype(np.int16))
+rm=lambda x:round(20*math.log10(np.sqrt((x**2).mean())+1e-9),1); print('mix',rm(mix),'music',rm(M_*1.75),'sfx',rm(X*.36),'feet',rm(ft*.5))
