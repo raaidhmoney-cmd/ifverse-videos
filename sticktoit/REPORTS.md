@@ -266,3 +266,141 @@ Facebook retention (post_video_retention_graph through FACEBOOK_LIST_PAGE_REELS,
 - Movement (tools: mean picture change per 0.1 s): last week 0.4-6.0 in 0-3 s and 0.5-5.4 in 3-9 s; next week's seven 11-24 and 13-24, no still second.
 - Weak spots left in next week's films: GET UP v2 shows no man for about 2.5 s; 5 More Minutes has no awake man in its first 2 s.
 - YouTube has not shown the films to anybody yet, so its zeros say nothing about the content.
+
+---
+
+## 25 Dec 2026 (Fri), read 20:42-20:55 Colombo. Day 5: five Shorts live, Salary Day 14 h old (PROVISIONAL)
+
+**In one line:** Instagram and Facebook have stopped showing all five Shorts: each reel got its first test of about 110
+people and nothing more. Rejected had the worst start (61% gone in 3 s) even with the loudest phonk and the most cuts.
+11:58 PM had the best (31%): its first frame shows the viewer's own night.
+
+**Needs the owner:**
+1. **YouTube has shown none of the five Shorts to anyone.** Public counts at 14:20 today were 1/0/0/1/0 views and 0
+   subscribers. Analytics (it only runs to 22 Dec) shows 0 channel views on 21 and 22 Dec, after publishing. Instagram and
+   Facebook showed the same stories to 100-290 people each. Please open YouTube Studio > Content and check the
+   "Restrictions" column (Copyright / Made for kids / Age-restricted) for these five. This run could not check it: the
+   Data API quota was already used up at 20:42.
+2. **Gym Day 1 will most likely go public on YouTube at the 13:41 fallback, not at 06:28.** The quota stays spent until
+   13:30, as on 24 and 25 Dec. Instagram and Facebook are not affected.
+3. No trend searches tonight: the YouTube quota is spent, and the paid search wallet (Composio Instant) is still empty.
+   Its 3 calls were refused and nothing was charged. The trends below come from today's 14:30 pass (RESEARCH.md pass 29).
+
+### Daily post check
+Salary Day (25 Dec) went out on Instagram at 06:34 and Facebook at 06:33, and on YouTube at 13:41 (the fallback after the
+06:31 quotaExceeded; this comes from the repo record and could not be re-read tonight). Gym Day 1 (26 Dec) is ready: the
+file is in the repo and it is private on YouTube (per the record).
+
+### Numbers (Instagram 20:44, Facebook 20:48)
+
+Instagram (sticktoit_0o0): 1 follower, 5 posts. Views since 14:20 today: +2, 0, 0, 0, +1. Distribution has stopped for
+all five.
+
+| | Who's Draining You (21 Dec) | 11:58 PM (22) | Comparing (23) | Rejected (24) | Salary Day (25, 14 h) |
+|---|---|---|---|---|---|
+| Views / reach | 146 / 118 | 158 / 122 | 131 / 109 | 123 / 107 | 137 / 112 |
+| Gone in the first 3 s | 41.5% | **31.4%** | 41.3% | **61.0%** | 39.1% |
+| Average watch | 10.8 s (36%) | 13.1 s (55%) | 8.5 s (35%) | 6.9 s (29%) | 10.6 s (44%) |
+| Watch of those who stayed past 3 s (about) * | 17 s (58%) | 18 s (77%) | 13 s (56%) | 15 s (64%) | 16 s (68%) |
+| Likes / comments / shares / saves | 4 / 0 / 0 / 1 | 2 / 0 / 0 / 0 | 2 / 0 / 0 / 0 | 2 / 0 / 1 / 0 | 1 / 0 / 0 / 0 |
+
+\* Estimate: (average watch - skip share x 1.5 s) / (1 - skip share).
+
+Facebook (page; the brief's connection answers for this page):
+
+| | Who's Draining You | 11:58 PM | Comparing | Rejected | Salary Day |
+|---|---|---|---|---|---|
+| Plays (first plays) | 10 (8) | 288 (258) | 92 (82) | 242 (224) | 21 (17) |
+| Got past 3 s ** | 3 (38%) | 110 (43%) | 34 (41%) | **56 (25%)** | 7 (41%) |
+| Average watch | 11.2 s | 6.0 s | 5.3 s | 3.4 s | 6.5 s |
+| Likes / page follows from the post | 0 / 0 | 2 / 0 | 1 / **1** | 2 / 0 | 0 / 0 |
+
+\*\* The retention graph counts only viewers past 3 s; its smallest step gives the count (1/56 for Rejected).
+
+- Facebook gave Salary Day only 21 plays, against 242-288 for 11:58 PM and Rejected at the same age. Nothing in the data
+  explains it: Facebook's reach has jumped around from the first reel (10, 288, 92, 242, 21).
+- The first page follow from a reel came from Comparing.
+
+YouTube: Data API 403 quotaExceeded at 20:42. Analytics (separate quota) runs only to 22 Dec: Who's Draining You 1 view (on
+20 Dec, before it was public), 71% viewed; 0 channel views on 21 and 22 Dec; subscribers +0, -1 (20 Dec).
+
+### Where people leave, and why
+
+**First 3 seconds.** Both platforms agree: Rejected is the worst (61% gone on Instagram, only 25% past 3 s on Facebook)
+and 11:58 PM the best (31% / 43%). This is what frame 0 shows (stills from the repo files at 0, 0.5 ... 3 s):
+
+| Video | Gone in 3 s (IG) | Frame 0 | Words readable at 0 s | Music, first 5 s | Cuts in 12 s | Moving, first 3 s |
+|---|---|---|---|---|---|---|
+| 11:58 PM | 31.4% | You in bed with the phone lit, the purple JUST ONE MORE VIDEO figure already pointing at you | big "11:58 PM" | -14 to -10 dB | 8 | 5.8 |
+| Salary Day | 39.1% | A big YOU reaching for the cash on the table | "WALLET $2,000" | -28 to -17 (quiet) | 5 | 3.7 |
+| Comparing | 41.3% | A small YOU on a sofa with a phone | none (first chip at 0.5 s) | -23 to -12 | 4 | 2.5 |
+| Who's Draining You | 41.5% | A small YOU, a full battery, the moon | none (title at 0.5 s) | -12 to -10 | 0 | 0.7 |
+| Rejected | 61.0% | A blank sheet of paper; a man seen from behind at a laptop; the "GIVE UP" label cut by the left edge | none (a small REJECTED stamp and #1 at 0.5 s) | -10 to -8 (loudest) | 7 | 4.6 |
+
+- Rejected had everything the 21-23 Dec lessons ask for in sound and speed: loud phonk from 0 s, a cut at 1.6 s, 7 cuts
+  and the brightest frame 0. It still lost 6 in 10, because its frame 0 says nothing. The biggest bright thing is an empty
+  page and the man has his back to us. After that, its first 3 s are only failure: four stamps in a row.
+- Salary Day started quiet and still (YOU frozen for 2 s) but lost fewer (39%). Frame 0 says "money" at a glance and YOU is
+  big.
+- 11:58 PM is the only frame 0 where the viewers see their own night: the hour, the bed, the phone.
+- So what frame 0 shows and says decides the swipe more than how loud or fast the start is. Saved as a lesson.
+
+**Seconds 4-9.** The Facebook curves can be read for 11:58 PM, Rejected and Comparing; their values have not changed
+since 14:20. About half of the viewers who got past 3 s are gone by 9 s: 11:58 PM 85% -> 45%, Rejected 100% -> 46%,
+Comparing 91% -> 53%. In that window the screen shows one room, one camera place and one act repeated. In 11:58 PM the
+clock jumps 12:30, 1:45, 3:10 over the same bed. In Comparing the chips pile up over a sofa where YOU only sits. In Rejected
+the papers come and go at the same desk. Salary Day does the same at 3-7 s: the cash is grabbed four times in one shot
+while YOU stands. It then repeats its own opening at 10-11 s (+$2,000 SALARY again), with quiet music at 10-12 s and a
+full-screen white flash at 12 s. Saved as a lesson.
+
+**Middle and end.** Those who stay watch 56-77% (estimate above). 11:58 PM holds best: missed bus, then caught bus, a real
+before-and-after. Comparing holds worst: chips, and nobody acts.
+
+### Checks on the rest
+- The 22-25 Dec files (11:58 PM hook reworked, no black edge strips) against Who's Draining You (29.7% at 71 reach,
+  41.9% at 114, now 41.5% at 118): 31.4%, 41.3%, 61.0% and 39.1%. Only the reworked 11:58 PM beat it. Removing the black
+  strips did not lower the skip on its own.
+- Colour and darkness: all five are equally dark navy. Rejected's frame 0 is the brightest (57) and it did worst. Not the
+  cause.
+- Phonk: the loudest start (Rejected) did worst and the quietest (Salary Day) third best. Loudness at the start does not
+  decide it.
+- Pace: Rejected cuts fastest in the first 3 s (#1 to #4) and lost the most. Fast cuts of the same thing do not hold.
+- Story and realism: 11:58 PM (phone in bed, missed bus) holds best on every measure. Rejected is real too, but its first
+  3 s show failure, not the viewer.
+- Title, tags and time: there are no YouTube views to judge titles or tags. Instagram and Facebook use the same 5 hashtags.
+  All four 22-25 Dec posts went up at 06:33-06:37 and range from 31% to 61%. Not the cause.
+- Shares: 1 in 695 Instagram views (Rejected). Comments: 0 everywhere.
+- Coming up: Gym Day 1's frame 0 is clear ("DAY 1" in a gold box, a small YOU between two 140 KG lifters). Blindfolded's
+  "EVERYONE" label slides out of the left edge at 0-2 s. Its blindfolded grey crowd with one white YOU is close to the
+  trend below.
+
+### Trends
+No new searches tonight (see above). From today's 14:30 pass (RESEARCH.md pass 29: 484 Shorts from the last 21 days,
+ranked by views per day):
+- 14 of the 22 Shorts above 1M views a day tell one story. A grey crowd all do the same thing, something red above
+  controls them, ONE white man wakes, the others turn on him, he breaks it, the crowd is freed and the end is bright.
+  Examples: smiling masks (23.8M in 3 days), heads in phones (27.0M in 3 days), puppet strings, a door nobody tried.
+  Channels made on 21-23 Dec are already in it.
+- Topic medians (views a day): masks 2.0M, never give up 86K, phone 19K, vs races 15K, discipline 12K, friends 10K,
+  mum/dad 8K, rich/poor 5K. Rich vs poor is the weakest topic in that sample, so a rich vs poor Short needs the clearest
+  frame 0.
+- Length: 16-17% of the 40-61 s Shorts pass 500K views a day, against 1-4% of those under 30 s (ours are 24-30 s).
+- Music cannot be read from search results.
+
+### Changes made today
+- Gym Day 1 (26 Dec, not posted yet): one line added to its Instagram/Facebook caption in sticktoit_week.json: "📲 Send
+  this to the friend who's scared to start." The reason: 1 share in 695 views, and no caption so far has said who to send
+  it to (23 Dec lesson). Nothing else changed, so its shares test this one line. Blindfolded's caption already asks for a
+  tag.
+- YouTube titles, descriptions and tags: no change (quota spent).
+
+### Lessons saved to memory (2 new)
+1. Frame 0 decides the swipe more than sound or cuts (Rejected against Salary Day and 11:58 PM).
+2. Half of the viewers who stay leave at 4-9 s when one act repeats in one place: change the place or raise the stakes
+   every 2-3 s.
+
+### Check on 26 Dec
+- Gym Day 1: Instagram and Facebook at 06:28 with the new caption line; YouTube public by 13:41. Its skip against
+  31-61% and its shares against 0.
+- YouTube: the owner's answer on the Restrictions column. After 13:30, read the privacy status, region restriction and
+  made-for-kids of all five through the Data API (1 unit) before anything else.
