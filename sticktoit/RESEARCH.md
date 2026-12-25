@@ -238,3 +238,11 @@ RULE for every film from now on: enemy you can see, three rising blows, a body t
 
 - Owner, 25 Dec 05:37: build every film (Shorts and the 1-minute film) from what people compare their own life with, what makes them stop and what they swipe away.
 - FILM 31 "HE CARRIED YOU" (62 s): the father climbs with you on his shoulders while DEBT, FIRED, SICK roll down on him; you fall; you put him on your shoulders and climb. Built on the parent theme, which had the highest like rate in the 934-video sample (1.9%).
+
+## Pass 27 (25 Dec 2026, 05:55): lust, and what moves this week
+- 5 searches, 237 videos. Lust: LUST VS LOVE 2.9M (171 s, Monk Mode Films), Control Lust 0.45M (20 s); every other short on lust in the sample is under 0.12M, most under 50K. Temptation/distraction staircase copies: 10K-30K each.
+- Moving now (views per day): Who are you smiling for? 9.8M, Cross Every Bridge 9.2M, Nobody Checked If The Door Was Locked 4.5M, Only One Who Looked Up 3.2M, Don't Follow the Crowd 2.9M: one huge metaphor, a crowd, the truth shown late.
+- Limits: titles, numbers and some comments; not watched in full, no sound.
+- Owner 05:54: GET UP is right, the next ones must motivate even more. 06:09: check frame by frame; make it only if it really motivates. 06:12: seven Shorts first, the 1-minute film after.
+- Films 32-36 follow the rule of pass 26 with a new enemy each: the woman of light on the monster's forehead; LATER who tucks you in until the bed is a grave; the wheel of days; laughter as stones and the small man behind the mask; everybody he was when he quit.
+- Faults found frame by frame and not to repeat: man leaving the frame at the edge, dust drawn as big soft circles, rocks shaped like dice, a full-screen white wash over a dark picture, words over the head, letters read from behind (HA as AH).

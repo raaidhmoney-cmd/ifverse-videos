@@ -296,10 +296,10 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "sent to the owner 25 Dec, waiting for his verdict"
+   "yt_status": "approved by the owner 25 Dec 05:54"
   },
   {
-   "day": "2026-12-30",
+   "day": null,
    "slot": "short",
    "file": "28 - They Filmed Him.mp4",
    "seconds": 31,
@@ -322,10 +322,10 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "rendering 25 Dec"
+   "yt_status": "OFF: weaker than GET UP, not sent (owner 25 Dec 06:09: only if it really motivates)"
   },
   {
-   "day": "2026-12-31",
+   "day": null,
    "slot": "short",
    "file": "25 - Who Escapes the Snake.mp4",
    "seconds": 34,
@@ -348,10 +348,10 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "rendering 25 Dec"
+   "yt_status": "OFF: weaker than GET UP, not sent (owner 25 Dec 06:09: only if it really motivates)"
   },
   {
-   "day": "2027-01-01",
+   "day": null,
    "slot": "short",
    "file": "24 - His 10 Year Old Self Knocked.mp4",
    "seconds": 34,
@@ -374,10 +374,10 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "rendering 25 Dec"
+   "yt_status": "OFF: weaker than GET UP, not sent (owner 25 Dec 06:09: only if it really motivates)"
   },
   {
-   "day": "2027-01-02",
+   "day": null,
    "slot": "short",
    "file": "29 - He Took the Stage.mp4",
    "seconds": 32,
@@ -400,10 +400,10 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "rendering 25 Dec"
+   "yt_status": "OFF: weaker than GET UP, not sent (owner 25 Dec 06:09: only if it really motivates)"
   },
   {
-   "day": "2027-01-03",
+   "day": null,
    "slot": "short",
    "file": "26 - They Used Him as a Ladder.mp4",
    "seconds": 35,
@@ -426,7 +426,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "rendering 25 Dec"
+   "yt_status": "OFF: weaker than GET UP, not sent (owner 25 Dec 06:09: only if it really motivates)"
   },
   {
    "day": null,
@@ -453,6 +453,139 @@
    "ig_id": null,
    "fb_id": null,
    "yt_status": "rendering 25 Dec"
+  },
+  {
+   "day": "2026-12-30",
+   "slot": "short",
+   "file": "32 - Turn Around.mp4",
+   "seconds": 35,
+   "thumbnail": null,
+   "title": "She Was Never Real. Turn Around. 🔥 #shorts",
+   "caption": "Give me 35 seconds. I will motivate you. 💪\n\nLUST takes three things: your time, your strength, your dreams.\n\nWhich one did it take first? 👇\n\n#motivation #lust #discipline #stickman #shorts",
+   "tags": [
+    "lust",
+    "self control",
+    "discipline vs lust",
+    "temptation",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "rendered, being corrected"
+  },
+  {
+   "day": "2026-12-31",
+   "slot": "short",
+   "file": "33 - 5 More Minutes.mp4",
+   "seconds": 35,
+   "thumbnail": null,
+   "title": "5 More Minutes Buried Him. ⏰ #shorts",
+   "caption": "Give me 35 seconds. I will motivate you. 💪\n\nTOMORROW. SOMEDAY. NEXT YEAR.\nWhat are you still putting off? 👇\n\n#motivation #discipline #wakeup #stickman #shorts",
+   "tags": [
+    "wake up",
+    "laziness",
+    "procrastination",
+    "5 am",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "rendered, being corrected"
+  },
+  {
+   "day": "2027-01-01",
+   "slot": "short",
+   "file": "36 - Day 1 Again.mp4",
+   "seconds": 35,
+   "thumbnail": null,
+   "title": "You Quit 100 Times? Watch This. 💪 #shorts",
+   "caption": "Give me 35 seconds. I will motivate you. 💪\n\nWe quit. No. We tried.\n\nToday is Day 1. Type AGAIN. 👇\n\n#motivation #day1 #newyear #nevergiveup #stickman #shorts",
+   "tags": [
+    "day 1",
+    "start again",
+    "new year motivation",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "queued"
+  },
+  {
+   "day": "2027-01-02",
+   "slot": "short",
+   "file": "34 - Who Outruns Time.mp4",
+   "seconds": 35,
+   "thumbnail": null,
+   "title": "Motivation vs Discipline vs Obsession: Who Outruns TIME? ⏳ #shorts",
+   "caption": "Give me 35 seconds. I will motivate you. 💪\n\nOne wheel. Four men. Only one keeps the same pace.\n\nWhich one are you? 👇\n\n#motivation #discipline #obsession #stickman #shorts",
+   "tags": [
+    "motivation vs discipline",
+    "motivation vs discipline vs obsession",
+    "time",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "queued"
+  },
+  {
+   "day": "2027-01-03",
+   "slot": "short",
+   "file": "35 - Let Them Laugh.mp4",
+   "seconds": 35,
+   "thumbnail": null,
+   "title": "They Laughed at Him. Look Who It Was. 🔥 #shorts",
+   "caption": "Give me 35 seconds. I will motivate you. 💪\n\nEvery laugh was a stone. He climbed on them.\n\n👇 Send this to the friend they laugh at.\n\n#motivation #nevergiveup #letthemlaugh #stickman #shorts",
+   "tags": [
+    "they laughed",
+    "bullying",
+    "haters",
+    "prove them wrong",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "queued"
   }
  ],
  "caption_rule": "Owner, 25 Dec: title and caption under the video open with 'Give me N seconds. I will motivate you.' (N = real length). Never inside the picture.",
