@@ -246,3 +246,13 @@ RULE for every film from now on: enemy you can see, three rising blows, a body t
 - Owner 05:54: GET UP is right, the next ones must motivate even more. 06:09: check frame by frame; make it only if it really motivates. 06:12: seven Shorts first, the 1-minute film after.
 - Films 32-36 follow the rule of pass 26 with a new enemy each: the woman of light on the monster's forehead; LATER who tucks you in until the bed is a grave; the wheel of days; laughter as stones and the small man behind the mask; everybody he was when he quit.
 - Faults found frame by frame and not to repeat: man leaving the frame at the edge, dust drawn as big soft circles, rocks shaped like dice, a full-screen white wash over a dark picture, words over the head, letters read from behind (HA as AH).
+
+## Pass 28 (25 Dec 2026, 06:58-08:50): hooks, cuts, camera
+- First frames of the 36 fastest shorts (views per day): one bright white figure that differs from a dark crowd, one huge enemy above it, black or dark picture with one accent colour (mostly red). About 14 of 36 carry two to four words at the top on frame 1.
+- One frame per second of 15 winners: the shot size changes about every 2-4 s (wide, medium, close), the camera goes from one man to thousands, a white flash marks the turn, the end is a high pull-out with 2-3 words. One viewer complained that too much happened in 30 s: keep one story.
+- New uploads 17-24 Dec (213 videos found, 24 first frames looked at; numbers not read, the day's API quota was used up): white figure and giant shadow in a cave (Your Shadow Wants You To Stay), Comfort beside the bed (Every Morning, Comfort Fights You), tug of war (They Want You To Let Go), Day One Again (plain white drawing), many Bear Cave race copies.
+- Owner 07:05: the camera must not stay at one distance: go close, pull away, rush. Before each next video research again; each video better than the one before.
+- Built for it: operate()/cutAt() in engine/eng.js (cuts inside a scene, whip pans, lens snap on a blow, motion and zoom blur).
+- Faults found frame by frame and fixed in films 32-36: hand sinking through the ground, name on top of another name, title over letters of the same colour (now a dark band behind it), first frame without a person (34, 35), head cut off in low shots, seven seconds in the same squat (now six camera places and light through the cracks), soft circles from specks close to the lens.
+- Rule: frame 0 shows the white figure AND the enemy; no camera place longer than about 1.5 s in the fast parts; a quiet part still needs a new place every 1-2 s.
+- Limits: views cannot be predicted; the winners were not watched with sound.

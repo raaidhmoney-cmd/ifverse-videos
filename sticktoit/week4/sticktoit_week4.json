@@ -452,7 +452,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "rendering 25 Dec"
+   "yt_status": "queued 25 Dec, new camera"
   },
   {
    "day": "2026-12-30",
@@ -479,7 +479,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "rendered, being corrected"
+   "yt_status": "sent to the owner 25 Dec 07:43"
   },
   {
    "day": "2026-12-31",
@@ -506,7 +506,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "rendered, being corrected"
+   "yt_status": "sent to the owner 25 Dec 07:59"
   },
   {
    "day": "2027-01-01",
@@ -532,7 +532,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "queued"
+   "yt_status": "sent to the owner 25 Dec 08:48"
   },
   {
    "day": "2027-01-02",
@@ -558,7 +558,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "queued"
+   "yt_status": "rendering the corrected version 25 Dec"
   },
   {
    "day": "2027-01-03",
@@ -585,7 +585,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "queued"
+   "yt_status": "sent to the owner 25 Dec 08:40"
   }
  ],
  "caption_rule": "Owner, 25 Dec: title and caption under the video open with 'Give me N seconds. I will motivate you.' (N = real length). Never inside the picture.",
