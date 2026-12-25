@@ -144,6 +144,10 @@ New causes found by the daily analysis are added here the same day.
   every ~3 s). One video: check the same on Santa and the next ones.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- 25 Dec 16:25, NEW STYLE TEST made (owner: "choose a new style, high quality, take time"): cat2 "I Woke Up as My Cat"
+  (Cat Part 2), toon2d engine at 4K, full-body characters, lip-synced voices, camera never still, no end card, 33.6 s.
+  Files cat2_1440/1080.mp4 + studio/cat2/LESSONS_CHECK.md. In plan.json but NOT scheduled: never post it, and no
+  catch-up may post it, until the owner says OK.
 - 25 Dec 15:20, OWNER ORDER ("cut the frames where people skip, fix time + hashtags on all 3 platforms, research"):
   queued Dad/Grandma/Teacher had the same faults as Santa/Puppy (wide pull-back at ~1.3-2 s, set-up line at 2.6-6 s,
   first joke at 5.8-7.7 s, end card). Re-cut before posting (frame-accurate, A/V within 11 ms): Dad -2.62..5.72 s +

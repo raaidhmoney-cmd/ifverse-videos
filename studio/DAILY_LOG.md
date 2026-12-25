@@ -313,3 +313,5 @@ Instagram, Girl, 25 Dec 00:02: "Period cramps" (0 likes) = true-life detail for 
   Santa/Puppy were shown to new people and skipped (weak hook, 0 shares). Account Status check no longer needed.
 - Dad, Grandma, Teacher re-cut before posting (set-up lines in 2.6-8 s + end cards removed), titles/captions/hashtags
   fixed, Grandma moved to 13:31 Colombo (A/B vs Dad and Teacher at 19:01). Details: GROWTH_PLAN_25Dec.md.
+- New-style test episode made: cat2 "I Woke Up as My Cat" (4K toon engine, full bodies, 33.6 s), NOT posted; waits for
+  the owner's OK (studio/cat2/LESSONS_CHECK.md).
