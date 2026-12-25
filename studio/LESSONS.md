@@ -2,8 +2,9 @@
 # it must not happen next week"). Each line needs PASS + measured proof in studio/<key>/LESSONS_CHECK.md.
 1 IDEA: from comments or a US trend found in research (what-if stickman, animals, series); never "we like it".
 2 HOOK 0-3 s: hero's face >= 1/3 frame width at 0.0 s, text hook that adds info, premise line; NOTHING covers the face.
-3 1-7 s (where we lose most: FB Sister 100->65% at 2.6-5.2 s, Mom 100->67% by 7 s; YT Ghost 114->89% at 3.9-7.3 s):
-  a visible gag or big movement by 2-3 s; the sentence at ~3 s SHOWS a gag, never a 2nd premise/world set-up line.
+3 1-7 s (where we lose most: FB Sister 100->65% at 2.6-5.2 s, Mom 100->67% by 7 s; YT Ghost 114->89% at 3.9-7.3 s;
+  FB Santa 100->49% at 2.5-5.0 s, Puppy 90->62% at 3.3-5.5 s): a visible gag or big movement by 2-3 s; the sentence at
+  ~3 s SHOWS a gag, never a 2nd premise/world set-up line, never words for what frame 0 already shows (rule 30).
 4 LENGTH 45-55 s target: FB Creator Dashboard 23 Dec says OUR 45-60 s reels got 303% more reach than other lengths + 331M-Shorts study. Shorter only if the story is truly better short (owner allows); never pad, never rush; new small question every 10-15 s; best gag before 15 s; story turn by ~21 s.
 5 ENDING: no end card; question chip on the live last scene; last line/frame loops into frame 0.
 6 PICTURE: 1440 YouTube / 1080 IG+FB; bright, saturated; character stands out; no dark/blurry frame; NEVER a flat
@@ -64,16 +65,20 @@ moment worth saving/sending (a rewatch gag, a true-life line people tag a siblin
    in the last scene.
 3. The 4.5-10 s window loses the most viewers on every video: never a setup-only line there; a true-life gag by 3 s
    and every 3-4 s after. (all retention curves; Mom FB hold 97% -> 67% at 4-6 s; 23 Dec: Sister FB 100->65% at
-   2.6-5.2 s on "And I found her secret power"; Ghost YT 114->89% at 3.9-7.3 s on "Ghost World... ghosts still have")
+   2.6-5.2 s on "And I found her secret power"; Ghost YT 114->89% at 3.9-7.3 s on "Ghost World... ghosts still have";
+   25 Dec: Santa FB 100->49% at 2.5-5.0 s on "On Christmas Eve. First, the letters."; Puppy FB 90->62% at 3.3-5.5 s on
+   "In a box. With a bow on my head."; Sister YT 110->93% at 5.3-8.0 s)
 4. The end card loses 15-22 points. No separate end card; the comment question sits on the last story scene.
-   (23 Dec: Sister's live last scene + chip kept 55% of those still there over the last 4 s; Mom's end card 22%)
+   (23 Dec: Sister's live last scene + chip kept 55% of those still there over the last 4 s; Mom's end card 22%;
+   25 Dec: Puppy's blurred end card with 5 text items kept 38% on FB, 21->8%; Sister on YT 50->23% over its last scene)
 5. Frame 0 must show the character's face big and clear with a unique curiosity text; nothing covering it (Mom: a
    poof cloud covered her), nothing important cut by the frame edge (Mom: the 5:00 clock).
 6. Openers that failed: a recap title card (Cat), a pocket close-up + list line (Boy on YouTube), "I WOKE UP / AS A"
    text on four videos in a row, list formats ("Problem 1, 2..."), objects/fantasy without a real-life hook
    (Superhero: views on YouTube but 0 shares on IG).
 7. The character small in frame early = swipe. First 10 s: face at least a quarter of the frame width.
-   (23 Dec: Sister 18% at 0 s, 13% at 2 s after a pull-back; Ghost 10% at 4 s in a wide shot: both at the biggest loss)
+   (23 Dec: Sister 18% at 0 s, 13% at 2 s after a pull-back; Ghost 10% at 4 s in a wide shot: both at the biggest loss;
+   25 Dec: Puppy 27% -> 16% at the 3 s cut, Santa ~15% buried in letters at 3.7 s: again at the biggest loss)
 8. On-screen tags must add something the voice does not say (Mom repeated "EVERYONE: ASLEEP"; Sister 8 s
    "TOUCHED EVERYTHING" under the same spoken words).
 9. Speech bubbles + captions + labels at once = clutter (owner, Sister). One text layer at a time; speaker-coloured
@@ -82,13 +87,16 @@ moment worth saving/sending (a rewatch gag, a true-life line people tag a siblin
 11. YouTube gets a native 1440x2560 master (1080 got soft); Instagram/Facebook 1080x1920; check files before upload.
 12. Facebook: never schedule ahead (scheduled Reels got 0 plays); publish at post time.
 13. Judge each platform on its own numbers (Boy: IG 34.8K, YouTube ~50; Superhero: YouTube top, IG 0 shares).
+30. (25 Dec) Never SAY what the picture already showed: line 2 (2-5 s) must bring something new on screen. Puppy "In a box.
+   With a bow on my head." with box + bow on screen since 0 s (FB -28 pts at 3.3-5.5 s); Santa "First, the letters." with
+   letters flying since 1 s (FB -51 pts at 2.5-5.0 s, worst ever; IG skip 46.7%, worst ever).
 
 ## SKIP-CAUSE CHECKLIST (owner 22 Dec 11:04: "save every problem - colour, this, that - never repeat one")
 Every new episode is checked against ALL of these before posting (in LESSONS_CHECK.md). Seen = found on our videos.
 | # | cause | seen on | check |
 |---|---|---|---|
 | 1 | Face hidden or small at frame 0 (poof, far camera) | Mom | still at 0.0 s: face clear, >= 1/4 frame width |
-| 2 | Setup-only seconds, no gag before ~10 s | Mom, Sister v1, Sister (posted, 2.6-5.2 s), Ghost (3.9-7.3 s) | first visible gag by 3-4 s, then every 3-4 s |
+| 2 | Setup-only seconds, no gag before ~10 s | Mom, Sister v1, Sister (posted, 2.6-5.2 s), Ghost (3.9-7.3 s), Santa (2.5-5 s), Puppy (3.3-5.5 s) | first visible gag by 3-4 s, then every 3-4 s |
 | 3 | Dark end card / long outro | all to Mom (FB 22->5%) | question chip on the live last scene |
 | 4 | Text repeats the voice | Mom, Sister (8 s) | every tag adds new info |
 | 5 | Clutter: bubbles + captions + labels | Sister v1, Sister (8 s, 48-52 s) | one text layer at a time |
@@ -105,8 +113,11 @@ Every new episode is checked against ALL of these before posting (in LESSONS_CHE
 | 17 | Static first 2-3 s (hero just stands) | Santa 23 Dec | something moves/lands by 1 s, gag by 2-3 s |
 | 13 | Same look as the last episode | rule 13 house | new world, new first frame |
 | 18 | Spoiler tag: text gives the punchline before its scene ("1 FAKE TEAR = THE REMOTE" at 4 s, fake cry at 9.6 s) | Sister 23 Dec | every tag shows only what is happening now |
-| 19 | Wide or pull-back shot in 1-8 s makes the hero tiny | Sister (13% at 2 s), Ghost (10% at 4 s) | face >= 1/4 width in every still 0-8 s; establishing shots after 8 s |
-| 20 | Text pile-up on the last scene (caption + chip + "send this" tag) | Sister 48-52 s | chip alone on the last scene |
+| 19 | Wide or pull-back shot in 1-8 s makes the hero tiny | Sister (13% at 2 s), Ghost (10% at 4 s), Puppy (16% at 3 s), Santa (~15% at 3.7 s) | face >= 1/4 width in every still 0-8 s; establishing shots after 8 s |
+| 20 | Text pile-up on the last scene (caption + chip + "send this" tag) | Sister 48-52 s, Puppy end card (5 items) | chip alone on the last scene |
+| 21 | Voice says what the picture already showed (no new info at 2-5 s) | Puppy 3-5 s, Santa 2.5-5 s (25 Dec) | line 2 brings a NEW thing on screen |
+| 22 | White flash/whip frame without the hero in the first 8 s | Puppy 5.5 s | hero visible in every still 0-8 s |
+| 23 | Slow one-word beats on a flat background ("Every. Single. Time.") | Sister 16-18 s (YT -13 pts) | ~0.42 s/word; background with depth |
 New causes found by the daily analysis are added here the same day.
 
 ## PROVISIONAL (being tested)
@@ -114,6 +125,12 @@ New causes found by the daily analysis are added here the same day.
   23 Dec, Sister at 20 h: YouTube same (1,214 vs Mom 1,051 at 5.5 h / 1,246 at 49 h); Instagram -27% (1,527 vs Mom
   2,100 at 5.5 h); Facebook judge 24 Dec 19:07 (Mom took off on day 2). Sister's IG skip was worse (29.8 vs 25.8%),
   so the hook, not the hour, may explain IG. Not proven either way.
+  25 Dec (Sister, Santa, Puppy at 19:01): YouTube no difference (Santa's YT went up at 13:32 and got the same 1.1K);
+  Instagram -27 / -90 / -92% vs Mom; Facebook none took off like Mom (Puppy 674 at 20 h = best 19:01 day 1). 19:01 has
+  not beaten 13:34 anywhere, but Santa/Puppy had the worst hooks (confounded). Verdict Sunday 27 Dec with Dad/Grandma.
+- INSTAGRAM COLLAPSE (25 Dec): Santa 213 views at 44 h, Puppy 170 at 20 h; every earlier Reel got >= 1,252 in its first
+  test. Skip 46.7 / 34% and 0 shares explain part (Baby with 37% skip still got 1,526). Same flags as before (public,
+  shared to feed, not AI-labelled). Possible account-level limit: owner to check Account Status in the app. Watch Dad.
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
 - Search: a title that starts "I Woke Up as a <thing people search>" brings search views: Ghost 288 (21% of its
   views), other Shorts 35-52. Sister's title dropped "I Woke Up as" (23 Dec). Keep the words in every title.
@@ -122,6 +139,19 @@ New causes found by the daily analysis are added here the same day.
   every ~3 s). One video: check the same on Santa and the next ones.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- 25 Dec 15:20, Puppy (posted 24 Dec 19:07, 19.7 h): YT 1,278 (feed test like all); IG 170 views, skip 34%, 10.5 s,
+  0 shares = stuck; FB 674 plays (2.4x median), hold 3/5/10 s 91/68/46%. Left at 3.3-5.5 s (FB 90->62%): wide shot,
+  head 27% -> 16%, voice "In a box. With a bow on my head." (already on screen since 0 s), caption + "SURPRISE!" tag,
+  5.5 s white flash without the puppy; first gag 7.4 s. Blurred end card 21 -> 8%. -> RULE 30, causes #21, #22.
+- 25 Dec 15:20, Santa (IG/FB 23 Dec 19:07, YT 24 Dec 13:32): YT 1,130 at 25 h; IG 213 at 44 h, skip 46.7% (worst
+  ever), 0 shares = stuck; FB 265, avg 4.3 s, hold 89/49/32%. Left at 2.5-5.0 s (FB 100->49%, worst ever): static
+  Santa on flat blue, then buried in letters (~15%), voice "On Christmas Eve. First, the letters." (2 set-up lines),
+  captions repeat the voice. First joke at 5.6 s. -> RULE 30, confirms rules 3, 7, causes #16, #17.
+- 25 Dec 15:20, Sister final: YT 1,236, feed stayed 60.3% (39.7% swiped, under 40.7%), 67% viewed, 2 subs; loss 5.3-8.0 s
+  (110->93%) and 15.9-21.2 s (79->66%: "Every. Single. Time." on flat pink, girl 10% wide) -> cause #23; IG 1,536;
+  FB 384 at 68 h (no day-2 take-off like Mom).
+- 25 Dec: subscribers YT 27 / IG 64 / FB 6, all +0 since 23 Dec. Why no subs: no Short passes its first feed test
+  (YT ~1.2K each), half the viewers leave by 8 s, 0 shares; subs come only with reach. New comment: IG Girl "Period cramps".
 - YT STUDIO 23 Dec 22:10 (owner screenshot, last 28 days, Shorts): 10.6K views, 6.3K engaged, stayed 59.3% /
   SWIPED 40.7% (21 Dec: 61.6% / 38.4% -> got WORSE). Top: Girl 1.4K, Superhero 1.4K, Ghost 1.3K, Old Man 1.3K.
   OWNER RULE: swiped-away must never go above 40.7% again. Targets: next week under 35%, then under 30%.

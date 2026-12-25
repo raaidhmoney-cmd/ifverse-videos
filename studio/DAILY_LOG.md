@@ -239,3 +239,71 @@ Sister (one viewer). Facebook: none. Answers to the last-scene question on Siste
 4. Keep the live last scene with the question chip (it holds 2.5x better than the end card), but chip alone: no
    caption or "send this" tag on top of it.
 5. Keep "I Woke Up as a ___" at the start of every title (searchable).
+
+## 25 Dec 2026 (Fri), read 14:50-15:25. Newest post: Puppy (24 Dec 19:07, 19.7 h old, PROVISIONAL). (No 24 Dec block.)
+YouTube Data API used before Dad's 19:01 upload: 4 units (1-unit reads, no search; RULE 18b). Analytics (own quota) has data to 22 Dec.
+
+### YouTube: 13,064 views on 13 Shorts (+2,430 since 23 Dec), 27 subscribers (+0 since 23 Dec)
+| Short | views (23 Dec) | Shorts-feed stayed | avg viewed | subs | shares | state |
+|---|---|---|---|---|---|---|
+| Puppy | 1,278 at 19.7 h | no Analytics yet | - | - | - | same ~1.2K feed test as all |
+| Santa | 1,130 at 25 h (went up 24 Dec 13:32 after the quota failure) | no Analytics yet | - | - | - | stuck |
+| Sister | 1,236 (1,214) | 60.3% (697/1,155) = 39.7% swiped, under the 40.7% line | 67% (35 s) | 2 | 0 | stuck |
+| Mom | 1,257 (1,246) | 62.6% (745/1,190) | 57% (31 s) | 1 | 0 | stuck |
+| Ghost / Friend's Phone / Billionaire / Superhero / Girl / Old Man | 1,369 / 1,283 / 1,109 / 1,429 / 1,437 / 1,363 | | | 1/0/0/2/0/0 (18-22 Dec) | 0 | stuck |
+| Baby / Boy / Cat | 72 / 68 / 64 | | | | | stuck since 12-14 Dec |
+Median 1,257, no hit (3x = 3,771). Every Short gets one ~1.1-1.4K feed test and stops; the hour changes nothing (Santa at 13:32 = 1,130, Puppy at 19:07 = 1,278).
+Subs 18-22 Dec: +8 -5. Countries 21-22 Dec: US 1,781 views 62.6% stayed, PH 128 55%, IN 103 50%, GB 60, CA 18 (Canada outlier gone).
+Sister curve (53 s): 119% start, 110% at 5.3 s -> 93% at 8.0 s (-17) -> 79% at 15.9 s -> 66% at 21.2 s (-13) -> 50% at 49.3 s -> 23% end
+(-27 on the live last scene). Relative retention 41-69% (Mom 25-43%, Ghost 44-45%).
+
+### Instagram: 64 followers (+0). Santa and Puppy got almost NO views
+| Reel | views | reach | skip | avg watch | shares | saves | likes |
+|---|---|---|---|---|---|---|---|
+| Puppy (19.7 h) | 170 | 159 | 34.0% | 10.5 s (24%) | 0 | 0 | 2 |
+| Santa (43.7 h) | 213 | 178 | 46.7% (worst ever) | 13.2 s (27%) | 0 | 1 | 5 |
+| Sister (final) | 1,536 | 1,279 | 29.8% | 20.4 s | 2 | 2 | 46 |
+| Mom | 2,177 | 1,533 | 25.9% | 24.7 s | 2 | 3 | 60 |
+| Boy / Girl | 37,518 (+1,485) / 17,455 (+97) | | 23.5 / 20.7% | 30.9 / 41.0 s | 56 / 74 | 61 / 46 | |
+Others unchanged (1,252-1,976). Median 1,779. Santa/Puppy are 6-7x under the lowest earlier Reel (Superhero 1,252): reach ~ followers
++ a tiny test. Checked: both public REELS, shared to feed, not AI-labelled (same as Sister/Mom). Account Status (recommendation limit)
+is not in the API: owner to look in the app. Skip alone does not explain it (Baby 37% skip still got 1,526).
+
+### Facebook: 6 followers (+0), 0 shares, 0 comments
+| Reel | plays | replays | avg watch | hold 3 / 5 / 10 s |
+|---|---|---|---|---|
+| Puppy (19.7 h) | 674 | 63 | 9.2 s (21%) | 91 / 68 / 46% |
+| Santa (43.7 h) | 265 | 27 | 4.3 s (9%) | 89 / 49 / 32% (worst 5 s hold) |
+| Sister (67.7 h, final) | 384 (268 at 19.7 h) | 55 | 15.0 s | 95 / 75 / 59% |
+| Mom | 5,130 | 505 | 13.7 s | 98 / 76 / 54% |
+Median 279; Mom the only hit. Puppy 674 = best first day since Mom (2.4x median). Sister did not take off on day 2 like Mom.
+
+### Inch by inch (stills from puppy_1080 / santa_1080 / sister_1080)
+Puppy (44.4 s; FB point = 1.11 s): 94% to 2.2 s, 90% at 3.3 s, 74% at 4.4 s, 62% at 5.5 s, 51% at 7.8 s; flat 26 -> 21% from 24 to 41 s; 21 -> 8% end.
+- 0-2 s GOOD: big puppy (head ~27% wide) pops out of a big green gift, push-in, warm room, tree, "MERRY CHRISTMAS?!". Voice: premise.
+- 3.3-5.5 s (biggest loss, -28): cut to a WIDE shot, head ~16%; voice "In a box. With a bow on my head." = says what frame 0 already
+  showed; caption repeats the voice + tag "SURPRISE!" (2 layers). 5.5 s: white flash frame, puppy not in it ("THE KIDS SCREAMED").
+- First gag at 7.4-8.1 s (peed on the floor). 41.6-44.3 s: blurred END CARD with 5 text items -> lost 62% of those left.
+Santa (49.5 s; point = 1.24 s): 100% to 2.5 s -> 75% at 3.7 s -> 49% at 5.0 s (-51, worst of any episode) -> 32% at 10 s -> 2% end.
+- 0-1 s: Santa standing still, flat blue sky, tag "1 NIGHT. 1,000,000 LETTERS". 2.5-5 s: voice "On Christmas Eve. First, the letters."
+  = 2 set-up lines; Santa buried under letters (face ~15%), then a wide room (~18%); captions repeat the voice; tag repeats the hook
+  tag. First joke (wish list) only at 5.6-9 s.
+Sister YT 15.9-21.2 s (-13): "Every. Single. Time." one word a second on a flat pink background, girl ~10% wide + tag; then a wide
+dinner shot (faces ~10%).
+Both Santa and Puppy were made 21 Dec, before the 23 Dec rules: they break rules 3, 7, 8 (+4 Puppy) and causes #2, #16-17, #19, #20.
+
+### Post-time test (19:01 vs Mom 13:34), PROVISIONAL, content not equal
+YouTube: no difference (all 1.1-1.3K; Santa at 13:32 the same). Instagram vs Mom 2,100 at 5.5 h: Sister -27%, Santa -90%, Puppy -92%,
+but those two had the worst hooks. Facebook: no 19:01 post took off like Mom; Puppy 674 is the best 19:01 day 1. So far 19:01 has
+not beaten 13:34 anywhere. Dad, Grandma, Teacher stay at 19:01 (scheduled); verdict Sunday 27 Dec.
+
+### Comments
+Instagram, Girl, 25 Dec 00:02: "Period cramps" (0 likes) = true-life detail for a Girl Part 2. YouTube: emoji only on Santa, Puppy
+(one viewer). Facebook: none. No new "wake up as" request; 0 answers to the last-scene question on Santa and Puppy.
+
+### Changes for next week's episodes
+1. Line 2 (2-5 s) must show something NEW on screen: never say what frame 0 already shows ("In a box. With a bow on my head.").
+2. No wide shot and no white flash frame without the hero before 8 s.
+3. No end card of any kind (Puppy's blurred card lost 62% of the rest).
+4. No flat one-colour background and no slow one-word beats ("Every. Single. Time." cost 13 points on YouTube).
+5. Instagram: if Account Status shows a limit, fix that first; otherwise the 2-5 s fix above is the lever.

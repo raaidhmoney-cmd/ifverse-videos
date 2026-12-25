@@ -15,7 +15,7 @@ No user names here: this repo is public. Likes are from the day of the last upda
 | a cloud | 1 | 1 | new 22 Dec (Instagram, Friend's Phone); not in the plan yet |
 
 Asked and already made: ghost (2), baby (2), cat (2, Part 2 planned), dog (1, puppy posts this week), billionaire (1),
-grandpa (1, Old Man made, Grandma posts this week).
+grandpa (1, Old Man made, Grandma posts this week). Puppy (dog) posted 24 Dec.
 
 ## Requests
 
@@ -52,6 +52,7 @@ grandpa (1, Old Man made, Grandma posts this week).
 | 14 Dec | Instagram | Boy | Very true | 1 | 603766 |
 | 14 Dec | Instagram | Boy | U can still take a while to get ready. I've taken a while to get ready before | 4 | 464611 |
 | 16 Dec | Instagram | Girl | lipstick on water bottle | 0 | 115899 |
+| 25 Dec | Instagram | Girl | Period cramps | 0 | 065930 |
 
 ## Comments that answer "What should I wake up as next?" (count per video, owner's side left out)
 
@@ -68,4 +69,6 @@ grandpa (1, Old Man made, Grandma posts this week).
 | Ghost | 0 | 1 | 0 |
 | Mom (21 Dec, 49 h) | 0 | 0 | 0 |
 | Sister (22 Dec, 20 h) | 0 | 0 | 0 |
+| Santa (23 Dec, 44 h) | 0 | 0 | 0 |
+| Puppy (24 Dec, 20 h) | 0 | 0 | 0 |
 | total | 8 | 6 | 0 |
