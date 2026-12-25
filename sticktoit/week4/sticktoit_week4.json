@@ -1,5 +1,5 @@
 {
- "note": "Week 4. Not scheduled; waiting for the owner.",
+ "note": "Week 4, new 3D look only. One a day from Monday 28 Dec. Day order is a proposal; set captions only after the owner says Done.",
  "videos": [
   {
    "day": null,
@@ -21,7 +21,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting",
+   "yt_status": "OFF: replaced by the new 3D look (25 Dec), do not post",
    "title_story": "His Friend Was Winning. Then He Stopped."
   },
   {
@@ -44,7 +44,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting",
+   "yt_status": "OFF: replaced by the new 3D look (25 Dec), do not post",
    "title_story": "He Cleaned the Floor. Then He Took the Stage."
   },
   {
@@ -67,7 +67,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting",
+   "yt_status": "OFF: replaced by the new 3D look (25 Dec), do not post",
    "title_story": "100 People Were Trapped. Nobody Tried the Door."
   },
   {
@@ -90,7 +90,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting",
+   "yt_status": "OFF: replaced by the new 3D look (25 Dec), do not post",
    "title_story": "He Quit His Dream. Then His 10-Year-Old Self Knocked."
   },
   {
@@ -112,7 +112,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "rejected by the owner 25 Dec - do not post"
+   "yt_status": "OFF: replaced by the new 3D look (25 Dec), do not post"
   },
   {
    "day": null,
@@ -134,10 +134,10 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting"
+   "yt_status": "OFF: replaced by the new 3D look (25 Dec), do not post"
   },
   {
-   "day": "2026-12-29",
+   "day": null,
    "slot": "short",
    "file": "16 - They Used Him as a Ladder.mp4",
    "thumbnail": "16 - They Used Him as a Ladder thumbnail.jpg",
@@ -155,12 +155,12 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting: the owner uploads it as Private with his own song, then says Done",
+   "yt_status": "OFF: replaced by the new 3D look (25 Dec), do not post",
    "repo_file": "sticktoit/week4/yt/16_ladder.mp4",
    "music": "kiravale phonk 593656 (free track the owner sent), full quality file"
   },
   {
-   "day": "2026-12-30",
+   "day": null,
    "slot": "film",
    "series": "RICH vs POOR 1",
    "file": "17 - Rich Dad vs Poor Dad (16x9).mp4",
@@ -180,12 +180,12 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting: the owner uploads it as Private with his own song, then says Done",
+   "yt_status": "OFF: replaced by the new 3D look (25 Dec), do not post",
    "repo_file": "sticktoit/week4/yt/17_richpoor.mp4",
    "music": "kiravale phonk 593656 (free track the owner sent), full quality file"
   },
   {
-   "day": "2026-12-28",
+   "day": null,
    "slot": "short",
    "series": "WHO CAN ESCAPE 1",
    "file": "18 - Who Can Escape the Snakes Stomach.mp4",
@@ -204,7 +204,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "waiting: the owner uploads it as Private with his own song, then says Done",
+   "yt_status": "OFF: replaced by the new 3D look (25 Dec), do not post",
    "repo_file": "sticktoit/week4/yt/18_snake.mp4",
    "music": "kiravale phonk 593656 (free track the owner sent), full quality file"
   },
@@ -228,7 +228,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "rejected by the owner 25 Dec 03:18, do not post",
+   "yt_status": "OFF: replaced by the new 3D look (25 Dec), do not post",
    "repo_file": null,
    "music": "kiravale phonk 593656 (free track the owner sent), full quality file",
    "old_day": "2026-12-31"
@@ -253,13 +253,13 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "rejected by the owner 25 Dec 03:18, do not post",
+   "yt_status": "OFF: replaced by the new 3D look (25 Dec), do not post",
    "repo_file": null,
    "music": "kiravale phonk 593656 (free track the owner sent), full quality file",
    "old_day": "2027-01-01"
   },
   {
-   "day": "2026-12-31",
+   "day": "2026-12-29",
    "slot": null,
    "file": "21 - Dads Lunch Box.mp4",
    "thumbnail": null,
@@ -271,6 +271,188 @@
    "fb_id": null,
    "yt_status": "sent to the owner 25 Dec",
    "title_story": null
+  },
+  {
+   "day": "2026-12-28",
+   "slot": "short",
+   "file": "30 - GET UP.mp4",
+   "seconds": 34,
+   "thumbnail": null,
+   "title": "Everyone Knelt. He Got Up. 🔥 #shorts",
+   "caption": "Give me 34 seconds. I will motivate you. 💪\n\nFAILED. REJECTED. TOO LATE.\nWhich one hit you this year?\n\n👇 Send this to a friend who has to get up again.\n\n#motivation #nevergiveup #getup #stickman #shorts",
+   "tags": [
+    "get up",
+    "failure",
+    "rejected",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "sent to the owner 25 Dec, waiting for his verdict"
+  },
+  {
+   "day": "2026-12-30",
+   "slot": "short",
+   "file": "28 - They Filmed Him.mp4",
+   "seconds": 31,
+   "thumbnail": null,
+   "title": "They Filmed Him to Laugh. He Came Back. 💪 #shorts",
+   "caption": "Give me 31 seconds. I will motivate you. 💪\n\nThey came to laugh. He came back the next day.\n\n👇 Send this to a friend who is starting again.\n\n#motivation #gym #nevergiveup #stickman #shorts",
+   "tags": [
+    "gym motivation",
+    "day one",
+    "laughed at",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "rendering 25 Dec"
+  },
+  {
+   "day": "2026-12-31",
+   "slot": "short",
+   "file": "25 - Who Escapes the Snake.mp4",
+   "seconds": 34,
+   "thumbnail": null,
+   "title": "Motivation vs Discipline vs Obsession: Who Escapes The Snake? 🐍 #shorts",
+   "caption": "Give me 34 seconds. I will motivate you. 💪\n\nSame snake. Same time. Only one gets out.\n\nWhich one are you? 👇\n\n#motivation #discipline #obsession #stickman #shorts",
+   "tags": [
+    "motivation vs discipline",
+    "motivation vs discipline vs obsession",
+    "snake",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "rendering 25 Dec"
+  },
+  {
+   "day": "2027-01-01",
+   "slot": "short",
+   "file": "24 - His 10 Year Old Self Knocked.mp4",
+   "seconds": 34,
+   "thumbnail": null,
+   "title": "His 10 Year Old Self Knocked on the Door 🥹 #shorts",
+   "caption": "Give me 34 seconds. I will motivate you. 💪\n\nWhat would you say to him?\n\n👇 Tell me what you wanted to be at 10.\n\n#motivation #dreams #newyear #stickman #shorts",
+   "tags": [
+    "younger self",
+    "childhood dream",
+    "new year",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "rendering 25 Dec"
+  },
+  {
+   "day": "2027-01-02",
+   "slot": "short",
+   "file": "29 - He Took the Stage.mp4",
+   "seconds": 32,
+   "thumbnail": null,
+   "title": "They Threw Words at Him. He Lifted Them. 🏆 #shorts",
+   "caption": "Give me 32 seconds. I will motivate you. 💪\n\nWhich word did they throw at you? 👇\n\n#motivation #nevergiveup #discipline #stickman #shorts",
+   "tags": [
+    "laughed at",
+    "comeback",
+    "winner",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "rendering 25 Dec"
+  },
+  {
+   "day": "2027-01-03",
+   "slot": "short",
+   "file": "26 - They Used Him as a Ladder.mp4",
+   "seconds": 35,
+   "thumbnail": null,
+   "title": "They Climbed on Him. Then He Climbed. 🧗 #shorts",
+   "caption": "Give me 35 seconds. I will motivate you. 💪\n\nThey used his back and left him down there.\n\n👇 Send this to the friend who always helps everyone.\n\n#motivation #nevergiveup #fakefriends #stickman #shorts",
+   "tags": [
+    "fake friends",
+    "used",
+    "climb",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "rendering 25 Dec"
+  },
+  {
+   "day": null,
+   "slot": "1-minute film",
+   "file": "31 - He Carried You.mp4",
+   "seconds": 62,
+   "thumbnail": null,
+   "title": "He Carried You. Now It's Your Turn. ❤️‍🔥",
+   "caption": "Give me 62 seconds. I will motivate you. 💪\n\nDEBT. FIRED. SICK. He never put you down.\n\n👇 Who carried you? Write one name.\n\n#motivation #dad #nevergiveup #stickman #animation",
+   "tags": [
+    "dad",
+    "father",
+    "family",
+    "motivation",
+    "never give up",
+    "discipline",
+    "hard work",
+    "stickman animation",
+    "3d stickman",
+    "animated short film",
+    "phonk"
+   ],
+   "yt_id": null,
+   "ig_id": null,
+   "fb_id": null,
+   "yt_status": "rendering 25 Dec"
   }
  ],
  "caption_rule": "Owner, 25 Dec: title and caption under the video open with 'Give me N seconds. I will motivate you.' (N = real length). Never inside the picture.",

@@ -235,3 +235,6 @@ FILM 15 "The Wind Blew Him Away": 20 s. New figure buff(): the lines of the stic
 - Our door film (27) is too close to "Nobody Checked If The Door Was Locked" (1 day old): DROPPED, do not post.
 - FILM 30 "GET UP." built on this: thousands kneel before a stone giant; FAILED, REJECTED, TOO LATE are the blows; he lifts the fist; it breaks; all stand up.
 RULE for every film from now on: enemy you can see, three rising blows, a body that pays, an explosion on the drop, the world changes, two or three words at the end.
+
+- Owner, 25 Dec 05:37: build every film (Shorts and the 1-minute film) from what people compare their own life with, what makes them stop and what they swipe away.
+- FILM 31 "HE CARRIED YOU" (62 s): the father climbs with you on his shoulders while DEBT, FIRED, SICK roll down on him; you fall; you put him on your shoulders and climb. Built on the parent theme, which had the highest like rate in the 934-video sample (1.9%).
