@@ -307,3 +307,9 @@ Instagram, Girl, 25 Dec 00:02: "Period cramps" (0 likes) = true-life detail for 
 3. No end card of any kind (Puppy's blurred card lost 62% of the rest).
 4. No flat one-colour background and no slow one-word beats ("Every. Single. Time." cost 13 points on YouTube).
 5. Instagram: if Account Status shows a limit, fix that first; otherwise the 2-5 s fix above is the lever.
+
+### 25 Dec evening (owner 15:40: "cut the frames where people skip, research, fix time + hashtags on all 3 platforms")
+- Instagram is NOT blocked: reach by follow type 19-22 Dec 6,802 of 6,810 non-followers, 23-25 Dec 895 of 903 (99%).
+  Santa/Puppy were shown to new people and skipped (weak hook, 0 shares). Account Status check no longer needed.
+- Dad, Grandma, Teacher re-cut before posting (set-up lines in 2.6-8 s + end cards removed), titles/captions/hashtags
+  fixed, Grandma moved to 13:31 Colombo (A/B vs Dad and Teacher at 19:01). Details: GROWTH_PLAN_25Dec.md.
