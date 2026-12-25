@@ -256,3 +256,9 @@ RULE for every film from now on: enemy you can see, three rising blows, a body t
 - Faults found frame by frame and fixed in films 32-36: hand sinking through the ground, name on top of another name, title over letters of the same colour (now a dark band behind it), first frame without a person (34, 35), head cut off in low shots, seven seconds in the same squat (now six camera places and light through the cracks), soft circles from specks close to the lens.
 - Rule: frame 0 shows the white figure AND the enemy; no camera place longer than about 1.5 s in the fast parts; a quiet part still needs a new place every 1-2 s.
 - Limits: views cannot be predicted; the winners were not watched with sound.
+
+### After pass 28 (25 Dec, 13:20): He Carried You 16:9 watched frame by frame
+- All 1860 frames of the first wide version looked at; the corrected version: every fourth frame by eye, every frame by engine/fcheck.py.
+- Changed: camera closer in every wide scene, "NO." alone without the stone's letters, aerial shots lower, feet no longer inside the steps, last shot with a crowd that carries people on its shoulders.
+- Film 33: a two-frame flash of cloth inside the black at 10.0 s removed (black drawn over frames 298-303 of the finished picture, not in film.js).
+- Rule: a film moved from 9:16 to 16:9 needs its cameras about 25% closer.
