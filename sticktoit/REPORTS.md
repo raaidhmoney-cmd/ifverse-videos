@@ -252,3 +252,17 @@ Found and fixed:
 Old-style videos of 25-27 Dec: Salary Day stood still for its first 2 s with quiet music, Gym Day 1 held its last picture 5.5 s, Blindfolded stood 5 s at the door. Shorter cuts made (17.1, 13.5, 18.3 s, phonk from frame 1): waiting for the owner's OK before they replace the scheduled files.
 CHECK BEFORE EVERY SEND: tools/scan.py (every frame) + edge check at full size + watch the sheet: a still second needs a reason.
 
+
+## 25 Dec 2026, 14:20: where viewers leave, second by second (asked for by the owner)
+Views now: YouTube 1/0/0/1/0, 0 subscribers. Instagram 144/158/131/123/136, skipped in the first 3 s 42.1/31.4/41.3/61/38.5%, average watch 10.9/13.1/8.5/6.9/10.6 s. Facebook plays 10/288/92/242/21.
+Facebook retention (post_video_retention_graph through FACEBOOK_LIST_PAGE_REELS, field video_insights, account facebook_surah-sinful). The curve counts only people who passed 3 s: about 110 for 11:58 PM, 56 for Rejected, 34 for Comparing. Salary Day (7) and Who's Draining You (3) are too small to read. The curve runs to 28 on 24 s films, so its seconds are approximate.
+| at | 4 s | 6 s | 9 s | 12 s | 15 s | 18 s | 21 s | 24 s |
+|---|---|---|---|---|---|---|---|---|
+| 11:58 PM | 85% | 61% | 45% | 39% | 35% | 29% | 21% | 16% |
+| Rejected | 100% | 71% | 46% | 36% | 29% | 27% | 23% | 18% |
+| Comparing | 91% | 71% | 53% | 35% | 35% | 35% | 12% | 9% |
+- Half of those who stayed are gone between 4 and 9 s. On screen then: the same room, the same camera place, the same act again.
+- The loss slows where the place changes (11:58 PM from about 9 s: morning, bus) or something big happens (Rejected from 14 s: interview, GIVE UP grows; Comparing 12-18 s: cards crowd him, phone thrown).
+- Movement (tools: mean picture change per 0.1 s): last week 0.4-6.0 in 0-3 s and 0.5-5.4 in 3-9 s; next week's seven 11-24 and 13-24, no still second.
+- Weak spots left in next week's films: GET UP v2 shows no man for about 2.5 s; 5 More Minutes has no awake man in its first 2 s.
+- YouTube has not shown the films to anybody yet, so its zeros say nothing about the content.
