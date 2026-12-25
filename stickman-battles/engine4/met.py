@@ -1,12 +1,16 @@
 import ctypes,cv2
-from scene1 import *
+from scene2 import *
 lib=ctypes.CDLL('/home/claude/studio/usb3/metal3.so'); fp=ctypes.POINTER(ctypes.c_float); lib.render.argtypes=[fp,ctypes.c_int,fp,fp,ctypes.c_int]+[ctypes.c_int]*5+[ctypes.c_float,fp,fp,ctypes.c_int]; lib.setenv3.argtypes=[fp]
 FP=lambda a:a.ctypes.data_as(fp)
 MI={};ML=[]
 def mat(n,c,rough,emis=0,coat=1,ao=1): MI[n]=len(ML); ML.append([*c,rough,emis,coat,ao,0,1,1,0,0])
 mat('red',(.90,.035,.05),.10); mat('gun',(.47,.57,.72),.12,0,.9); mat('sil',(.92,.94,.98),.07,0,.8); mat('dg',(.13,.155,.22),.17,0,.9); mat('gold',(1.,.69,.20),.13,0,.8); mat('iron',(.52,.53,.56),.24,0,.6); mat('blade',(.82,.87,.94),.05); mat('cop',(.90,.44,.24),.2,0,.7)
-mat('eyr',(1.,.86,.36),.2,1,0,0); mat('eyb',(.38,.90,1.),.2,1,0,0)
+mat('gunB',(.47,.57,.72),.12,0,.9); mat('dgB',(.13,.155,.22),.17,0,.9); mat('goldB',(1.,.69,.20),.13,0,.8); mat('hot',(1.,.66,.20),.2,.55,.6,.5); mat('eyr',(1.,.86,.36),.2,1,0,0); mat('eyb',(.38,.90,1.),.2,1,0,0)
 MT=np.array(ML,np.float32)
+MT0=MT.copy()
+def heat(h):          # steel body glows when red hot
+    for n,c,e in(('gunB',(1.,.27,.03),.36),('dgB',(1.,.74,.26),.52),('goldB',(1.,.95,.70),.62)):
+        i=MI[n]; MT[i]=MT0[i]; MT[i,:3]=MT0[i,:3]*(1-h)+np.array(c)*h; MT[i,4]=e*h
 cap=lambda a,b,ra,rb,m,k=0.:[0,MI[m],k,*a,*b,ra,rb]+[0]*13
 def sh(t,m,c,R_,dims,k=0.): d=list(dims)+[0]*(9-len(dims)); return [t,MI[m],k,*c,*np.asarray(R_).ravel().tolist(),*d]
 def rz(a): c,s=math.cos(a),math.sin(a); return np.array([[c,s,0],[-s,c,0],[0,0,1.]])
@@ -27,7 +31,7 @@ def body(p,who,face,opn=0.):
     """glossy figure on the measured skeleton"""
     P_=[]; q=lambda n:tuple(float(v) for v in p[J[n]]); z0=float(p[0,2]); 
     q=lambda n:(float(p[J[n],0]),float(p[J[n],1]),float(p[J[n],2]-z0)*.8)
-    B_,T_,BD=('red','sil','dg') if who=='M' else ('gun','dg','gold'); hp,ch,nk,hd=q('hip'),q('chest'),q('neck'),q('head')
+    B_,T_,BD=('red','sil','dg') if who=='M' else ('gunB','dgB','goldB'); hp,ch,nk,hd=q('hip'),q('chest'),q('neck'),q('head')
     ux,uy=hd[0]-nk[0],hd[1]-nk[1]; L=math.hypot(ux,uy) or 1; ux/=L; uy/=L; R_=55.; hc=(nk[0]+ux*(R_+10),nk[1]+uy*(R_+10),0.)
     P_+=[cap((*hp[:2],0),(*ch[:2],0),20,27,B_,8.),cap((*ch[:2],0),(*nk[:2],0),27,16,B_,10.),cap((*nk[:2],0),hc,13,13,B_,8.)]
     for s in'LR':
@@ -50,11 +54,11 @@ def body(p,who,face,opn=0.):
         P_.append(cap(o(c0-w*.5,.21),o(c0+w*.5,.10),r0*R_*1.15,r0*R_*.95,E))
     tx,ty=nk[0]-hp[0],nk[1]-hp[1]; aa=math.atan2(ty,tx); m_=lp3((*hp[:2],0),(*nk[:2],0),.62)
     if who=='M': P_.append(sh(6,'sil',(m_[0],m_[1],29),rz(aa),(12,5.2,6,16)))
-    else: P_+=[cap((m_[0]+math.cos(aa)*o_,m_[1]+math.sin(aa)*o_,25),(m_[0]+math.cos(aa)*o_,m_[1]+math.sin(aa)*o_,27),4.2,4.2,'gold') for o_ in(-24,-4,16)]
+    else: P_+=[cap((m_[0]+math.cos(aa)*o_,m_[1]+math.sin(aa)*o_,25),(m_[0]+math.cos(aa)*o_,m_[1]+math.sin(aa)*o_,27),4.2,4.2,'goldB') for o_ in(-24,-4,16)]
     return P_
-def sword(p,an,s=1.,ro=0.,z=30):
+def sword(p,an,s=1.,ro=0.,z=30,bm='blade'):
     a=math.radians(an); c,sn=math.cos(a),math.sin(a); R_=rx(0)@(ry(ro)@rz(a-math.pi/2)); f=lambda u:(p[0]+c*u*s,p[1]+sn*u*s,z)
-    return [sh(4,'blade',f(20),R_,(17*s,78*s,7.5*s,30*s)),sh(2,'gold',f(-62),R_,(33*s,6.5*s,10*s,4*s)),cap(f(-66),f(-98),7*s,7*s,'dg'),cap(f(-103),f(-104),10.5*s,10.5*s,'gold')]
+    return [sh(4,bm,f(20),R_,(17*s,78*s,7.5*s,30*s)),sh(2,'gold',f(-62),R_,(33*s,6.5*s,10*s,4*s)),cap(f(-66),f(-98),7*s,7*s,'dg'),cap(f(-103),f(-104),10.5*s,10.5*s,'gold')]
 def scrap(kind,p,s,ang,m,z=20):
     c=(p[0],p[1],z); R_=rx(ang[0])@ry(ang[1])@rz(ang[2])
     if kind=='nut': return [sh(3,m,c,R_,(17*s,9*s,8.5*s))]
@@ -76,6 +80,7 @@ def render(P_,tr,lights=(),S=2):
     for j,c in enumerate((.055,.055,.085)): o[...,j]=out[...,j]+bg*c
     o=cv2.resize(o,(w,h),interpolation=cv2.INTER_AREA); return np.clip(o*255+.5,0,255).astype(np.uint8),X0,Y0
 def img(a): return skia.Image.fromarray(np.ascontiguousarray(a),colorType=skia.kRGBA_8888_ColorType) if 0 else skia.Image.MakeRasterData(skia.ImageInfo.Make(a.shape[1],a.shape[0],skia.kRGBA_8888_ColorType,skia.kPremul_AlphaType),skia.Data.MakeWithCopy(np.ascontiguousarray(a).tobytes()),a.shape[1]*4)
+def spike(x,h,w,lean,m='blade',z=0): a=math.radians(-90+lean); d=(math.cos(a),math.sin(a)); return sh(4,m,(x+d[0]*h/2,d[1]*h/2,z),rz(a-math.pi/2),(w,h/2,w*.6,h*.55))
 if __name__=='__main__':
     import time
     s=skia.Surface(W,H); cv=s.getCanvas(); cv.clear(skia.ColorWHITE); t=2.8; tr=(540,1345,0,1.5,float(A.at(t)[0,0])+200)

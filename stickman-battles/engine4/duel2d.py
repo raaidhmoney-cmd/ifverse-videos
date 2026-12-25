@@ -21,7 +21,7 @@ class Seg:
     def pose(s,t): p=samp(s.A,float(np.interp(t,s.tt,s.ss))).copy(); p[:,0]=(p[:,0]-s.h0)*s.fl; return p
 class Fighter:
     def __init__(s,face,x0,segs,off=(),reacts=(),mat=None,name=''):
-        s.face,s.segs,s.off,s.rx,s.mat,s.name=face,segs,off,reacts,mat,name; x=x0
+        s.face,s.segs,s.off,s.rx,s.mat,s.name=face,segs,off,reacts,mat,name; x=x0; s.lift=[(0,0)]; s.rot=[(0,0)]
         for i,g in enumerate(segs):
             if g.x is None: g.x=x if i==0 else segs[i-1].x+segs[i-1].pose(g.t0)[0,0]*1.
     def offset(s,t):
@@ -42,7 +42,9 @@ class Fighter:
                 d=t-a; th=amp*(1-math.exp(-d/.028))*math.exp(-d/tau); hp=p[0].copy()
                 for j,k in((1,.45),(2,.8),(3,1.25),(4,.8),(5,.95),(6,1.2),(7,.8),(8,.95),(9,1.2)):
                     v=p[j]-hp; a_=th*k; p[j,0]=hp[0]+v[0]*math.cos(a_)-v[1]*math.sin(a_); p[j,1]=hp[1]+v[0]*math.sin(a_)+v[1]*math.cos(a_)
-        o=p.copy(); o[:,0]=s.face*p[:,0]+X; o[:,1]=-(p[:,1]+Y)-LW*.42; g=-float(o[:,1].max())-15.; o[:,1]+=g*(1-clamp((g-26)/40.)); return o     # screen: y down, floor at 0
+        la=float(np.interp(t,[a for a,_ in s.lift],[b for _,b in s.lift])); ra=float(np.interp(t,[a for a,_ in s.rot],[b for _,b in s.rot]))
+        if abs(ra)>1e-3: h=p[0].copy(); v=p-h; p[:,0]=h[0]+v[:,0]*math.cos(ra)-v[:,1]*math.sin(ra); p[:,1]=h[1]+v[:,0]*math.sin(ra)+v[:,1]*math.cos(ra)
+        o=p.copy(); o[:,0]=s.face*p[:,0]+X; o[:,1]=-(p[:,1]+Y)-LW*.42; g=-float(o[:,1].max())-15.; o[:,1]+=g*(1-clamp((g-26)/40.)) if la<1 or g<0 else 0; o[:,1]+=(g if g>66 else 0)*clamp(1-la/220.)*min(1,abs(ra)*1.2)*(1 if s.rot[-1][0]>0 else 0); o[:,1]-=la; return o     # screen: y down, floor at 0
 J={n:i for i,n in enumerate(JN)}
 TIP=dict(base=(206,212,222),shadow=(112,120,136),hi=(248,250,255),spec=(255,255,255))
 def draw_f(cv,p,mat,face,lights,alpha=255):
