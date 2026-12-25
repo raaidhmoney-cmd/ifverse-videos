@@ -131,10 +131,10 @@ New causes found by the daily analysis are added here the same day.
 - INSTAGRAM COLLAPSE (25 Dec): Santa 213 views at 44 h, Puppy 170 at 20 h; every earlier Reel got >= 1,252 in its first
   test. Skip 46.7 / 34% and 0 shares explain part (Baby with 37% skip still got 1,526). Same flags as before (public,
   shared to feed, not AI-labelled). Possible account-level limit: owner to check Account Status in the app. Watch Dad.
-  DISPROVED 25 Dec 17:20 (account limit): reach by follow type = 99% non-followers before AND after the drop
+  DISPROVED 25 Dec 15:45 (account limit): reach by follow type = 99% non-followers before AND after the drop
   (19-22 Dec 6,802 of 6,810; 23-25 Dec 895 of 903), so IG still shows our Reels to new people; Santa/Puppy were weak
   posts (skip 46.7/34%, 0 shares). Cause stays: the 2-8 s hook window + no share moment.
-- POST TIME A/B (25 Dec 17:00): Dad, Grandma, Teacher re-cut the same way; Grandma posts 13:31 Colombo, Dad and Teacher
+- POST TIME A/B (25 Dec 15:25): Dad, Grandma, Teacher re-cut the same way; Grandma posts 13:31 Colombo, Dad and Teacher
   19:01. Compare first 24 h per platform (Grandma vs the mean of Dad + Teacher). Owner can move Teacher to 13:31 too.
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
 - Search: a title that starts "I Woke Up as a <thing people search>" brings search views: Ghost 288 (21% of its
@@ -144,7 +144,7 @@ New causes found by the daily analysis are added here the same day.
   every ~3 s). One video: check the same on Santa and the next ones.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
-- 25 Dec 17:00, OWNER ORDER ("cut the frames where people skip, fix time + hashtags on all 3 platforms, research"):
+- 25 Dec 15:20, OWNER ORDER ("cut the frames where people skip, fix time + hashtags on all 3 platforms, research"):
   queued Dad/Grandma/Teacher had the same faults as Santa/Puppy (wide pull-back at ~1.3-2 s, set-up line at 2.6-6 s,
   first joke at 5.8-7.7 s, end card). Re-cut before posting (frame-accurate, A/V within 11 ms): Dad -2.62..5.72 s +
   end card (38.8 s), Grandma -2.65..5.05 s + end card (37.5 s), Teacher -4.69..8.19 s + end card (35.2 s). Titles

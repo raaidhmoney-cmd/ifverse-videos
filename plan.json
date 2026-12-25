@@ -203,7 +203,7 @@
   "ig_caption": "I woke up as my dad for one day 😂\nThermostat. \"Put on a sweater.\" Lights OFF. \"I'm WATCHING it!\"\n\nSend this to your dad 👇 What should I wake up as next?\n\n#iwokeupas #dadlife",
   "ig_publish": "2026-12-26 13:31 Colombo",
   "yt_language": "en-US",
-  "recut_note": "Re-cut 25 Dec 16:15 Colombo (owner 25 Dec: \"cut the frames where people skip\"): removed 2.62-5.72 s (\"And my body did dad things all by itself\" = 2nd premise in a wide shot, the window where Santa/Puppy lost 28-51 pts) and the end card 41.92-44.75 s (Puppy end card lost 62%). First gag (thermostat) now at 2.6 s; 38.8 s. Title/caption per PLATFORM_RESEARCH_23Dec (I Woke Up as + consequence, caption line 1 <= 40 chars, 2 hashtags). Old files: git history before this commit."
+  "recut_note": "Re-cut 25 Dec 15:12 Colombo (owner 25 Dec: \"cut the frames where people skip\"): removed 2.62-5.72 s (\"And my body did dad things all by itself\" = 2nd premise in a wide shot, the window where Santa/Puppy lost 28-51 pts) and the end card 41.92-44.75 s (Puppy end card lost 62%). First gag (thermostat) now at 2.6 s; 38.8 s. Title/caption per PLATFORM_RESEARCH_23Dec (I Woke Up as + consequence, caption line 1 <= 40 chars, 2 hashtags). Old files: git history before this commit."
  },
  "santa6": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/santa_1440.mp4",
@@ -291,7 +291,7 @@
   "ig_publish": "2026-12-27 13:31 Colombo",
   "yt_language": "en-US",
   "answers_comment": "YouTube comment \"Old Grandpa\" (closest: grandparent)",
-  "recut_note": "Re-cut 25 Dec 17:00 Colombo (owner: \"cut the frames where people skip\"): removed 2.65-5.05 s (\"First, my grandson came over\" = set-up in a wide shot) and the end card 39.85-42.75 s. First gag (\"So I fed him\") now at 4.2 s; 37.5 s. Old files: git history."
+  "recut_note": "Re-cut 25 Dec 15:18 Colombo (owner: \"cut the frames where people skip\"): removed 2.65-5.05 s (\"First, my grandson came over\" = set-up in a wide shot) and the end card 39.85-42.75 s. First gag (\"So I fed him\") now at 4.2 s; 37.5 s. Old files: git history."
  },
  "teacher": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/teacher_1440.mp4",
@@ -317,6 +317,6 @@
   "ig_caption": "I woke up as my teacher for one day 🍎\n30 kids, 1 coffee. \"Is this on the test?\" THE teacher voice. \"I don't know, but I love you.\"\n\nSend this to your favorite teacher 🍎 What should I wake up as next?\n\n#iwokeupas #teacher",
   "ig_publish": "2026-12-28 13:31 Colombo",
   "yt_language": "en-US",
-  "recut_note": "Re-cut 25 Dec 17:00 Colombo: removed 4.69-8.19 s (\"I said, open your books. Nobody opened their books.\" in a wide shot without the teacher) and the end card 38.68-41.52 s. 35.2 s. Old files: git history."
+  "recut_note": "Re-cut 25 Dec 15:18 Colombo: removed 4.69-8.19 s (\"I said, open your books. Nobody opened their books.\" in a wide shot without the teacher) and the end card 38.68-41.52 s. 35.2 s. Old files: git history."
  }
 }
