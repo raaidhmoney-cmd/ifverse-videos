@@ -234,3 +234,6 @@ Owner rule stays: script + plan to the owner first, make after OK.
 
 ## RULE 24 (25 Dec 2026): clean, readable faces
 Owner: the laugh and facial features were not good. A laugh is bold closed "^ ^" arcs, raised brows, a soft blush and a wide open smile with upper teeth and a tongue; the jaw goes "ha-ha" and the head bobs. No tear marks, crease lines or dimple ticks: small extra marks read as dirt on a phone. Show a face close-up before any full render.
+
+## RULE 25 (25 Dec 2026): no stick men, hands really hold things, rich sets
+Owner: characters looked like stick men and the rope went inside the men. Characters now have full bodies (torso as wide as the head, legs 16u and arms 12u with an ink outline, round skin hands). Anyone pulling a rope stands on the rope line and grips it with both fists at rope height (FrontOpts.grip). Sets get palms with fronds, grass tufts, small flowers, pebbles and puffy 3D clouds, kept out of each camera's line of sight. Take the owner's other-channel quality as the floor, but keep small differences so it is never the same look.
