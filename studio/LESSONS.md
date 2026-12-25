@@ -237,3 +237,10 @@ Owner: the laugh and facial features were not good. A laugh is bold closed "^ ^"
 
 ## RULE 25 (25 Dec 2026): no stick men, hands really hold things, rich sets
 Owner: characters looked like stick men and the rope went inside the men. Characters now have full bodies (torso as wide as the head, legs 16u and arms 12u with an ink outline, round skin hands). Anyone pulling a rope stands on the rope line and grips it with both fists at rope height (FrontOpts.grip). Sets get palms with fronds, grass tufts, small flowers, pebbles and puffy 3D clouds, kept out of each camera's line of sight. Take the owner's other-channel quality as the floor, but keep small differences so it is never the same look.
+
+## 25 Dec 2026 morning — production notes
+- RULE 26: Chatterbox sometimes adds words (Magellan: "died on the way, but they did on the way"). Always whisper-check every sentence against the script and re-generate wrong ones (v45/regen.py picks the first seed whose transcript matches).
+- RULE 27: Voice chain = adeclip first, and alimiter with level=disabled (level=enabled pushed peaks to 0 dBFS = the crackle the owner heard).
+- RULE 28: Never run two Chatterbox processes at once (OOM killed the second voice job).
+- RULE 29: Cards (explainer inserts) must leave room for the captions: card ~60 % of the frame, captions just below it.
+- Tools: v45/cuts.py (shot cuts from word anchors), v45/setcut.py (write CUT into story.ts), v45/capsgen.py (captions), mag/qrender.sh (chunk queue: start more workers any time).
