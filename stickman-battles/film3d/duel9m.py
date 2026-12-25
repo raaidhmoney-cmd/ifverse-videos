@@ -38,4 +38,4 @@ def build(fight=fight,SHK=SHK,out='duel9m.pkl',rng=(292,396),wd=.85):
         O[k]=dict(T=T,fr=fr)
     O['hits']=X['hits']; O['lands']=[p.lands() for p in X['P']]; pickle.dump(O,open(out,'wb')); print(out,{k:len(v) for k,v in SHK.items()},sum(map(len,SHK.values())))
 if __name__=='__main__':
-    import duel9 as _d; build(); build(_d.fight,dict(I0=tl((0,2.2,30))),'duel9i.pkl',(-10,6))
+    import duel9 as _d; build(); build(_d.fight,dict(I0=tl((0,2.6,38))),'duel9i.pkl',(-10,6))

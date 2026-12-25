@@ -1,0 +1,5 @@
+import json,subprocess,sys
+O,a,b=sys.argv[1:4]; crf=sys.argv[4] if len(sys.argv)>4 else '17'; S0,TOT=json.load(open('s11.json')); K=list(S0); sel=K[K.index(a):K.index(b)+1]; t0=S0[a]/24; e=K.index(b)+1; t1=(S0[K[e]] if e<len(K) else TOT)/24
+open('l11.txt','w').write(''.join(f"file 'o9/{k}.mp4'\n" for k in sel)); ex='' if e>=len(K) else f',afade=t=out:st={t1-t0-.25}:d=0.25'
+L=float(subprocess.run("ffmpeg -hide_banner -i duel11.wav -af ebur128 -f null - 2>&1 | grep 'I:' | tail -1 | awk '{print $2}'",shell=True,capture_output=True,text=True).stdout); g=-13.5-L
+subprocess.run(['ffmpeg','-y','-loglevel','error','-f','concat','-i','l11.txt','-ss',f'{t0}','-t',f'{t1-t0}','-i','duel11.wav','-map','0:v','-map','1:a','-af',f'volume={g}dB,alimiter=limit=.89:level=false{ex}','-c:v','libx264','-crf',crf,'-preset','slow','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','320k','-shortest','-movflags','+faststart',O],check=True); print(O,L,round(g,1),t1-t0)

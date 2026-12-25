@@ -56,8 +56,8 @@ for i in range(5): put('sfx',h+.25+i*.16,flt(nz(.12),500,5000)*np.exp(-tt(.12)/.
 h=at('S5',131.6); put('sfx',h,shat(1.3),1.3); put('sfx',h,boom(1.6,140,28,3.),.9); put('sfx',h+.05,whoo(.50,1.5),.9,.2); s=at('S5',138); put('sfx',s-.34,whoo(.35,1.6),1.2,.1); put('sfx',s-.33,riser(.32,160,1700),.5); put('sfx',s,punch(1.6),1.6); put('sfx',s,shat(1.4),1.3); put('sfx',s,boom(3.,170,22,3.4),1.5); put('sfx',s+.02,swp(2.2,70,21,1)*np.exp(-tt(2.2)/1.),1.); put('sfx',s,ign(.8),.6,-.2)
 h=at('S6',147); put('sfx',h,boom(1.2,120,32,3.),.9,.3); put('sfx',h,shat(.6),.6,.3); put('sfx',h+.03,frz(.8),.8,.3); h=at('S6',150); put('sfx',h,punch(1.),1.0,-.3); put('sfx',h,plate(.9),.4,-.3); x=flt(nz(.6),300,3000)*np.interp(tt(.6),[0,.05,.6],[0,1,0]); put('sfx',h+.05,x,.35,-.3); put('sfx',h+.02,debris(.7,30),.35,-.3)
 # ---- before it starts: wind, a slow heart, two powers humming
-for i in range(2): p=F_('I0',2)+i*.60; put('sfx',p,boom(.5,62,38,2.),.8); put('sfx',p+.15,boom(.4,54,36,1.6),.5)
-put('sfx',F_('I0',0),fire(1.2,.5,.3)[:int(1.25*SR)],.22,-.4); put('sfx',F_('I0',0),flt(nz(1.25),2600,9000)*fd(1.25,.6,.2),.07,.4); put('sfx',F_('I0',14),riser(.65,80,700),.35)
+for i in range(2): p=F_('I0',2)+i*.75; put('sfx',p,boom(.5,62,38,2.),.8); put('sfx',p+.15,boom(.4,54,36,1.6),.5)
+put('sfx',F_('I0',0),fire(1.2,.5,.3)[:int(1.25*SR)],.22,-.4); put('sfx',F_('I0',0),flt(nz(1.58),2600,9000)*fd(1.58,.6,.2),.07,.4); put('sfx',F_('I0',22),riser(.65,80,700),.35)
 # ---- three lances
 for tr,pn in((306.2,.3),(311.2,.25),(316.6,.2)): p=at('M1',tr); put('sfx',max(0,p-.22),frz(.22),.55,pn); put('sfx',p-.02,whoosh(.34,700,7500,.25),1.0,pn); put('sfx',p,ice(.3,30),.5,pn)
 put('sfx',at('M1',308.6)-.08,whoo(.20,1.5),.9,-.3); put('sfx',at('M1',311.8),whoosh(.55,300,2600,.5),.9,-.1); h=at('M1',317.6); put('sfx',h-.10,whoo(.14),.7,-.2); put('sfx',h,shat(.7),.95); put('sfx',h,ign(.8),.9,-.1); put('sfx',h,punch(.6),.8)
@@ -83,7 +83,7 @@ def sv(n,*a,**k):
 sv(V9['burn'],at('I1',9)+.10,1.1,-.1); sv('grunt1_1',at('S1',35),.55,-.15,.95,.35); sv('grunt1_2',at('S1',48),.85,-.15,.95,.7); sv(V9['freeze'],F_('S2',10),1.25,.1); sv(V9['hurt'],at('S4',86)+.03,.85,-.15,1.05,.8); sv('war_3',at('C1',111.5)-.02,1.15,-.05,.92); sv('grunt1_2',at('M2',322.5),.7,-.15,1.0,.6); sv('grunt1_1',at('M3',349.2)-.05,.7,.2,.88,.5); sv('grunt1_0',at('M4',362.6),.85,-.15,.98,.6); sv('grunt1_1',at('M5',376.6),.6,.2,.86,.5); sv('grunt1_0',at('S5',134),.85,.15,1.06,.8); sv(V9['hurt'],at('S5',138)+.06,1.,-.1,.9,1.1)
 # ---- score
 D=38; bt=10/24.; f16=bt/4; STR,CEL,BAS,TRE=Part(48),Part(42),Part(43),Part(44); HRN,TBN,TPT,TUB=Part(60),Part(57),Part(56),Part(58); CHO=Part(52); TIM,TAI=Part(47),Part(116); HITP=Part(55); CYM=Part(48,128,True); SB=Part(38); GT=Part(30)
-b0=0.; TRE.n(0,38,60,1.3).n(0,45,50,1.3); BAS.n(0,26,96,1.3); CHO.n(.1,50,60,1.1).n(.1,57,56,1.1); TAI.n(F_('I0',2),38,96,.8).n(F_('I0',16),38,110,.8); CYM.n(F_('I0',22),49,60,.6)
+b0=0.; TRE.n(0,38,60,1.65).n(0,45,50,1.65); BAS.n(0,26,96,1.65); CHO.n(.1,50,60,1.5).n(.1,57,56,1.5); TAI.n(F_('I0',2),38,96,.8).n(F_('I0',20),38,110,.8); CYM.n(F_('I0',30),49,64,.6)
 b0=F_('I1',0); TRE.n(b0,38,64,1.6).n(b0,45,56,1.6); BAS.n(b0,26,100,1.6); CHO.n(F_('I2',0),62,70,.8).n(F_('I2',0),63,60,.8); TAI.n(at('I1',9),38,120,1.); HITP.n(at('I1',9),38,96,.4)
 for i in range(10): TIM.n(F_('S1',0)-.42+i*.042,38,40+8*i,.08)
 CYM.n(F_('S1',0)-.01,49,112,2.)
@@ -157,6 +157,6 @@ for h in H_: duck*=1-.42*np.where(ax>=h,np.exp(-(ax-h)/.16),0)
 for a_,z in((at('I1',9)+.1,at('I1',9)+.8),(F_('S2',10),F_('S2',10)+1.1)): duck*=np.interp(ax,[a_-.08,a_,z,z+.2],[1,.6,.6,1])
 MX=np.tanh((MU+wet(MU,5,2.6)*.5)*3.0)*.60*duck[:,None]; X=bus['sfx']; ft=bus['ft']; vb=bus['vo']; mix=X*.55+wet(X,1)*.20+ft*.42+wet(ft,9,1.2)*.08+vb*1.05+wet(vb,3,2.2)*.34+MX+bus['amb']*.8; mix=mix[:N]
 s=at('S5',138); k_=np.interp(t,[s+.12,s+.34,at('S5',139.6),at('S5',140.6)],[0,.80,.80,0]); k2=np.interp(t,[at('S2',69),at('S2',70),F_('S3',10),F_('S4',0)],[0,.35,.35,0]); k3_=np.interp(t,[at('M4',356)+.10,at('M4',356)+.25,at('M4',358.4),at('M4',360)],[0,.45,.45,0]); f_=at('K5',214.5); k4_=np.interp(t,[f_+.16,f_+.40,f_+.85,f_+1.3],[0,.80,.80,0]); k5_=np.interp(t,[F_('K4',4),F_('K4',10),F_('K4',22),F_('K5',2)],[0,.5,.5,0]); k_=np.max([k_,k2,k3_,k4_,k5_],0); m=np.stack([flt(mix[:,c],hi=520,o=3) for c in(0,1)],1); mix=mix*(1-k_[:,None])+m*.95*k_[:,None]
-lv=np.interp(t,[0,s-.05,s-.045,s-.004,s],[1,1,.10,.10,1.05]); f_=at('K5',214.5); lv=lv*np.interp(t,[0,f_-.06,f_-.055,f_-.004,f_],[1,1,.08,.08,1.12]); mix*=lv[:,None]; mix=np.stack([flt(mix[:,c],30) for c in(0,1)],1); mix=np.tanh(mix*.85); E=TOT/24.; mix*=np.interp(t,[0,.02,E-.5,E],[0,1,1,0])[:,None]; mix/=np.abs(mix).max()*1.05; wf.write('duel11.wav',SR,(mix*32767).astype(np.int16)); rms=lambda x:round(20*math.log10(np.sqrt((x**2).mean())+1e-9),1)
+lv=np.interp(t,[0,s-.05,s-.045,s-.004,s],[1,1,.10,.10,1.05]); f_=at('K5',214.5); lv=lv*np.interp(t,[0,f_-.06,f_-.055,f_-.004,f_],[1,1,.08,.08,1.12]); mix*=lv[:,None]; mix=np.stack([flt(mix[:,c],30) for c in(0,1)],1); mix=np.tanh(mix*.42); E=TOT/24.; mix*=np.interp(t,[0,.02,E-.5,E],[0,1,1,0])[:,None]; mix/=np.abs(mix).max()*1.05; wf.write('duel11.wav',SR,(mix*32767).astype(np.int16)); rms=lambda x:round(20*math.log10(np.sqrt((x**2).mean())+1e-9),1)
 for k in ORD: i,j=int(S0[k]/24*SR),int((S0[k]+len(D9[k]['T']))/24*SR); print(k,round(S0[k]/24,2),'mix',rms(mix[i:j]),'mus',rms(MX[i:j]),'sfx',rms(X[i:j]*.55),'ft',rms(ft[i:j]*.42),'vo',rms(vb[i:j]))
 json.dump([S0,TOT],open('s11.json','w'))

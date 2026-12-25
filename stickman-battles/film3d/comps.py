@@ -6,9 +6,9 @@ for p in('duel9i.pkl','duel9.pkl','duel9m.pkl','duel9k.pkl'):
 need={}
 for f in('run9.sh','run9x.sh'):
     for m in re.finditer(r'^([A-Z]\d) (\d+) (\d+) (\d+)$',open(f).read(),re.M): k,a,b,s=m[1],*map(int,m.groups()[1:]); need.setdefault(k,set()).update(range(a,min(b,L[k]),s))
-done=set()
+need={k:set(range(L[k])) for k in need}; done=set()
 while len(done)<len(need):
-    for k,fr in need.items():
+    for k,fr in list(need.items()):
         if k in done: continue
         if os.path.exists(f'o9/{k}.mp4'): done.add(k); continue
         if all(os.path.exists(f'f9/{k}{f:03d}.json') for f in fr):
