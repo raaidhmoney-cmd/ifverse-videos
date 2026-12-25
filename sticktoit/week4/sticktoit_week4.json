@@ -452,7 +452,7 @@
    "yt_id": null,
    "ig_id": null,
    "fb_id": null,
-   "yt_status": "sent to the owner 25 Dec 09:50, no day yet"
+   "yt_status": "16:9 version \"31 - He Carried You 16x9.mp4\" + thumbnail sent to the owner 25 Dec 12:15; normal YouTube video (not a Short), no day yet; 9:16 version is for Reels"
   },
   {
    "day": "2026-12-30",
@@ -589,5 +589,6 @@
   }
  ],
  "caption_rule": "Owner, 25 Dec: title and caption under the video open with 'Give me N seconds. I will motivate you.' (N = real length). Never inside the picture.",
- "batch_rule": "Owner, 25 Dec 02:24 (final): HE adds the song and uploads as Private, 3 videos at a time for 3 days. Not this week: posting starts Monday 28 Dec, one a day. Claude sends 3 videos per batch in full quality, sets title/caption/tags after Done, publishes one a day."
+ "batch_rule": "Owner, 25 Dec 02:24 (final): HE adds the song and uploads as Private, 3 videos at a time for 3 days. Not this week: posting starts Monday 28 Dec, one a day. Claude sends 3 videos per batch in full quality, sets title/caption/tags after Done, publishes one a day.",
+ "owner_plan_25_dec": "11:43: owner uploads next week's Shorts as Private on the evening of 25 Dec, then Claude sets the texts and posts one a day from 28 Dec"
 }

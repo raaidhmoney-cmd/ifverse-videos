@@ -1,5 +1,5 @@
 import sys,subprocess
-d,out,*rg=sys.argv[1:]; F=[x.split('@') for x in rg]; R=[tuple(map(int,x[0].split('-'))) for x in F]; NM=[(x[1] if len(x)>1 else None) for x in F]; N={'carry':1860,'getup2':1008}.get(d,1050)
+d,out,*rg=sys.argv[1:]; F=[x.split('@') for x in rg]; R=[tuple(map(int,x[0].split('-'))) for x in F]; NM=[(x[1] if len(x)>1 else None) for x in F]; N={'carry':1860,'carry16':1860,'getup2':1008}.get(d,1050)
 for i,(a,b) in enumerate(R):
     if NM[i]: continue
     NM[i]=f'y{a}.mp4'; subprocess.run(['node','run.js',f'{d}/film.html','go',f'{d}/y{a}.mp4','30',repr(a/30),repr(b/30)],check=True)
