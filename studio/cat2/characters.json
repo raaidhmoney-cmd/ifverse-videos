@@ -1,0 +1,5 @@
+{
+ "hero": {"type": "cat", "voice": "am_puck+3"},
+ "mom": {"type": "woman", "skin": "default", "outfit": "shirt", "torso": "#e8587a", "pants": "#3b4a7a", "hair": "bob_brown", "voice": "af_heart"},
+ "dad": {"type": "man", "skin": "default", "outfit": "tshirt", "torso": "#4f86c6", "pants": "#3a3a48", "hair": "short_black", "voice": "am_michael"}
+}

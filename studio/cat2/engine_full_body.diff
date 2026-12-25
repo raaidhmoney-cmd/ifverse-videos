@@ -1,0 +1,56 @@
+--- /root/.claude/skills/synced/a95940af-8934-462a-9c20-43c52aabc0b4_064d4247-8b58-43a2-8ee9-de35ac236e06/toon2d-shorts/toon2d/character.py	2026-12-25 14:50:23.382168818 +0530
++++ /tmp/claude-0/-home-claude-ifverse-videos/3f7cf336-7894-5d54-96f1-995fa4929506/scratchpad/t2d/toon2d/character.py	2026-12-25 16:00:08.723563798 +0530
+@@ -247,7 +247,10 @@
+     return (p[0] + math.sin(a) * L, p[1] + math.cos(a) * L)
+ 
+ 
+-def _limb(cv, p0, a1, a2, L1, L2, w=LIMB):
++FULL_BODY = True   # IFVERSE rule 25 (owner 25 Dec): no stick men - filled sleeves/trousers with an ink outline
++
++
++def _limb(cv, p0, a1, a2, L1, L2, w=LIMB, col=None, fw=None):
+     p1 = _seg(p0, a1, L1)
+     p2 = _seg(p1, a2, L2)
+     path = skia.Path()
+@@ -255,7 +258,12 @@
+     # gentle curve through the joint so limbs read as noodles, not sticks
+     path.quadTo(p1[0], p1[1], (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2)
+     path.lineTo(*p2)
+-    cv.drawPath(path, ink(w))
++    if FULL_BODY and col is not None:
++        fw = fw or 15.0
++        cv.drawPath(path, ink(fw + 7.0))
++        cv.drawPath(path, stroke(col, fw))
++    else:
++        cv.drawPath(path, ink(w))
+     return p1, p2
+ 
+ 
+@@ -1293,7 +1301,7 @@
+         a1, a2 = P[key]
+         hip = (side * 26, hipy - 4)
+         Lth = leg * 0.53
+-        p1, p2 = _limb(cv, hip, a1, a2, Lth, leg - Lth + 6)
++        p1, p2 = _limb(cv, hip, a1, a2, Lth, leg - Lth + 6, col=g(sp['pants']), fw=16.0)
+         sh = path_smooth([(p2[0] - 12, p2[1] - 6), (p2[0] + 26, p2[1] - 8), (p2[0] + 30, p2[1] + 6), (p2[0] - 14, p2[1] + 8)])
+         cv.drawPath(sh, fill(shoe)); cv.drawPath(sh, ink(5))
+     if kid and 'shorts' in sp['parts']:
+@@ -1316,11 +1324,15 @@
+             p1 = _seg(sh_, angs[0], L1)
+             ang2 = angs[1]
+             p2 = _seg(p1, ang2, L2)
+-            cv.drawLine(*sh_, *p1, ink(LIMB))
+-            cv.drawLine(*p1, *p2, ink(LIMB))
++            if FULL_BODY:
++                for a_, b_ in ((sh_, p1), (p1, p2)):
++                    cv.drawLine(*a_, *b_, ink(19.5)); cv.drawLine(*a_, *b_, stroke(g(sp['torso']), 12.5))
++            else:
++                cv.drawLine(*sh_, *p1, ink(LIMB))
++                cv.drawLine(*p1, *p2, ink(LIMB))
+             _hand(ctx, 'mitt', p2, ang2, cv)
+             return p2, ang2
+-        p1, p2 = _limb(cv, sh_, angs[0], angs[1], L1, L2)
++        p1, p2 = _limb(cv, sh_, angs[0], angs[1], L1, L2, col=g(sp['torso']), fw=12.5)
+         if prop:
+             _prop(ctx, prop, p2, angs[1])
+         _hand(ctx, hk, p2, angs[1], cv)

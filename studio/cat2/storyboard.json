@@ -1,0 +1,650 @@
+{
+ "title": "I Woke Up as My Cat",
+ "hook": "MOM HATES CATS",
+ "fps": 30,
+ "lowercase": true,
+ "resolution": "4k",
+ "characters": "characters.json",
+ "freeze": [
+  {
+   "w": 13,
+   "dur": 0.6,
+   "label": "RIP COFFEE"
+  }
+ ],
+ "hits": [
+  9,
+  16,
+  23,
+  27,
+  33,
+  40,
+  46,
+  51,
+  57,
+  63,
+  68,
+  75,
+  81,
+  86,
+  90,
+  94,
+  100
+ ],
+ "shakes": [
+  9,
+  51
+ ],
+ "youtube": {
+  "title": "I Woke Up as My Cat\u2026 Mom Is 'Allergic' \ud83d\udc31",
+  "tags": [
+   "iwokeupas",
+   "cat",
+   "catlife",
+   "funny",
+   "animation"
+  ]
+ },
+ "scenes": [
+  {
+   "id": "coffee",
+   "start_word": 0,
+   "set": "kitchen",
+   "mood": "day",
+   "music": "comedy",
+   "cast": [
+    {
+     "id": "hero",
+     "x": 430,
+     "y": 1660,
+     "scale": 1.0,
+     "dir": 1,
+     "expr": "sly",
+     "pose": "stand"
+    },
+    {
+     "id": "mom",
+     "x": 720,
+     "y": 1660,
+     "dir": -1,
+     "face": -0.3,
+     "expr": "happy",
+     "pose": "hold",
+     "hold": "cup"
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": [
+      505,
+      1410,
+      740
+     ]
+    },
+    {
+     "w": 7,
+     "frame": [
+      540,
+      1350,
+      860
+     ]
+    },
+    {
+     "w": 14,
+     "frame": "mom:face"
+    },
+    {
+     "w": 17,
+     "frame": "hero:face"
+    },
+    {
+     "w": 23,
+     "frame": [
+      430,
+      1450,
+      700
+     ]
+    },
+    {
+     "w": 26,
+     "frame": "mom:face"
+    },
+    {
+     "w": 30,
+     "frame": [
+      560,
+      1380,
+      1000
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 7,
+     "who": "hero",
+     "pose": "jump",
+     "expr": "smug",
+     "sound": "swish"
+    },
+    {
+     "w": 9,
+     "who": "mom",
+     "hold": "",
+     "expr": "shocked",
+     "pose": "stand",
+     "sound": "splash"
+    },
+    {
+     "w": 14,
+     "who": "mom",
+     "expr": "angry",
+     "pose": "point"
+    },
+    {
+     "w": 17,
+     "who": "hero",
+     "pose": "sit",
+     "expr": "deadpan"
+    },
+    {
+     "w": 26,
+     "who": "mom",
+     "expr": "angry",
+     "pose": "point",
+     "icon": "anger"
+    },
+    {
+     "w": 30,
+     "who": "hero",
+     "expr": "smug"
+    },
+    {
+     "w": 30,
+     "who": "mom",
+     "pose": "arms_crossed",
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "id": "zoomies",
+   "start_word": 35,
+   "set": "kitchen",
+   "mood": "night",
+   "music": "comedy",
+   "transition": "whip",
+   "cast": [
+    {
+     "id": "hero",
+     "x": 300,
+     "y": 1660,
+     "dir": 1,
+     "expr": "happy",
+     "pose": "run"
+    },
+    {
+     "id": "dad",
+     "x": 1150,
+     "y": 1660,
+     "dir": -1,
+     "expr": "sleepy",
+     "pose": "stand"
+    }
+   ],
+   "keys": [
+    {
+     "w": 35,
+     "frame": [
+      520,
+      1430,
+      950
+     ]
+    },
+    {
+     "w": 37,
+     "frame": [
+      600,
+      1430,
+      950
+     ]
+    },
+    {
+     "w": 39,
+     "frame": [
+      560,
+      1430,
+      950
+     ]
+    },
+    {
+     "w": 40,
+     "frame": [
+      500,
+      1430,
+      950
+     ]
+    },
+    {
+     "w": 41,
+     "frame": [
+      560,
+      1430,
+      950
+     ]
+    },
+    {
+     "w": 42,
+     "frame": [
+      620,
+      1430,
+      950
+     ]
+    },
+    {
+     "w": 43,
+     "frame": [
+      560,
+      1430,
+      950
+     ]
+    },
+    {
+     "w": 44,
+     "frame": [
+      600,
+      1330,
+      860
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 35,
+     "who": "hero",
+     "x": 800,
+     "dur": 0.9,
+     "ease": "linear",
+     "pose": "run"
+    },
+    {
+     "w": 39,
+     "who": "hero",
+     "dir": -1
+    },
+    {
+     "w": 39,
+     "who": "hero",
+     "x": 300,
+     "dur": 0.9,
+     "ease": "linear",
+     "pose": "run"
+    },
+    {
+     "w": 41,
+     "who": "hero",
+     "dir": 1
+    },
+    {
+     "w": 41,
+     "who": "hero",
+     "x": 800,
+     "dur": 0.9,
+     "ease": "linear",
+     "pose": "run"
+    },
+    {
+     "w": 43,
+     "who": "hero",
+     "x": 420,
+     "dur": 0.6,
+     "pose": "stand",
+     "expr": "laughing"
+    },
+    {
+     "w": 43,
+     "who": "dad",
+     "x": 760,
+     "dur": 0.7,
+     "pose": "walk"
+    },
+    {
+     "w": 44,
+     "who": "dad",
+     "expr": "angry",
+     "pose": "point",
+     "icon": "anger"
+    },
+    {
+     "w": 44,
+     "who": "hero",
+     "expr": "shocked",
+     "icon": "!"
+    }
+   ]
+  },
+  {
+   "id": "breakfast",
+   "start_word": 47,
+   "set": "kitchen",
+   "mood": "dawn",
+   "music": "comedy",
+   "transition": "whip",
+   "cast": [
+    {
+     "id": "hero",
+     "x": 420,
+     "y": 1660,
+     "dir": 1,
+     "expr": "angry",
+     "pose": "sit"
+    },
+    {
+     "id": "mom",
+     "x": 730,
+     "y": 1660,
+     "dir": -1,
+     "expr": "sleepy",
+     "pose": "stand"
+    }
+   ],
+   "keys": [
+    {
+     "w": 47,
+     "frame": [
+      570,
+      1400,
+      950
+     ]
+    },
+    {
+     "w": 51,
+     "frame": [
+      560,
+      1330,
+      1050
+     ]
+    },
+    {
+     "w": 54,
+     "frame": [
+      570,
+      1400,
+      950
+     ]
+    },
+    {
+     "w": 58,
+     "frame": "hero:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 51,
+     "who": "hero",
+     "pose": "jump",
+     "sound": "meow"
+    },
+    {
+     "w": 51,
+     "who": "mom",
+     "expr": "shocked",
+     "icon": "!"
+    },
+    {
+     "w": 56,
+     "who": "mom",
+     "pose": "point",
+     "expr": "deadpan"
+    },
+    {
+     "w": 58,
+     "who": "hero",
+     "pose": "sit",
+     "expr": "sad"
+    },
+    {
+     "w": 61,
+     "who": "hero",
+     "expr": "crying"
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "start_word": 64,
+   "set": "office",
+   "mood": "day",
+   "music": "comedy",
+   "transition": "whip",
+   "cast": [
+    {
+     "id": "mom",
+     "x": 560,
+     "y": 1300,
+     "z": 1.2,
+     "dir": 1,
+     "face": 0.2,
+     "expr": "happy",
+     "pose": "sit"
+    },
+    {
+     "id": "hero",
+     "x": 1300,
+     "y": 1200,
+     "z": 1.0,
+     "scale": 0.7,
+     "dir": -1,
+     "expr": "sly",
+     "pose": "walk"
+    }
+   ],
+   "keys": [
+    {
+     "w": 64,
+     "frame": [
+      580,
+      1020,
+      900
+     ]
+    },
+    {
+     "w": 70,
+     "frame": [
+      700,
+      1040,
+      950
+     ]
+    },
+    {
+     "w": 75,
+     "frame": [
+      700,
+      1060,
+      900
+     ]
+    },
+    {
+     "w": 78,
+     "frame": [
+      680,
+      1040,
+      950
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 64,
+     "who": "mom",
+     "pose": "wave"
+    },
+    {
+     "w": 70,
+     "who": "hero",
+     "x": 800,
+     "dur": 1.4,
+     "pose": "walk"
+    },
+    {
+     "w": 75,
+     "who": "hero",
+     "back": true,
+     "pose": "stand"
+    },
+    {
+     "w": 76,
+     "who": "mom",
+     "expr": "shocked",
+     "icon": "sweat",
+     "pose": "stand"
+    }
+   ],
+   "split": {
+    "set": "office",
+    "mood": "day",
+    "frame": [
+     540,
+     1430,
+     1300
+    ],
+    "cast": [
+     {
+      "id": "team",
+      "type": "crowd",
+      "x": 540,
+      "y": 1560,
+      "z": 1.0,
+      "count": 6,
+      "width": 900,
+      "pose": "stand",
+      "expr": "laughing"
+     }
+    ],
+    "acts": [
+     {
+      "w": 79,
+      "who": "team",
+      "pose": "cheer"
+     }
+    ]
+   }
+  },
+  {
+   "id": "morning",
+   "start_word": 82,
+   "set": "kitchen",
+   "mood": "dawn",
+   "music": "warm",
+   "transition": "flash",
+   "cast": [
+    {
+     "id": "hero",
+     "type": "boy",
+     "skin": "default",
+     "outfit": "tshirt",
+     "torso": "#f2a33a",
+     "x": 300,
+     "y": 1660,
+     "dir": 1,
+     "expr": "happy",
+     "pose": "stand"
+    },
+    {
+     "id": "mom",
+     "x": 690,
+     "y": 1660,
+     "dir": -1,
+     "expr": "sleepy",
+     "pose": "sleep"
+    },
+    {
+     "id": "cat",
+     "type": "cat",
+     "x": 690,
+     "y": 1350,
+     "z": 0.97,
+     "scale": 0.62,
+     "dir": 1,
+     "expr": "sleepy",
+     "pose": "sleep"
+    }
+   ],
+   "keys": [
+    {
+     "w": 82,
+     "frame": "hero:face"
+    },
+    {
+     "w": 88,
+     "frame": [
+      520,
+      1350,
+      1000
+     ]
+    },
+    {
+     "w": 90,
+     "frame": [
+      690,
+      1250,
+      820
+     ]
+    },
+    {
+     "w": 94,
+     "frame": [
+      690,
+      1260,
+      700
+     ]
+    },
+    {
+     "w": 95,
+     "frame": [
+      560,
+      1330,
+      1050
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 86,
+     "who": "hero",
+     "pose": "cheer",
+     "expr": "laughing"
+    },
+    {
+     "w": 88,
+     "who": "hero",
+     "pose": "point",
+     "expr": "happy"
+    },
+    {
+     "w": 90,
+     "who": "mom",
+     "icon": "zzz",
+     "pose": "hug"
+    },
+    {
+     "w": 94,
+     "who": "mom",
+     "icon": "heart"
+    },
+    {
+     "w": 94,
+     "who": "cat",
+     "expr": "love"
+    },
+    {
+     "w": 95,
+     "who": "hero",
+     "pose": "shrug",
+     "expr": "smug"
+    }
+   ]
+  }
+ ],
+ "speaker_names": false
+}
