@@ -103,6 +103,7 @@ def hud(cv,t):
     a,ag=lev([(.33,.06),(2.34,.05),(6.64,.05),(23.32,.06),(30.88,.10),(31.52,.10),(32.23,.12),(33.74,.10)]); b,bg=lev([(1.27,.05),(13.47,.06),(16.46,.13),(22.42,.24),(34.31,.40)])
     bar(cv,40,490,170,a,ag,(236,150,30),False,0); bar(cv,590,1040,170,b,bg,(50,92,240),True,0); text(cv,'SPARTAN',140,232,40,(206,120,10),(255,255,255)); text(cv,'SAMURAI',942,232,40,(34,66,210),(255,255,255))
 NEG=(18.22,34.31)
+exec(open('/home/claude/studio/usb7/power7.py').read())
 SS=int(os.environ.get('SS','2'))
 def shtrail(w,pts,col,wd):         # path of a weapon point
     L=sum(math.dist(a,b) for a,b in zip(pts,pts[1:])); k=clamp((L-90)/260)
@@ -124,6 +125,7 @@ def frame(surf,f):
     for th,p_,s_,kd in HITS:
         n_=f-VT(th)
         if 0<=n_<12: e=1.3*s_*math.exp(-n_/4.); La.append((p_[0],p_[1],110,1.1*e,.85*e,.6*e,120*s_**.5))
+    La+=pw_lights(t)
     Lm=skia.Surface(W,H); c_=Lm.getCanvas(); c_.clear(0)
     def lay(P_,flo=False):
         if not P_: return
@@ -210,6 +212,7 @@ def frame(surf,f):
     R1_=skia.PictureRecorder(); w=R1_.beginRecording(skia.Rect.MakeLTRB(-6000,-4000,9000,2500))
     for F_,c in((A,(255,170,60)),(B,(90,130,255))):
         for n in('ftL','ftR'): trail(w,F_,t,n,c,42)
+    if not neg: pw_back(w,t,f)
     back=R1_.finishRecordingAsPicture(); R2_=skia.PictureRecorder(); w=R2_.beginRecording(skia.Rect.MakeLTRB(-6000,-4000,9000,2500))
     if t<3.5 or 12.6<t<LAND: swipe(w,FA,t,60,290,(120,170,255))
     if 2.42<t<3.42:        # blade grinding along the shaft
@@ -258,6 +261,7 @@ def frame(surf,f):
     if 37.15<t<37.75:
         hd=P2(B,t,'head'); 
         for i in range(3): u=((t-37.15)*3+i/3)%1; w.drawArc(skia.Rect.MakeLTRB(hd[0]-60-130*u,hd[1]-90-130*u,hd[0]+10+130*u,hd[1]-20+130*u),190,100,False,stroke((50,92,240),8*(1-u)+2,230*(1-u)))
+    if not neg: pw_front(w,t,f)
     front=R2_.finishRecordingAsPicture()
     if not neg:
         ly=skia.Paint(); ly.setAlphaf(.28); ly.setImageFilter(skia.ImageFilters.Blur(1.6,3.2)); cv.saveLayer(None,ly); cv.save(); cv.translate(540+sx,FY+sy); cv.rotate(ro); cv.scale(1,-1); cv.rotate(-ro); cv.translate(-540-sx,-FY-sy); cv.drawImage(met_,0,0); cv.restore()
