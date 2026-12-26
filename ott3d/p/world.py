@@ -161,7 +161,7 @@ def rider(P,B,ph,lean=16,bob=1.,steer=0,hrot=(0,0,0),stand=0):
     """sit a person on a bike and connect hands and feet"""
     feet,grips=B.set(ph,steer); sw=math.sin(ph); M=B.root.o; P.root.o.parent=M; P.root.o.location=(sw*.035*bob,.22-stand*.10,.80+stand*.10+.012*math.cos(2*ph)*bob); P.root.o.rotation_euler=(math.radians(lean),math.radians(-sw*4*bob),0); P.limbs(grips,feet,hrot=((0,0,0),(0,0,0)))
 # ---------------------------------------------------------------- the jet (nose at y=0, flies toward -Y, axis at z=0)
-def jet(windows=True):
+def jet(windows=True,post=3.4):
     J=Rig(); wh=mat((250,250,252),.03,.6,rough=.28); rd=mat((236,74,52),0,rough=.3); nv=mat((38,56,120),0,rough=.3); gy=mat((176,186,206),.05,1,rough=.35); dk_=mat((44,42,60),0,rough=.5); ch=mat((206,212,224),0,rough=.2,metal=.6); ty=mat((44,40,50),0,rough=.8)
     R=2.5; prof=[]; from scipy.interpolate import PchipInterpolator as PI
     top=PI([0,.08,.3,.7,1.0,2.0,2.7,4.2,26,40],[-.80,-.42,-.02,.50,.80,2.02,2.34,2.5,2.5,2.9]); bot=PI([0,.08,.3,.7,1.5,2.7,4.2,26,40],[-.84,-1.22,-1.52,-1.80,-2.12,-2.38,-2.5,-2.5,1.9])
@@ -170,7 +170,7 @@ def jet(windows=True):
     y0w=.80
     def keep(a,i):
         aa=a if a<=180 else a-360; y=(Y[i]+Y[i+1])/2
-        if windows and y0w<y<2.0 and 3.4<abs(aa)<64: return None                       # windscreen (left and right pane)
+        if windows and y0w<y<2.0 and post<abs(aa)<64: return None                       # windscreen (left and right pane)
         if 62<abs(aa)<=84: return 1 if y>.62 else 0
         if 84<abs(aa)<=92: return 2 if y>.62 else 0
         if abs(aa)>128 and y>1.6: return 3

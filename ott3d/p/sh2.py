@@ -151,7 +151,7 @@ def dust(n=26,seed=5,c=(214,198,196)):
         for o,p,x,k in S_: a=(t*1.4+p)%1; o.location=Vector(P)+Vector((x*(.4+1.8*a)*sc,0,(.1+.9*a*k)*sc))+Vector(d)*sp*a*k; o.scale=(max(.001,(.16+.62*a)*k*(1-a)**.6*amt*sc),)*3
     return f
 def F2():
-    gold(54,-52); A=airbase(-120,200); J=jet(); ps=crewjet(J); sp=sparks(90); du=dust(30); d2=dust(22,8)
+    gold(54,-52); A=airbase(-120,200); J=jet(post=-1); ps=crewjet(J); sp=sparks(90); du=dust(30); d2=dust(22,8)
     def f(t,u):
         b=wt('bang'); q=max(0,t-b); drop=ez(t,b-.16,.18); jolt=math.exp(-q*5)*math.sin(q*34)*(q>0); A.at((0,-((t*30)%12)+6,0))
         J.at((0,-3.0,5.12-.0-2.55*drop+.22*jolt+.5*(1-ez(t,0,.12))),(8.6*drop+1.2*jolt,.8*jolt,180)); ps(t,dict(mood='shock',mo='grit'),dict(mood='scared',mo='grit'),4)
