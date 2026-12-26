@@ -1,4 +1,4 @@
-import sys; import os; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[os.path.dirname(H),H]
+import os,sys; H=os.path.dirname(os.path.abspath(__file__)); sys.path[:0]=[os.path.dirname(H),H]
 import bpy,math,random,numpy as np
 from mathutils import Vector,noise
 import sdf as D
@@ -71,7 +71,7 @@ def eyeimg(iris,size=1024,pup=.42):
 def head(h=.016,skin=(250,196,158),iris=(92,54,28),blink=0.,up=52,lo=34,look=(0,0),mouth=(.17,.07,.0),brow=(0,.0),nose=1.,jaw=1.,par=None,old=True,tilt=5,blush=1.):
     """blink 0..1; up/lo lid opening in degrees; mouth=(half width, half height, corner lift)"""
     g=D.G((-1.12,-1.36,-1.35),(1.12,1.05,1.02),h); eul=D.eul
-    d=D.ell(g,(0,.08,.20),(.90,.90,.88)); d=U(d,D.ell(g,(0,-.10,-.30),(.76,.74,.60)),.34); d=U(d,D.ell(g,(0,-.36,-.66),(.34*jaw,.36,.23)),.24); d=U(d,D.cap(g,(0,.10,-.55),(0,.16,-1.5),.38,.42),.22)
+    d=D.ell(g,(0,.08,.20),(.90,.90,.88)); d=U(d,D.ell(g,(0,-.10,-.30),(.76,.74,.60)),.34); d=U(d,D.ell(g,(0,-.36,-.66),(.34*jaw,.36,.23)),.24); d=U(d,D.cap(g,(0,.10,-.55),(0,.16,-1.5),.36,.34),.22)
     for s in(-1,1):
         d=U(d,D.ell(g,(s*.44,-.52,-.27),(.27,.25,.23)),.20); d=S(d,D.ball(g,(s*EY[0],-.98,EY[2]+.02),.25),.20)                    # cheek, socket
         d=U(d,D.cap(g,(s*.12,-.84,.50),(s*.52,-.64,.47),.10,.08),.16)                                                                # brow ridge

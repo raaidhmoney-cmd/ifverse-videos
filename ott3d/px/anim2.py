@@ -61,4 +61,5 @@ if A.get('cu'):
         if ob.name.startswith('lever'): ob.hide_render=True
     k=A['cuk']; o.location=(-2.5+.2*k,-6.6+.5*k,-1.85); tgt=Vector((-.78,-1.2,-2.8)); o.rotation_euler=(tgt-o.location).to_track_quat('-Z','Y').to_euler(); c.lens=112+10*k; f_.location=(-.82,-1.35,-2.8); c.dof.aperture_fstop=.5
 if not prev: sc.cycles.samples=32; sc.cycles.use_adaptive_sampling=True; sc.cycles.adaptive_threshold=.03; sc.cycles.adaptive_min_samples=8
+if os.environ.get('CROP'): sc.render.use_border=True; sc.render.use_crop_to_border=True; sc.render.border_min_x=.2; sc.render.border_max_x=.8; sc.render.border_min_y=.3; sc.render.border_max_y=.62
 sc.render.filepath=os.environ['OUT']; print('built',time.time()-T); bpy.ops.render.render(write_still=True); print('done',time.time()-T)
