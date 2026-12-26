@@ -31,9 +31,9 @@ def shake(t,a=.02): return Vector((a*math.sin(t*37)+a*.6*math.sin(t*61+1),0,a*ma
 def kid(i,parent=None): return Person(style='boy',shirt=(255,146,44),stripe=(255,244,224),pants=(44,66,132),hair=(206,96,40),capc=(48,120,226),capb=(250,248,240),band=(3,),fx=dict(freckles=True),parent=parent) if i==0 else Person(style='curly',shirt=(70,186,120),pants=(208,150,62),hair=(44,32,38),skin=(206,146,102),fx=dict(glasses=(226,64,60)),parent=parent)
 def dress(p):
     gd=mat((250,200,80),0,rough=.3,metal=.4); wh=mat((250,250,250),0,rough=.7); tie=mat((206,44,52),0,rough=.6); b=p.bw; k=b/.44
-    p.root.add(ball((0,-b*.66,p.bh*.66),b*.56,wh,None,(.60,.5,1.0),sub=5)); p.root.add(box((0,-b*.99,p.bh*.62),(.12*k,.05*k,p.bh*.60),tie,rot=(math.radians(-4),0,0),bev=.015*k)); [p.root.add(box((sx*b*.20,-b*.86,p.bh*.90),(b*.30,.035*k,b*.20),wh,rot=(math.radians(-38),math.radians(sx*24),math.radians(-sx*14)),bev=.012*k)) for sx in(-1,1)]; [p.root.add(ball((sx*b*.52,-b*.88,p.bh*.34),.030*k,gd,None,(1,.6,1))) for sx in(-1,1)]
+    p.root.add(ball((0,-b*.66,p.bh*.66),b*.56,wh,None,(.60,.5,1.0),sub=5)); p.root.add(box((0,-b*.99,p.bh*.62),(.085*k,.05*k,p.bh*.60),tie,rot=(math.radians(-4),0,0),bev=.015*k)); [p.root.add(box((sx*b*.20,-b*.86,p.bh*.90),(b*.30,.035*k,b*.20),wh,rot=(math.radians(-38),math.radians(sx*24),math.radians(-sx*14)),bev=.012*k)) for sx in(-1,1)]; [p.root.add(ball((sx*b*.52,-b*.88,p.bh*.34),.030*k,gd,None,(1,.6,1))) for sx in(-1,1)]
 def captain(parent=None,R=.50,bh=.70,bw=.44,limb=.105,dressed=True):
-    p=Person(style='cap',shirt=(44,60,116),hair=(214,214,222),R=R,bodyh=bh,bodyw=bw,limb=limb,parent=parent); p.fk.update(mous=(234,234,240),brow=(206,206,216)); dressed and dress(p); [setattr(h.o,'scale',(.80,)*3) for h in p.hands]; return p
+    p=Person(style='cap',shirt=(44,60,116),hair=(150,146,156),R=R,bodyh=bh,bodyw=bw,limb=limb,parent=parent); p.fk.update(mous=(234,234,240),brow=(206,206,216)); dressed and dress(p); [setattr(h.o,'scale',(.80,)*3) for h in p.hands]; return p
 def copilot(parent=None,R=.47,bh=.68,bw=.42,limb=.10,dressed=True):
     p=Person(style='cap',shirt=(44,60,116),hair=(96,56,36),skin=(226,168,124),R=R,bodyh=bh,bodyw=bw,limb=limb,parent=parent); dressed and dress(p); [setattr(h.o,'scale',(.80,)*3) for h in p.hands]; return p
 def worker(shirt=(250,196,48),capc=(236,74,60),skin=(232,176,132),hair=(70,46,36),pants=(56,74,120),**k): return Person(style='boy',shirt=shirt,stripe=(250,250,240),pants=pants,hair=hair,skin=skin,capc=capc,capb=(250,248,240),band=(2,),**k)
@@ -50,7 +50,7 @@ class Cockpit:
     def __init__(s,warm=True):
         wall=mat((214,196,166),.06,1.5,rough=.7); wl2=mat((236,222,196),.05,1.5,rough=.7); dk=mat((46,46,66),.05,2,rough=.6); knob=mat((226,230,238),0,rough=.35); sk,s.sky=glow((150,200,250),1.5)
         box((0,3.3,1.2),(5,.1,4.4),wall); box((0,3.22,1.05),(1.05,.08,2.5),wl2,bev=.05); box((.38,3.15,1.0),(.10,.07,.10),mat((250,200,80),0,rough=.3,metal=.4),bev=.02)
-        box((0,1.5,-.95),(5,6,.1),mat((120,96,92),.08,3,rough=.9)); box((.66,-.35,-.35),(.42,1.5,1.0),dk,bev=.05); [cyl((.60+.12*i,-.3-.02*i,.12),(.58+.12*i,-.42,.40),.02,mat((206,212,224),0,rough=.3)) and ball((.58+.12*i,-.43,.42),.055,mat(((240,240,246),(236,74,60))[i],0,rough=.3)) for i in(0,1)]
+        box((0,1.5,-.95),(5,6,.1),mat((120,96,92),.08,3,rough=.9)); box((.66,-.35,-.40),(.42,1.5,1.12),dk,bev=.05)
         rn=random.Random(2)
         for sx in(-1,1):
             box((sx*1.35,3.2,1.35),(1.15,.08,2.6),dk,bev=.04)
@@ -63,8 +63,7 @@ class Cockpit:
         box((0,1.3,2.70),(1.5,1.4,.05),dk,bev=.02); st=mat((176,96,70),.05,3,rough=.85)
         for x,y in((0,0),(1.28,.62)): box((x,y+.52,.55),(1.12,.26,1.7),st,bev=.12); box((x,y+.50,1.62),(.72,.22,.5),st,bev=.10)
         s.cap=captain(); s.cap.root.at((0,.05,-.10)); s.cop=copilot(); s.cop.root.at((1.26,.72,-.10))
-        yo=s.yo=Rig(); blk=mat((36,34,48),0,rough=.45); pp=mat((252,248,234),0,rough=.7); lk_=mat((120,130,160),0); yo.add(box((0,-.085,.06),(.25,.012,.20),pp,rot=(math.radians(-14),0,0),bev=.006)); [yo.add(box((-.02+.02*(q%2),-.098-.009*(q-1.5),.115-.036*q),(.17-.04*(q%2),.006,.011),lk_,rot=(math.radians(-14),0,0),g=7801)) for q in range(4)]
-        yo.add(cyl((0,.02,-.85),(0,0,-.02),.055,blk),box((0,-.02,0),(.42,.10,.15),blk,bev=.04)); [yo.add(cyl((sx*.20,-.02,-.02),(sx*.36,-.02,.02),.05,blk)) and yo.add(cyl((sx*.36,-.02,-.10),(sx*.38,-.02,.24),.052,blk)) for sx in(-1,1)]
+        yo=s.yo=Rig(); blk=mat((36,34,48),0,rough=.45); pp=mat((252,248,234),0,rough=.7); lk_=mat((120,130,160),0); yo.add(cyl((0,.02,-1.25),(0,0,-.02),.055,blk),box((0,-.02,0),(.42,.10,.15),blk,bev=.04)); [yo.add(cyl((sx*.20,-.02,-.02),(sx*.36,-.02,.02),.05,blk)) and yo.add(cyl((sx*.36,-.02,-.10),(sx*.38,-.02,.24),.052,blk)) for sx in(-1,1)]
         s.al,_=lamp((-.9,-1.0,2.2)); s.fl,_=area((-.8,-2.6,1.9),(0,0,.9),92)
     def pose(s,t,q=0,steer=0,wheel=True,capr=(4,0,0),copr=(2,0,-14),cape=(0,0,0)):
         s.yo.at((0,-.52+.02*math.sin(t*5),.30+q*.6),(0,steer,0)); bpy.context.view_layer.update(); Y=s.yo.o.matrix_world; s.cap.root.at((q*.5,.05,-.10+q)); s.cap.head(capr,(cape[0]+q*.4,-.05+cape[1],cape[2]+.008*math.sin(t*11)),1+.012*math.sin(t*9))

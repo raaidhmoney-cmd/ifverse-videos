@@ -1,5 +1,5 @@
 """Short 5 - everything modelled in real 3D: jet, runway, people, bikes. World moves past; jet flies toward -Y."""
-import sys,os; sys.path.insert(0,'/home/claude/ott3d'); from lib3d import *; from mathutils import Matrix
+import sys,os; sys.path.insert(0,'/home/claude/ott3d'); from lib3d import *; from mathutils import Matrix, Euler; import bmesh
 F32=np.float32
 def noise3(x): return noise.noise(Vector(x))
 class Rig:
@@ -51,16 +51,41 @@ class Tube:
         for i,(q,c) in enumerate(zip(s.cu.splines[0].points,P)): q.co=(*c,1); q.radius=s.r+(s.r2-s.r)*i/4
         return k,b
 FACES=[]; OLD=[]
+def mitten(r,sx,m):
+    """one smooth cartoon hand: wrist at the origin, fingers along +Z, thumb toward sx"""
+    bm=bmesh.new()
+    def blob(c,rad,sc=(1,1,1)):
+        g=bmesh.ops.create_icosphere(bm,subdivisions=3,radius=1)
+        for v in g['verts']: v.co=Vector((v.co.x*rad*sc[0]+c[0],v.co.y*rad*sc[1]+c[1],v.co.z*rad*sc[2]+c[2]))
+    def cap(a,b,r0,r1):
+        a,b=Vector(a),Vector(b)
+        for i in range(9): u=i/8; blob(a.lerp(b,u),r0+(r1-r0)*u)
+    blob((0,0,.62*r),r,(.98,.62,.92)); cap((0,0,-.1*r),(0,0,.5*r),.62*r,.7*r)
+    for q,L in((-1,1.90),(0,2.12),(1,1.96)): cap((q*.40*r,0,1.0*r),(q*.50*r,-.14*r,L*r),.32*r,.28*r)
+    cap((sx*.55*r,-.05*r,.35*r),(sx*1.40*r,-.2*r,1.08*r),.34*r,.27*r)
+    me=bpy.data.meshes.new('hand'); bm.to_mesh(me); bm.free(); o=add(me,m,None,smooth=True)
+    md=o.modifiers.new('r','REMESH'); md.mode='VOXEL'; md.voxel_size=r*.09; md.use_smooth_shade=True
+    sm=o.modifiers.new('s','SMOOTH'); sm.factor=.7; sm.iterations=6
+    return o
+def hairback(R,m,cut=83.):
+    """back-of-head hair as one clean shell: its edge is a true circle behind the ears, so it never looks jagged"""
+    V=[(0,R*1.035,0)]; F_=[]; n=96; rings=[(cut*i/24,1.035) for i in range(1,25)]+[(cut+1.2,.99)]
+    for th,rr in rings:
+        t=math.radians(th); V+=[(R*rr*math.sin(t)*math.cos(2*math.pi*j/n),R*rr*math.cos(t),R*rr*.95*math.sin(t)*math.sin(2*math.pi*j/n)) for j in range(n)]
+    F_+=[(0,1+j,1+(j+1)%n) for j in range(n)]
+    for i in range(len(rings)-1):
+        a=1+i*n; F_+=[(a+j,a+n+j,a+n+(j+1)%n,a+(j+1)%n) for j in range(n)]
+    me=bpy.data.meshes.new('hairback'); me.from_pydata(V,[],F_); me.update(); return add(me,m,None,smooth=True)
 class Person:
     """round-headed cartoon person, faces -Y. origin = middle of the hips. All sizes in metres."""
     def __init__(s,skin=(250,204,168),shirt=(230,70,60),stripe=None,pants=(70,90,150),shoe=(250,250,250),hair=(120,70,40),style='boy',R=.34,bodyh=.55,bodyw=.24,parent=None,sleeve=None,limb=.062,brow=None,capc=(255,200,58),capb=(238,120,40),band=(3,),fx={}):
         s.capc=capc; s.capb=capb
         s.R=R; s.root=Rig(parent); s.bh=bodyh; s.bw=bodyw; M=lambda c,**k:mat(c,0,rough=k.pop('rough',.55),**k); s.sk=M(skin); sh=M(shirt,rough=.8); inkm=M((34,24,34),rough=.35); W=M((255,255,255),rough=.25); hr=M(hair,rough=.7); g=grp()
         prof=[(-.06,.02),(-.05,bodyw*.80),(.04,bodyw*.98),(bodyh*.35,bodyw),(bodyh*.7,bodyw*.88),(bodyh*.9,bodyw*.66),(bodyh,bodyw*.32),(bodyh+.02,.01)]
-        s.body=s.root.add(lathe([(z,r,0) for z,r in prof],None,32,mats=[sh,M(stripe) if stripe else sh],keep=lambda a,i:(1 if stripe and i in band else 0))); sb=s.body.modifiers.new('s','SUBSURF'); sb.levels=sb.render_levels=2; s.body.rotation_euler=(math.radians(90),0,0); s.body.scale=(1,1,-1) if False else (1,1,1)
+        s.body=s.root.add(lathe([(z,r,0) for z,r in prof],None,32,mats=[sh,M(stripe) if stripe else sh],keep=lambda a,i:(1 if stripe and i in band else 0))); sb=s.body.modifiers.new('s','SUBSURF'); sb.levels=sb.render_levels=2; s.root.add(ball((0,0,.035),bodyw*.93,M(pants,rough=.85),None,(1,.86,.52),sub=5)); s.body.rotation_euler=(math.radians(90),0,0); s.body.scale=(1,1,-1) if False else (1,1,1)
         cr=s.root.add(torus(bodyw*.40,.024*bodyw/.24,M(stripe or tuple(min(255,int(v*1.25+18)) for v in shirt),rough=.8))); cr.rotation_euler=(0,math.radians(90),0); cr.location=(0,0,bodyh*.955)
-        s.neck=Rig(s.root).at((0,0,bodyh+R*.86)); H=s.neck; gh=grp()
-        H.add(ball((0,0,0),R,s.sk,gh,(1,.96,.95),sub=5)); [H.add(ball((sx*R*.985,.02,-.03*R),R*.17,s.sk,None,(.6,1,1.15))) for sx in(-1,1)]
+        s.neck=Rig(s.root).at((0,0,bodyh+R*.99)); H=s.neck; gh=grp()
+        s.root.add(cyl((0,0,bodyh-.06),(0,0,bodyh+R*.22),min(R*.26,bodyw*.46),s.sk)); H.add(ball((0,0,0),R,s.sk,gh,(1,.96,.95),sub=5)); [H.add(ball((sx*R*1.03,.0,-.06*R),R*.20,s.sk,None,(.62,.9,1.18),sub=4)) for sx in(-1,1)]; ek=M(tuple(int(v*k_) for v,k_ in zip(skin,(.86,.66,.62)))); [H.add(ball((sx*R*1.12,-.09*R,-.06*R),R*.085,ek,None,(.5,.6,1.2),sub=3)) for sx in(-1,1)]
         # hand-drawn face on a patch that hugs the head
         V=[];F_=[];nu,nv_=48,48; RR=R*1.014
         for j in range(nv_+1):
@@ -85,23 +110,23 @@ class Person:
                 H.add(ball((d[0]*R*1.02,d[1]*R*.98+R*.06,d[2]*R*1.02+R*.05),R*rc.uniform(.20,.29),hr,gc,bump=.12,sub=3))
             for q in range(6): a=math.radians(-50+20*q); H.add(ball((math.sin(a)*R*.72,-R*.58*math.cos(a)-R*.05,R*(.72+.06*math.cos(a*2))),R*.21,hr,gc,bump=.12,sub=3))
         if style=='cap':
-            H.add(ball((0,R*.14,-R*.02),R*1.03,hr,None,(1.0,.97,.90),sub=4)); wh=M((252,250,244),rough=.6); nv=M((36,48,96),rough=.5); gd=M((250,196,70),rough=.3,metal=.3)
+            H.add(hairback(R,hr)); wh=M((252,250,244),rough=.6); nv=M((36,48,96),rough=.5); gd=M((250,196,70),rough=.3,metal=.3)
             H.add(lathe([(0,R*.99,0),(R*.26,R*1.0,0)],nv,40)).rotation_euler=(math.radians(90),0,0); c=H.o.children[-1]; c.location=(0,-.02*R,R*.42)
             H.add(ball((0,.0,R*.80),R*1.20,wh,None,(1,1.0,.30),sub=4)); v=H.add(ball((0,-R*.92,R*.38),R*.62,M((30,28,44),rough=.18),None,(1,.62,.10),sub=4)); v.rotation_euler=(math.radians(16),0,0); H.add(ball((0,-R*1.03,R*.60),R*.12,gd,None,(1,.5,1.15)))
-        s.sh=sh; sl=M(sleeve or shirt,rough=.8); s.armL=[Tube(sl,limb*1.12,r2=limb*.92) for _ in(0,1)]; s.hands=[Rig() for _ in(0,1)]; s.legs=[Tube(M(pants,rough=.85),limb*1.35,r2=limb*1.05) for _ in(0,1)]; s.shoes=[Rig() for _ in(0,1)]
+        s.sh=sh; sl=M(sleeve or shirt,rough=.8); s.armL=[Tube(sl,limb*1.42,r2=limb*1.08) for _ in(0,1)]; s.hands=[Rig() for _ in(0,1)]; s.legs=[Tube(M(pants,rough=.85),limb*1.75,r2=limb*1.32) for _ in(0,1)]; s.shoes=[Rig() for _ in(0,1)]
         for i in(0,1):
-            sx=-1 if i==0 else 1; hd=s.hands[i]; hr_=limb*1.55; hd.add(ball((0,0,0),hr_,s.sk,None,(1.05,.95,.92),sub=4)); [hd.add(ball((q*hr_*.52,-hr_*.62,-hr_*.12),hr_*.42,s.sk,None,(.72,.9,1.35))) for q in(-1.2,-.4,.4,1.2)]; hd.add(ball((-sx*hr_*.86,-hr_*.18,hr_*.30),hr_*.40,s.sk,None,(1.3,.9,.8)))
+            sx=-1 if i==0 else 1; hd=s.hands[i]; hr_=limb*1.45; hd.add(mitten(hr_,sx,s.sk))
             s.shoes[i].add(ball((0,-.05,0),.085,M((44,42,58) if style=='cap' else (216,58,52)),None,(.86,1.65,.75),sub=5)); s.shoes[i].add(ball((0,-.128,-.012),.066,M((252,250,244)),None,(.98,.95,.72),sub=5)); [s.shoes[i].add(box((0,-.045-.028*q,.062-.007*q),(.075,.012,.012),M((252,250,244)),rot=(math.radians(16),0,math.radians(14*(1 if q%2 else -1))),bev=.004)) for q in range(3)]; s.shoes[i].add(box((0,-.05,-.052),(.13,.27,.03),M((250,250,250)),bev=.012))
-        s.limb=limb; s.shl=[ball((0,0,0),limb*1.13,sl,s.armL[i].o.pass_index,sub=4) for i in(0,1)]   # round shoulder, so the sleeve never shows a cut end
+        s.limb=limb; s.shl=[ball((0,0,0),limb*1.44,sl,s.armL[i].o.pass_index,sub=4) for i in(0,1)]   # round shoulder, so the sleeve never shows a cut end
         for o_ in s.shl:
             if not o_.users_collection: bpy.context.scene.collection.objects.link(o_)
     def face(s,mood='scared',mo='grit',**k):
         import face2d; a=face2d.draw(mood=mood,mo=mo,**{**s.fk,**k}); o=s.tx.image; im=bpy.data.images.new('face',1000,1000,alpha=True); im.alpha_mode='STRAIGHT'; im.pixels.foreach_set((a[::-1].astype(F32)/255).ravel()); im.update(); s.tx.image=im   # never free the old one: a new face on the same address makes the renderer mix two people up (jobs restart every 24 frames)
-    def head(s,rot=(0,0,0),off=(0,0,0),sq=1.): s.neck.o.location=(off[0],off[1],s.bh+s.R*.86+off[2]); s.neck.o.rotation_euler=[math.radians(a) for a in rot]; s.neck.o.scale=(1/math.sqrt(sq),1/math.sqrt(sq),sq)
+    def head(s,rot=(0,0,0),off=(0,0,0),sq=1.): s.neck.o.location=(off[0],off[1],s.bh+s.R*.99+off[2]); s.neck.o.rotation_euler=[math.radians(a) for a in rot]; s.neck.o.scale=(1/math.sqrt(sq),1/math.sqrt(sq),sq)
     def limbs(s,handsW,feetW,pole=((-1,0,-.6),(1,0,-.6)),kpole=((-.25,-1,0),(.25,-1,0)),hrot=((0,0,0),(0,0,0)),srot=((0,0,0),(0,0,0)),la=(.26,.26),ll=(.34,.36)):
         bpy.context.view_layer.update(); M=s.root.o.matrix_world
         for i,sx in enumerate((-1,1)):
-            a=M@Vector((sx*s.bw*.70,0,s.bh*.79)); s.shl[i].location=a; k,b=s.armL[i].set(a,handsW[i],pole[i],*la); s.hands[i].at(b,hrot[i])
+            a=M@Vector((sx*s.bw*.70,0,s.bh*.79)); s.shl[i].location=a; k,b=s.armL[i].set(a,handsW[i],pole[i],*la); u=(b-k).normalized(); R3=M.to_3x3().normalized(); y=R3@Vector((0,1 if u.z<.15 else -1,0)); y=(y-u*y.dot(u)).normalized(); E=(Matrix((y.cross(u),y,u)).transposed()@Euler([math.radians(a) for a in (hrot[i][0],hrot[i][1],0)],'XYZ').to_matrix()).to_euler('XYZ'); s.hands[i].at(b,[math.degrees(a) for a in E])
             s.shoes[i].o.scale=(1,)*3 if feetW else (.0001,)*3; s.legs[i].o.hide_render=not feetW
             if feetW: a=M@Vector((sx*s.bw*.46,0,.0)); k,b=s.legs[i].set(a,feetW[i],kpole[i],*ll); s.shoes[i].at(b+Vector((0,0,-.03)),srot[i])
 class Strand:

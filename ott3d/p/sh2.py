@@ -1,13 +1,24 @@
 # ============================================================== C  the secret weapon
 def cream(): world((190,196,236),.85); sun((52,0,24),2.4,(255,228,190),.12); return Cockpit()
+def behind(t,at,L0,T0,l0,L1,T1,l1,who=None,F_=None):
+    """level camera: front view, then a quick leap into the holder's own eyes"""
+    p=min(1,max(0,(t-at)/.26)); x=p-1; w=1+x*x*(2.2*x+1.2); pov=p>.45
+    if who:
+        keep=set()
+        for q in who.hands: keep|=set(q.o.children_recursive)
+        keep|={x.o for x in who.armL}
+        for o in who.root.o.children_recursive:
+            if pov and o not in keep: o.hide_render=True
+    if F_: show(F_,pov)
+    aim(cam,Vector(L0).lerp(Vector(L1),w)+Vector((0,0,.45*math.sin(math.pi*p)))+shake(t,.005),Vector(T0).lerp(Vector(T1),w),l0+(l1-l0)*w+1.6*ez(t,at+.3,.6))
 def C1():
-    K_=cream(); pp=mat((253,250,240),0,rough=.7); rd=mat((214,54,52),.04,2,rough=.5); nv=mat((44,60,116),0,rough=.6); gy=mat((150,156,176),0,rough=.6); Bk=Rig(); L_=Rig(Bk); R_=Rig(Bk)
+    K_=cream(); F_=windscreen(); pp=mat((253,250,240),0,rough=.7); rd=mat((214,54,52),.04,2,rough=.5); nv=mat((44,60,116),0,rough=.6); gy=mat((150,156,176),0,rough=.6); Bk=Rig(); L_=Rig(Bk); R_=Rig(Bk)
     for q,s in((L_,-1),(R_,1)): q.add(box((s*.21,.02,0),(.42,.02,.56),rd,bev=.01),box((s*.20,.0,0),(.38,.03,.51),pp,g=7800,bev=.01))
     text('NO',(-.20,-.018,.10),.15,nv,L_); text('ENGINES',(-.20,-.018,-.05),.072,nv,L_); q_=text('?',(.20,-.018,.0),.36,mat((236,60,48),0,rough=.5),R_); fp=Rig(Bk); fp.add(box((.19,.0,0),(.38,.006,.50),pp,g=7801))
     def f(t,u):
-        tt=wt('this')-.15; k=ez(t,tt-.10,.22); K_.al.energy=22*max(0,math.sin(t*12)); K_.pose(t,.008*math.sin(t*37),0,False,(10-9*k,0,4-6*k),(8-4*k,0,26-22*k),(0,-.02,0)); Bk.at((.08,-.68-.10*k,.45-.03*k+.01*math.sin(t*9)),(-52+46*k,0,3*math.sin(t*4)*(1-k)),1.0+.18*k); L_.at(rot=(0,0,16)); R_.at(rot=(0,0,-16)); fl=(t*3.2)%1; fp.at((0,-.034,0),(0,0,-16-150*ez(fl))); [setattr(o,'hide_render',t>tt) for o in fp.o.children]
-        bpy.context.view_layer.update(); M=Bk.o.matrix_world; K_.cap.limbs([M@Vector((-.49,.02,-.10)),M@Vector((.49,.02,-.10))],None,la=(.42,.42),pole=((-1,.1,-.6),(1,.1,-.6))); K_.cop.limbs([Vector((.88,.2,.42+.04*math.sin(t*6))),Vector((1.62,.30,.40))],None,la=(.36,.36),pole=((-.6,-.5,-1),(1,.1,-.5)))
-        K_.cap.face('scared','m' if t<tt else 'grit',look=((.5*math.sin(t*9))*(1-k),-.7*(1-k)),t=t,sweat=1,blink=B(t,tt-.05),up=16*k,big=1+.10*k); K_.cop.face('shock','wavy',look=(-.6*(1-k),-.4*(1-k)),t=t+.4,sweat=1,blink=B(t,.5),up=14*k); e=ez(t,0,DUR); aim(cam,Vector((.02,-2.75+.28*e,.98))+shake(t,.006),(.16,0,.90),28)
+        tt=wt('this')-.15; k=ez(t,tt-.10,.22); K_.al.energy=22*max(0,math.sin(t*12)); K_.pose(t,.008*math.sin(t*37),0,False,(10-9*k,0,4-6*k),(8-4*k,0,26-22*k),(0,-.02,0)); Bk.at((0,-.74,.46+.008*math.sin(t*9)),(-50,0,180+2*math.sin(t*4)*(1-k)),1.05); L_.at(rot=(0,0,16)); R_.at(rot=(0,0,-16)); fl=(t*3.2)%1; fp.at((0,-.034,0),(0,0,-16-150*ez(fl))); [setattr(o,'hide_render',t>tt) for o in fp.o.children]
+        bpy.context.view_layer.update(); M=Bk.o.matrix_world; K_.cap.limbs([M@Vector((.47,.02,-.10)),M@Vector((-.47,.02,-.10))],None,la=(.42,.42),pole=((-1,.1,-.6),(1,.1,-.6))); K_.cop.limbs([Vector((1.04,.34,.02)),Vector((1.48,.34,.02))],None,la=(.36,.36),pole=((-.6,-.5,-1),(1,.1,-.5)))
+        K_.cap.face('scared','m' if t<tt else 'grit',look=((.5*math.sin(t*9))*(1-k),-.7*(1-k)),t=t,sweat=1,blink=B(t,tt-.05),up=16*k,big=1+.10*k); K_.cop.face('shock','wavy',look=(-.6*(1-k),-.4*(1-k)),t=t+.4,sweat=1,blink=B(t,.5),up=14*k); behind(t,tt-.12,(.02,-2.75,.98),(.16,0,.90),28,(0,-.15,1.60),(0,-.73,.45),26,K_.cap,F_)
     return f
 def hills(par,seed=5,n=230):
     def h(x,y): return 7*noise.noise(Vector((x*.022,y*.022,seed)))+2.2*noise.noise(Vector((x*.07,y*.07,seed+3)))
@@ -19,27 +30,27 @@ def hills(par,seed=5,n=230):
 def C2():
     day(44,-36,4.2); H_=Rig(); H_.at((0,0,-34)); hills(H_); C=Rig(); clouds(3,40,190,9,3,80,(5,9),C); g=Rig(); wh=mat((252,252,254),0,rough=.25); rd=mat((236,74,52),0,rough=.3); dk=mat((60,58,78),0,rough=.7)
     P_=[(0,.02),(.12,.20),(.5,.42),(1.2,.60),(2.1,.70),(3.0,.68),(4.2,.46),(6,.22),(9.4,.13)]; Y=[a for a,b in P_]; fu=g.add(lathe([(y,r,0) for y,r in P_],None,64,mats=[wh,rd],keep=lambda a,i:(None if (1.0<(Y[i]+Y[i+1])/2<3.1 and (a<58 or a>302)) else (1 if 82<a<98 or 262<a<278 else 0)))); fu.modifiers.new('s','SOLIDIFY').thickness=.05; g.add(box((0,2.1,-.18),(.9,2.0,.10),dk))
-    [g.add(slab([(s*.5,2.9,.34),(s*.5,4.1,.34),(s*9.5,3.9,.95),(s*9.5,3.4,.95)],(.16,.16,.05,.05),wh)) and g.add(slab([(s*7.6,3.42,.82),(s*7.6,4.0,.82),(s*9.6,3.9,.97),(s*9.6,3.4,.97)],(.10,.10,.07,.07),rd)) for s in(-1,1)]; g.add(slab([(0,8.4,.1),(0,9.5,.1),(0,9.9,1.7),(0,9.2,1.7)],(.0,)*4,rd)); g.add(box((0,9.35,.9),(.09,.8,1.7),rd,rot=(math.radians(-18),0,0),bev=.03),box((0,9.6,1.72),(2.6,.6,.06),wh,bev=.02)); p=captain(g,.52,.62,.40,.10); p.root.at((0,2.25,.06)); fl=area((-3.0,-2.5,2.2),(0,2.1,1.0),70,2.5)[1]
+    [g.add(slab([(s*.5,2.9,.34),(s*.5,4.1,.34),(s*9.5,3.9,.95),(s*9.5,3.4,.95)],(.16,.16,.05,.05),wh)) and g.add(slab([(s*7.6,3.42,.82),(s*7.6,4.0,.82),(s*9.6,3.9,.97),(s*9.6,3.4,.97)],(.10,.10,.07,.07),rd)) for s in(-1,1)]; g.add(slab([(0,8.4,.1),(0,9.5,.1),(0,9.9,1.7),(0,9.2,1.7)],(.0,)*4,rd)); g.add(box((0,9.35,.9),(.09,.8,1.7),rd,rot=(math.radians(-18),0,0),bev=.03),box((0,9.6,1.72),(2.6,.6,.06),wh,bev=.02)); p=captain(g,.52,.62,.40,.10); p.root.at((0,2.25,.06)); fl=area((-3.0,-2.5,2.2),(0,2.1,1.0),70,2.5)[1]; Gy=Rig(g); blk=mat((36,34,48),0,rough=.45); Gy.add(box((0,0,0),(.62,.09,.10),blk,bev=.03),cyl((0,.02,-.5),(0,0,0),.05,blk)); [Gy.add(cyl((sx*.37,-.02,-.10),(sx*.37,-.02,.24),.052,blk)) for sx in(-1,1)]; [fist(sx,p.sk,Gy) for sx in(-1,1)]; [setattr(o,'hide_render',True) for h in p.hands for o in h.o.children]
     def f(t,u):
         w=wt('weekends'); gl=wt('gliders'); b=16*math.sin(t*2.1-.3)+8; H_.at((-t*4,t*15-30,-34)); C.at((0,t*20-20,0)); g.at((-.2+.5*math.sin(t*1.8),.25*math.sin(t*2),.18*math.sin(t*2.6)),(-3+3*math.sin(t*1.7),b,-24+4*math.sin(t*1.3))); bpy.context.view_layer.update(); M=g.o.matrix_world; wv=math.sin(t*13)*.13; k=back(t,w-.1,.3)
-        p.limbs([M@Vector((-.42,1.72,.36)),M@Vector((.44+.18*k+wv*k,1.95-.10*k,.40+1.02*k))],None,la=(.36,.38),pole=((-1,.1,-.4),(1,.2,-.3))); p.head((0+3*math.sin(t*4),4*math.sin(t*3),-26+4*math.sin(t*2)),(0,-.03,.01*math.sin(t*8)),1+.02*math.sin(t*9)); p.face('happy',mo(t),look=(-.05+G(t,2,.08)[0],.05),t=t,blink=B(t,.62,1.45),up=12*max(0,math.sin((t-gl)*9))*(t>gl)+4); e=ez(t,0,DUR); aim(cam,(-2.10+.35*e,-2.35+.45*e,1.50-.1*e),(.52,2.0,.98),27); fl.data.energy=150
+        Gy.at((.03*math.sin(t*3),1.62,.55)); bpy.context.view_layer.update(); Y=Gy.o.matrix_world; p.limbs([Y@Vector((-.46,-.02,.03)),Y@Vector((.46,-.02,.03))],None,la=(.36,.36),pole=((-1,.1,-.4),(1,.1,-.4))); p.head((0+3*math.sin(t*4),4*math.sin(t*3),-26+4*math.sin(t*2)),(0,-.03,.01*math.sin(t*8)),1+.02*math.sin(t*9)); p.face('happy',mo(t),look=(-.05+G(t,2,.08)[0],.05),t=t,blink=B(t,.62,1.45),up=12*max(0,math.sin((t-gl)*9))*(t>gl)+4); e=ez(t,0,DUR); aim(cam,(-2.10+.35*e,-2.35+.45*e,1.50-.1*e),(.52,2.0,.98),27); fl.data.energy=150
     return f
 def C3():
     K_=cream()
     def f(t,u):
-        a=wt("we're"); g_=wt('glider'); n=wt('now'); k=ez(t,.05,.2)*(1-ez(t,g_-.05,.18)); q=ez(t,g_+.12,.18); K_.al.energy=22*max(0,math.sin(t*12)); K_.pose(t,.005*math.sin(t*37),4*math.sin(t*3),True,(2,0,38*k+3*math.sin(t*3)),(3-4*q,0,-44*(1-q)-2*q),(0,0,0)); K_.cap.face('happy' if t>a-.1 else 'calm',mo(t),look=(.45*k+G(t,2,.06)[0],0),t=t,blink=B(t,.24,g_+.02),up=9*max(0,math.sin((t-a)*11))*(t>a)); K_.cop.face('calm' if q<.1 else 'shock','m' if t<n else 'wavy',look=(-.55*(1-q),0),t=t+.2,sweat=q>.5,blink=B(t,g_+.16,n+.40),big=1+.12*q,pup=1-.25*q,up=18*q); K_.cop.limbs([Vector((.88,.2,.36)),Vector((1.62,.3,.36))],None,la=(.36,.36)); e=ez(t,0,DUR); aim(cam,(.42+.06*e,-3.0+.30*e,1.04),(.56,.2,.95),25.5)
+        a=wt("we're"); g_=wt('glider'); n=wt('now'); k=ez(t,.05,.2)*(1-ez(t,g_-.05,.18)); q=ez(t,g_+.12,.18); K_.al.energy=22*max(0,math.sin(t*12)); K_.pose(t,.005*math.sin(t*37),4*math.sin(t*3),True,(2,0,38*k+3*math.sin(t*3)),(3-4*q,0,-44*(1-q)-2*q),(0,0,0)); K_.cap.face('happy' if t>a-.1 else 'calm',mo(t),look=(.45*k+G(t,2,.06)[0],0),t=t,blink=B(t,.24,g_+.02),up=9*max(0,math.sin((t-a)*11))*(t>a)); K_.cop.face('calm' if q<.1 else 'shock','m' if t<n else 'wavy',look=(-.55*(1-q),0),t=t+.2,sweat=q>.5,blink=B(t,g_+.16,n+.40),big=1+.12*q,pup=1-.25*q,up=18*q); K_.cop.limbs([Vector((1.04,.34,.02)),Vector((1.48,.34,.02))],None,la=(.36,.36)); e=ez(t,0,DUR); aim(cam,(.42+.06*e,-3.0+.30*e,1.04),(.56,.2,.95),25.5)
     return f
 # ============================================================== D  the runway that isn't one
 def D1():
-    K_=cream(); mp=mat((250,240,210),.05,3,rough=.8); gr=mat((150,204,110),0,rough=.8); wt_=mat((96,176,226),0,rough=.6); rn=mat((90,86,104),0,rough=.7); rd=mat((236,50,44),0,rough=.5); nv=mat((44,60,116),0,rough=.6); wl=mat((255,255,255),0); M_=Rig(); M_.add(box((0,.01,0),(1.02,.012,.80),mp,bev=.004),box((-.27,-.002,-.01),(.40,.012,.40),gr,g=7803,bev=.05),box((.32,-.002,-.24),(.28,.012,.22),wt_,g=7803,bev=.10)); M_.add(box((.06,-.012,-.06),(.46,.012,.085),rn,g=7804,rot=(0,math.radians(-24),0))); [M_.add(box((.06+q*.09*math.cos(math.radians(24)),-.022,-.06+q*.09*math.sin(math.radians(24))),(.045,.006,.013),wl,g=7804,rot=(0,math.radians(-24),0))) for q in(-2,-1,0,1,2)]; text('OLD AIR BASE',(.0,-.012,.29),.118,nv,M_); cr=M_.add(torus(.235,.018,rd,seg=48)); cr.rotation_euler=(0,0,math.radians(90)); cr.location=(.06,-.03,-.06); cr.pass_index=7805; [M_.add(box((x,-.001,0),(.004,.012,.78),mat((226,212,176),0),g=7800)) for x in(-.17,.17)]
+    K_=cream(); F_=windscreen(); area((1.5,1.0,2.4),(1.12,-.1,.45),26); mp=mat((250,240,210),.05,3,rough=.8); gr=mat((150,204,110),0,rough=.8); wt_=mat((96,176,226),0,rough=.6); rn=mat((90,86,104),0,rough=.7); rd=mat((236,50,44),0,rough=.5); nv=mat((44,60,116),0,rough=.6); wl=mat((255,255,255),0); M_=Rig(); M_.add(box((0,.01,0),(1.02,.012,.80),mp,bev=.004),box((-.27,-.002,-.01),(.40,.012,.40),gr,g=7803,bev=.05),box((.32,-.002,-.24),(.28,.012,.22),wt_,g=7803,bev=.10)); M_.add(box((.06,-.012,-.06),(.46,.012,.085),rn,g=7804,rot=(0,math.radians(-24),0))); [M_.add(box((.06+q*.09*math.cos(math.radians(24)),-.022,-.06+q*.09*math.sin(math.radians(24))),(.045,.006,.013),wl,g=7804,rot=(0,math.radians(-24),0))) for q in(-2,-1,0,1,2)]; text('OLD AIR BASE',(.0,-.012,.29),.118,nv,M_); cr=M_.add(torus(.235,.018,rd,seg=48)); cr.rotation_euler=(0,0,math.radians(90)); cr.location=(.06,-.03,-.06); cr.pass_index=7805; [M_.add(box((x,-.001,0),(.004,.012,.78),mat((226,212,176),0),g=7800)) for x in(-.17,.17)]
     def f(t,u):
-        k=back(t,.06,.34,1.2); ab=wt('air'); c=ez(t,ab-.15,.3); K_.al.energy=18*max(0,math.sin(t*12)); K_.pose(t,.006*math.sin(t*37),0,True,(4,0,42*ez(t,.35,.25)),(2+2*math.sin(t*4),0,-3+3*math.sin(t*3)),(0,0,0)); M_.at((1.10-.03*math.sin(t*3),-.10,-.08+.52*k-.17*ez(t,wt('perfect')-.2,.25)+.01*math.sin(t*8)),(-9,2*math.sin(t*3),-3),.98); cr.scale=(1,)*3 if t>ab else (.001,)*3; pu=1+.35*math.exp(-max(0,t-ab)*8)*(t>=ab); cr.scale=(pu*(t>ab-.02)+.001,)*3
-        bpy.context.view_layer.update(); Q=M_.o.matrix_world; K_.cop.limbs([Q@Vector((-.50,-.02,-.12)),Q@Vector((.50,-.02,-.12))],None,la=(.38,.38),pole=((-1,.2,-.8),(1,.2,-.8))); K_.cop.face('happy',mo(t,'smile') if False else ('e' if (t*5)%1<.5 and t<1.8 else 'smile'),look=(-.1+G(t,4,.1)[0],-.05),t=t,blink=B(t,.3,1.5),up=10*max(0,math.sin(t*7))); K_.cap.face('shock','o' if t<ab else 'smile',look=(.6,-.1),t=t+.3,sweat=1,blink=B(t,.9),up=10); e=ez(t,0,DUR); aim(cam,(.98-.05*e,-2.75+.40*e,1.06),(.96,.4,.92),27)
+        k=back(t,.06,.34,1.2); ab=wt('air'); c=ez(t,ab-.15,.3); K_.al.energy=18*max(0,math.sin(t*12)); K_.pose(t,.006*math.sin(t*37),0,True,(4,0,42*ez(t,.35,.25)),(2+2*math.sin(t*4),0,-3+3*math.sin(t*3)),(0,0,0)); M_.at((1.10-.03*math.sin(t*3),-.10,-.08+.52*k-.17*ez(t,wt('perfect')-.2,.25)+.01*math.sin(t*8)),(-38,2*math.sin(t*3),180),.98); cr.scale=(1,)*3 if t>ab else (.001,)*3; pu=1+.35*math.exp(-max(0,t-ab)*8)*(t>=ab); cr.scale=(pu*(t>ab-.02)+.001,)*3
+        bpy.context.view_layer.update(); Q=M_.o.matrix_world; K_.cop.limbs([Q@Vector((.50,-.02,-.12)),Q@Vector((-.50,-.02,-.12))],None,la=(.38,.38),pole=((-1,.2,-.8),(1,.2,-.8))); K_.cop.face('happy',mo(t,'smile') if False else ('e' if (t*5)%1<.5 and t<1.8 else 'smile'),look=(-.1+G(t,4,.1)[0],-.05),t=t,blink=B(t,.3,1.5),up=10*max(0,math.sin(t*7))); K_.cap.face('shock','o' if t<ab else 'smile',look=(.6,-.1),t=t+.3,sweat=1,blink=B(t,.9),up=10); behind(t,ab-.55,(.98,-2.75,1.06),(.96,.4,.92),27,(1.19,.54,1.70),(1.12,-.11,.47),24,K_.cop,F_)
     return f
 def D1b():
     K_=cream()
     def f(t,u):
-        k=back(t,.02,.18,2.); K_.pose(t,0,0,True,(-3,4*math.sin(t*16),0),(2,0,-14),(0,-.10*k,.02*k)); K_.cap.face('happy',mo(t),look=(0,0),t=t,big=1.05+.12*k,up=16*k,blink=0); K_.cop.face('happy','smile',look=(-.3,0),t=t); K_.cop.limbs([Vector((.9,.2,.40)),Vector((1.6,.2,1.05+.05*math.sin(t*20)))],None,la=(.36,.36)); aim(cam,(-.02,-2.15+.12*u,.96),(.10,0,.96),30)
+        k=back(t,.02,.18,2.); K_.pose(t,0,0,True,(-3,4*math.sin(t*16),0),(2,0,-14),(0,-.10*k,.02*k)); K_.cap.face('happy',mo(t),look=(0,0),t=t,big=1.05+.12*k,up=16*k,blink=0); K_.cop.face('happy','smile',look=(-.3,0),t=t); K_.cop.limbs([Vector((1.04,.34,.02)),Vector((1.6,.2,1.05+.05*math.sin(t*20)))],None,la=(.36,.36)); aim(cam,(-.02,-2.15+.12*u,.96),(.10,0,.96),30)
     return f
 def D2():
     day(50,-40,3.6,(255,232,196)); gr=mat((150,182,88),.22,.4,rough=.95); o=ground(300,gr,-.02,None,2); o.pass_index=7601; box((0,40,.0),(9,120,.03),runway_mat(),g=7600); fm=mat((168,174,190),.10,2,rough=.5); r=random.Random(4)
@@ -55,21 +66,21 @@ def D2():
         if i%6==0: X_=r.choice((-1,1))*r.uniform(.9,9)+0; Y_=r.uniform(-4,14); K_=r.uniform(.22,.42)*(1.5 if abs(X_)>3.5 else 1.); C_=r.choice(((112,172,74),(132,186,80),(92,154,70)))
         x=X_+r.uniform(-.09,.09); y=Y_+r.uniform(-.09,.09); h=K_*r.uniform(.7,1.15); a=(i%6)/6*6.283+r.uniform(-.3,.3); slab([(x-.05*math.cos(a),y-.05*math.sin(a),0),(x+.05*math.cos(a),y+.05*math.sin(a),0),(x+.16*math.cos(a+1),y+.16*math.sin(a+1),h)],(.012,.012,.004),mat(C_,0,rough=.9),7603,0)
     [tree(x,y,0,h,(110,158,80)) for x,y,h in((-24,30,10),(-30,48,12),(26,26,9),(31,50,12),(0,110,13),(-10,118,12),(12,120,13))]; tw=Rig(); bs=mat((190,150,90),.2,4,rough=1); rq=random.Random(3)
-    for q in range(16): o_=torus(rq.uniform(.34,.52),.014,bs,7600,28); o_.rotation_euler=(rq.uniform(0,3),rq.uniform(0,3),rq.uniform(0,3)); tw.add(o_)
+    for q in range(0): o_=torus(rq.uniform(.34,.52),.014,bs,7600,28); o_.rotation_euler=(rq.uniform(0,3),rq.uniform(0,3),rq.uniform(0,3)); tw.add(o_)
     def f(t,u):
-        c=wt('closed'); k=ez(t,c-.18,.16); sw=26*math.exp(-max(0,t-c)*3.2)*math.cos(max(0,t-c)*13)*(t>=c-.02); S_.at((0,5.7,3.6+7.5*(1-k)),(0,sw*.4+(1-k)*20,0)); tw.at((5-7.2*t/DUR*1.1,2.2,.5+.25*abs(math.sin(t*7))),(0,-t*420,0)); aim(cam,(-.4+.3*u,-9.6+2.4*ez(u),1.7),(0,6,3.1),25)
+        c=wt('closed'); k=ez(t,c-.18,.16); sw=26*math.exp(-max(0,t-c)*3.2)*math.cos(max(0,t-c)*13)*(t>=c-.02); S_.at((0,5.7,3.6),(0,sw*.4,0)); tw.at((5-7.2*t/DUR*1.1,2.2,.5+.25*abs(math.sin(t*7))),(0,-t*420,0)); aim(cam,(-.4+.3*u,-9.6+2.4*ez(u),1.7),(0,6,3.1),25)
     return f
 def rlean(p,k,t,i):
     """a kart driver holding the wheel"""
     bpy.context.view_layer.update(); M=k.o.matrix_world; p.limbs([M@Vector((-.15,-.22,.72)),M@Vector((.15,-.22,.72))],[M@Vector((-.20,-.62,.36)),M@Vector((.20,-.62,.36))],la=(.28,.28),ll=(.30,.30),pole=((-1,.2,-.3),(1,.2,-.3)),kpole=((-.4,0,1),(.4,0,1)))
 def D2b():
     day(44,-34,4.2); A=airbase(-60,260); K=[]; r=random.Random(3)
-    for i,(c,x) in enumerate((((236,64,60),-1.9),((60,150,230),1.6),((250,200,60),-.1),((110,196,100),3.6))): k=kart(c); p=Person(style='boy',shirt=c,stripe=(250,250,244),pants=(50,54,84),R=.36,bodyh=.55,bodyw=.25,hair=((206,96,40),(44,32,38),(214,160,80),(90,54,36))[i],skin=((250,204,168),(206,146,102),(255,222,190),(140,92,64))[i],capc=c,capb=(250,248,240),parent=k); p.root.at((0,.30,.42)); K.append((k,p,x,i))
+    for i,(c,x) in enumerate((((236,64,60),-1.55),((60,150,230),1.6),((250,200,60),-.1),((110,196,100),3.6))): k=kart(c); p=Person(style='boy',shirt=c,stripe=(250,250,244),pants=(50,54,84),R=.36,bodyh=.55,bodyw=.25,hair=((206,96,40),(44,32,38),(214,160,80),(90,54,36))[i],skin=((250,204,168),(206,146,102),(255,222,190),(140,92,64))[i],capc=c,capb=(250,248,240),parent=k); p.root.at((0,.30,.42)); K.append((k,p,x,i))
     bn=Rig(); wh=mat((250,250,246),0,rough=.6); bk=mat((40,38,50),0,rough=.6); [bn.add(cyl((s*8,0,0),(s*8,0,6.4),.16,mat((206,212,224),0,rough=.3))) for s in(-1,1)]; [bn.add(box((-7.6+i*.8+.0,0,5.2+j*.8),(.8,.08,.8),(wh,bk)[(i+j)%2],g=7806)) for i in range(20) for j in range(2)]
     def f(t,u):
         A.at((0,(t*30)%12,0)); bn.at((0,24-t*6,0))
         for k,p,x,i in K:
-            y=(4.6-5.2*u,7.4-9.6*u,11-9*u,15-12*u)[i]; k.at((x+.35*math.sin(t*3+i*2),y,.02*abs(math.sin(t*31+i))),(0,1.5*math.sin(t*23+i),5*math.sin(t*3.4+i*2)),1.45); [w.at(rot=(t*1700,0,0)) for w in k.w]; p.head((-6,3*math.sin(t*9+i),6*math.sin(t*3+i)),(0,-.02,.01*math.sin(t*29+i))); p.face('happy',('e','smile','grit','a')[i],look=(G(t,i,.2)[0],0),t=t+i*.3,blink=B(t,.3+.2*i),up=6); rlean(p,k,t,i)
+            y=(4.6-3.0*u,7.4-9.6*u,11-9*u,15-12*u)[i]; k.at((x+.35*math.sin(t*3+i*2),y,.02*abs(math.sin(t*31+i))),(0,1.5*math.sin(t*23+i),5*math.sin(t*3.4+i*2)),1.45); [w.at(rot=(t*1700,0,0)) for w in k.w]; p.head((-6,3*math.sin(t*9+i),6*math.sin(t*3+i)),(0,-.02,.01*math.sin(t*29+i))); p.face('happy',('e','smile','grit','a')[i],look=(G(t,i,.2)[0],0),t=t+i*.3,blink=B(t,.3+.2*i),up=6); rlean(p,k,t,i)
         aim(cam,Vector((.35,-5.2,.95))+shake(t,.02),(.1,4,1.30),26)
     return f
 def bunting(a,b,n,sag=.6,cols=((236,86,62),(250,200,66),(70,160,226),(110,196,110),(236,130,190))):
@@ -87,7 +98,7 @@ def D3():
         stand(P[0],(-.25,-1.0,0),1.55,10+4*math.sin(t*3),arms=(((-.40,-.10,.05),),((.34,-.36,.42+.10*math.sin(t*8)),)),lean=2); h=P[0].hands[1].o.location; fk.at((h.x,h.y-.02,h.z+.02),(12,10+8*math.sin(t*8),0),1.2); stand(P[1],(-1.62,-1.75,j(1)),1.12,14,arms=(((-.36,-.12,.55+.1*math.sin(t*9)),),((.42,-.12,.72),))); stand(P[2],(1.72,-1.9,j(2.2)),1.06,-16,arms=(((-.34,-.12,.62),),((.36,-.12,.58+.1*math.sin(t*9+1)),))); stand(P[3],(-6.5,3.6,j(3)),1.45,12,arms=(((-.36,-.12,.62),),((.34,-.12,.56),)))
         for i,p in enumerate(P): p.head((-2,5*math.sin(t*4+i),6*math.sin(t*2.4+i)),(0,-.02,.012*math.sin(t*8+i)),1+.02*math.sin(t*9+i)); p.face('happy',('smile','a','e','smile')[i],look=G(t,i+3,.15),t=t+i*.3,blink=B(t,.35+.27*i),up=6)
         bpy.context.view_layer.update(); H=P[1].hands[1].o.location
-        for b,s,i in bl: bx,bz=((-.02,1.98),(-.52,1.72),(.46,1.66),(-.30,1.24),(.24,1.18))[i]; q=Vector((-1.84+bx*.62+.03*math.sin(t*1.9+i),-1.25+.10*i,2.62+bz*.78+.05*math.sin(t*3+i))); b.at(q,(6*math.sin(t*2+i),6*math.sin(t*2.6+i),0),.84); e_=q-Vector((0,0,.385)); l_=(e_-H).length*.503; s.set(H,e_,(1,0,0),l_,l_)
+        for b,s,i in bl: bx,bz=((-.02,1.98),(-.52,1.72),(.46,1.66),(-.30,1.24),(.24,1.18))[i]; q=Vector((-2.22+bx*.62+.03*math.sin(t*1.9+i),-1.25+.10*i,2.02+bz*.78+.05*math.sin(t*3+i))); b.at(q,(6*math.sin(t*2+i),6*math.sin(t*2.6+i),0),.84); e_=q-Vector((0,0,.385)); l_=(e_-H).length*.503; s.set(H,e_,(1,0,0),l_,l_)
         e=ez(t,0,DUR); aim(cam,(.25-.2*e,-7.3+.55*e,1.75),(.0,0,2.32),23.5)
     return f
 # ============================================================== E  the impossible move
@@ -154,29 +165,29 @@ def F3():
     gold(56,-30); A=airbase(-60,260); J=jet(); ps=crewjet(J); sp=sparks(110,4); du=dust(34,6); K=[(kid(i),Bike(((236,64,60),(250,206,70))[i])) for i in(0,1)]; area((-1.5,-5,2.2),(0,0,1.2),150,3,(255,232,206))
     def f(t,u):
         A.at((0,(t*17)%12-12,0)); y=12.5-6.8*ez(u*.98); J.at((.7+.25*math.sin(t*6),y,2.62+.06*math.sin(t*47)),(8.6,1.6*math.sin(t*8),3.5*math.sin(t*4))); ps(t,dict(mood='shock',mo='grit'),dict(mood='shock',mo='grit'),10); sp(t,(.7,y+.5,.10),1.5,(0,1,0),10); du(t,(.7,y+1.0,.1),1.1,(0,1,0),6,1.7)
-        for i,(p,b) in enumerate(K): s=(-1,1)[i]; ph=t*2*math.pi*3.8+i; b.root.at((s*(.85+1.5*u*u)+.06*math.sin(t*8+i),(.2,1.2)[i]-1.0*u,0),(0,5*math.sin(ph),-s*(4+22*ez(u))*-1)); rider(p,b,ph,lean=30,steer=s*(4+14*u),stand=.9); p.head((-18,3*math.sin(ph),s*4),(0,-.03,.012*math.cos(2*ph)),1+.03*math.cos(2*ph)); p.face('shock',('grit','a')[i],look=G(t,i+2,.1),t=t+i*.3,sweat=1,blink=B(t,.7+.3*i),big=1.12,pup=.8,up=14,jaw=5*math.sin(t*41+i))
-        aim(cam,Vector((0,-4.0+.2*u,.80))+shake(t,.035),(.10,2.0,2.05),23)
+        for i,(p,b) in enumerate(K): s=(-1,1)[i]; ph=t*2*math.pi*3.8+i; b.root.at((s*(.76+.08*u*u)+.04*math.sin(t*8+i),(.25,1.2)[i]-.45*u,0),(0,5*math.sin(ph),-s*(4+22*ez(u))*-1)); rider(p,b,ph,lean=30,steer=s*(4+14*u),stand=.9); p.head((-18,3*math.sin(ph),s*4),(0,-.03,.012*math.cos(2*ph)),1+.03*math.cos(2*ph)); p.face('shock',('grit','a')[i],look=G(t,i+2,.1),t=t+i*.3,sweat=1,blink=B(t,.7+.3*i),big=1.12,pup=.8,up=14,jaw=5*math.sin(t*41+i))
+        aim(cam,Vector((0,-4.0+.2*u,.80))+shake(t,.035),(0,2.0,2.05),22)
     return f
 def F3b():
     gold(54,-40); A=airbase(-90,220); J=jet(); ps=crewjet(J); sp=sparks(60,4); du=dust(34,6); g=grill(); P=[Person(pants=(60,70,110),R=.36,bodyh=.58,bodyw=.26,**k) for k in FAM[:3]]; P[0].fk.update(mous=(90,54,36)); fm=mat((206,212,224),0,rough=.3); fk=Rig(); fk.add(cyl((0,0,0),(0,0,.55),.018,fm)); sa=Rig(); sa.add(ball((0,0,0),.085,mat((196,96,52),.1,4,rough=.5),None,(.7,.7,1.7))); area((-2,-7,3),(0,-1.5,1.4),220,3,(255,232,206)); tent(-5.6,2.5,(70,160,226)); yl=mat((255,226,90),0,emit=.35); ms=Rig(); ms.add(box((0,0,.02),(.16,1,.02),yl,g=7807)); tx=text('30 STEPS',(0,0,.03),.78,yl,None,(90,0,0),7808,'CENTER',.05)
     def f(t,u):
         s_=.30; k=1-math.exp(-t*4.6); y=11.0+9.0*(1-k)/(1); v=math.exp(-t*4.6); J.at((1.7,y,2.62+.05*math.sin(t*47)*v),(8.6-1.0*v,.8*math.sin(t*30)*v,0)); ps(t,dict(mood='shock',mo='grit' if t<.9 else 'wavy'),dict(mood='shock',mo='grit'),10); sp(t,(1.7,y+.5,.10),1.5*(v>.10)*min(1,v*3),(0,-1,0),7); du(t,(1.7,y+.2,.1),1.2*max(.0,1-t*.55),(0,-1,0),3.2,1.8)
-        n=wt('30') if False else wt('thirty'); m=ez(t,n-.05,.25); L_=max(.01,(y-1.2)*m-.4); ms.at((2.35,1.0+L_/2,0),None,(1,L_,1)); tx.location=(.98,3.2,.42); tx.scale=(max(.001,back(t,n+.02,.22)),)*3
-        g.at((.12,-1.7,0),None,1.15); stand(P[0],(-.92,-1.3,0),1.50,150-125*ez(t,.62,.26),arms=(((-.40,-.10,.05),),((.36,-.34,.40),))); h=P[0].hands[1].o.location; fk.at((h.x,h.y,h.z+.02),(10,8,0),1.2); d=max(0,t-.62); sa.at((h.x+.10,h.y-.10,max(.10,h.z+.72-4.9*d*d)),(0,200*d,0),1.2)
-        stand(P[1],(-1.95,-2.0,0),1.10,160-145*ez(t,.80,.26),arms=(((-.36,-.10,.30),),((.34,-.10,.30),))); stand(P[2],(2.25,-2.1,0),1.10,-160+145*ez(t,.72,.26),arms=(((-.34,-.12,.55),),((.36,-.12,.55),)))
+        n=wt('30') if False else wt('thirty'); m=ez(t,n-.05,.25); L_=max(.01,(y-1.2)*m-.4); ms.at((0,0,-9),None,.001); tx.location=(.98,3.2,.42); tx.scale=(max(.001,back(t,n+.02,.22)),)*3
+        g.at((.12,-1.7,0),None,1.15); stand(P[0],(-.92,-1.3,0),1.50,150-125*ez(t,.62,.26),arms=(((-.40,-.10,.05),),((.36,-.34,.40),))); h=P[0].hands[1].o.location; fk.at((h.x,h.y,h.z+.02),(10,8,0),1.2); d=max(0,t-.62); sa.at((0,0,-9),None,.001)
+        stand(P[1],(-1.72,-1.95,0),1.10,160-145*ez(t,.80,.26),arms=(((-.36,-.10,.30),),((.34,-.10,.30),))); stand(P[2],(1.98,-1.95,0),1.10,-160+145*ez(t,.72,.26),arms=(((-.34,-.12,.55),),((.36,-.12,.55),)))
         for i,p in enumerate(P): p.head((-2,0,3*math.sin(t*3+i)),(0,-.02,0)); p.face('shock',('o','wavy','grit')[i],look=G(t,i,.06),t=t+i*.3,sweat=1,blink=B(t,1.05+.12*i),big=1.15,pup=.74,up=20)
-        e=ez(t,.3,.8); aim(cam,Vector((-.1+.1*e,-7.4+.8*e,2.75))+shake(t,.05*v),(.30,2,1.95),23)
+        e=ez(t,.3,.8); aim(cam,Vector((-.1+.1*e,-7.4+.8*e,2.75))+shake(t,.05*v),(.22,2,1.95),22)
     return f
 # ============================================================== G  everyone lives
 def G1():
-    gold(54,-36); A=airbase(-60,220); J=jet(); J.at((3.2,8.0,2.62),(8.6,0,-14)); a,b=captain(),copilot(); K=[kid(0),kid(1)]; X=[Person(pants=(60,70,110),R=.36,bodyh=.58,bodyw=.26,**k) for k in FAM]; area((-2,-7,3),(0,-1.5,1.4),240,3,(255,232,206)); r=random.Random(5); cf=[(box((0,0,0),(.09,.012,.06),mat(((236,64,60),(250,206,70),(70,160,236),(110,196,110),(240,130,190))[i%5],0,rough=.6),g=7650),r.uniform(-3,3),r.uniform(-4,2),r.uniform(0,5),r.uniform(0,6)) for i in range(90)]; pm=[mat((250,250,250),0)]
+    gold(54,-36); A=airbase(-60,220); J=jet(); J.at((3.2,8.0,2.62),(8.6,0,-14)); a,b=captain(),copilot(); K=[kid(0),kid(1)]; X=[Person(pants=(60,70,110),R=.36,bodyh=.58,bodyw=.26,**k) for k in FAM]; area((-2,-7,3),(0,-1.5,1.4),240,3,(255,232,206)); r=random.Random(5); cf=[(box((0,0,0),(.09,.012,.06),mat(((236,64,60),(250,206,70),(70,160,236),(110,196,110),(240,130,190))[i%5],0,rough=.6),g=7650),r.uniform(-3,3),r.uniform(0,3),r.uniform(0,5),r.uniform(0,6)) for i in range(90)]; pm=[mat((250,250,250),0)]
     sl=Rig(J); yl=mat((250,196,56),0,rough=.5); sl.add(slab([(-2.4,5.2,.3),(-2.4,6.6,.3),(-6.4,6.6,-2.55),(-6.4,5.2,-2.55)],(.18,)*4,yl,bev=.05),box((-2.52,5.9,.55),(.10,1.1,1.9),mat((60,58,78),0),bev=.05))
     def f(t,u):
         j=lambda i:abs(math.sin(t*8.5+i*1.3))*.22; up=lambda i:(((-.46,-.10,.86+.08*math.sin(t*17+i)),),((.46,-.10,.86-.08*math.sin(t*17+i)),))
-        stand(a,(-.42,-1.5,j(0)),1.55,4,arms=(((-.66,-.14,.98+.08*math.sin(t*17)),),((.66,-.14,.98-.08*math.sin(t*17)),))); stand(b,(1.08,-.9,j(1)),1.5,-8,arms=(((-.62,-.14,.95),),((.62,-.14,.95),))); stand(K[0],(-1.62,-2.3,j(2)),1.25,12,arms=up(2)); stand(K[1],(1.42,-2.5,j(3)),1.22,-14,arms=up(3)); [stand(p,((-2.9,-1.7,2.5,3.4)[i],(.6,1.6,1.0,.2)[i],j(4+i)),1.5,(14,8,-10,-16)[i],arms=up(4+i)) for i,p in enumerate(X)]
-        for i,p in enumerate([a,b]+K+X): p.head((-4,6*math.sin(t*6+i),6*math.sin(t*3+i)),(0,-.02,.012*math.sin(t*17+i)),1+.03*math.sin(t*17+i)); p.face('happy',mo(t) if i==0 else ('a','e','smile','a','e','smile','a')[i%7],look=G(t,i,.10),t=t+i*.3,blink=B(t,.3+.13*(i%5)),up=8)
+        w=.09*math.sin(t*14); stand(a,(-.34,-1.6,j(0)*.5),1.6,6,arms=(((-.82-w,-.16,1.14),),((.56,-.14,.10),)),lean=3); stand(b,(1.22,-.9,j(1)),1.5,-12,arms=(((-.58,-.14,.30),),((.62,-.18,1.30+w),)),roll=-5); stand(K[0],(-1.18,-2.35,j(2)*1.8),1.30,14,arms=up(2),feet=((-.17,0,.10),(.17,0,.10))); stand(K[1],(.88,-2.45,j(3)*.6),1.28,-14,arms=(((-.45,-.32,.66),),((.45,-.32,.66),))); [stand(p,((-2.7,-1.9,2.3,3.2)[i],(.6,1.6,1.0,.2)[i],j(4+i)),1.5,(14,8,-10,-16)[i],arms=up(4+i)) for i,p in enumerate(X)]
+        for i,p in enumerate([a,b]+K+X): p.head((-4,6*math.sin(t*6+i),6*math.sin(t*3+i)),(0,-.02,.012*math.sin(t*17+i)),1+.03*math.sin(t*17+i)); p.face('happy',mo(t) if i==0 else ('a','e','smile','a','e','smile','a')[i%7],look=G(t,i,.10),t=t+i*.3,blink=B(t,.95+.13*(i%5)),up=8)
         for o,x,y,z,p in cf: o.location=(x+.2*math.sin(t*4+p),y,(z-t*1.7)%5); o.rotation_euler=(t*7+p,t*9+p,p)
-        aim(cam,(-.10,-8.2+.7*ez(u),1.85),(0,0,2.25),23)
+        aim(cam,(-.10,-7.9+.4*ez(u),1.90),(-.04,-.4,2.05),22.5)
     return f
 def road():
     gr=mat((132,186,78),.22,.3,rough=.95); o=ground(500,gr,-.03,None,2); o.pass_index=7601; R=Rig(); R.add(box((0,80,0),(8,400,.04),runway_mat(),g=7600)); yl=mat((250,206,72),0,rough=.7); wh=mat((250,248,240),0,rough=.7); [R.add(box((0,y,.025),(.18,3.4,.012),yl,g=7602)) for y in np.arange(-90,220,6)]; [R.add(box((s*3.7,80,.025),(.14,400,.012),wh,g=7602)) for s in(-1,1)]; r=random.Random(7); [R.add(cyl((s*5.4,y,0),(s*5.4,y,1.1),.07,mat((196,140,90),.1,3))) for s in(-1,1) for y in np.arange(-88,200,4)]; [R.add(cyl((s*5.4,-88,z),(s*5.4,200,z),.03,mat((196,140,90),.1,3))) for s in(-1,1) for z in(.5,.95)]; n0=len(bpy.data.objects)
@@ -193,10 +204,392 @@ def G2():
         aim(cam,Vector((-2.3+.7*ez(u),-6.5+.7*u,1.65))+shake(t,.01),(-.05,.2,1.80),29)
     return f
 def G2b():
-    gold(56,-40); R=road(); V=van(); V.at((1.55,1.4,0),(0,0,-34)); p=worker(hair=(206,96,40),skin=(250,204,168),**MEC); q=worker(skin=(206,146,102),**MEC); cn=Rig(); rd=mat((236,64,52),0,rough=.35); cn.add(box((0,0,0),(.42,.20,.50),rd,bev=.05),cyl((-.12,0,.26),(-.26,0,.42),.045,mat((250,206,72),0,rough=.4)),box((.06,0,.31),(.24,.06,.06),rd,bev=.02)); text('FUEL',(0,-.105,0),.13,mat((250,250,246),0),cn); dp=ball((0,0,0),.055,mat((250,190,60),0,rough=.1,emit=.4),None,(1,1,1.4)); area((-2,-7,3),(0,-1.5,1.4),230,3,(255,232,206)); pf=dust(16,4,(150,146,166))
+    gold(56,-40); R=road(); V=van(); V.at((1.55,1.4,0),(0,0,-34)); p=worker(hair=(206,96,40),skin=(250,204,168),**MEC); q=worker(skin=(206,146,102),**MEC); cn=Rig(); rd=mat((236,64,52),0,rough=.35); cn.add(box((0,0,0),(.42,.20,.50),rd,bev=.05),cyl((-.12,0,.26),(-.26,0,.42),.045,mat((250,206,72),0,rough=.4)),box((.06,0,.31),(.24,.06,.06),rd,bev=.02)); tr_=Rig(cn.o); text('FUEL',(0,-.112,0),.13,mat((250,250,246),0),tr_); dp=ball((0,0,0),.055,mat((250,190,60),0,rough=.1,emit=.4),None,(1,1,1.4)); area((-2,-7,3),(0,-1.5,1.4),230,3,(255,232,206)); pf=dust(16,4,(150,146,166))
     def f(t,u):
         o_=wt('out'); fu=wt('fuel'); k=ez(t,.18,.3); V.at((1.55,1.4,.05*math.exp(-t*6)*math.sin(t*40)),(0,0,-34)); pf(t,(.55,-.2,1.2),.7*max(0,1-t),(0,0,1),1.6,.7)
-        stand(p,(-1.02,-1.9,0),1.62,12,arms=(((-.42,-.36,.27),),((.40,-.40,.30),)),lean=2*math.sin(t*3)); h=(p.hands[0].o.location+p.hands[1].o.location)/2; cn.at((h.x,h.y-.10,h.z+.12),(0,-20-138*k+5*math.sin(t*19)*(k>.9),12),1.12); bpy.context.view_layer.update(); m=cn.o.matrix_world@Vector((-.27,0,.44)); d=max(0,t-fu+.05); dp.location=(m.x,m.y-.02,max(.06,m.z-.05-4.9*d*d)); dp.scale=(min(1,max(.001,(t-.5)*2)),)*3 if t>.5 else (.001,)*3
+        stand(p,(-1.02,-1.9,0),1.62,12,arms=(((-.27,-.40,.30),),((.27,-.40,.30),)),lean=2*math.sin(t*3)); h=(p.hands[0].o.location+p.hands[1].o.location)/2; cn.at((h.x,h.y-.10,h.z+.12),(0,-20-138*k+5*math.sin(t*19)*(k>.9),12),1.12); tr_.at((0,0,0),(0,20+138*k,0)); bpy.context.view_layer.update(); m=cn.o.matrix_world@Vector((-.27,0,.44)); d=max(0,t-fu+.05); dp.location=(m.x,m.y-.02,max(.06,m.z-.05-4.9*d*d)); dp.scale=(min(1,max(.001,(t-.5)*2)),)*3 if t>.5 else (.001,)*3
         stand(q,(.62,-1.5,0),1.60,-14,arms=(((-.62,-.12,.34+.06*ez(t,o_,.2)),),((.62,-.12,.34+.06*ez(t,o_,.2)),)),hrot=((0,70,0),(0,-70,0))); b=ez(t,fu+.05,.18)
         p.head((14*(1-b)-2*b,0,(-8)*(1-b)+6*b),(0,-.04*(1-b),0)); p.face('shock' if b<.5 else 'sad','m' if b<.5 else 'wavy',look=(-.15*(1-b),-.75*(1-b)),t=t,sweat=1,blink=B(t,fu+.08,fu+.62),up=14*(1-b)); q.head((-2,4*math.sin(t*3),4*math.sin(t*2)-6*b),(0,-.02,0)); q.face('sad','m',look=((-.55)*(1-b),-.2*(1-b)),t=t+.4,blink=B(t,.42,fu+.30),up=6); aim(cam,(-.35+.15*ez(u),-7.6+1.0*ez(u),1.75),(-.02,0,1.95),24)
+    return f
+
+# ============================================================== X1  showcase: hands on the yoke, empty tank
+def fist(sx,m,par):
+    """hand closed around one yoke grip: three fingers wrap the front, thumb on top, palm outside"""
+    bm=bmesh.new()
+    def blob(c,rad):
+        g_=bmesh.ops.create_icosphere(bm,subdivisions=3,radius=rad); bmesh.ops.translate(bm,verts=g_['verts'],vec=c)
+    def cap(a,b,r0,r1,n=7):
+        a,b=Vector(a),Vector(b)
+        for i in range(n+1): blob(a.lerp(b,i/n),r0+(r1-r0)*i/n)
+    cx=sx*.37
+    for z in(-.015,.052,.119):
+        pts=[(cx+sx*.075*math.cos(q),-.02-.078*math.sin(q),z) for q in np.linspace(0,math.radians(165),6)]
+        for p0,p1 in zip(pts,pts[1:]): cap(p0,p1,.034,.033,3)
+    cap((cx+sx*.082,.0,-.01),(cx+sx*.082,.0,.115),.056,.056)
+    cap((cx+sx*.07,-.03,.14),(cx-sx*.045,-.075,.175),.040,.032)
+    me=bpy.data.meshes.new('fist'); bm.to_mesh(me); bm.free(); o=add(me,m,None,smooth=True)
+    md=o.modifiers.new('r','REMESH'); md.mode='VOXEL'; md.voxel_size=.009; md.use_smooth_shade=True
+    sm=o.modifiers.new('s','SMOOTH'); sm.factor=.5; sm.iterations=3; par.add(o)
+def X1():
+    K_=cream(); [fist(q,K_.cap.sk,K_.yo) for q in(-1,1)]; [setattr(o,'hide_render',True) for h in K_.cap.hands for o in h.o.children]; blk=mat((24,22,34),0,rough=.35); wh=mat((250,248,240),0,rough=.5); rd=mat((236,60,48),0,rough=.4); sil=mat((214,220,232),0,rough=.25,metal=.5); dk=mat((52,48,70),.08,3,rough=.6)
+    sh_=Rig(); sh_.add(box((.05,-1.22,-.02),(3.0,.34,.34),dk,bev=.12)); sh_.add(box((.05,-1.34,.135),(3.0,.06,.035),sil,bev=.012))
+    for x in np.arange(-1.3,1.45,.11): sh_.add(cyl((x,-1.392,.07),(x,-1.375,.07),.011,sil,seg=10))
+    for i,x in enumerate((.26,.40,.54,.68)): sh_.add(cyl((x,-1.40,-.04),(x,-1.37,-.04),.045,sil,seg=24)); sh_.add(cyl((x,-1.425,-.04),(x,-1.40,-.04),.026,mat(((236,74,60),(250,196,70),(90,200,130),(236,236,244))[i],0,rough=.3),seg=20))
+    g=Rig().at((-.17,-1.40,.17),(-8,0,0),.92); g.add(cyl((0,.07,0),(0,0,0),.215,sil,seg=56),cyl((0,.012,0),(0,-.012,0),.185,wh,g=7800,seg=56))
+    for i in range(9): a=math.radians(210-i*30); g.add(beam((math.cos(a)*.125,-.018,math.sin(a)*.125),(math.cos(a)*.168,-.018,math.sin(a)*.168),.016 if i%4==0 else .009,(rd if i<2 else blk),g=7800,h=.008))
+    nd=Rig(g); nd.add(beam((0,-.03,0),(-.140,-.03,-.028),.018,rd,h=.01)); g.add(cyl((0,-.015,0),(0,-.045,0),.026,blk)); text('FUEL',(0,-.016,-.092),.082,blk,g); text('E',(-.105,-.016,.012),.078,rd,g); text('F',(.105,-.016,.012),.078,blk,g)
+    lm,lmp=glow((255,56,40),6.); g.add(cyl((.31,.03,-.05),(.31,0,-.05),.075,sil,seg=32),ball((.31,-.005,-.05),.056,lm,None,(1,.7,1),sub=4))
+    red,_=area((2.4,-.6,1.5),(.3,0,1.0),70,.8,(255,70,52)); blue,_=area((-2.5,.2,1.9),(0,0,1.0),80,1.0,(120,170,255))
+    [setattr(o,'hide_render',True) for o in sorted(K_.yo.o.children,key=lambda o:o.name)[:5]]
+    ck=Rig(); ck.add(box((.3,1.55,2.30),(3.2,.18,.16),dk,bev=.04)); [ck.add(cyl((x,1.44,2.30),(x,1.46,2.30),.022,sil,seg=12)) for x in np.arange(-1.1,1.8,.2)]
+    for x in(-.55,1.15): ck.add(cyl((x,1.45,2.10),(x,1.52,2.10),.115,sil,seg=32),ball((x,1.44,2.10),.085,glow((255,56,40),5.)[0],None,(1,.6,1),sub=4))
+    for x in(-.14,.30,.74): ck.add(cyl((x,1.46,2.10),(x,1.54,2.10),.14,sil,seg=40),cyl((x,1.44,2.10),(x,1.47,2.10),.115,wh,g=7800,seg=40),beam((x,1.43,2.10),(x-.07,1.43,2.05),.016,rd,h=.008),cyl((x,1.40,2.10),(x,1.44,2.10),.02,blk))
+    def f(t,u):
+        K_.al.energy=40; K_.fl.energy=62; K_.pose(t,.006*math.sin(t*37),-7,True,(7,-5,4),(9,0,-30),(0,-.05,0))
+        bpy.context.view_layer.update(); Y=K_.yo.o.matrix_world; K_.cap.limbs([Y@Vector((-.47,-.02,.03)),Y@Vector((.47,-.02,.03))],None,la=(.42,.42),pole=((-1,.1,-.25),(1,.1,-.25)))
+        K_.cap.face('angry','grit',look=(-.15,.1),t=t,sweat=1,blink=0,big=1.12,up=4)
+        K_.cop.face('shock','o',look=(-.75,-.55),t=t+.3,sweat=1,blink=0,big=1.08,pup=.8,up=16)
+        K_.cop.limbs([Vector((.56,-.55,.70)),Vector((1.66,.10,.45))],None,la=(.40,.36),pole=((-.5,-.4,-1),(1,.1,-.4)))
+        aim(cam,(.30,-3.50,.55),(.30,0,.93),31)
+    return f
+
+# ============================================================== X2  over the captain's shoulder: fuel empty, then the pull
+def meter(g):
+    """the one fuel gauge of this film (dark face), built facing +Y of rig g; returns (needle, lamp switch)"""
+    face=mat((16,18,24),0,rough=.5); wh=mat((236,238,240),0,rough=.5,emit=.5); rd=mat((236,56,44),0,rough=.45,emit=.8); am=mat((250,176,40),0,rough=.45,emit=.8); sil=mat((150,156,170),0,rough=.28,metal=.8); blk=mat((10,10,14),0,rough=.3)
+    g.add(cyl((0,-.07,0),(0,0,0),.33,sil,seg=72),cyl((0,-.01,0),(0,.010,0),.285,face,g=7800,seg=72))
+    for q in range(4): a=math.radians(45+90*q); g.add(cyl((math.cos(a)*.31,0,math.sin(a)*.31),(math.cos(a)*.31,.016,math.sin(a)*.31),.018,sil,seg=12),beam((math.cos(a)*.31-.012,.018,math.sin(a)*.31),(math.cos(a)*.31+.012,.018,math.sin(a)*.31),.005,blk,h=.003))
+    for i in range(41): a=math.radians(-35+i*6.25); L=(.19 if i%10==0 else .215 if i%5==0 else .232); g.add(beam((math.cos(a)*L,.013,math.sin(a)*L),(math.cos(a)*.252,.013,math.sin(a)*.252),(.014 if i%10==0 else .006),(rd if i<=6 else wh),g=7800,h=.006))
+    for i in range(8): a=math.radians(-35+i*5.4); g.add(beam((math.cos(a)*.262,.014,math.sin(a)*.262),(math.cos(a+.094)*.262,.014,math.sin(a+.094)*.262),.022,rd,g=7800,h=.006))
+    for s_,i in (('E',0),('1/4',10),('1/2',20),('3/4',30),('F',40)): a=math.radians(-35+i*6.25); o_=text(s_,(math.cos(a)*.145,.036,math.sin(a)*.145-.018),.052 if len(s_)>1 else .065,(rd if s_=='E' else wh),g,(90,0,180)); o_.visible_shadow=False
+    o_=text('FUEL',(0,.038,.058),.058,wh,g,(90,0,180)); o_.visible_shadow=False; text('QUANTITY',(0,.014,-.115),.026,wh,g,(90,0,180))
+    lm,lmp=glow((255,150,30),.4); g.add(box((0,.012,-.172),(.19,.012,.052),lm,bev=.008))
+    nd=Rig(g); nd.add(beam((0,.032,0),(.222,.032,0),.020,am,h=.008),beam((-.055,.032,0),(0,.032,0),.030,am,h=.008)); g.add(cyl((0,.02,0),(0,.052,0),.034,blk,seg=32),ball((0,.052,0),.014,sil,None))
+    return nd,lmp
+def windscreen():
+    """the front of the same cockpit (instrument panel + windows), only seen by cameras that look forward"""
+    F_=Rig(); dk=mat((46,46,66),.05,2,rough=.6); tan=mat((214,196,166),.06,1.5,rough=.7); gl=mat((140,200,250),0,rough=.4,emit=1.0); am=mat((250,190,60),0,emit=1.5); gn=mat((90,230,120),0,emit=1.5)
+    F_.add(box((0,-1.75,-.45),(4.3,.30,1.10),dk,bev=.06),box((0,-1.72,.14),(4.3,.42,.10),tan,bev=.04),box((0,-1.95,2.45),(4.3,.16,.60),tan,bev=.04))
+    for x in(-2.1,-.7,.7,2.1): F_.add(box((x,-1.90,1.15),(.16,.14,2.2),tan,bev=.05))
+    F_.add(box((0,-2.02,1.15),(4.2,.03,2.1),gl))
+    for x in np.arange(-1.8,1.9,.45): F_.add(box((x,-1.59,-.35),(.36,.03,.32),dk,bev=.04),ball((x-.08,-1.55,-.28),.032,am,None),ball((x+.08,-1.55,-.28),.032,gn,None),beam((x-.11,-1.57,-.43),(x+.11,-1.57,-.43),.016,tan,h=.01))
+    return F_
+def show(rig,on):
+    for o in rig.o.children_recursive: o.hide_render=not on
+def X2():
+    K_=cream(); OFF=Vector((-.20,0,.32)); F_=windscreen(); g=Rig(); nd,lmp=meter(g); g.add(box((0,-.14,-.03),(1.10,.06,.86),mat((62,62,86),0,rough=.6),bev=.05),box((0,-.09,.43),(1.16,.16,.09),mat((40,38,54),0,rough=.6),bev=.035),cyl((0,-.14,-.95),(0,-.14,-.40),.07,mat((40,38,54),0)))
+    red,_=area((-1.3,-.2,1.6),(0,0,1.0),22,.7,(255,80,60))
+    def pop(t,a0,d0): x=min(1,max(0,(t-a0)/d0))-1; return 1+x*x*(2.6*x+1.6)
+    def f(t,u):
+        k=ez(t,.15,.75); a=math.radians(-35+70*(1-k)); nd.at(rot=(0,-math.degrees(a)+(1.5*math.sin(t*40) if k>.98 else 0),0))
+        lmp(5. if (t*3.4)%1<.6 and t>.7 else .25); K_.al.energy=22*max(0,math.sin(t*12))*(t>.7)
+        pull=ez(t,1.55,.45); shk=.006*math.sin(t*47)*(t>1.6)
+        K_.pose(t,shk,0,True,(7*(1-pull)-6*pull,0,-14*(1-pull)),(2,0,-20),(0,.02,0))
+        K_.yo.at((shk,-.55+.17*pull,.30+.05*pull+shk)); bpy.context.view_layer.update(); Y=K_.yo.o.matrix_world
+        K_.cap.limbs([Y@Vector((-.47,-.02,.03)),Y@Vector((.47,-.02,.03))],seat_feet(K_.cap),la=(.42,.42),pole=((-1,.1,-.5),(1,.1,-.5)),kpole=KNEE,ll=(.40,.46))
+        K_.cap.face('angry' if pull>.4 else 'shock','grit' if pull>.4 else 'o',look=(.2,.4*(1-pull)),t=t,sweat=1,blink=B(t,1.1),big=1.10,up=8); K_.cop.face('shock','wavy',look=(-.6,-.3),t=t+.4,sweat=1,blink=B(t,.5),up=14)
+        g.at((.93,-.90,-.06) if t<.80 else (30,0,0),(36,0,-8),.90)
+        if t<.80: g.at(Vector((.93,-.90,.09))+OFF,(36,0,-8),.90)
+        show(F_,t<.80)
+        for o in K_.cop.root.o.children_recursive: o.hide_render=t<.80
+        for o in [K_.cop.shl[0],K_.cop.shl[1]]+[c for r in K_.cop.hands+K_.cop.shoes for c in r.o.children_recursive]+[t_.o for t_ in K_.cop.armL+K_.cop.legs]: o.hide_render=t<.80
+        sm=lambda p,q,a0,d0: (Vector(p).lerp(Vector(q),ez(t,a0,d0)))
+        if t<.80: L=sm((1.50,1.42,2.24),(1.45,1.30,2.10),.0,.55); T=Vector((.82,-.90,.13)); ln=48
+        elif t<1.75: w=pop(t,.80,.24); L=Vector((1.45,1.0,1.9)).lerp(Vector((1.05,-2.15,1.02)),w)+shake(t,.006); T=Vector((.82,-.9,.13)).lerp(Vector((.21,-.50,.33)),w); ln=33+2*ez(t,.82,.3)+2*ez(t,1.15,.55)
+        else: w=pop(t,1.75,.24); L=Vector((1.05,-2.15,1.02)).lerp(sm((1.15,-2.25,1.12),(.95,-1.95,1.04),1.95,.75),w)+shake(t,.006); T=Vector((.21,-.50,.33)).lerp(Vector((.20,-.02,.68)),w); ln=41+(44-41)*w
+        aim(cam,L+OFF,T+OFF,ln)
+    return f
+
+# ============================================================== X3  runway: the two boys on bikes look up, hands wrapped on the grips
+def gripfist(sx,m,par):
+    """hand wrapped round a level handlebar grip (grip axis along X at y=.09, z=.36 of the fork)"""
+    bm=bmesh.new()
+    def blob(c,rad):
+        g_=bmesh.ops.create_icosphere(bm,subdivisions=3,radius=rad); bmesh.ops.translate(bm,verts=g_['verts'],vec=c)
+    def cap(a,b,r0,r1,n=6):
+        a,b=Vector(a),Vector(b)
+        for i in range(n+1): blob(a.lerp(b,i/n),r0+(r1-r0)*i/n)
+    for x in(.200,.238,.276):
+        pts=[(sx*x,.09+.047*math.cos(q),.36+.047*math.sin(q)) for q in np.linspace(math.radians(70),math.radians(285),8)]
+        for p0,p1 in zip(pts,pts[1:]): cap(p0,p1,.0215,.021,3)
+    for x in(.205,.238,.270): cap((sx*x,.106,.404),(sx*.238,.140,.415),.026,.034)
+    cap((sx*.190,.11,.39),(sx*.175,.085,.318),.023,.020)
+    me=bpy.data.meshes.new('grip'); bm.to_mesh(me); bm.free(); o=add(me,m,None,smooth=True)
+    md=o.modifiers.new('r','REMESH'); md.mode='VOXEL'; md.voxel_size=.005; md.use_smooth_shade=True
+    sm=o.modifiers.new('s','SMOOTH'); sm.factor=.6; sm.iterations=4
+    return par.add(o)
+def X3():
+    gold(); A=airbase(-30,300); J=jet(); ps=crewjet(J); K=[(kid(i),Bike(((236,64,60),(250,206,70))[i])) for i in(0,1)]; area((-1.2,-3.6,2.4),(0,0,1.2),130,3,(255,232,206))
+    for p,b in K:
+        for sx in(-1,1): gripfist(sx,p.sk,b.fork)
+    def f(t,u):
+        k=ez(t,.05,.35); ph=2*math.pi*2.3*t; A.at((0,(t*9)%12-12,0)); J.at((-.75,17-9*u,7.4-1.2*u),(8,4*math.sin(t*5),0)); ps(t,hz=.05)
+        for i,(p,b) in enumerate(K):
+            q=ph+i*1.9; st=2.5*math.sin(t*7+i); b.root.at(((-.55,.60)[i]+.03*math.sin(t*6+i),(-.10,.55)[i],0),(0,1.5*math.sin(q),0))
+            feet,_=b.set(q,st); M=b.root.o; p.root.o.parent=M; p.root.o.location=(0,.22,.80+.012*math.cos(2*q)); p.root.o.rotation_euler=(math.radians(17),0,0); bpy.context.view_layer.update(); F_=b.fork.o.matrix_world
+            p.limbs([F_@Vector((sx*.232,.135,.412)) for sx in(-1,1)],[v+Vector((0,0,.048)) for v in feet],pole=((-1,.4,-.6),(1,.4,-.6)),la=(.27,.27))
+            for h in p.hands: [setattr(o,'hide_render',True) for o in h.o.children]
+            p.head((-10-16*k,4*math.sin(t*9+i),(1,-1)[i]*5),(0,-.03,.012*math.cos(2*q))); p.face('scared' if i else 'shock','grit' if i else 'o',look=(.1,.55*k),t=t+i*.3,sweat=1,blink=B(t,1.0+.15*i),big=1.12,up=20*k)
+        aim(cam,Vector((1.35-.35*ez(u),-3.9+.55*ez(u),1.45))+shake(t,.012),(-.02,.15,1.45),32)
+    return f
+
+# ---------------------------------------------------------------- shared fixes: hands really wrap what they hold
+def dash_panel(D):
+    """instrument housing behind the fuel gauge, so it never floats in front of the window"""
+    D.C.add(box((.93,-1.27,-.16),(.80,.08,.70),mat((62,62,86),0,rough=.6),bev=.05),box((.93,-1.22,.215),(.86,.20,.07),mat((40,38,54),0,rough=.6),bev=.03))
+KNEE=((-.12,-.35,1),(.12,-.35,1))
+def seat_feet(p):
+    bpy.context.view_layer.update(); o=p.root.o.matrix_world.translation; return [Vector((o.x+sx*.24,o.y-.42,-.795)) for sx in(-1,1)]
+def legs_on(p):
+    bpy.context.view_layer.update(); M=p.root.o.matrix_world; ft=seat_feet(p)
+    for i,sx in enumerate((-1,1)):
+        a=M@Vector((sx*p.bw*.46,0,.0)); k,b=p.legs[i].set(a,ft[i],KNEE[i],.40,.46); p.legs[i].o.hide_render=False; p.shoes[i].o.scale=(1.35,)*3; p.shoes[i].at(b+Vector((0,0,-.03)),(0,0,0))
+_cp_pose=Cockpit.pose
+def _cockpit_pose(s,t,q=0,steer=0,wheel=True,capr=(4,0,0),copr=(2,0,-14),cape=(0,0,0)):
+    if not hasattr(s,'fists'):
+        before=set(s.yo.o.children); [fist(sx,s.cap.sk,s.yo) for sx in(-1,1)]; s.fists=[o for o in s.yo.o.children if o not in before]
+    _cp_pose(s,t,q,steer,wheel,capr,copr,cape)
+    for o in s.fists: o.hide_render=not wheel
+    for h in s.cap.hands:
+        for o in h.o.children: o.hide_render=bool(wheel)
+    if wheel:
+        bpy.context.view_layer.update(); Y=s.yo.o.matrix_world; s.cap.limbs([Y@Vector((-.47,-.02,.03)),Y@Vector((.47,-.02,.03))],None,la=(.42,.42),pole=((-1,.1,-.5),(1,.1,-.5)))
+    s.cap.seated=s.cop.seated=True; legs_on(s.cap); legs_on(s.cop)
+Cockpit.pose=_cockpit_pose
+_rider0=rider
+def rider(P,B,ph,lean=16,bob=1.,steer=0,hrot=(0,0,0),stand=0):
+    if not hasattr(P,'gripped'):
+        [gripfist(sx,P.sk,B.fork) for sx in(-1,1)]; P.gripped=1
+    _rider0(P,B,ph,lean,bob,steer,hrot,stand)
+    for h in P.hands:
+        for o in h.o.children: o.hide_render=True
+    bpy.context.view_layer.update(); F_=B.fork.o.matrix_world; feet,_=B.set(ph,steer)
+    P.limbs([F_@Vector((sx*.232,.135,.412)) for sx in(-1,1)],[v+Vector((0,0,.048)) for v in feet],pole=((-1,.4,-.6),(1,.4,-.6)),la=(.27,.27))
+_hand0=hand
+def hand(open_=False,s=1):
+    """open panic hand as one smooth glove (no separate stick fingers)"""
+    if not open_: return _hand0(open_,s)
+    sk=mat((250,204,168),0,rough=.55); sl=mat((44,60,116),0,rough=.8); gd=mat((250,200,80),0,rough=.3,metal=.4); H=Rig(); bm=bmesh.new()
+    def blob(c,r):
+        g_=bmesh.ops.create_icosphere(bm,subdivisions=3,radius=r); bmesh.ops.translate(bm,verts=g_['verts'],vec=c)
+    def cap(a,b,r0,r1,n=9):
+        for i in range(n+1): blob(Vector(a).lerp(Vector(b),i/n),r0+(r1-r0)*i/n)
+    for x,z in((-.05,.13),(0,.15),(.05,.13)): blob((x,z-.02,0),.085)
+    for x,l in((-.078,.11),(-.027,.16),(.027,.17),(.078,.13)): cap((x,.07,0),(x*1.35,-l,.03),.040,.031)
+    cap((s*.07,.15,.01),(s*.18,.03,.03),.046,.032)
+    me=bpy.data.meshes.new('palm'); bm.to_mesh(me); bm.free(); o=add(me,sk,None,smooth=True); md=o.modifiers.new('r','REMESH'); md.mode='VOXEL'; md.voxel_size=.008; md.use_smooth_shade=True; sm=o.modifiers.new('s','SMOOTH'); sm.factor=.6; sm.iterations=5; H.add(o)
+    H.add(cyl((0,.22,0),(0,.95,-.18),.115,sl,r2=.15)); [H.add(cyl((0,.27+q*.055,-.012*q),(0,.295+q*.055,-.012*q),.121,gd)) for q in range(4)]; return H
+
+# ---------------------------------------------------------------- camera: fast level leaps between angles (never rolled)
+# per shot: (time s, degrees sideways, degrees up, distance factor, aim-height shift)
+CAM={'A1':[(0,-9,5,1.08,0),(.45,0,0,.92,.10),(.90,7,-4,1.0,0)],
+ 'A3':[(0,12,8,1.08,0),(.75,-14,0,.80,0),(1.30,0,-6,.95,0)],
+ 'A4':[(0,16,2,1,0),(.45,-10,8,.88,0)],
+ 'B1':[(0,18,8,1.08,0),(.40,-6,-4,.82,0)],
+ 'C2':[(0,-20,10,1.1,0),(.65,8,-6,.84,0),(1.20,22,4,.92,0)],
+ 'C3':[(0,0,0,1,0),(.60,16,6,.80,.06),(1.30,-14,0,.88,0)],
+ 'D2':[(0,-14,0,1.12,0),(.55,0,-4,.78,0)],
+ 'D2b':[(0,18,4,1,0),(.55,-14,-4,.86,0)],
+ 'D3':[(0,0,10,1.16,0),(.45,-7,0,1.04,0),(.95,6,-3,1.06,0)],
+ 'E1b':[(0,0,0,1,0),(.60,15,-6,.82,.04),(1.10,-10,4,.92,0)],
+ 'E2':[(0,-12,4,1.05,0),(.70,14,-4,.84,.03),(1.45,0,0,.76,.08)],
+ 'E2b':[(0,14,6,1.08,0),(.55,-12,-4,.82,0)],
+ 'G1':[(0,0,12,1.12,0),(.50,-16,-2,.86,0)],
+ 'G2':[(0,-18,6,1.08,0),(.70,6,-2,.84,0),(1.35,18,0,.92,0)],
+ 'G2b':[(0,14,0,1,0),(.60,-12,6,.80,.05),(1.15,0,-4,.90,0)]}
+NOW=['',0.]
+import os as _os
+def _dbg(f0):
+    def g(cam,L,T,lens):
+        d=_os.environ.get('DBG')
+        if d: v=[float(x) for x in d.split(',')]; L=Vector(v[:3]); T=Vector(v[3:6]); lens=v[6]
+        f0(cam,L,T,lens)
+    return g
+_aim0=_dbg(aim)
+def aim(cam,L,T,lens):
+    K_=CAM.get(NOW[0])
+    if K_:
+        t=NOW[1]; az,el,d,dz=K_[0][1:]
+        for t0,a,e,m,z in K_[1:]:
+            if t<=t0: break
+            x=min(1,(t-t0)/.22)-1; w=1+x*x*(2.6*x+1.6); az+=(a-az)*w; el+=(e-el)*w; d+=(m-d)*w; dz+=(z-dz)*w
+        T=Vector(T)+Vector((0,0,dz)); v=Vector(L)-T; r=v.length; h=math.atan2(v.x,-v.y)+math.radians(az); p=math.asin(max(-1,min(1,v.z/r)))+math.radians(el); r*=d
+        L=T+Vector((r*math.cos(p)*math.sin(h),-r*math.cos(p)*math.cos(h),r*math.sin(p)))
+    _aim0(cam,L,T,lens)
+def _timed(n,fac):
+    def make():
+        g=fac()
+        def f(t,u): NOW[0]=n; NOW[1]=t; g(t,u)
+        return f
+    return make
+for _n in CAM:
+    if _n in globals(): globals()[_n]=_timed(_n,globals()[_n])
+
+_Dash0=Dash.__init__
+def _dash_init(s,*a,**k):
+    """the instrument panel shots carry the same dark gauge as the hook"""
+    _Dash0(s,*a,**k)
+    for o in list(s.g.o.children_recursive): o.hide_render=True; o.hide_viewport=True
+    m=Rig(s.g); m.at((0,0,0),None,.92); nd,lmp=meter(m); s.nd=nd
+Dash.__init__=_dash_init
+
+def A5():
+    """the same fuel screen as before: it said 22,300 KG, the truth is half"""
+    day(44,150); D=Dash(); D.C.at((0,0,5.1)); apron(); b=Rig(); b.at((0,-70,0),(0,0,180)); box((0,-150,-.02),(400,200,.10),mat((126,184,84),.15,.3,rough=.95),g=7601); [tree(x+.7*math.sin(x),-58-3*math.sin(x*3),0,9+2.5*math.sin(x*1.7),((84,160,78),(112,180,80),(66,144,84))[int(abs(x))%3]) for x in np.arange(-46,47,5.2)]; D.al.energy=0; screens(D); P_=mat((22,58,110),0,emit=.9); fr=mat((58,54,72),0,rough=.5); w=mat((235,252,255),0,emit=2.2); gn=mat((130,255,150),0,emit=2.4); rd=mat((255,80,66),0,emit=2.2)
+    D.g.at((.93,-.98,-9)); S_=Rig(D.C).at((.30,-.72,-.12),(20,0,0)); S_.add(box((0,-.05,0),(1.02,.10,.62),fr,bev=.05),box((0,.005,0),(.90,.02,.50),P_,g=7803,bev=.02)); title=text('FUEL',(0,.020,.155),.105,w,S_,(90,0,180)); old=text('22,300',(0,.020,-.02),.185,gn,S_,(90,0,180)); new=text('10,100',(0,.020,-.02),.185,rd,S_,(90,0,180)); half=text('HALF!',(0,.022,.150),.125,rd,S_,(90,0,180)); kg=text('KG',(0,.024,-.175),.125,w,S_,(90,0,180))
+    def f(t,u):
+        th=wt('half'); got=t>=max(th,.42); old.hide_render=got; title.hide_render=got; new.hide_render=not got; half.hide_render=not got; pu=1+.30*math.exp(-max(0,t-max(th,.42))*7)*got; new.scale=(pu,)*3; half.scale=(pu,)*3
+        e=ez(t,0,DUR); aim(cam,(.40-.06*e,1.02-.30*e,5.34-.04*e),(.30,-.7,4.80),27+3*ez(t,.38,.2)); D.fl.energy=22
+    return f
+def B3():
+    """screens go black: seen from the captain's seat, both fists tight on the yoke"""
+    world((120,140,210),.55); sun((40,0,150),1.6,(200,214,255),.05); D=Dash(); dash_panel(D); D.C.at((0,0,60)); clouds(36,-150,-34,16,5,70,(9,18)); O=screens(D); m_=Rig(D.g); D.nd.at(rot=(0,33,0)); order=[0,3,5,2,6,1,7,4]; D.C.add(box((0,-.72,-5.4),(4.4,.10,7),mat((86,82,104),.05,2,rough=.6)))
+    Y=Rig(); blk=mat((36,34,48),0,rough=.45); sk=mat((250,204,168),0,rough=.55); sl=mat((44,60,116),0,rough=.8); gd=mat((250,200,80),0,rough=.3,metal=.4)
+    Y.add(cyl((0,.02,-.9),(0,0,-.02),.055,blk),box((0,-.02,0),(.42,.10,.15),blk,bev=.04))
+    for sx in(-1,1):
+        Y.add(cyl((sx*.20,-.02,-.02),(sx*.36,-.02,.02),.05,blk),cyl((sx*.36,-.02,-.10),(sx*.38,-.02,.24),.052,blk))
+        h_=Rig(Y.o); fist(-sx,sk,h_); h_.at((0,-.04,0),(0,0,180))
+        a=Vector((sx*.47,-.02,.03)); c=Vector((sx*.72,.62,-.42)); Y.add(cyl(a,c,.085,sl,r2=.13))
+        for q in range(3): Y.add(cyl(a.lerp(c,.12+q*.07),a.lerp(c,.15+q*.07),.103+q*.006,gd))
+    def f(t,u):
+        ta=wt('screens')-.05; k=0; pull=ez(t,ta-.1,.3)
+        Y.at((.48+.004*math.sin(t*47),.10+.10*pull,59.02+.06*pull+.004*math.sin(t*41)),(0,3.5*math.sin(t*11)*(t>ta),0),.92)
+        for j,i in enumerate(order):
+            off=ta+j*.085; on=t<off or (off+.03<t<off+.055); D.scr[i][0](.55 if on else 0,(18,46,92) if on else (12,12,20)); [setattr(o,'hide_render',not on) for o in O[i][1]]; k+=on
+        D.alarm(t,t<ta+.75); D.fl.energy=6+18*k/8; e=ez(t,0,DUR); aim(cam,Vector((.52,1.12-.16*e,60+.36-.06*e))+shake(t,.012),(.52,-.75,60-.74),23.5)
+    return f
+
+_limbs0=Person.limbs
+def _limbs(p,handsW,feetW,*a,**k):
+    """a seated pilot never loses his legs when a shot moves only his arms"""
+    if getattr(p,'lap',False):
+        bpy.context.view_layer.update(); o=p.root.o.matrix_world.translation; Yc=p.yoke; Yc.at((o.x,o.y-.52,o.z+.40)); bpy.context.view_layer.update(); Y=Yc.o.matrix_world; handsW=[Y@Vector((sx*.47,-.02,.03)) for sx in(-1,1)]; a=(); k=dict(k,la=(.42,.42),pole=((-1,.1,-.5),(1,.1,-.5)))
+        for h in p.hands:
+            for m_ in h.o.children: m_.hide_render=True
+    if feetW is None and getattr(p,'seated',False):
+        _limbs0(p,handsW,feetW,*a,**k); legs_on(p); return
+    _limbs0(p,handsW,feetW,*a,**k)
+Person.limbs=_limbs
+def C1():
+    """nobody trained us: no book, just two frightened pilots gripping the yoke"""
+    K_=cream()
+    def f(t,u):
+        k=ez(t,.45,.22); K_.al.energy=22*max(0,math.sin(t*12)); K_.pose(t,.007*math.sin(t*37),3*math.sin(t*9)*(1-k),True,(5-3*k,0,4*math.sin(t*5)*(1-k)),(3,0,-24+8*k),(0,-.05*k,0))
+        K_.cap.face('scared','m' if t<.6 else 'grit',look=(.55*math.sin(t*7)*(1-k),-.1),t=t,sweat=1,blink=B(t,.62),up=15,big=1.0+.10*k); K_.cop.face('shock','wavy',look=(-.6,-.1),t=t+.4,sweat=1,blink=B(t,.3,1.3),up=14)
+        K_.cop.limbs([Vector((1.04,.34,.02)),Vector((1.48,.34,.02))],None,la=(.36,.36))
+        e=ez(t,0,DUR); p=ez(t,.75,.24); aim(cam,Vector((.62,-2.55+.2*e,1.20)).lerp(Vector((-.30,-1.95,.95)),p)+shake(t,.008),Vector((.30,0,.80)).lerp(Vector((.02,0,.98)),p),27+5*p)
+    return f
+def A5():
+    """same fuel screen as before, now with a tank bar that falls to the middle: only half"""
+    day(44,150); D=Dash(); D.C.at((0,0,5.1)); apron(); b=Rig(); b.at((0,-70,0),(0,0,180)); box((0,-150,-.02),(400,200,.10),mat((126,184,84),.15,.3,rough=.95),g=7601); [tree(x+.7*math.sin(x),-58-3*math.sin(x*3),0,9+2.5*math.sin(x*1.7),((84,160,78),(112,180,80),(66,144,84))[int(abs(x))%3]) for x in np.arange(-46,47,5.2)]; D.al.energy=0; screens(D); P_=mat((14,30,66),0,emit=.8); fr=mat((58,54,72),0,rough=.5); w=mat((235,252,255),0,emit=2.2); gn=mat((90,235,120),0,emit=1.6); rd=mat((255,70,56),0,emit=1.8); ln=mat((255,214,70),0,emit=1.8)
+    D.g.at((.93,-.98,-9)); S_=Rig(D.C).at((.30,-.72,-.12),(20,0,0)); S_.add(box((0,-.05,0),(1.02,.10,.62),fr,bev=.05),box((0,.005,0),(.90,.02,.50),P_,g=7803,bev=.02)); text('FUEL TANK',(0,.020,.180),.080,w,S_,(90,0,180))
+    for x,z,sx_,sz in((0,.115,.74,.012),(0,-.075,.74,.012),(.37,.02,.012,.20),(-.37,.02,.012,.20)): S_.add(box((x,.020,z),(sx_,.008,sz),w,g=7804))
+    full=box((0,.022,.02),(.71,.008,.165),gn,g=7805); S_.add(full); S_.add(box((0,.032,.02),(.012,.006,.19),ln,g=7806)); lab=text('HALF!',(0,.022,-.180),.135,rd,S_,(90,0,180)); ok=text('FULL',(0,.022,-.180),.135,gn,S_,(90,0,180))
+    def f(t,u):
+        th=.30; q=ez(t,th,.28); W=.71*(1-.5*q); full.scale=(W/.71,1,1); full.location.x=(.71-W)/2; got=t>=th+.12; full.data.materials[0]=rd if got else gn; ok.hide_render=got; lab.hide_render=not got; lab.scale=(1+.35*math.exp(-max(0,t-th-.12)*7)*got,)*3
+        e=ez(t,0,DUR); aim(cam,(.40-.06*e,1.02-.30*e,5.34-.04*e),(.30,-.7,4.80),27+3*ez(t,th,.3)); D.fl.energy=22
+    return f
+
+_cinit=Cockpit.__init__
+def _cockpit_init(s,*a,**k):
+    """seat cushions, so both pilots clearly sit instead of standing in front of the chairs"""
+    _cinit(s,*a,**k); st=mat((150,78,58),.05,3,rough=.85)
+    for x,y in((0,0),(1.28,.62)): box((x,y+.16,-.27),(.98,.74,.16),st,bev=.07); box((x,y+.30,-.62),(.20,.20,.56),mat((58,54,72),0,rough=.6),bev=.03)
+Cockpit.__init__=_cockpit_init
+
+# ---------------------------------------------------------------- one gauge for the whole film (no digital screens)
+def fuel_dash():
+    day(44,150); D=Dash(); D.C.at((0,0,5.1)); apron(); b=Rig(); b.at((0,-70,0),(0,0,180)); box((0,-150,-.02),(400,200,.10),mat((126,184,84),.15,.3,rough=.95),g=7601); [tree(x+.7*math.sin(x),-58-3*math.sin(x*3),0,9+2.5*math.sin(x*1.7),((84,160,78),(112,180,80),(66,144,84))[int(abs(x))%3]) for x in np.arange(-46,47,5.2)]; D.al.energy=0; screens(D); D.g.at((.93,-.98,-9))
+    M_=Rig(D.C).at((.30,-.66,.02),(8,0,0),1.22); nd,lmp=meter(M_); M_.add(box((0,-.12,-.05),(.82,.05,.90),mat((62,62,86),0,rough=.6),bev=.06))
+    P_=Rig(D.C).at((.30,-.60,-.46),(12,0,0)); P_.add(box((0,-.02,0),(.66,.04,.17),mat((16,18,24),0,rough=.5),bev=.025))
+    return D,nd,lmp,P_
+def A2():
+    D,nd,lmp,P_=fuel_dash(); n=text('22,300 KG',(0,.012,-.040),.115,mat((110,255,140),0,emit=1.8),P_,(90,0,180))
+    def f(t,u):
+        k=ez(t,.08,.62); tk=wt('kilograms'); nd.at(rot=(0,-(-35+250*k),0)); lmp(.25); on=t>=min(tk,.75)-.05; n.scale=((1+.3*math.exp(-max(0,t-min(tk,.75))*7)) if on else .001,)*3
+        e=ez(t,0,DUR); aim(cam,(.42-.14*e,1.10-.36*e,5.36-.05*e),(.30,-.66,4.90),27+2*e); D.fl.energy=22
+    return f
+def A5():
+    D,nd,lmp,P_=fuel_dash(); n=text('HALF!',(0,.012,-.052),.150,mat((255,76,60),0,emit=2.0),P_,(90,0,180))
+    def f(t,u):
+        q=ez(t,.14,.40); got=t>=.52; nd.at(rot=(0,-(215-125*q+(2.2*math.sin(t*38)*math.exp(-max(0,t-.54)*6) if t>.54 else 0)),0)); lmp(5. if got and (t*3.4)%1<.6 else .25); n.scale=((1+.35*math.exp(-max(0,t-.52)*7)) if got else .001,)*3
+        e=ez(t,0,DUR); aim(cam,(.14+.10*e,.86-.12*e,5.24),(.30,-.66,4.90),29+3*ez(t,.5,.2)); D.fl.energy=22
+    return f
+def D1():
+    """the old air base seen from the sky: no paper map"""
+    day(44,-34,4.2); A=airbase(-300,70,11,False); J=jet(); [setattr(o,'hide_render',True) for o in J.gear]; ps=crewjet(J); C=Rig(); clouds(16,-260,-150,7,8,110,(7,13),C)
+    lb=Rig(); lb.add(box((0,-60,.06),(20,9,.05),mat((52,48,70),0,rough=.8))); text('AIR BASE',(0,-60,.22),6.2,mat((255,236,90),0,emit=.6),lb,(0,0,180))
+    def f(t,u):
+        e=ez(u); J.at((-.4+.8*e,0-12*u,14-1.5*u),(-4,4*math.sin(t*2.1),0)); ps(t,dict(mood='calm',mo='smile',sweat=0,look=(0,.1)),dict(mood='happy',mo='smile',sweat=0,look=(0,.1)),4)
+        aim(cam,Vector((9-6.5*e,48-8*e,46-5*e))+shake(t,.02),(0,-30,0),31+4*e)
+    return f
+
+def belts(p,lap=False):
+    """shoulder harness and lap belt that follow the shape of the uniform"""
+    bpy.context.view_layer.update(); R=p.root.o; skip=set(p.neck.o.children_recursive)|{p.neck.o}
+    for q in list(p.armL)+list(p.legs)+list(p.hands)+list(p.shoes): skip|={q.o}|set(q.o.children_recursive)
+    skip|=set(p.shl); body=[o for o in R.children_recursive if o.type=='MESH' and o not in skip]; inv=R.matrix_world.inverted()
+    dg=bpy.context.evaluated_depsgraph_get()
+    def surf(x,z):
+        best=None
+        for o in body:
+            M=inv@o.matrix_world; Mi=M.inverted(); a=Mi@Vector((x,-3,z)); d=(Mi@Vector((x,3,z))-a); h,loc,_,_=o.ray_cast(a,d.normalized(),depsgraph=dg)
+            if h:
+                y=(M@loc).y; best=y if best is None else min(best,y)
+        return best
+    st=mat((240,166,36),0,rough=.6); met=mat((200,206,216),0,rough=.25,metal=.7); P=Rig(p.root)
+    def strap(a,b,w):
+        pts=[]
+        for i in range(13):
+            x=a[0]+(b[0]-a[0])*i/12; z=a[1]+(b[1]-a[1])*i/12; y=surf(x,z)
+            if y is not None: pts.append(Vector((x,y-.016,z)))
+        V=[]; n=len(pts)
+        if n<2: return
+        for dy in(-.008,.008):
+            for i,q in enumerate(pts):
+                t=(pts[min(i+1,n-1)]-pts[max(i-1,0)]); sd=Vector((-t.z,0,t.x)).normalized()*w*.5
+                V+=[q+sd+Vector((0,dy,0)),q-sd+Vector((0,dy,0))]
+        F_=[]; m=2*n
+        for i in range(n-1):
+            a0,a1,b0,b1=2*i,2*i+1,2*i+2,2*i+3
+            F_+=[(a0,b0,b1,a1),(m+a0,m+a1,m+b1,m+b0),(a0,m+a0,m+b0,b0),(a1,b1,m+b1,m+a1)]
+        F_+=[(0,1,m+1,m),(m-2,2*m-2,2*m-1,m-1)]
+        me=bpy.data.meshes.new('strap'); me.from_pydata(V,[],F_); me.update(); P.add(add(me,st,None,bev=.004))
+    H=p.bh; W=p.bw
+    if lap:
+        z=H*.24
+        for sx in(-1,1):
+            strap((sx*W*1.05,z),(0,z),.135)
+            y=surf(sx*W*.80,z)
+            if y is not None: P.add(beam(Vector((sx*W*.80,y-.016,z)),Vector((sx*W*1.25,.02,z-.06)),.095,st,h=.016))
+        y=surf(0,z)
+        if y is not None: P.add(box((0,y-.040,z),(.115,.045,.11),met,bev=.022),box((0,y-.068,z),(.05,.018,.045),mat((220,50,44),0,rough=.35),bev=.01))
+        return
+    for sx in(-1,1):
+        strap((sx*W*.54,H*.93),(sx*.05,H*.20),.105); strap((sx*W*.92,H*.16),(sx*.05,H*.17),.115)
+        y=surf(sx*W*.54,H*.93)
+        if y is not None:
+            a=Vector((sx*W*.54,y-.016,H*.93)); b_=Vector((sx*W*.62,y+.10,H*1.07)); c=Vector((sx*W*.62,.44,H*1.10)); P.add(beam(a,b_,.105,st,h=.02),beam(b_,c,.105,st,h=.02))
+    y=surf(0,H*.18)
+    if y is not None: P.add(box((0,y-.040,H*.18),(.21,.05,.17),met,bev=.028),box((0,y-.072,H*.18),(.09,.02,.07),mat((220,50,44),0,rough=.35),bev=.012))
+_cpose2=Cockpit.pose
+def _cockpit_belted(s,*a,**k):
+    _cpose2(s,*a,**k)
+    if not getattr(s,'belted',False):
+        belts(s.cap); belts(s.cop); s.belted=True; s.cop.lap=True; Yc=s.cop.yoke=Rig(); blk=mat((36,34,48),0,rough=.45); Yc.add(cyl((0,.02,-1.25),(0,0,-.02),.055,blk),box((0,-.02,0),(.42,.10,.15),blk,bev=.04))
+        for sx in(-1,1): Yc.add(cyl((sx*.20,-.02,-.02),(sx*.36,-.02,.02),.05,blk),cyl((sx*.36,-.02,-.10),(sx*.38,-.02,.24),.052,blk)); fist(sx,s.cop.sk,Yc)
+        dk=mat((34,32,46),0,rough=.45)
+        for r in list(s.cap.shoes)+list(s.cop.shoes):
+            for o in [r.o]+list(r.o.children_recursive):
+                if getattr(o.data,'materials',None): o.data.materials[0]=dk
+    s.cop.limbs([Vector(),Vector()],None)
+Cockpit.pose=_cockpit_belted
+
+def C2():
+    """on weekends I fly gliders: both pilots stay together in the same cockpit, the captain calm and sure"""
+    K_=cream()
+    def f(t,u):
+        w=wt('weekends'); gl=wt('gliders'); k=ez(t,.05,.3); K_.al.energy=18*max(0,math.sin(t*12)); K_.pose(t,.004*math.sin(t*30),2.5*math.sin(t*2.4),True,(0,3*math.sin(t*2),14*k+3*math.sin(t*2.2)),(2,0,-30*k),(0,0,0))
+        K_.cap.face('happy',mo(t),look=(.35*ez(t,gl-.1,.2)+G(t,2,.05)[0],0),t=t,blink=B(t,.4,1.3),up=14*max(0,math.sin((t-gl)*9))*(t>gl)+6); K_.cop.face('shock' if t>gl else 'scared','o' if t>gl else 'wavy',look=(-.6,0),t=t+.3,sweat=1,blink=B(t,.9),up=14,big=1+.10*ez(t,gl,.15))
+        e=ez(t,0,DUR); p=ez(t,gl-.12,.24); aim(cam,Vector((-.85+.15*e,-2.35,1.20)).lerp(Vector((.50,-2.75+.2*e,.92)),p),Vector((.22,0,.90)).lerp(Vector((.52,.1,.92)),p),29-2*p)
     return f

@@ -25,17 +25,17 @@ def clouds(z,y0,y1,n,seed=1,w=60,s=(5,11),par=None):
 def crewjet(J):
     """the two pilots inside the flying jet's windscreen"""
     a=captain(J,.56,.55,.52,.13,False); a.root.at((-.66,2.02,.14)); b=copilot(J,.53,.55,.5,.13,False); b.root.at((.68,2.06,.14)); area((0,-.6,2.2),(0,2,1),190,2.2,(255,236,214),J,False)
-    def pose(t,fa=dict(mood='shock',mo='grit'),fb=dict(mood='scared',mo='grit'),up=14):
+    def pose(t,fa=dict(mood='shock',mo='grit'),fb=dict(mood='scared',mo='grit'),up=14,hz=.05):
         bpy.context.view_layer.update(); M=J.o.matrix_world
-        for p,x,f,q in((a,-.66,fa,0),(b,.68,fb,1)): p.head((up,2*math.sin(t*7+q),4*math.sin(t*4+q)),(0,-.10,.02*math.sin(t*9+q))); p.face(**{**dict(t=t+q*.4,sweat=1,look=(G(t,q+1,.2)[0],.4),blink=B(t,.5+q*.3)),**f}); p.limbs([M@Vector((x-.45,1.45,.62)),M@Vector((x+.45,1.45,.62))],None,la=(.6,.6))
+        for p,x,f,q in((a,-.66,fa,0),(b,.68,fb,1)): p.head((up,2*math.sin(t*7+q),4*math.sin(t*4+q)),(0,-.10,.02*math.sin(t*9+q))); p.face(**{**dict(t=t+q*.4,sweat=1,look=(G(t,q+1,.2)[0],.4),blink=B(t,.5+q*.3)),**f}); p.limbs([M@Vector((x-.45,1.45,hz)),M@Vector((x+.45,1.45,hz))],None,la=(.6,.6))
     return pose
 # ============================================================== A  the mistake
 def A1():
-    day(46,-38); apron(); terminal(); J=jet(); J.at((3.2,3.5,5.12),(0,0,-24)); [cone(x,y) for x,y in((-6,2),(-7.5,9),(12,-3))]; p=captain(); ch=mat((206,212,224),0,rough=.2,metal=.6); nl=Rig(J); nl.add(cyl((0,3.2,-2.2),(0,3.2,-4.7),.13,ch)); [nl.add(cyl((s*.12,3.2,-4.72),(s*.36,3.2,-4.72),.40,mat((44,40,50),0,rough=.8),seg=28)) for s in(-1,1)]; area((-3,-6,3),(-1,-2,1.6),260,3)
+    day(46,-38); apron(); terminal(); J=jet(); J.at((6.6,6.0,5.12),(0,0,-24)); [cone(x,y) for x,y in((-6,2),(-7.5,9),(12,-3))]; p=captain(); ch=mat((206,212,224),0,rough=.2,metal=.6); nl=Rig(J); nl.add(cyl((0,3.2,-2.2),(0,3.2,-4.7),.13,ch)); [nl.add(cyl((s*.12,3.2,-4.72),(s*.36,3.2,-4.72),.40,mat((44,40,50),0,rough=.8),seg=28)) for s in(-1,1)]; area((-3,-6,3),(-1,-2,1.6),260,3)
     tr=truck(); tr.at((-13,26,0),(0,0,60))
     def f(t,u):
         k=back(t,.02,.30); jj=wt('jet'); th=ez(t,jj-.1,.2); wv=math.sin(t*9)*.05
-        stand(p,(-1.02,-2.2,.42*(1-ez(t,0,.13))+.05*math.sin(math.pi*min(1,max(0,(t-.13)/.16)))),1.75,-6+5*math.sin(t*2.4),arms=(((-.62-.10*th,-.10,.50+.42*th+wv*th),),((.52,-.20,.02+.02*math.sin(t*5)),)),lean=2+2*math.sin(t*3),hrot=((0,-30*th,0),(0,0,0)))
+        stand(p,(-1.02,-2.2,.42*(1-ez(t,0,.13))+.05*math.sin(math.pi*min(1,max(0,(t-.13)/.16)))),1.75,-6+5*math.sin(t*2.4),arms=(((-.50,-.18,.04+.02*math.sin(t*4)),),((.52,-.20,.02+.02*math.sin(t*5)),)),lean=2+2*math.sin(t*3),hrot=((0,-30*th,0),(0,0,0)))
         p.head((-2+3*math.sin(t*5),5*math.sin(t*3.2),4*math.sin(t*2.3)-8*th),(0,-.02,.012*math.sin(t*7)),1+.02*math.sin(t*10)); p.face('happy' if t>.25 else 'calm',mo(t),look=(-.45*th+G(t,2,.1)[0],.25*th),t=t,blink=B(t,.30,1.02),up=10*max(0,math.sin(t*8)))
         e=out3(t,0,1.3); aim(cam,(-2.5+.7*e,-8.9+1.9*e,1.55+.10*e),(-.15,0,2.55),24)
     return f
@@ -69,12 +69,13 @@ def A2():
 def A3():
     day(46,-32); apron(); terminal(60); J=jet(False); J.at((7.4,-8.5,5.12),(0,0,0)); tr=truck(); tr.at((-4.6,3.4,0),(0,0,-58)); [cone(x,y) for x,y in((-3.4,-1.0),(3.6,3.2))]; p=worker(); p.fk.update(mous=(74,50,40)); wd=mat((196,140,82),.08,5,rough=.7); pp=mat((253,250,240),0,rough=.7); ik=mat((206,44,52),0,rough=.6); bl=mat((44,60,116),0,rough=.6); ch=mat((206,212,224),0,rough=.2,metal=.6)
     Cb=Rig(); Cb.add(box((0,.02,0),(.74,.04,.92),wd,bev=.03),box((0,-.008,-.03),(.64,.02,.78),pp,g=7800,bev=.01),box((0,-.02,.44),(.26,.05,.08),ch,bev=.02)); text('FUEL',(0,-.022,.24),.15,bl,Cb); text('22,300',(0,-.022,.03),.175,ik,Cb); lb=text('LB',(0,-.024,-.23),.26,ik,Cb)
-    St=Rig(); St.add(cyl((0,0,-.55),(0,0,1.75),.028,mat((250,206,72),0,rough=.4))); [St.add(cyl((0,0,z),(0,0,z+.02),.030,mat((40,36,46),0))) for z in np.arange(-.4,1.7,.12)]; St.add(cyl((0,0,-.55),(0,0,-.10),.031,mat((120,80,40),0,rough=.2))); area((-2.5,-6,3),(0,-1.5,1.6),220,3)
-    hs=Tube(mat((52,50,66),0,rough=.6),.07)
+    St=Rig(); 0 and St.add(cyl((0,0,-.55),(0,0,1.75),.028,mat((250,206,72),0,rough=.4))); area((-2.5,-6,3),(0,-1.5,1.6),220,3)
+    hs=Tube(mat((52,50,66),0,rough=.6),.07); Po=Rig(); FH=Rig()
     def f(t,u):
         k=out3(t,.02,.30); tp=wt('pounds'); s=1.75; q=back(t,tp-.16,.22,2.2); wr=(t<tp-.15); x=.0
-        stand(p,(x,-1.7,0),s,4+3*math.sin(t*3),arms=(((-.40,-.26,.62+.02*math.sin(t*9)),),((.36,-.44,.20+.04*q),)),lean=-2+2*math.sin(t*4),hrot=((0,0,0),(0,0,0)),pole=((-1,.1,-.6),(1,.3,-.7)))
-        R_=p.hands[0].o.location; St.at((R_.x,R_.y-.05,R_.z),(4*math.sin(t*5),6,0)); h=p.hands[1].o.location; Cb.at((h.x-.52+.05*(1-q),h.y-.12,h.z-.10+.02*math.sin(t*6)),(-10,-5+3*math.sin(t*4),6-24*(1-k)),1.02+.08*q); lb.scale=(1+.4*math.exp(-max(0,t-tp)*7)*(t>=tp),)*3
+        stand(p,(x+.62,-1.6,0),1.6,-8+3*math.sin(t*3),arms=(((-.46,-.10,.02),),((.46,-.10,.02),)),lean=-1+1.5*math.sin(t*4),hrot=((0,0,0),(0,0,0)),pole=((-1,.3,-.4),(1,.3,-.4)))
+        Cb.at((-.72,-2.05,1.95),(-4,0,0),1.30+.08*q); lb.scale=(1+.4*math.exp(-max(0,t-tp)*7)*(t>=tp),)*3; [setattr(o,'hide_render',True) for o in St.o.children]; [setattr(o,'hide_render',True) for o in FH.o.children]
+        if not Po.o.children: Po.add(cyl((-.72,-2.0,0),(-.72,-2.0,1.45),.05,mat((60,58,78),0,rough=.6)),box((-.72,-2.0,.03),(.55,.40,.06),mat((60,58,78),0,rough=.6),bev=.02))
         p.head((4+5*math.sin(t*5.5),6*math.sin(t*3.3),(12*(1-q)-6*q)),(0,-.02,.014*math.sin(t*9)),1+.02*math.sin(t*11)); p.face('happy','smile' if q<.5 else 'e',look=(.55*(1-q)+G(t,4,.1)[0],-.45*(1-q)),t=t,blink=B(t,.36,1.36),up=16*q)
         hs.set((-3.4,2.2,1.0),(4.4,.4,3.1),(0,-.3,-1),4.2,4.3); e=ez(t,0,DUR); aim(cam,(.55-.35*e,-7.3+1.15*e,1.75),(.12,0,2.08),25)
     return f
@@ -84,7 +85,7 @@ def A4():
         k=t/DUR; y=48-62*k; z=5.0+13*ez(k)**1.25; J.at((3.2-1.2*k,y,z),(-13*ez(t,.05,.45),2*math.sin(t*3),0)); ps(t,dict(mood='happy',mo='smile',sweat=0,look=(0,.2)),dict(mood='happy',mo='smile',sweat=0,look=(0,.2)),6); A.at((0,(t*20)%12-6,0)); aim(cam,Vector((-3.4,-19,1.15))+shake(t,.05*max(0,1-abs(t-.55)*2)),(1.0-1.0*k,y*.45,3.2+8.0*ez(k)),23)
     return f
 def A5():
-    day(44,150); D=Dash(); D.C.at((0,0,60)); screens(D); clouds(38,-150,-34,16,5,70,(9,18)); hf=mat((236,60,48),0,emit=.5); sh=text('HALF',(0,.020,.105),.085,hf,D.g,(90,0,180))
+    day(44,150); D=Dash(); dash_panel(D); D.C.at((0,0,60)); screens(D); clouds(38,-150,-34,16,5,70,(9,18)); hf=mat((236,60,48),0,emit=.8); D.g.add(box((0,.022,-.100),(.21,.004,.085),mat((16,18,24),0),bev=.002)); sh=text('HALF',(0,.030,-.109),.085,hf,D.g,(90,0,180))
     def f(t,u):
         th=wt('half'); q=ez(t,.05,th-.02); a=8+(90-8)*q; a=180-a; w=2.5*math.sin(t*34)*math.exp(-max(0,t-th)*6)*(t>th); D.nd.at(rot=(0,-(180-(a-90))+w if False else -(90+ (90-8)*(1-q))+w+0,0)); sh.scale=(max(.001,back(t,th-.02,.18,2.4)),)*3; D.alarm(t,0); e=ez(t,0,DUR); g=Vector((.93,-.98,60-.10)); aim(cam,g+Vector((-.10+.06*e,.98-.22*e,.92-.18*e)),g+Vector((-.05,0,-.02)),34); D.fl.energy=30
     return f
@@ -113,7 +114,7 @@ def eng(side,w0):
 def B2a(): return eng(1,wt('dies')-.16)
 def B2b(): return eng(-1,wt('other')-.17)
 def B3():
-    world((120,140,210),.55); sun((40,0,150),1.6,(200,214,255),.05); D=Dash(); D.C.at((0,0,60)); clouds(36,-150,-34,16,5,70,(9,18)); O=screens(D); D.nd.at(rot=(0,-14,0)); order=[0,3,5,2,6,1,7,4]; D.C.add(box((0,-.72,-5.4),(4.4,.10,7),mat((86,82,104),.05,2,rough=.6))); H1=hand(True,-1); H2=hand(True,1)
+    world((120,140,210),.55); sun((40,0,150),1.6,(200,214,255),.05); D=Dash(); dash_panel(D); D.C.at((0,0,60)); clouds(36,-150,-34,16,5,70,(9,18)); O=screens(D); D.nd.at(rot=(0,-14,0)); order=[0,3,5,2,6,1,7,4]; D.C.add(box((0,-.72,-5.4),(4.4,.10,7),mat((86,82,104),.05,2,rough=.6))); H1=hand(True,-1); H2=hand(True,1)
     def f(t,u):
         tp=lambda p:.10*abs(math.sin(t*13+p)); en=ez(t,.18,.3); H1.at((.98+.03*math.sin(t*4),-.30+tp(0)+.9*(1-en),60-1.22-.6*(1-en)),(-30,0,14)); H2.at((-.02+.03*math.sin(t*5),-.30+tp(1.6)+.9*(1-en),60-1.24-.6*(1-en)),(-30,0,-14))
         ta=wt('screens')-.05; k=0
@@ -128,11 +129,11 @@ def B4():
     for row in range(6):
         for c,x in enumerate((-1.02,-.02,.98)):
             y=.7+row*1.22; box((x,y+.34,1.0),(.76,.18,1.25),bl,bev=.09); box((x,y+.22,1.66),(.52,.10,.30),wt_,bev=.05); box((x,y,.42),(.76,.66,.22),bl,bev=.08)
-            i=row*3+c; st=('boy','curly','girl','curly','girl','boy')[(i*5+1)%6]; p=Person(style=st,shirt=C_[(i*3)%8],pants=(60,70,110),skin=SK[(i*2+row)%5],hair=HR[(i*3+1)%5],R=.36,bodyh=.60,bodyw=.27,capc=C_[(i*3+4)%8],capb=(250,248,240),fx=dict(glasses=(60,60,80)) if i%7==3 else (dict(mous=HR[(i*3+1)%5]) if i%6==1 else {}),limb=.066); p.root.at((x,y-.02,.62)); P.append((p,x,y,i))
+            i=row*3+c; st=('curly','curly','girl','curly','girl','curly')[(i*5+1)%6]; p=Person(style=st,shirt=C_[(i*3)%8],pants=(60,70,110),skin=SK[(i*2+row)%5],hair=HR[(i*3+1)%5],R=.36,bodyh=.60,bodyw=.27,capc=C_[(i*3+4)%8],capb=(250,248,240),fx=dict(glasses=(60,60,80)) if i%7==3 else (dict(mous=HR[(i*3+1)%5]) if i%6==1 else {}),limb=.066); p.root.at((x,y-.02,.62)); belts(p,True); P.append((p,x,y,i))
     area((-.6,-2.2,2.7),(0,1.5,1.2),150,2.6); area((0,3.5,2.9),(0,5,1),70,2.6)
     def f(t,u):
         for p,x,y,i in P:
-            x+=(6*(1 if x>0 else -1) if t>=wt('dead')-.08 and i in(0,2) else 0); q=.006*math.sin(t*2.6+i); p.root.at((x,y-.02,.62+q)); d=ez(t,wt('dead')-.1,.12) if i in(2,5) else 0; p.head((2,1.5*math.sin(t*1.3+i),5*math.sin(i*2.1)+3*math.sin(t*.9+i)),(0,-.03,0)); p.face('shock',('m','wavy','m','grit','o','wavy')[i%6],look=(.7*(1 if x<.3 else -1)*(i%2)*(1-ez(t,.5,.08))+G(t*.7,i,.10)[0],G(t*.7,i,.1)[1]),t=t+i*.37,sweat=1 if i%3==0 else 0,blink=B(t,.35+(i*.61)%1.7),up=8); p.limbs([Vector((x-.20,y-.40,.70+q)),Vector((x+.20,y-.40,.70+q))],[Vector((x-.14,y-.62,.10)),Vector((x+.14,y-.62,.10))],la=(.27,.27),ll=(.36,.36),kpole=((0,-1,.6),(0,-1,.6)))
+            x+=(6*(1 if x>0 else -1) if t>=wt('dead')-.08 and i in(0,2) else 0); q=.006*math.sin(t*2.6+i); p.root.at((x,y-.02,.62+q)); d=ez(t,wt('dead')-.1,.12) if i in(2,5) else 0; p.head((2,1.5*math.sin(t*1.3+i),5*math.sin(i*2.1)+3*math.sin(t*.9+i)),(0,-.03,0)); p.face('shock',('m','wavy','m','grit','o','wavy')[i%6],look=(.7*(1 if x<.3 else -1)*(i%2)*(1-ez(t,.5,.08))+G(t*.7,i,.10)[0],G(t*.7,i,.1)[1]),t=t+i*.37,sweat=1 if i%3==0 else 0,blink=B(t,.35+(i*.61)%1.7),up=8); p.limbs([Vector((x-.25,y-.36,.60+q)),Vector((x+.25,y-.36,.60+q))],[Vector((x-.14,y-.62,.10)),Vector((x+.14,y-.62,.10))],la=(.27,.27),ll=(.36,.36),kpole=((0,-1,.6),(0,-1,.6)))
         dd=wt('dead')-.08; e=ez(t,0,dd*1.3)
         if t<dd: aim(cam,(-.02,-3.05+.55*e,2.30-.10*e),(-.02,1.6,1.14),24)
         else:
