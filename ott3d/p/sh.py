@@ -25,9 +25,10 @@ def clouds(z,y0,y1,n,seed=1,w=60,s=(5,11),par=None):
 def crewjet(J):
     """the two pilots inside the flying jet's windscreen"""
     a=captain(J,.56,.55,.52,.13,False); a.root.at((-.66,2.02,.14)); b=copilot(J,.53,.55,.5,.13,False); b.root.at((.68,2.06,.14)); area((0,-.6,2.2),(0,2,1),190,2.2,(255,236,214),J,False)
+    if NM in ('B1','E2b'): a.root.at((-.60,2.30,-.16)); b.root.at((.82,2.22,-.14))   # side views: keep caps inside the window
     def pose(t,fa=dict(mood='shock',mo='grit'),fb=dict(mood='scared',mo='grit'),up=14,hz=.05):
         bpy.context.view_layer.update(); M=J.o.matrix_world
-        for p,x,f,q in((a,-.66,fa,0),(b,.68,fb,1)): p.head((up,2*math.sin(t*7+q),4*math.sin(t*4+q)),(0,-.10,.02*math.sin(t*9+q))); p.face(**{**dict(t=t+q*.4,sweat=1,look=(G(t,q+1,.2)[0],.4),blink=B(t,.5+q*.3)),**f}); p.limbs([M@Vector((x-.45,1.45,hz)),M@Vector((x+.45,1.45,hz))],None,la=(.6,.6))
+        for p,x,f,q in((a,-.66,fa,0),(b,.68,fb,1)): p.head((up,2*math.sin(t*7+q),4*math.sin(t*4+q)),(0,-.10,.02*math.sin(t*9+q))); p.face(**{**dict(t=t+q*.4,sweat=1,look=(G(t,q+1,.2)[0],.4),blink=B(t,.5+q*.3)),**f}); hz_=.16; yy=1.25; p.limbs([M@Vector((x-.30,yy,hz_)),M@Vector((x+.30,yy,hz_))] if NM in ('B1','E2b') else [M@Vector((x-.45,1.45,hz)),M@Vector((x+.45,1.45,hz))],None,la=(.6,.6))
     return pose
 # ============================================================== A  the mistake
 def A1():

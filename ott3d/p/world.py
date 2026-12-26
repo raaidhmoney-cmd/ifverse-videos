@@ -213,11 +213,11 @@ def airbase(y0=-60,y1=420,W=11,crowd=True):
     wl=mat((250,246,232),.10,1.5,rough=.7)
     for y in np.arange(y0,y1,12): A.add(box((0,y,.004),(.55,6.2,.012),wl,g=7602))
     for sx in(-1,1): A.add(box((sx*(W-.7),(y0+y1)/2,.004),(.35,L,.012),wl,g=7602))
-    for i in range(46): x0=rn.uniform(-W+.5,W-.5); y=rn.uniform(y0,y1); a=[(x0,y)]; [a.append((a[-1][0]+rn.uniform(-.7,.7),a[-1][1]+rn.uniform(.5,1.4))) for _ in range(6)]; [A.add(beam((*p,.004),(*q,.004),.05,mat((70,62,78),0,rough=.9),g=7602,h=.008)) for p,q in zip(a,a[1:])]
-    sk=mat((86,80,98),.12,2,rough=.95); pt=mat((96,90,108),.10,1.5,rough=.9)
+    for i in range(0): x0=rn.uniform(-W+.5,W-.5); y=rn.uniform(y0,y1); a=[(x0,y)]; [a.append((a[-1][0]+rn.uniform(-.7,.7),a[-1][1]+rn.uniform(.5,1.4))) for _ in range(6)]; [A.add(beam((*p,.004),(*q,.004),.05,mat((70,62,78),0,rough=.9),g=7602,h=.008)) for p,q in zip(a,a[1:])]
+    sk=mat((112,104,124),.12,2,rough=.95); pt=mat((96,90,108),.10,1.5,rough=.9)
     for i in range(44):
-        x0=rn.choice((-3.6,3.6,-1.6,1.9,-6,6.4))+rn.uniform(-.5,.5); y=rn.uniform(y0,y1-20); w=rn.uniform(.16,.30); n_=8; Lk=rn.uniform(6,17); bend=rn.uniform(-.7,.7); V=[]; [V.extend([(x0+bend*(q/n_)**2-w/2*(1-abs(2*q/n_-1)**6),y+Lk*q/n_,.0025),(x0+bend*(q/n_)**2+w/2*(1-abs(2*q/n_-1)**6),y+Lk*q/n_,.0025)]) for q in range(n_+1)]
-        me=bpy.data.meshes.new('sk'); me.from_pydata(V,[],[(2*q,2*q+1,2*q+3,2*q+2) for q in range(n_)]); me.update(); A.add(add(me,sk,7602))
+        x0=rn.choice((-3.6,3.6,-1.6,1.9,-6,6.4))+rn.uniform(-.5,.5); y=rn.uniform(y0,y1-20); w=rn.uniform(.10,.18); n_=8; Lk=rn.uniform(6,17); bend=rn.uniform(-.7,.7); V=[]; [V.extend([(x0+bend*(q/n_)**2-w/2*(1-abs(2*q/n_-1)**6),y+Lk*q/n_,.0025),(x0+bend*(q/n_)**2+w/2*(1-abs(2*q/n_-1)**6),y+Lk*q/n_,.0025)]) for q in range(n_+1)]
+        me=bpy.data.meshes.new('sk'); me.from_pydata(V,[],[(2*q,2*q+1,2*q+3,2*q+2) for q in range(n_)]); me.update(); A.add(add(me,sk,7600))
     for i in range(0): A.add(box((rn.uniform(-W+2,W-2),rn.uniform(y0,y1),.0005),(rn.uniform(1.2,3),rn.uniform(1.4,4),.004),pt,g=7602))
     # tyre stacks + cones along the edge (it is a race track now)
     ty=mat((52,46,58),.05,3,rough=.85); rd=mat((238,72,54),0,rough=.6); wt=mat((250,248,240),0,rough=.6); og=mat((255,128,40),0,rough=.5)
