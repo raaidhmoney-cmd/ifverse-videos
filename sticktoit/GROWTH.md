@@ -19,3 +19,11 @@ Test: the same film on a channel made now. If it gets hundreds in 48 h, the chan
 - YouTube confirmed a platform fault on 21 Dec 2026, "Shorts show 0 views or sudden drop in views", marked fixed 22 Dec; many creators still report 0 on 23-25 Dec: https://support.google.com/youtube/thread/482113939 . This may be our cause, but does not explain why two of his channels were untouched.
 - Phone number: at most 2 channels per year; otherwise another number or voice call. Official pages do NOT say an unverified channel loses Shorts views; only community posts and blogs do.
 - Next: he verifies with another number, he posts the report text in that thread, we keep posting daily, no delete and re-upload. Settings check 26 Dec 14:05.
+
+## 26 Dec 14:05: channel check
+- Gym Day 1 is public on all three. YouTube: 6 public videos, 1 view in total (Who's Draining You), the rest 0. 0 subs.
+- All videos: processed, no rejection, no region or age restriction, madeForKids false. Channel public, LK, keywords and description present.
+- Compared with IFVERSE and Ultra: the differences found are (a) no banner (now put up, read back OK, other branding unchanged), (b) channel-level selfDeclaredMadeForKids is unset on Stick To It and false on the other two. The videos themselves are not made for kids, so this is unlikely to matter. The API tool cannot set it; owner: YouTube Studio > Settings > Channel > Advanced > "not made for kids".
+- Instagram (views / skip% / avg watch s / shares): Scrolling 148/41/10.7/0, One more video 158/31/13.1/0, Highlight reel 131/41/8.5/0, Rejected 123/61/6.9/1, Payday 137/39/10.6/0, Gym Day 1 136/42/7.3/0. 1 follower.
+- Facebook views: 10, 288, 92, 242, 21, 211 (same order).
+- Seen: private uploads of 24 Dec titled "25 December 2026" (kAhJzjRC_t0 45s, bmMLxkaSz18 35s, L1TnCzz1O1E 36s). Not touched; check them when matching Sunday's uploads.
