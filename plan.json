@@ -207,7 +207,8 @@
   "ig_media_id": "17991442725132800",
   "ig_story_id": "17975900534961015",
   "fb_video_id": "4634046323523560",
-  "posted_note": "Posted 25 Dec 2026 19:07-19:09 Colombo (post-time test slot 19:01) on Instagram (Reel + Story) and Facebook (Reel, published at once). VERIFY 19:10: Instagram REELS permalink https://www.instagram.com/reel/DhX5kR9BtkV/ OK; Facebook published true, video_status ready. YouTube NOT uploaded yet: the Data API answered quotaExceeded (403) at 19:03 Colombo on the very first call (uploads list), so nothing was sent to YouTube and no yt_id exists. The next posting task (Grandma, 26 Dec 13:31 Colombo, right after the 13:30 quota reset) uploads it in its CATCH-UP. Pre-upload check: dad_1440 1440x2560 and dad_1080 1080x1920, h264 30 fps, 38.83 s, aac 48 kHz, -14.1 LUFS, downloaded size and md5 = repo files, stills at 1 s and 19.4 s sharp, no black or frozen frames. Ids above: never post them again."
+  "posted_note": "Posted 25 Dec 2026 19:07-19:09 Colombo (post-time test slot 19:01) on Instagram (Reel + Story) and Facebook (Reel, published at once). VERIFY 19:10: Instagram REELS permalink https://www.instagram.com/reel/DhX5kR9BtkV/ OK; Facebook published true, video_status ready. YouTube NOT uploaded yet: the Data API answered quotaExceeded (403) at 19:03 Colombo on the very first call (uploads list), so nothing was sent to YouTube and no yt_id exists. The next posting task (Grandma, 26 Dec 13:31 Colombo, right after the 13:30 quota reset) uploads it in its CATCH-UP. Pre-upload check: dad_1440 1440x2560 and dad_1080 1080x1920, h264 30 fps, 38.83 s, aac 48 kHz, -14.1 LUFS, downloaded size and md5 = repo files, stills at 1 s and 19.4 s sharp, no black or frozen frames. Ids above: never post them again. UPDATE 26 Dec 13:36 Colombo: YouTube CATCH-UP done by the Grandma task: uploaded with YOUTUBE_MULTIPART_UPLOAD_VIDEO (dad_1440, md5 = repo), yt_id above, public, processed, definition hd, put in playlist PLIrbjk7HkgaQ just before Grandma (position 13). All three platforms are now done for Dad.",
+  "yt_id": "oMLBnLFKT1s"
  },
  "santa6": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/santa_1440.mp4",
@@ -295,7 +296,12 @@
   "ig_publish": "2026-12-27 13:31 Colombo",
   "yt_language": "en-US",
   "answers_comment": "YouTube comment \"Old Grandpa\" (closest: grandparent)",
-  "recut_note": "Re-cut 25 Dec 15:18 Colombo (owner: \"cut the frames where people skip\"): removed 2.65-5.05 s (\"First, my grandson came over\" = set-up in a wide shot) and the end card 39.85-42.75 s. First gag (\"So I fed him\") now at 4.2 s; 37.5 s. Old files: git history."
+  "recut_note": "Re-cut 25 Dec 15:18 Colombo (owner: \"cut the frames where people skip\"): removed 2.65-5.05 s (\"First, my grandson came over\" = set-up in a wide shot) and the end card 39.85-42.75 s. First gag (\"So I fed him\") now at 4.2 s; 37.5 s. Old files: git history.",
+  "yt_id": "o4jURoeyUU0",
+  "ig_media_id": "17996768076116933",
+  "ig_story_id": "18658265632023890",
+  "fb_video_id": "1825983368615519",
+  "posted_note": "Posted 26 Dec 2026 13:35-13:39 Colombo (post-time A/B slot 13:31; Dad and Teacher at 19:01) on YouTube (public, playlist PLIrbjk7HkgaQ), Instagram (Reel + Story) and Facebook (Reel, published at once). Pre-upload check: grandma_1440 1440x2560 and grandma_1080 1080x1920, h264 30 fps, 37.47 s, aac 48 kHz, downloaded size and md5 = repo files, stills at 1 s and 18.7 s sharp, no blocks or black frames. VERIFY 13:39-13:40: YouTube public, processed, definition hd; Instagram REELS permalink https://www.instagram.com/reel/DhZ4yQssvPk/ (Story live); Facebook published true, video_status ready, no copyright match. Ids above: never post it again."
  },
  "teacher": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/teacher_1440.mp4",
