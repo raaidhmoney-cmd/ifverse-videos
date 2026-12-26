@@ -280,3 +280,11 @@ Source: 20 searches -> 726 channels, latest up to 15 uploads of each from the pu
 - Shorts per day: under 1 = median 2.6K, about 1 = 4.7K, 2 or more = 12.4K (40/42/54 channels). Same caution.
 - Long films that did work: Day One Films (YOUR BRAIN IS FRIED 448K, Quit Lust 389K), The You Variable (Who Actually Wins 590K), Mind Brawl (Zombie Apocalypse 346K), Monk Mode Films (LUST VS LOVE parts 47-158K). A thumbnail with a big face or the rivals side by side, two or three words; a series.
 - Fastest Shorts of the last 4 days: (a) one wakes in the crowd (Alteron, Simply Wordless, Stick Theory, Stick Works); (b) an insult or a zero that becomes his sign years later (SilentFrames 5.6M in 1 day, 8.3M in 2 days); (c) "It's just an old pistol / blanket / hat": a grandfather's object and its war story (NEVER STOP, 11 films in 4 days, 8 of them over 1M); (d) one small act a day for 100 days (Mr Sticky Anime 6.8M in 1 day); (e) two rivals and one test with a visible count (DisciplineAnimation 6.5M; Yellow Scarf 2.4M).
+
+## Pass 31 (26 Dec 2026): what the 10M-65M Shorts do
+7 YouTube searches (Sep-Dec 2026, by views), channel medians from public feeds, 4 stills each from 12 outliers (not watched in motion; their retention is not visible).
+- Outliers: 87qHBPt6mJ4 Simply Animated "Don't Follow the Crowd" 65M; NO1dkOTUp8Y Mind Frame 46M (853x its channel median of 54k); Grp0cPUgx88 Simply Wordless 28M (633x); oKhoUx_J-KQ Varkyn 31M; MBghiGJ6Gso MindFrame 36M.
+- Common: readable with sound off in 1 s; one glowing hero against a grey crowd, or labelled rivals under a question; one world and one goal with visible progress (stairs, counter, rising water); idea in 3-4 words; reward or twist at the end; 22-61 s; likes about 1%, few comments.
+- Headlines: some use one (Who escapes prison?, Who reaches the diamonds?), the biggest (Simply Animated) none.
+- Ours: close-up or busy first frames, tiny name labels, several places per film.
+- Done: opening headline added as new copies "21 - Dads Lunch Box v2.mp4" (0-1.45 s) and "35 - Let Them Laugh v2.mp4" (0-2.4 s). Use these on Sunday. Originals kept.
