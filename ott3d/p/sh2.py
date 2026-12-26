@@ -194,12 +194,43 @@ def road():
     for i in range(64): s=(-1,1)[i%2]; x=s*r.uniform(9,30); y=-80+i*4.6; h=r.uniform(6,10); R.add(cyl((x,y,0),(x,y,h*.5),h*.045,mat((120,80,56),.1,3),r2=h*.03)); g=grp(); m=mat(((96,166,72),(130,182,70),(70,146,80))[i%3],.22,2,rough=.85); [R.add(ball((x+a*h,y+b*h,q*h),k*h,m,g,bump=.4,sub=3)) for a,b,q,k in((0,0,.66,.27),(-.17,.05,.54,.2),(.17,-.05,.56,.2),(.02,.08,.86,.17))]
     return R
 MEC=dict(shirt=(70,130,210),capc=(250,196,56),pants=(70,130,210))
+def vantext(V):
+    # taller cab so no head or cap is hidden: lift everything above the dashboard line, open the side windows
+    bpy.context.view_layer.update(); inv=V.o.matrix_world.inverted()
+    for o in V.o.children:
+        if o.type!='MESH': continue
+        M=inv@o.matrix_world; c=M@(sum((Vector(q) for q in o.bound_box),Vector())/8)
+        if abs(abs(c.x)-1.055)<.02 and abs(c.z-1.78)<.05: o.hide_render=True; continue
+        Mi=M.inverted()
+        for v in o.data.vertices:
+            w=M@v.co
+            if w.z>1.95: w.z+=.44; v.co=Mi@w
+        o.data.update()
+    b=next(o for o in V.o.children if o.type=='MESH')
+    for o in V.o.children:
+        if o.type=='FONT': o.pass_index=b.pass_index
+def wheelfist(sx,m,par,c):
+    """hand closed around the steering wheel rim: palm outside, three fingers wrapped round the front, thumb over the top"""
+    bm=bmesh.new()
+    def cap(a,b,r0,r1,n=6):
+        a,b=Vector(a),Vector(b)
+        for i in range(n+1):
+            g_=bmesh.ops.create_icosphere(bm,subdivisions=3,radius=r0+(r1-r0)*i/n); bmesh.ops.translate(bm,verts=g_['verts'],vec=a.lerp(b,i/n))
+    cx,cy,cz=c
+    for z in(-.062,-.012,.038):
+        pts=[(cx+sx*.050*math.cos(q),cy-.052*math.sin(q),cz+z) for q in np.linspace(0,math.radians(170),6)]
+        for p0,p1 in zip(pts,pts[1:]): cap(p0,p1,.027,.026,3)
+    cap((cx+sx*.060,cy+.005,cz-.055),(cx+sx*.060,cy+.005,cz+.035),.044,.044)
+    cap((cx+sx*.050,cy-.01,cz+.060),(cx-sx*.030,cy-.045,cz+.085),.032,.025)
+    me=bpy.data.meshes.new('wheelfist'); bm.to_mesh(me); bm.free(); o=add(me,m,None,smooth=True)
+    md=o.modifiers.new('r','REMESH'); md.mode='VOXEL'; md.voxel_size=.008; md.use_smooth_shade=True
+    sm=o.modifiers.new('s','SMOOTH'); sm.factor=.5; sm.iterations=3; par.add(o)
 def G2():
-    gold(52,-36); R=road(); V=van(); p=worker(hair=(206,96,40),skin=(250,204,168),parent=V,**MEC); q=worker(skin=(206,146,102),parent=V,**MEC); p.root.at((.46,.25,1.22),None,.92); q.root.at((-.46,.25,1.22),None,.92); [setattr(o,'hide_render',True) for o in V.o.children if o.type=='MESH' and abs(o.location.y+.70)<.02 and abs(o.location.z-1.80)<.05]; du=dust(20,3)
+    gold(52,-36); R=road(); V=van(); vantext(V); sw=mat((48,44,62),0,rough=.45); st=V.add(torus(.22,.032,sw,7815)); st.rotation_euler=(math.radians(-22),0,math.radians(90)); st.location=(.48,-.44,1.52); V.add(beam((.48,-.44,1.52),(.48,-.80,1.34),.05,sw,g=7815),beam((.27,-.44,1.52),(.69,-.44,1.52),.035,sw,g=7815)); p=worker(hair=(206,96,40),skin=(250,204,168),parent=V,**MEC); q=worker(skin=(206,146,102),parent=V,**MEC); p.root.at((.46,.25,1.22),None,.92); q.root.at((-.46,.25,1.22),None,.92); [wheelfist(sx,p.sk,V,(.48+sx*.215,-.44,1.53)) for sx in(-1,1)]; [setattr(o,'hide_render',True) for h in p.hands for o in [h.o,*h.o.children]]; [setattr(o,'hide_render',True) for o in V.o.children if o.type=='MESH' and abs(o.location.y+.70)<.02 and abs(o.location.z-1.80)<.05]; du=dust(20,3)
     fr=mat((250,250,246),0,rough=.35); lamp((0,-.9,2.1),(255,236,210),.3,V)[0].energy=24
     def f(t,u):
         pl=wt('plane'); R.at((0,(t*19)%6,0)); V.at((.10*math.sin(t*2),2.0-2.4*ez(u),.03*abs(math.sin(t*21))),(0,1.4*math.sin(t*9),3*math.sin(t*2.2))); [w.at(rot=(t*1500,0,0)) for w in V.wh]; du(t,(0,5,.1),.8,(0,1,0),6,1.0); bpy.context.view_layer.update(); M=V.o.matrix_world
-        p.limbs([M@Vector((.26,-.42,1.62)),M@Vector((.70,-.42,1.62))],None,la=(.30,.30)); q.limbs([M@Vector((-.76,-.40,1.60)),M@Vector((-.30,-.55,2.02+.05*math.sin(t*16)))],None,la=(.30,.30))
+        p.limbs([M@Vector((.215,-.43,1.52)),M@Vector((.745,-.43,1.52))],None,la=(.30,.30)); q.limbs([M@Vector((-.93,-.55,1.98+.05*math.sin(t*16))),M@Vector((-.30,-.40,1.60))],None,la=(.30,.30))
         for i,k in enumerate((p,q)): k.head((0,7*math.sin(t*6+i),6*math.sin(t*2.6+i)),(0,-.02,.012*math.sin(t*12+i))); k.face('happy',('smile','a')[i] if (t*4+i)%1<.55 else ('e','smile')[i],look=G(t,i,.12),t=t+i*.3,blink=B(t,.4+.3*i,1.5+.1*i),up=8*max(0,math.sin(t*8+i)))
         aim(cam,Vector((-2.3+.7*ez(u),-6.5+.7*u,1.65))+shake(t,.01),(-.05,.2,1.80),29)
     return f
@@ -217,9 +248,9 @@ def canhand(sx,m,par):
     md=o.modifiers.new('r','REMESH'); md.mode='VOXEL'; md.voxel_size=.009; md.use_smooth_shade=True
     sm=o.modifiers.new('s','SMOOTH'); sm.factor=.5; sm.iterations=3; par.add(o)
 def G2b():
-    gold(56,-40); R=road(); V=van(); V.at((1.55,1.4,0),(0,0,-34)); p=worker(hair=(206,96,40),skin=(250,204,168),**MEC); q=worker(skin=(206,146,102),**MEC); cn=Rig(); rd=mat((236,64,52),0,rough=.35); cn.add(box((0,0,0),(.42,.20,.50),rd,bev=.05),cyl((-.12,0,.26),(-.26,0,.42),.045,mat((250,206,72),0,rough=.4)),box((.06,0,.31),(.24,.06,.06),rd,bev=.02)); tr_=Rig(cn.o); text('FUEL',(0,-.112,0),.13,mat((250,250,246),0),tr_); dp=ball((0,0,0),.055,mat((250,190,60),0,rough=.1,emit=.4),None,(1,1,1.4)); area((-2,-7,3),(0,-1.5,1.4),230,3,(255,232,206)); pf=dust(16,4,(150,146,166)); [canhand(sx,p.sk,cn) for sx in(-1,1)]; [setattr(o,'hide_render',True) for h in p.hands for o in [h.o,*h.o.children]]
+    gold(56,-40); R=road(); V=van(); vantext(V); V.at((1.55,1.4,0),(0,0,-34)); p=worker(hair=(206,96,40),skin=(250,204,168),**MEC); q=worker(skin=(206,146,102),**MEC); cn=Rig(); rd=mat((236,64,52),0,rough=.35); cn.add(box((0,0,0),(.42,.20,.50),rd,bev=.05),cyl((-.12,0,.26),(-.26,0,.42),.045,mat((250,206,72),0,rough=.4)),box((.06,0,.31),(.24,.06,.06),rd,bev=.02)); tr_=Rig(cn.o); text('FUEL',(0,-.112,0),.13,mat((250,250,246),0),tr_); dp=ball((0,0,0),.055,mat((250,190,60),0,rough=.1,emit=.4),None,(1,1,1.4)); area((-2,-7,3),(0,-1.5,1.4),230,3,(255,232,206)); area((-.9,-4.2,1.1),(-.3,-1.6,1.1),45,1.2,(255,236,214),shadow=False); pf=dust(16,4,(150,146,166)); [canhand(sx,p.sk,cn) for sx in(-1,1)]; [setattr(o,'hide_render',True) for h in p.hands for o in [h.o,*h.o.children]]
     def f(t,u):
-        o_=wt('out'); fu=wt('fuel'); k=ez(t,.18,.3); V.at((1.55,1.4,.05*math.exp(-t*6)*math.sin(t*40)),(0,0,-34)); pf(t,(.55,-.2,1.2),.7*max(0,1-t),(0,0,1),1.6,.7)
+        o_=wt('out'); fu=wt('fuel'); k=ez(t,.18,.3); V.at((1.55,1.4,.05*math.exp(-t*6)*math.sin(t*40)),(0,0,-34)); pf(t,(.55,-.2,1.2),0,(0,0,1),1.6,.7); dp.hide_render=True
         stand(p,(-1.02,-1.9,0),1.62,12,arms=(((-.27,-.40,.30),),((.27,-.40,.30),)),lean=2*math.sin(t*3)); h=p.root.o.matrix_world@Vector((0,-.40,.30)); cn.at((h.x,h.y-.10,h.z+.12),(0,-20-80*k+4*math.sin(t*19)*(k>.9),12),1.12); tr_.at((0,0,0),(0,20+80*k,0)); bpy.context.view_layer.update(); W=[cn.o.matrix_world@Vector((sx*.30,.04,-.09)) for sx in(-1,1)]; la_=p.bh*.47*1.62*1.06; p.limbs(W,[Vector((-1.02+dx*1.62,-1.9,.095*1.62)) for dx in(-.13,.13)],pole=((-1,.2,-.5),(1,.2,-.5)),kpole=((-.2,-1,0),(.2,-1,0)),la=(la_,la_),ll=(p.bh*1.18*.545*1.62,)*2); bpy.context.view_layer.update(); m=cn.o.matrix_world@Vector((-.27,0,.44)); d=max(0,t-fu+.05); dp.location=(m.x,m.y-.02,max(.06,m.z-.05-4.9*d*d)); dp.scale=(min(1,max(.001,(t-.5)*2)),)*3 if t>.5 else (.001,)*3
         stand(q,(.62,-1.5,0),1.60,-14,arms=(((-.62,-.12,.34+.06*ez(t,o_,.2)),),((.62,-.12,.34+.06*ez(t,o_,.2)),)),hrot=((0,70,0),(0,-70,0))); b=ez(t,fu+.05,.18)
         p.head((14*(1-b)-2*b,0,(-8)*(1-b)+6*b),(0,-.04*(1-b),0)); p.face('shock' if b<.5 else 'sad','m' if b<.5 else 'wavy',look=(-.15*(1-b),-.75*(1-b)),t=t,sweat=1,blink=B(t,fu+.08,fu+.62),up=14*(1-b)); q.head((-2,4*math.sin(t*3),4*math.sin(t*2)-6*b),(0,-.02,0)); q.face('sad','m',look=((-.55)*(1-b),-.2*(1-b)),t=t+.4,blink=B(t,.42,fu+.30),up=6); aim(cam,(-.35+.15*ez(u),-7.6+1.0*ez(u),1.75),(-.02,0,1.95),24)
