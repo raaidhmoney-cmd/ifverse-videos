@@ -150,7 +150,7 @@ export class World {
     R.add(mesh(new THREE.BoxGeometry(52, 10, 1.6), shadeW, POOL[0], 5, POOL[2] + 6));
     for (const y of [3.7, 7.4]) R.add(mesh(new THREE.BoxGeometry(52, 0.22, 1.9), mudPlain, POOL[0], y, POOL[2] + 6)); // string courses
     for (let i = 0; i < 9; i++) { const x = POOL[0] - 24 + i * 6; R.add(mesh(new THREE.BoxGeometry(0.9, 9.6, 0.7), shadeW, x, 4.8, POOL[2] + 5.0)); // buttresses
-      const lg = new THREE.Group(); lg.add(mesh(new THREE.SphereGeometry(0.19, 14, 10), this.ember, 0, 0, 0), mesh(new THREE.ConeGeometry(0.27, 0.2, 8), wood, 0, 0.27, 0), mesh(new THREE.CylinderGeometry(0.15, 0.2, 0.12, 8), wood, 0, -0.22, 0)); lg.position.set(x, 2.75, POOL[2] + 4.45); this.lanterns.push(lg); R.add(lg); }
+      const lg = new THREE.Group(); lg.add(mesh(new THREE.SphereGeometry(0.19, 14, 10), this.ember, 0, 0, 0), mesh(new THREE.ConeGeometry(0.27, 0.2, 8), wood, 0, 0.27, 0), mesh(new THREE.CylinderGeometry(0.15, 0.2, 0.12, 8), wood, 0, -0.22, 0)); lg.position.set(x, 5.1, POOL[2] + 4.45); this.lanterns.push(lg); R.add(lg); }
     for (let i = 0; i < 13; i++) R.add(mesh(new THREE.BoxGeometry(1.2, 0.8, 1.8), mudPlain, POOL[0] - 24 + i * 4, 10.4, POOL[2] + 6)); // crenellations
     for (const [w, d, x, z] of [[42, 0.5, POOL[0], POOL[2] - 2.3], [42, 0.5, POOL[0], POOL[2] + 4.3], [0.5, 7, POOL[0] - 21, POOL[2] + 1], [0.5, 7, POOL[0] + 21, POOL[2] + 1]] as const) R.add(mesh(new THREE.BoxGeometry(w, 0.32, d), mudPlain, x, 0.16, z));
     this.poolW = twoTone(new THREE.MeshLambertMaterial({ color: "#3a9ed8", emissive: new THREE.Color(0.05, 0.15, 0.3) })) as THREE.MeshLambertMaterial;

@@ -116,7 +116,7 @@ export const stageAt = (id: number, t: number, cam: Cam): Stage => {
     who(out, cam, 0, HERO_P, HD[0], 0, HD[2], fo({ expr: id === 1 ? (u < 0.4 ? "shock" : "nervous") : "nervous", blink: id === 1 && u < 0.35 ? false : blink, grip: grip(0.95), headTilt: id === 3 ? 0.06 * Math.sin(lt * 6) : 0 }));
     ice(HD[0], 1.0, HD[2], 0.42, (lt * 2) % 1);
     if (id === 1 || id === 3) fx(out, { key: `sun|${q((lt * 0.8) % 1, 16)}`, cw: 512, ch: 512, draw: (p) => fxSun(p, (lt * 0.8) % 1), x: HD[0] - (id === 3 ? 3.2 : 1.3), y: id === 3 ? 4.2 : 3.45, z: HD[2] + 6, w: id === 3 ? 3.2 : 1.9, h: id === 3 ? 3.2 : 1.9 });
-    for (let i = 0; i < 3; i++) who(out, cam, 10 + i, WORK[i], id === 3 ? HD[0] - 1.55 - i * 0.68 : HD[0] - 4 - i * 2.2, 0, id === 3 ? HD[2] + 1.5 + (i % 2) * 0.5 : HD[2] + 4 + i * 1.5, fo(id === 3 ? { expr: "laugh", blink: false, headTilt: haT(lt, i * 0.3), jaw: haJ(lt, i * 0.37), look: 0.6 } : { expr: "nervous", look: 0.5, blink: (f + i * 9) % 80 < 3 }));
+    for (let i = 0; i < 3; i++) who(out, cam, 10 + i, WORK[i], id === 3 ? HD[0] - [1.45, 2.42, 3.12][i] : HD[0] - 4 - i * 2.2, 0, id === 3 ? HD[2] + 1.5 + (i % 2) * 0.5 : HD[2] + 4 + i * 1.5, fo(id === 3 ? { expr: "laugh", blink: false, headTilt: haT(lt, i * 0.3), jaw: haJ(lt, i * 0.37), look: 0.6 } : { expr: "nervous", look: 0.5, blink: (f + i * 9) % 80 < 3 }));
     if (id === 3 && lt > NOPOW) { const pop = Math.min(1, (lt - NOPOW) / 0.15); const [bx, by, bz] = toward(HD[0] - 0.45, 1.9, HD[2], 0.2); fx(out, { key: "nopower", cw: 384, ch: 384, draw: (p) => fxNoPower(p), x: bx, y: by, z: bz, w: 0.5 * pop, h: 0.5 * pop }); }
   }
   if (id === 2 || id === 13 || id === 14) { // the king (and later the summer feast under the awning)

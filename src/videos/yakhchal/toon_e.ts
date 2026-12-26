@@ -694,7 +694,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", opts.jaw ?? 1, o.beard);
+  faceFront(p, 300, hc + (o.hat === "hair" ? W * 0.035 : 0), W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", opts.jaw ?? 1, o.beard);
   if (o.headband) { const y = hc - 0.5 * H.b; p.stroke([[300 - H.a * 0.97, y + 4 * u], [300, y - 3 * u], [300 + H.a * 0.97, y + 4 * u]], 0.075 * HH + 2 * ow, INK); p.stroke([[300 - H.a * 0.95, y + 4 * u], [300, y - 3 * u], [300 + H.a * 0.95, y + 4 * u]], 0.075 * HH, o.headband); }
   p.rot = null;
 };
