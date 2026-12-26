@@ -80,10 +80,10 @@ def draw(skin=(250,204,168),brow=(110,64,40),iris=(92,56,34),mood='scared',mo='g
         if L>.02 and bl<=.05:
             k_=skia.Path(lid); k_.lineTo(x+a*1.3,y-b*1.5); k_.lineTo(x-a*1.3,y-b*1.5); k_.close(); cv.save(); cv.clipPath(q,doAntiAlias=True); cv.drawPath(k_,P(lidc)); cv.drawPath(path((x-a*.9,yl+bow*.45-b*.20),(x,yl-bow*1.1-b*.24,x+a*.9,yl+bow*.45-b*.20)),P(dk(skin,.76),6,int(150*min(1,L*2.4)))); cv.restore()
         if L<.93:                                                            # outline: heavy lashes on top, thin below
-            top_=max(y-b,yl+(b*.12 if bl>.05 else -b*.10)); cv.save(); cv.clipRect(skia.Rect.MakeLTRB(x-a*1.5,top_ if L>rest+.03 else y-b*1.3,x+a*1.5,y+b*1.4)); cv.drawPath(q,P(lash,11)); cv.restore()
+            top_=max(y-b,(yl+bow*.45-5) if bl>.05 else yl-b*.10); cv.save(); cv.clipRect(skia.Rect.MakeLTRB(x-a*1.5,top_ if L>rest+.03 else y-b*1.3,x+a*1.5,y+b*1.4)); cv.drawPath(q,P(lash,11)); cv.restore()
         if L<=rest+.03:
             top=skia.Path(); top.addArc(skia.Rect.MakeLTRB(x-a,y-b,x+a,y+b),198,144); cv.drawPath(top,P(lash,17))
-        if L>.06 or L>rest+.03: cv.save(); L<.93 and cv.clipPath(oval(x,y,a+7,b+7),doAntiAlias=True); cv.drawPath(lid,P(lash,17)); cv.restore()
+        if L>.06 or L>rest+.03: cv.save(); L<.93 and cv.clipPath(oval(x,y,a+(5.5 if bl>.05 else 7),b+(5.5 if bl>.05 else 7)),doAntiAlias=True); cv.drawPath(lid,P(lash,17)); cv.restore()
         n_=3 if lashes else 1                                                # lashes follow the lid
         for m in range(n_):
             u=.62+.30*(m/(max(1,n_-1)) if n_>1 else 1); xs=x+sx*a*u*.98

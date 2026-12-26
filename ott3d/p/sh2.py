@@ -523,7 +523,7 @@ def A2():
         e=ez(t,0,DUR); aim(cam,(.42-.14*e,1.10-.36*e,5.36-.05*e),(.30,-.66,4.90),27+2*e); D.fl.energy=22
     return f
 def A5():
-    D,nd,lmp,P_=fuel_dash(); n=text('HALF!',(0,.012,-.052),.150,mat((255,76,60),0,emit=2.0),P_,(90,0,180))
+    D,nd,lmp,P_=fuel_dash(); n=text('HALF!',(0,.012,-.020),.140,mat((255,76,60),0,emit=2.0),P_,(90,0,180))
     def f(t,u):
         q=ez(t,.14,.40); got=t>=.52; nd.at(rot=(0,-(215-125*q+(2.2*math.sin(t*38)*math.exp(-max(0,t-.54)*6) if t>.54 else 0)),0)); lmp(5. if got and (t*3.4)%1<.6 else .25); n.scale=((1+.35*math.exp(-max(0,t-.52)*7)) if got else .001,)*3
         e=ez(t,0,DUR); aim(cam,(.14+.10*e,.86-.12*e,5.24),(.30,-.66,4.90),29+3*ez(t,.5,.2)); D.fl.energy=22

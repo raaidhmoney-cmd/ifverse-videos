@@ -31,7 +31,7 @@ def crewjet(J):
     return pose
 # ============================================================== A  the mistake
 def A1():
-    day(46,-38); apron(); terminal(); J=jet(); J.at((6.6,6.0,5.12),(0,0,-24)); [cone(x,y) for x,y in((-6,2),(-7.5,9),(12,-3))]; p=captain(); ch=mat((206,212,224),0,rough=.2,metal=.6); nl=Rig(J); nl.add(cyl((0,3.2,-2.2),(0,3.2,-4.7),.13,ch)); [nl.add(cyl((s*.12,3.2,-4.72),(s*.36,3.2,-4.72),.40,mat((44,40,50),0,rough=.8),seg=28)) for s in(-1,1)]; area((-3,-6,3),(-1,-2,1.6),260,3)
+    day(46,-6,2.7); apron(); terminal(); J=jet(); J.at((6.6,6.0,5.12),(0,0,-24)); [cone(x,y) for x,y in((-6,2),(-7.5,9),(12,-3))]; p=captain(); ch=mat((206,212,224),0,rough=.2,metal=.6); nl=Rig(J); nl.add(cyl((0,3.2,-2.2),(0,3.2,-4.7),.13,ch)); [nl.add(cyl((s*.12,3.2,-4.72),(s*.36,3.2,-4.72),.40,mat((44,40,50),0,rough=.8),seg=28)) for s in(-1,1)]; area((-3,-6,3),(-1,-2,1.6),70,3)
     tr=truck(); tr.at((-13,26,0),(0,0,60))
     def f(t,u):
         k=back(t,.02,.30); jj=wt('jet'); th=ez(t,jj-.1,.2); wv=math.sin(t*9)*.05
