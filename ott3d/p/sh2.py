@@ -104,7 +104,7 @@ def D3():
 # ============================================================== E  the impossible move
 def E1():
     gold(50,-30); A=airbase(-80,420); J=jet(); ps=crewjet(J); Rw=Rig(); [Rw.add(o) for o in []]; gm=mat((150,190,86),.24,.02,rough=.95); r=random.Random(9)
-    for i in range(46): c=((170,196,90),(214,196,104),(120,176,84),(196,170,92))[i%4]; box((r.uniform(-230,230),r.uniform(20,620),-.045+.0009*i),(r.uniform(30,70),r.uniform(40,90),.02),mat(c,.10,.1,rough=1),g=7601)
+    for i in range(46): c=((104,172,74),(118,184,80),(94,160,72),(128,188,86))[i%4]; box((r.uniform(-230,230),r.uniform(20,620),-.045+.0009*i),(r.uniform(30,70),r.uniform(40,90),.02),mat(c,.10,.1,rough=1),g=7601)
     def f(t,u):
         J.at((1.6*math.sin(t*2),66-30*u,40-3.0*u),(6,5*math.sin(t*3),180+3*math.sin(t*2))); ps(t); A.at((0,-20,0)); aim(cam,Vector((6.5-1.0*u,-14-4*0,56-2.0*u))+shake(t,.03),(1.0,48,20-4*u),21)
     return f
