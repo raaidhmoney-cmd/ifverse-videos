@@ -38,8 +38,12 @@ export const fxChunk = (p: Pen, v: number) => {
 export const fxSection = (p: Pen, u: number) => {
   const g = p.g, W = 720, H = 1200, r = rnd(42);
   g.fillStyle = "#a59e92"; g.fillRect(0, 0, W, H);
+  { const v = g.createRadialGradient(W / 2, H * 0.55, 80, W / 2, H * 0.55, H * 0.75); v.addColorStop(0, "#bdb5a6"); v.addColorStop(1, "#8b8377"); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+  const q = rnd(77); for (let i = 0; i < 2600; i++) { g.fillStyle = ["rgba(70,62,52,0.35)", "rgba(240,232,214,0.45)", "rgba(120,108,92,0.35)"][i % 3]; const s = 2 + q() * 5; g.fillRect(q() * W, q() * H, s, s); }
   // aggregate stones
-  for (let i = 0; i < 70; i++) { const x = r() * W, y = r() * H, a = 14 + r() * 34; p.ell(x, y, a, a * (0.6 + r() * 0.4), ["#8a8378", "#b7afa2", "#7d766b", "#c2b8a6", "#968c7d"][i % 5], 3, 0, 360, r() * 180); }
+  for (let i = 0; i < 70; i++) { const x = r() * W, y = r() * H, a = 14 + r() * 34, k = 0.6 + r() * 0.4, rot = r() * 180, col = ["#8a8378", "#b7afa2", "#7d766b", "#c2b8a6", "#968c7d"][i % 5];
+    p.ell(x + 6, y + 9, a, a * k, "rgba(50,40,32,0.35)", 0, 0, 360, rot); p.ell(x, y, a, a * k, col, 3, 0, 360, rot);
+    p.ell(x - a * 0.22, y - a * k * 0.28, a * 0.45, a * k * 0.3, "rgba(255,248,230,0.32)", 0, 0, 360, rot); }
   // the crack: a zigzag band from the top down to the lump
   const crack: P2[] = [[350, -10], [390, 120], [330, 250], [385, 380], [340, 520], [372, 640]];
   const lump: P2 = [365, 760];
@@ -62,7 +66,8 @@ export const fxSection = (p: Pen, u: number) => {
   lumps.forEach(([x, y, rr], i) => {
     const k = i === 0 ? 1 - 0.35 * eaten : 1;
     if (glow > 0) p.ell(x, y, rr * 1.5, rr * 1.4, `rgba(255,240,170,${0.35 * glow})`, 0);
-    p.ell(x, y, rr * k, rr * 0.85 * k, "#f8f4ea", 5); p.ell(x - rr * 0.3 * k, y - rr * 0.3 * k, rr * 0.25 * k, rr * 0.2 * k, "#ffffff", 0);
+    p.ell(x + 7, y + 11, rr * k, rr * 0.85 * k, "rgba(50,40,32,0.35)", 0); p.ell(x, y, rr * k, rr * 0.85 * k, "#e4dccb", 5); p.ell(x - rr * 0.08 * k, y - rr * 0.1 * k, rr * 0.82 * k, rr * 0.66 * k, "#f8f4ea", 0);
+    for (let j = 0; j < 7; j++) p.ell(x + Math.cos(j * 2.4 + i) * rr * 0.5 * k, y + Math.sin(j * 2.4 + i) * rr * 0.4 * k, 4, 3, "rgba(160,148,128,0.45)", 0); p.ell(x - rr * 0.3 * k, y - rr * 0.3 * k, rr * 0.25 * k, rr * 0.2 * k, "#ffffff", 0);
   });
   // crystals of new stone growing from the lump up the crack, then the seal
   if (eaten > 0) {

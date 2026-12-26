@@ -47,9 +47,14 @@ export class World {
       const w = 130 + (i % 4) * 30; m.position.set(Math.cos(a) * d, 120 + (i % 4) * 38, Math.sin(a) * d); m.scale.set(w, w / 2, 1); m.layers.set(NOINK); this.clouds.push(m); R.add(m); }
     // ---- materials ----
     const grass = lam("grassHD", () => ({ map: rep(grassHD(), 60, 60) }));
-    const dirt = lam("romanDirt", () => ({ map: rep(ctex("romanDirt", 512, 512, (g, r) => { g.fillStyle = "#d9b47e"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 2600; i++) { g.fillStyle = ["#c79c62", "#e6c693", "#b88a56", "#efd3a2"][i % 4]; const s = 2 + r() * 5; g.fillRect(r() * 512, r() * 512, s, s * .7); } }), 8, 8) }));
+    const dirt = lam("romanDirt", () => ({ map: rep(ctex("romanDirt", 1024, 1024, (g, r) => { g.fillStyle = "#d9b47e"; g.fillRect(0, 0, 1024, 1024);
+      for (let i = 0; i < 90; i++) { const x = r() * 1024, y = r() * 1024, R = 40 + r() * 110, gr = g.createRadialGradient(x, y, 0, x, y, R); const c = i % 2 ? "180,130,78" : "244,214,164"; gr.addColorStop(0, `rgba(${c},0.45)`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(x - R, y - R, R * 2, R * 2); }
+      for (let i = 0; i < 5200; i++) { g.fillStyle = ["#c79c62", "#e6c693", "#b88a56", "#efd3a2"][i % 4]; const s = 2 + r() * 5; g.fillRect(r() * 1024, r() * 1024, s, s * .7); }
+      for (let i = 0; i < 260; i++) { const x = r() * 1024, y = r() * 1024, s = 4 + r() * 7; g.fillStyle = "rgba(120,80,50,0.45)"; g.beginPath(); g.ellipse(x + 2, y + 3, s, s * .7, 0, 0, 7); g.fill(); g.fillStyle = ["#cfae80", "#b99668", "#e9d2a8"][i % 3]; g.beginPath(); g.ellipse(x, y, s, s * .7, 0, 0, 7); g.fill(); } }), 8, 8) }));
     const travertine = lam("travHD", () => ({ map: stoneHD("travHD", ["#efe4cf", "#e6d9c0", "#f3ead8", "#dccfb4"], "#b8a888") }));
-    const brick = lam("romBrick", () => ({ map: rep(ctex("romBrick", 512, 512, (g, r) => { g.fillStyle = "#b06a48"; g.fillRect(0, 0, 512, 512); for (let y = 0; y < 512; y += 24) for (let x = (y / 24 % 2) * 32; x < 512; x += 64) { g.fillStyle = ["#c0784f", "#a85f40", "#b8704a", "#9c5638"][Math.floor(r() * 4)]; g.fillRect(x + 2, y + 2, 60, 20); } }), 6, 3) }));
+    const brick = lam("romBrick", () => ({ map: rep(ctex("romBrick", 1024, 1024, (g, r) => { g.fillStyle = "#d9b08c"; g.fillRect(0, 0, 1024, 1024);
+      for (let y = 0; y < 1024; y += 32) for (let x = -96 + (y / 32 % 2) * 48; x < 1024; x += 96) { g.fillStyle = ["#c0784f", "#a85f40", "#b8704a", "#9c5638", "#cc865a"][Math.floor(r() * 5)]; g.fillRect(x + 3, y + 3, 90, 26); g.fillStyle = "rgba(255,226,190,0.38)"; g.fillRect(x + 3, y + 3, 90, 4); g.fillStyle = "rgba(60,20,30,0.32)"; g.fillRect(x + 3, y + 24, 90, 5); for (let i = 0; i < 9; i++) { g.fillStyle = i % 2 ? "rgba(70,30,20,0.3)" : "rgba(255,210,170,0.3)"; g.fillRect(x + 6 + r() * 80, y + 6 + r() * 18, 3 + r() * 5, 2 + r() * 3); } }
+      for (let i = 0; i < 26; i++) { const x = r() * 1024, y = r() * 1024, R = 50 + r() * 100, gr = g.createRadialGradient(x, y, 0, x, y, R); gr.addColorStop(0, i % 2 ? "rgba(80,40,40,0.28)" : "rgba(255,225,190,0.22)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - R, y - R, R * 2, R * 2); } }), 5, 2) }));
     const wood = lam("beamHD", () => ({ map: beamHD() }));
     const planks = lam("planksHD", () => ({ map: rep(planksHD(), 2, 2) }));
     const mortar = lam("mortar", () => ({ map: ctex("mortar", 512, 512, (g, r) => { g.fillStyle = "#a9a59c"; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 1800; i++) { g.fillStyle = ["#9a968c", "#b8b4aa", "#8f8b82"][i % 3]; g.fillRect(r() * 512, r() * 512, 3, 3); } }) }));
@@ -105,6 +110,12 @@ export class World {
     const rd = mesh(new THREE.PlaneGeometry(200, 200), asph, 300, 0.03, 0); rd.rotation.x = -Math.PI / 2; R.add(rd);
     R.add(mesh(new THREE.BoxGeometry(2.6, 10, 2.6), grey, 300, 5, 0)); R.add(mesh(new THREE.BoxGeometry(46, 1.4, 8), grey, 300, 10.7, 0)); R.add(mesh(new THREE.BoxGeometry(2.6, 10, 2.6), grey, 316, 5, 0));
     for (let i = 0; i < 9; i++) R.add(mesh(new THREE.DodecahedronGeometry(.25 + (i % 3) * .12), grey, 298.5 + (i * 0.37) % 3, .2, 1.6 + (i % 2) * .5));
+    // foreground detail: pebbles and dry grass tufts around the work yard
+    { let s = 91; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      const peb = ["#cdb08a", "#a98a66", "#e4cfa8"].map((c, i) => lam("peb" + i, () => ({ color: c }))), tuft = lam("tuft", () => ({ color: "#8fa24a" }));
+      const clear = (x: number, z: number) => Math.hypot(x + 1.3, z - 3.4) > .9 && Math.hypot(x + .15, z - 5.3) > .9 && !(Math.abs(x - PIT[0]) < 2.3 && Math.abs(z - PIT[2]) < 1.8);
+      for (let i = 0; i < 150; i++) { const x = -11 + rnd() * 22, z = -10 + rnd() * 19, k = .035 + rnd() * .07; if (!clear(x, z)) continue; const m = mesh(new THREE.DodecahedronGeometry(k), peb[i % 3], x, k * .45, z); m.scale.y = .6; m.rotation.y = rnd() * 3; this.site.add(m); }
+      for (let i = 0; i < 46; i++) { const x = -11 + rnd() * 22, z = -10 + rnd() * 17; if (!clear(x, z)) continue; for (let j = 0; j < 5; j++) { const h = .14 + rnd() * .16, b = mesh(new THREE.ConeGeometry(.022, h, 5), tuft, x + (j - 2) * .045, h * .45, z + (j % 2) * .04); b.rotation.z = (2 - j) * .22; this.site.add(b); } } }
     // lab (x = -300): walls, floor, table, microscope, a lumpy sample, a chalkboard
     const wallM = lam("labWall", () => ({ color: "#dfe9f2" })), floorM = lam("labFloor", () => ({ color: "#6f86a6" })), metal = lam("metal", () => ({ color: "#3d4656" })), white = lam("labWhite", () => ({ color: "#f4f4f0" }));
     const lf = mesh(new THREE.PlaneGeometry(14, 14), floorM, -300, 0.04, 0); lf.rotation.x = -Math.PI / 2; R.add(lf);
@@ -116,7 +127,13 @@ export class World {
     for (const [sy, sx] of [[2.55, -300.66], [1.95, -300.78]]) { R.add(mesh(new THREE.BoxGeometry(1.25, .07, .3), shelfM, sx, sy, -3.7));
       jars.forEach((c, i) => { R.add(mesh(new THREE.CylinderGeometry(.09, .11, .24, 14), lam("jar" + c, () => ({ color: c })), sx - .42 + i * .28, sy + .155, -3.7)); R.add(mesh(new THREE.CylinderGeometry(.04, .04, .08, 10), metal, sx - .42 + i * .28, sy + .31, -3.7)); }); }
     R.add(mesh(new THREE.DodecahedronGeometry(.17), grey, -299.6, 1.13, -.85)); for (let i = 0; i < 4; i++) R.add(mesh(new THREE.SphereGeometry(.035, 8, 6), limeM, -299.6 + [.1, -.08, .04, -.12][i], 1.16 + [.08, .02, -.06, .1][i], -.7));
-    R.add(mesh(new THREE.BoxGeometry(2.4, 1.6, .05), lam("board", () => ({ color: "#2f5a46" })), -298.6, 3.0, -3.8));
+    { const frame = lam("labFrame", () => ({ color: "#f4f4f0" }));
+      R.add(mesh(new THREE.BoxGeometry(1.7, 1.9, .06), frame, -299.0, 2.75, -3.82));
+      R.add(mesh(new THREE.BoxGeometry(1.5, 1.7, .06), lam("labSky", () => ({ map: ctex("labSky", 256, 256, (g, r) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, "#6fb6f0"); gr.addColorStop(1, "#d8efff"); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); g.fillStyle = "#ffffff"; for (let i = 0; i < 14; i++) { g.beginPath(); g.arc(40 + r() * 180, 60 + r() * 50, 12 + r() * 22, 0, 7); g.fill(); } g.fillStyle = "#7fae5a"; g.beginPath(); g.ellipse(70, 262, 140, 60, 0, 0, 7); g.fill(); g.fillStyle = "#97bd68"; g.beginPath(); g.ellipse(220, 268, 130, 52, 0, 0, 7); g.fill(); }) })), -299.0, 2.75, -3.79));
+      R.add(mesh(new THREE.BoxGeometry(.06, 1.7, .08), frame, -299.0, 2.75, -3.75)); R.add(mesh(new THREE.BoxGeometry(1.5, .06, .08), frame, -299.0, 2.75, -3.75));
+      const glass = lam("flask", () => ({ color: "#58c8b0" }));
+      R.add(mesh(new THREE.ConeGeometry(.13, .24, 16), glass, -300.95, 1.13, -.95)); R.add(mesh(new THREE.CylinderGeometry(.035, .035, .12, 12), glass, -300.95, 1.28, -.95));
+      R.add(mesh(new THREE.BoxGeometry(.42, .03, .3), frame, -299.0, 1.03, -.8)); }
     for (let i = 0; i < 8; i++) { const h = mesh(new THREE.SphereGeometry(80 + (i % 3) * 30, 32, 16), lam("hill" + (i % 3), () => ({ color: ["#7fae5a", "#8ab866", "#9bbd72"][i % 3] })), -300 + i * 90, -50, -380 - (i % 2) * 60); h.scale.y = .45; h.castShadow = false; R.add(h); }
   }
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
