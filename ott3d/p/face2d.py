@@ -60,9 +60,12 @@ def draw(skin=(250,204,168),brow=(110,64,40),iris=(92,56,34),mood='scared',mo='g
         iris=iris2[i]; x,y=500+sx*ex+sh,500; a,b=E[0]*big,E[1]*big; q=oval(x,y,a,b); bl=min(1.,max(0.,blink)); lidc=dk(skin,.955); lash=(46,28,34)
         # a relaxed eye always wears a little lid; fear pulls it away
         rest={'calm':.16,'happy':.12,'sad':.22,'angry':.10,'scared':.05,'shock':.0}[mood]; L=rest+(1-rest)*bl; wide_=1+.10*math.sin(math.pi*bl); a2=a*wide_
-        cv.drawPath(q,P((255,255,255))) if L<.93 else None
+        cv.drawPath(q,P((255,255,255))) if (L<.93 and bl<=.05) else None
         if L<.93:
             cv.save(); cv.clipPath(q,doAntiAlias=True)
+            if bl>.05:   # blinking: show only what is below the lid, no painted lid patch (it showed as ghost circles)
+                yy_=y-b+2*b*(rest+(.55-rest)*bl); bw_=b*(.30-.62*L); m_=skia.Path(); m_.moveTo(x-a2*1.3,yy_+bw_*.45); m_.lineTo(x-a2,yy_+bw_*.45); m_.quadTo(x,yy_-bw_*1.1,x+a2,yy_+bw_*.45); m_.lineTo(x+a2*1.3,yy_+bw_*.45); m_.lineTo(x+a*1.3,y+b*1.6); m_.lineTo(x-a*1.3,y+b*1.6); m_.close(); cv.clipPath(m_,doAntiAlias=True)
+            cv.drawPath(q,P((255,255,255))) if bl>.05 else None
             cv.drawPath(q,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([skia.Point(0,y-b),skia.Point(0,y+b)],[skia.Color(150,150,190,150),skia.Color(255,255,255,0),skia.Color(255,226,216,70)],[0,.42,1])))
             px,py=x+look[0]*a*.55,y+look[1]*b*.50+b*.10*bl; r=a*E[2]*pup; R_=r*1.56; hi=tuple(min(255,int(v*1.35+46)) for v in iris)
             cv.drawCircle(px,py,R_,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(skia.Point(px,py+R_*.45),R_*1.5,[skia.Color(*hi),skia.Color(*iris),skia.Color(*dk(iris,.55))],[0,.55,1])))
@@ -71,12 +74,12 @@ def draw(skin=(250,204,168),brow=(110,64,40),iris=(92,56,34),mood='scared',mo='g
             cv.drawOval(skia.Rect.MakeLTRB(x-a*1.05,y-b*1.25,x+a*1.05,y-b*.62),P((60,40,90),0,46))
             if mood=='angry': cv.drawPath(path((x-sx*a*1.4,y-b*.05),(x+sx*a*1.4,y-b*1.0,0),(x+sx*a*1.4,y-b*2,0),(x-sx*a*1.4,y-b*2,0)),P(skin))
             cv.restore()
-        yl=y-b+2*b*L; bow=b*(.30-.62*L)                                     # curved lid: arches when open, cups when closed
+        yl=y-b+2*b*(rest+(.55-rest)*bl if bl>.05 else L); bow=b*(.30-.62*L)                                     # curved lid: arches when open, cups when closed
         lid=skia.Path(); lid.moveTo(x-a2*1.0,yl+bow*.45); lid.quadTo(x,yl-bow*1.1,x+a2*1.0,yl+bow*.45)
-        if L>.02:
+        if L>.02 and bl<=.05:
             k_=skia.Path(lid); k_.lineTo(x+a*1.3,y-b*1.5); k_.lineTo(x-a*1.3,y-b*1.5); k_.close(); cv.save(); cv.clipPath(q,doAntiAlias=True); cv.drawPath(k_,P(lidc)); cv.drawPath(path((x-a*.9,yl+bow*.45-b*.20),(x,yl-bow*1.1-b*.24,x+a*.9,yl+bow*.45-b*.20)),P(dk(skin,.76),6,int(150*min(1,L*2.4)))); cv.restore()
         if L<.93:                                                            # outline: heavy lashes on top, thin below
-            top_=max(y-b,yl-b*.10); cv.save(); cv.clipRect(skia.Rect.MakeLTRB(x-a*1.5,top_ if L>rest+.03 else y-b*1.3,x+a*1.5,y+b*1.4)); cv.drawPath(q,P(lash,11)); cv.restore()
+            top_=max(y-b,yl+(b*.12 if bl>.05 else -b*.10)); cv.save(); cv.clipRect(skia.Rect.MakeLTRB(x-a*1.5,top_ if L>rest+.03 else y-b*1.3,x+a*1.5,y+b*1.4)); cv.drawPath(q,P(lash,11)); cv.restore()
         if L<=rest+.03:
             top=skia.Path(); top.addArc(skia.Rect.MakeLTRB(x-a,y-b,x+a,y+b),198,144); cv.drawPath(top,P(lash,17))
         if L>.06 or L>rest+.03: cv.save(); L<.93 and cv.clipPath(oval(x,y,a+7,b+7),doAntiAlias=True); cv.drawPath(lid,P(lash,17)); cv.restore()
