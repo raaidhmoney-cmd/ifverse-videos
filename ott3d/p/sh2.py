@@ -264,7 +264,11 @@ def meter(g):
     for s_,i in (('E',0),('1/4',10),('1/2',20),('3/4',30),('F',40)): a=math.radians(-35+i*6.25); o_=text(s_,(math.cos(a)*.145,.036,math.sin(a)*.145-.018),.052 if len(s_)>1 else .065,(rd if s_=='E' else wh),g,(90,0,180)); o_.visible_shadow=False
     o_=text('FUEL',(0,.038,.058),.058,wh,g,(90,0,180)); o_.visible_shadow=False; text('QUANTITY',(0,.014,-.115),.026,wh,g,(90,0,180))
     lm,lmp=glow((255,150,30),.4); g.add(box((0,.012,-.172),(.19,.012,.052),lm,bev=.008))
-    nd=Rig(g); nd.add(beam((0,.032,0),(.222,.032,0),.020,am,h=.008),beam((-.055,.032,0),(0,.032,0),.030,am,h=.008)); g.add(cyl((0,.02,0),(0,.052,0),.034,blk,seg=32),ball((0,.052,0),.014,sil,None))
+    nd=Rig(g)
+    if os.environ.get('NDL'):
+        nm=mat((255,120,20),0,rough=.4,emit=1.6); o1=beam((0,.042,0),(.232,.042,0),.026,nm,h=.012); o2=beam((-.062,.042,0),(0,.042,0),.040,nm,h=.012); o1.visible_shadow=False; o2.visible_shadow=False; nd.add(o1,o2)
+    else: nd.add(beam((0,.032,0),(.222,.032,0),.020,am,h=.008),beam((-.055,.032,0),(0,.032,0),.030,am,h=.008))
+    g.add(cyl((0,.02,0),(0,.052,0),.034,blk,seg=32),ball((0,.052,0),.014,sil,None))
     return nd,lmp
 def windscreen():
     """the front of the same cockpit (instrument panel + windows), only seen by cameras that look forward"""
