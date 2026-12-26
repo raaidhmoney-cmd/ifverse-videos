@@ -132,7 +132,7 @@ export const stageAt = (id: number, t: number, cam: Cam): Stage => {
         if (!got) continue;
         const [bx, by, bz] = toward(wx, 0.9, wz, 0.13); fx(out, { key: `bowl${i % 2}|${i}`, cw: 256, ch: 256, draw: (p) => fxBowl(p, i % 2, WORK[i + 2].skin), x: bx, y: by, z: bz, w: 0.3, h: 0.3 }); }
       if (!wave) { const [bx, by, bz] = toward(HS[0], 0.9, HS[2], 0.13); fx(out, { key: "bowl0", cw: 256, ch: 256, draw: (p) => fxBowl(p, 0), x: bx, y: by, z: bz, w: 0.32, h: 0.32 }); }
-      if (kcup) { const [bx, by, bz] = toward(HS[0] + 1.6, 0.85, HS[2] - 0.9, 0.13); fx(out, { key: "cup", cw: 256, ch: 256, draw: (p) => fxBowl(p, 2, BOSS.skin), x: bx, y: by, z: bz, w: 0.3, h: 0.3 }); }
+      if (kcup) { const [bx, by, bz] = toward(HS[0] + 1.6, 0.87, HS[2] - 0.9, 0.13); fx(out, { key: "cup", cw: 256, ch: 256, draw: (p) => fxBowl(p, 2, BOSS.skin), x: bx, y: by, z: bz, w: 0.42, h: 0.42 }); }
     }
   }
   if (id === 5 || id === 6) { // night at the pool: the hero lifts the sluice, then shivers while the water freezes

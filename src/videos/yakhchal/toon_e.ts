@@ -467,7 +467,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
   } else if (o.hat === "crown") { // king: cloth dome under a pointed gold crown with gems
     const yb = crown + 0.2 * HH, ht = 0.34 * HH, wb = 0.36 * W, gold = "#e8b93a", cloth = o.cap ?? "#f3ede0";
     const [dx, dy] = R([[cx, yb - 0.06 * HH]])[0];
-    p.ell(dx, dy, 0.44 * W, 0.2 * HH, cloth, ow, 180, 360, (a * 180) / Math.PI);
+    p.ell(dx, dy, 0.34 * W, 0.2 * HH, cloth, ow, 180, 360, (a * 180) / Math.PI);
     const pts: P2[] = [...sag(yb, wb).reverse()];
     const N = 5;
     for (let i = 0; i <= 2 * N; i++) { const t = i / (2 * N), x = cx - wb + 2 * wb * t; pts.push([x, yb - (i % 2 === 0 ? ht : ht * 0.45)]); }
