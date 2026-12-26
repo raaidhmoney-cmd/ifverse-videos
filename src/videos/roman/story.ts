@@ -17,7 +17,7 @@ export const CTA_AT = 2.0; // shot-20-local seconds where "Comment" starts
 const DEF: Record<number, [Light, ShotDef["era"], number, number]> = {
   1: ["day", "build", 55, 32], 2: ["day", "build", 60, 32], 3: ["day", "build", 40, 40], 4: ["day", "build", 35, 26], 5: ["day", "build", 70, 30], 6: ["day", "build", 120, 40],
   7: ["day", "build", 50, 32], 8: ["day", "build", 40, 32], 9: ["day", "build", 30, 32], 10: ["golden", "build", 140, 16], 11: ["golden", "build", 150, 18], 12: ["overcast", "done", 60, 50],
-  13: ["night", "done", 55, 32], 14: ["night", "done", 55, 32], 15: ["day", "done", 60, 40], 16: ["day", "done", 60, 40], 17: ["overcast", "today", 40, 45], 18: ["golden", "today", 140, 18],
+  13: ["night", "done", 55, 32], 14: ["night", "done", 55, 32], 15: ["day", "done", 60, 40], 16: ["day", "done", 60, 40], 17: ["overcast", "today", 40, 45], 18: ["golden", "today", 172, 30],
   19: ["day", "today", 60, 40], 20: ["golden", "build", 140, 16],
 };
 const SPAN: Record<number, [number, number]> = {};
