@@ -189,8 +189,10 @@ export class World {
       const fl = new THREE.Mesh(new THREE.CircleGeometry(5.2, 48), twoTone(new THREE.MeshLambertMaterial({ color: "#5a4028" }))); fl.rotation.x = -Math.PI / 2; fl.position.set(PIT[0], -7, PIT[2]); R.add(fl);
       const iceM = twoTone(new THREE.MeshLambertMaterial({ color: "#cfeeff", emissive: new THREE.Color(0.18, 0.3, 0.42) }));
       const ig = new THREE.BoxGeometry(1.05, 0.55, 0.75);
-      for (let layer = 0; layer < 5; layer++) for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2 + layer * 0.13, rad = 1.2 + (k % 3) * 1.25;
-        if (rad > 4.5) continue; const b = mesh(ig, iceM, PIT[0] + Math.cos(a) * rad, -7 + 0.28 + layer * 0.57, PIT[2] + Math.sin(a) * rad); b.rotation.y = -a; b.castShadow = false; this.iceBlocks.push(b); R.add(b); }
+      for (let layer = 0; layer < 3; layer++) { const cells: [number, number][] = [];
+        for (let ix = -4; ix <= 4; ix++) for (let iz = -5; iz <= 5; iz++) { const x = ix * 1.16 + (layer % 2) * 0.3, z = iz * 0.86 + (layer % 2) * 0.22; if (Math.hypot(x, z) <= 3.1 - layer * 0.55) cells.push([x, z]); }
+        cells.sort((p1, p2) => Math.hypot(p1[0], p1[1]) - Math.hypot(p2[0], p2[1]));
+        for (const [x, z] of cells) { const bk = mesh(ig, iceM, PIT[0] + x, -7 + 0.28 + layer * 0.56, PIT[2] + z); bk.castShadow = false; this.iceBlocks.push(bk); R.add(bk); } }
       const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 3.2, 24, 32, 1, true), new THREE.MeshBasicMaterial({ color: "#fff3d0", transparent: true, opacity: 0.14, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
       shaft.position.set(PIT[0], 6, PIT[2]); shaft.layers.set(NOINK); R.add(shaft);
       const pl = new THREE.PointLight("#fff0d0", 30, 30, 1.4); pl.position.set(PIT[0], 12, PIT[2]); R.add(pl);

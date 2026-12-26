@@ -51,9 +51,9 @@ const CAMS: Record<number, CamK> = {
   6: { p0: [HP[0] - 1.6, 1.3, HP[2] - 3.9], p1: [HP[0] - 0.8, 1.5, HP[2] - 3.1], l0: [HP[0] - 0.2, 1.0, HP[2] + 0.6], l1: [HP[0] + 0.05, 1.1, HP[2] + 0.4], fov: 44, ease: (u) => u },
   7: { p0: [POOL[0] + 12.2, 1.3, POOL[2] - 10.0], p1: [POOL[0] + 11.6, 1.35, POOL[2] - 8.9], l0: [POOL[0] + 11.4, 1.0, POOL[2] - 2.9], l1: [POOL[0] + 11.4, 1.05, POOL[2] - 2.9], fov: 50 },
   8: { p0: [PIT[0] + 3.4, 5.8, PIT[2] - 3.6], p1: [PIT[0] + 2.2, 3.6, PIT[2] - 2.5], l0: [PIT[0] - 0.3, -6.2, PIT[2] + 0.4], l1: [PIT[0] - 0.2, -6.4, PIT[2] + 0.3], fov: 52 },
-  9: { p0: [6, 1.2, -24], p1: [12, 9, -34], l0: [-2, 4, -8], l1: [0, 9, 0], fov: 46, ease: eio },
+  9: { p0: [6, 1.2, -24], p1: [12, 9, -34], l0: [-2, 2.5, -8], l1: [0, 6.8, 0], fov: 46, ease: eio },
   10: { p0: [-11.0, 1.9, -12.0], p1: [-9.8, 1.9, -12.2], l0: [-2.1, 1.9, -12.1], l1: [-2.1, 1.9, -12.2], fov: 50 },
-  11: { p0: [MIX[0] - 0.3, 1.75, MIX[2] - 5.6], p1: [MIX[0] - 0.1, 1.6, MIX[2] - 4.6], l0: [MIX[0], 1.2, MIX[2]], l1: [MIX[0], 1.15, MIX[2]], fov: 46 },
+  11: { p0: [MIX[0] - 0.3, 1.75, MIX[2] - 5.6], p1: [MIX[0] - 0.1, 1.6, MIX[2] - 4.6], l0: [MIX[0], 0.78, MIX[2]], l1: [MIX[0], 0.76, MIX[2]], fov: 46 },
   12: { p0: [-14, 2.0, -30], p1: [-18, 4.0, -28], l0: [0, 8, 0], l1: [0, 8.5, 0], fov: 50, ease: (u) => u },
   13: { p0: [HS[0] - 2.8, 1.5, HS[2] - 5.4], p1: [HS[0] - 0.6, 1.45, HS[2] - 4.0], l0: [HS[0] + 0.6, 1.2, HS[2]], l1: [HS[0] + 0.5, 1.2, HS[2]], fov: 42 },
   14: { p0: [HS[0] - 0.8, 1.4, HS[2] - 2.7], p1: [HS[0] - 0.15, 1.45, HS[2] - 2.4], l0: [HS[0] - 0.1, 1.3, HS[2]], l1: [HS[0] - 0.1, 1.32, HS[2]], fov: 42, ease: (u) => u },
@@ -65,14 +65,14 @@ const KEYS: Record<number, [number, V3, V3, number][]> = {
     [0.42, [HD[0] + 0.3, 1.28, HD[2] - 1.55], [HD[0], 1.36, HD[2]], 38],
     [1.0, [HD[0] + 2.4, 3.9, HD[2] - 6.8], [HD[0] - 0.4, 1.6, HD[2] + 2.5], 54]],
   4: [ // "But I have a plan": on his face, then tilt up the giant wall to the winter stars
-    [0.0, [HP[0] + 1.1, 1.3, HP[2] - 3.0], [HP[0], 1.3, HP[2]], 42],
+    [0.0, [HP[0] + 1.9, 1.3, HP[2] - 2.9], [HP[0], 1.3, HP[2]], 42],
     [0.38, [HP[0] + 1.05, 1.25, HP[2] - 3.3], [HP[0], 1.35, HP[2]], 42],
     [1.0, [HP[0] + 1.5, 1.0, HP[2] - 7.6], [HP[0] - 0.9, 5.0, HP[2] + 8], 58]], // pulls back while tilting so he stays whole under the stars
   13: [ // payoff: hero -> the king gets his ice -> the doubters get dessert
     [0.0, [HS[0] + 0.8, 1.45, HS[2] - 5.4], [HS[0] + 0.8, 1.3, HS[2] - 0.6], 52],
     [0.3, [HS[0] + 1.5, 1.5, HS[2] - 3.5], [HS[0] + 1.5, 1.35, HS[2] - 0.8], 38],
     [0.6, [HS[0] + 1.6, 1.5, HS[2] - 3.3], [HS[0] + 1.6, 1.35, HS[2] - 0.8], 37],
-    [0.8, [HS[0] + 0.0, 1.5, HS[2] - 5.3], [HS[0] - 2.0, 1.2, HS[2] - 1.5], 54],
+    [0.8, [HS[0] - 0.2, 1.5, HS[2] - 5.4], [HS[0] - 2.3, 1.2, HS[2] - 1.5], 56],
     [1.0, [HS[0] - 0.5, 1.45, HS[2] - 4.8], [HS[0] - 1.85, 1.2, HS[2] - 1.5], 53]],
 };
 export const camAt = (id: number, f: number): { pos: V3; look: V3; fov: number; roll: number } => {
@@ -98,7 +98,7 @@ export const dofAt = (f: number) => { let i = 0; while (i + 1 < DOF.length && f 
 
 // ---- the cast (original IFVERSE designs) ----
 const HERO_P: Outfit = { jacket: "#4f8fd8", pants: "#f1ead8", boots: "#7a4a2a", hat: "hair", hair: "#5a3420", skin: "#ffe2c2", belt: "#d9a636" } as Outfit;
-const BOSS: Outfit = { jacket: "#6a2a8a", pants: "#efe3c8", boots: "#4a2a1a", hat: "crown", cap: "#f3ede0", skin: "#e8b890", moustache: "#4a2e1c", build: "stout", belt: "#d9a636" } as Outfit;
+const BOSS: Outfit = { jacket: "#6a2a8a", pants: "#efe3c8", boots: "#4a2a1a", hat: "crown", cap: "#5a1f74", skin: "#e8b890", moustache: "#4a2e1c", build: "stout", belt: "#d9a636" } as Outfit;
 const SK = ["#c99067", "#e8b890", "#b57a52", "#d8a070"], SJ = ["#c9a46a", "#7a9a6a", "#a8604a", "#6a7aa8"];
 const WORK: Outfit[] = [0, 1, 2, 3, 4, 5].map((i) => ({ jacket: SJ[i % 4], pants: "#e9dcc0", boots: "#5a3a22", hat: "hair", hair: ["#1b1b24", "#2a1e16", "#3a2618"][i % 3], skin: SK[i % 4], belt: "#7a4a2a", beard: undefined } as Outfit));
 const haJ = (lt: number, sd = 0) => Math.round((0.3 + 0.7 * Math.abs(Math.sin(Math.PI * (lt * 3.1 + sd)))) * 4) / 4;
@@ -115,8 +115,8 @@ export const stageAt = (id: number, t: number, cam: Cam): Stage => {
   if (id === 1 || id === 3) { // hero in the blazing sun with a steaming block of ice
     who(out, cam, 0, HERO_P, HD[0], 0, HD[2], fo({ expr: id === 1 ? (u < 0.4 ? "shock" : "nervous") : "nervous", blink: id === 1 && u < 0.35 ? false : blink, grip: grip(0.95), headTilt: id === 3 ? 0.06 * Math.sin(lt * 6) : 0 }));
     ice(HD[0], 1.0, HD[2], 0.42, (lt * 2) % 1);
-    if (id === 1 || id === 3) fx(out, { key: `sun|${q((lt * 0.8) % 1, 16)}`, cw: 512, ch: 512, draw: (p) => fxSun(p, (lt * 0.8) % 1), x: HD[0] - (id === 3 ? 3.2 : 1.6), y: 4.2, z: HD[2] + 6, w: 3.2, h: 3.2 });
-    for (let i = 0; i < 3; i++) who(out, cam, 10 + i, WORK[i], id === 3 ? HD[0] - 1.7 - i * 0.85 : HD[0] - 4 - i * 2.2, 0, id === 3 ? HD[2] + 1.5 + (i % 2) * 0.5 : HD[2] + 4 + i * 1.5, fo(id === 3 ? { expr: "laugh", blink: false, headTilt: haT(lt, i * 0.3), jaw: haJ(lt, i * 0.37), look: 0.6 } : { expr: "nervous", look: 0.5, blink: (f + i * 9) % 80 < 3 }));
+    if (id === 1 || id === 3) fx(out, { key: `sun|${q((lt * 0.8) % 1, 16)}`, cw: 512, ch: 512, draw: (p) => fxSun(p, (lt * 0.8) % 1), x: HD[0] - (id === 3 ? 3.2 : 1.3), y: id === 3 ? 4.2 : 3.45, z: HD[2] + 6, w: id === 3 ? 3.2 : 1.9, h: id === 3 ? 3.2 : 1.9 });
+    for (let i = 0; i < 3; i++) who(out, cam, 10 + i, WORK[i], id === 3 ? HD[0] - 1.55 - i * 0.68 : HD[0] - 4 - i * 2.2, 0, id === 3 ? HD[2] + 1.5 + (i % 2) * 0.5 : HD[2] + 4 + i * 1.5, fo(id === 3 ? { expr: "laugh", blink: false, headTilt: haT(lt, i * 0.3), jaw: haJ(lt, i * 0.37), look: 0.6 } : { expr: "nervous", look: 0.5, blink: (f + i * 9) % 80 < 3 }));
     if (id === 3 && lt > NOPOW) { const pop = Math.min(1, (lt - NOPOW) / 0.15); const [bx, by, bz] = toward(HD[0] - 0.45, 1.9, HD[2], 0.2); fx(out, { key: "nopower", cw: 384, ch: 384, draw: (p) => fxNoPower(p), x: bx, y: by, z: bz, w: 0.5 * pop, h: 0.5 * pop }); }
   }
   if (id === 2 || id === 13 || id === 14) { // the king (and later the summer feast under the awning)
@@ -140,9 +140,9 @@ export const stageAt = (id: number, t: number, cam: Cam): Stage => {
     who(out, cam, 0, HERO_P, HP[0] + shiver, 0, HP[2], fo({ expr: id === 5 ? "smile" : u > 0.6 ? "grin" : "nervous", blink: id === 6 ? false : blink, grip: undefined, headTilt: id === 6 ? shiver * 2 : 0 }));
   }
   if (id === 8 || id === 9) { // workers carry ice blocks
-    for (let i = 0; i < (id === 8 ? 2 : 4); i++) {
+    for (let i = 0; i < (id === 8 ? 2 : 2); i++) {
       const [x, z] = id === 8 ? [[PIT[0] - 3.2, PIT[2] - 5.6], [PIT[0] + 3.0, PIT[2] - 5.8]][i] : [[-3.2, -18 + i * 1.6 - (u * 2.6) % 1.6], [3.0, -21 + i * 1.6 - (u * 2.6) % 1.6]][i % 2];
-      const zz = id === 9 ? -14.5 - i * 2.4 + u * 1.5 : z;
+      const zz = id === 9 ? -14.2 - i * 1.6 + u * 1.5 : z;
       who(out, cam, 10 + i, WORK[i], id === 9 ? (i % 2 ? 1.2 : -1.2) : x, 0, zz, fo({ mode: id === 9 ? "march" : "stand", phase: (lt * 1.2 + i * 0.25) % 1, expr: "pained", grip: grip(0.95), lift: 40, blink: (f + i * 7) % 80 < 3 }));
       ice(id === 9 ? (i % 2 ? 1.2 : -1.2) : x, 0.97, zz, 0.36, 0.5, WORK[i].skin);
     }
@@ -159,10 +159,10 @@ export const stageAt = (id: number, t: number, cam: Cam): Stage => {
   }
   if (id === 11) { // the recipe: the hero stirs the mud while each ingredient pops in beside the trough
     who(out, cam, 0, HERO_P, MIX[0], 0, MIX[2] + 0.9, fo({ expr: "grin", blink, headTilt: 0.03 * Math.sin(lt * 5) }));
-    const spots: V3[] = [[-0.66, 1.25, -0.4], [-0.56, 1.85, -0.3], [-0.2, 2.25, -0.2], [0.26, 2.25, -0.2], [0.6, 1.85, -0.3], [0.66, 1.15, -0.5]];
-    for (let i = 0; i < 6; i++) { const t0 = [0.06, 0.52, 1.14, 1.72, 2.22, 3.1][i]; if (lt < t0) continue; const pop = Math.min(1, (lt - t0) / 0.18), bounce = 1 + 0.15 * Math.sin(Math.min(1, (lt - t0) / 0.35) * Math.PI);
-      const [dx, dy, dz] = spots[i]; fx(out, { key: `item${i}`, cw: 256, ch: 256, draw: (p) => fxItem(p, i), x: MIX[0] + dx, y: dy, z: MIX[2] + dz, w: (i === 5 ? 0.62 : 0.46) * pop * bounce, h: (i === 5 ? 0.62 : 0.46) * pop * bounce }); }
+    const spots: [number, number][] = [[-0.54, -0.68], [0, -0.68], [0.54, -0.68], [-0.45, -1.75], [0.02, -1.75], [0.47, -1.75]];
+    for (let i = 0; i < 6; i++) { const t0 = [0.06, 0.52, 1.14, 1.72, 2.22, 3.1][i]; if (lt < t0) continue; const pop = Math.min(1, (lt - t0) / 0.18), bounce = 1 + 0.12 * Math.sin(Math.min(1, (lt - t0) / 0.35) * Math.PI);
+      const [dx, dz] = spots[i], sz = (i === 5 ? 0.48 : 0.38) * pop * bounce; fx(out, { key: `item${i}`, cw: 256, ch: 256, draw: (p) => fxItem(p, i), x: MIX[0] + dx, y: sz * 0.36, z: MIX[2] + dz, w: sz, h: sz }); }
   }
-  if (id === 12) { const k = (lt * 1.2) % 1; for (let i = 0; i < 3; i++) fx(out, { key: `heat|${q((k + i / 3) % 1, 20)}`, cw: 512, ch: 512, draw: (p) => fxHeat(p, (k + i / 3) % 1), x: -6 + i * 5.2, y: 7.5 + i * 2.0, z: -12 + i * 0.6, w: 7, h: 7 }); }
+  if (id === 12) { const k = (lt * 1.2) % 1; for (let i = 0; i < 3; i++) fx(out, { key: `heat|${q((k + i / 3) % 1, 20)}`, cw: 512, ch: 512, draw: (p) => fxHeat(p, (k + i / 3) % 1), x: -11.4 + i * 2.6, y: 6.6 + i * 1.7, z: -10 + i * 0.6, w: 5.4, h: 5.4 }); }
   return out;
 };

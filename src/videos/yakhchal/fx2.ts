@@ -85,14 +85,21 @@ export const fxIngredients = (p: Pen, k: number) => {
     const x = 240 + (i % 2) * 420, y = 330 + Math.floor(i / 2) * 330; g.save(); g.translate(x, y); g.scale(appear, appear); g.translate(-x, -y); g.strokeStyle = INK; g.lineWidth = 10; draw(x, y); g.restore();
     if (appear > 0.6) outlineText(g, name, x, y + 130, name.length > 6 ? 50 : 60, "#ffffff"); });
 };
-/** heat waves bouncing off: a red wavy arrow hitting and bending away, 512 x 512 (soft) */
+/** a heat arrow that comes in, hits the dome and bounces away, 512 x 512; k = 0..1 */
 export const fxHeat = (p: Pen, k: number) => {
-  const g = p.g; g.lineCap = "round"; g.lineJoin = "round"; g.globalAlpha = Math.min(1, 2.2 * Math.sin(Math.PI * k));
-  g.strokeStyle = INK; g.lineWidth = 40; g.beginPath();
-  for (let i = 0; i <= 30; i++) { const t = i / 30, x = 40 + t * 380 * Math.min(1, k * 1.6), y = 120 + t * 240 * (t < 0.6 ? 1 : 2 - t / 0.6) + Math.sin(t * 18) * 14; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
-  g.stroke(); g.strokeStyle = "#ff5a2a"; g.lineWidth = 26; g.beginPath();
-  for (let i = 0; i <= 30; i++) { const t = i / 30, x = 40 + t * 380 * Math.min(1, k * 1.6), y = 120 + t * 240 * (t < 0.6 ? 1 : 2 - t / 0.6) + Math.sin(t * 18) * 14; if (i) g.lineTo(x, y); else g.moveTo(x, y); }
-  g.stroke(); g.globalAlpha = 1;
+  const g = p.g; g.lineCap = "round"; g.lineJoin = "round";
+  const A = [40, 70], H = [300, 300], B = [468, 140], head = Math.min(1, k * 1.5);
+  const at = (t: number): [number, number] => { const [s, e, u] = t < 0.6 ? [A, H, t / 0.6] : [H, B, (t - 0.6) / 0.4];
+    const dx = e[0] - s[0], dy = e[1] - s[1], l = Math.hypot(dx, dy), w = Math.sin(u * Math.PI * 4) * 11 * Math.sin(u * Math.PI);
+    return [s[0] + dx * u - (dy / l) * w, s[1] + dy * u + (dx / l) * w]; };
+  const path = () => { g.beginPath(); for (let i = 0; i <= 60; i++) { const [x, y] = at((i / 60) * head); if (i) g.lineTo(x, y); else g.moveTo(x, y); } g.stroke(); };
+  g.globalAlpha = Math.min(1, 2.2 * Math.sin(Math.PI * k));
+  g.strokeStyle = INK; g.lineWidth = 34; path(); g.strokeStyle = "#ff6a1f"; g.lineWidth = 22; path(); g.strokeStyle = "#ffd23a"; g.lineWidth = 8; path();
+  const [x, y] = at(head), [px, py] = at(Math.max(0, head - 0.05)), a = Math.atan2(y - py, x - px);
+  g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = "#ff6a1f"; g.strokeStyle = INK; g.lineWidth = 9; g.beginPath(); g.moveTo(42, 0); g.lineTo(-16, -34); g.lineTo(-6, 0); g.lineTo(-16, 34); g.closePath(); g.fill(); g.stroke(); g.restore();
+  const hit = (head - 0.6) / 0.25;
+  if (hit > 0 && hit < 1) { g.strokeStyle = "#ffffff"; g.lineWidth = 10; for (let i = 0; i < 5; i++) { const b = 0.35 + i * 0.6, r = 28 + hit * 34; g.beginPath(); g.moveTo(H[0] + Math.cos(b) * r, H[1] + Math.sin(b) * r); g.lineTo(H[0] + Math.cos(b) * (r + 24 * (1 - hit)), H[1] + Math.sin(b) * (r + 24 * (1 - hit))); g.stroke(); } }
+  g.globalAlpha = 1;
 };
 /** a bowl of frozen dessert (0 white, 1 rose) or a cup of iced drink (2), 256 x 256 */
 export const fxBowl = (p: Pen, kind: number, skin = "#ffe2c2") => {
