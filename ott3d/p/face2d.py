@@ -52,6 +52,7 @@ def blinkat(t,*at):
     return v
 def draw(skin=(250,204,168),brow=(110,64,40),iris=(92,56,34),mood='scared',mo='grit',look=(0,0),blink=0.,t=0.,fringe=None,mous=None,sweat=0.,hy=0,big=1.,pup=1.,up=0.,tw=0.,jaw=0.,lashes=False,glasses=None,freckles=False,wide=None):
     iris2=iris if isinstance(iris[0],tuple) else (iris,iris); s=skia.Surface(S,S); cv=s.getCanvas(); cv.clear(0); cv.translate(0,hy)
+    iris2=((34,22,22),)*2
     E=dict(scared=(74,84,.40,58,24,1),calm=(62,70,.62,26,0,1),angry=(66,58,.55,8,-24,1),sad=(66,72,.58,34,20,1),happy=(64,72,.64,34,4,1),shock=(80,92,.34,66,10,1))[mood]
     sh=1.3*math.sin(t*51) if mood in('scared','shock') else 0
     for sx in(-1,1): cv.drawPath(oval(500+sx*262,622,52,32),P((255,120,110),0,105))
@@ -67,7 +68,7 @@ def draw(skin=(250,204,168),brow=(110,64,40),iris=(92,56,34),mood='scared',mo='g
                 yy_=y-b+2*b*(rest+(.55-rest)*bl); bw_=b*(.30-.62*L); m_=skia.Path(); m_.moveTo(x-a2*1.3,yy_+bw_*.45); m_.lineTo(x-a2,yy_+bw_*.45); m_.quadTo(x,yy_-bw_*1.1,x+a2,yy_+bw_*.45); m_.lineTo(x+a2*1.3,yy_+bw_*.45); m_.lineTo(x+a*1.3,y+b*1.6); m_.lineTo(x-a*1.3,y+b*1.6); m_.close(); cv.clipPath(m_,doAntiAlias=True)
             cv.drawPath(q,P((255,255,255))) if bl>.05 else None
             cv.drawPath(q,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeLinear([skia.Point(0,y-b),skia.Point(0,y+b)],[skia.Color(150,150,190,150),skia.Color(255,255,255,0),skia.Color(255,226,216,70)],[0,.42,1])))
-            px,py=x+look[0]*a*.55,y+look[1]*b*.50+b*.10*bl; r=a*E[2]*pup; R_=r*1.56; hi=tuple(min(255,int(v*1.35+46)) for v in iris)
+            px,py=x+look[0]*a*.55,y+look[1]*b*.50+b*.10*bl; r=a*E[2]*pup; R_=r*1.56; hi=tuple(int(v*1.3+8) for v in iris)
             cv.drawCircle(px,py,R_,skia.Paint(AntiAlias=True,Shader=skia.GradientShader.MakeRadial(skia.Point(px,py+R_*.45),R_*1.5,[skia.Color(*hi),skia.Color(*iris),skia.Color(*dk(iris,.55))],[0,.55,1])))
             for m in range(18): an=m*2*math.pi/18+.1; cv.drawLine(px+math.cos(an)*r*.95,py+math.sin(an)*r*.95,px+math.cos(an)*R_*.93,py+math.sin(an)*R_*.93,P(dk(iris,.62),3.2,130))
             cv.drawCircle(px,py,R_,P(dk(iris,.42),7)); cv.drawCircle(px,py,r*.88,P(INK)); g1=2.2*math.sin(t*13+i); cv.drawOval(skia.Rect.MakeXYWH(px-r*.98+g1*.4,py-r*1.02,r*.92,r*.80),P((255,255,255))); cv.drawCircle(px+r*.52,py+r*.56,r*.21,P((255,255,255),0,215)); cv.drawPath(path((px-r*.55,py+R_*.70),(px,py+R_*.98,px+r*.55,py+R_*.70)),P((255,255,255),4,90))
