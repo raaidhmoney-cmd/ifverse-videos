@@ -1,0 +1,5 @@
+s=open('world.py').read(); s=s.replace("ball((0,.10,-.82),.30,wh,f.pass_index,(1.1,.42,1),sub=4)","ball((0,.015,-.82),.12,wh,f.pass_index,(1,.12,1),sub=4)"); open('world.py','w').write(s)
+f=open('face2d.py').read(); f=f.replace("if z<.12: continue","if z<.4: continue").replace("cv.drawPath(q,P(INK,11,al))","cv.drawPath(q,P(INK,11*z,al))"); open('face2d.py','w').write(f)
+g=open('hook2.py').read(); g=g.replace("p.root.add(ball((0,-b*.90,p.bh*.83),.066,tie,None,(1,.7,.8)))","0").replace("box((0,-b*1.03,p.bh*.52),(.11,.05,.36)","box((0,-b*.99,p.bh*.62),(.12,.05,.46)"); open('hook2.py','w').write(g)
+h=open('hook3.py').read(); h=h.replace("at((.88,-.98,-.12)","at((.88,-.98,-.07)").replace("box((.88,-1.12,-.36),(.30,.16,.30)","box((.88,-1.16,-.36),(.26,.14,.26)"); open('hook3.py','w').write(h)
+k=open('hook1.py').read(); k=k.replace("((-.55,.0),(.95,1.5))","((-.50,.0),(.95,1.5))"); open('hook1.py','w').write(k)
