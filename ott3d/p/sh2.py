@@ -145,8 +145,10 @@ def sparks(n=70,seed=3):
         for o,p,x,z,k in S_:
             a=(t*2.3*k+p)%1; T_=a*.55; q=Vector(P)+Vector((x*2.2*T_*2,0,(z*5.2*T_-9.8*T_*T_)*.9+.05))+Vector(d)*sp*T_*k; v=Vector((x*2.2,0,z*5-19*T_))+Vector(d)*sp*k; o.location=q if q.z>.02 else (q.x,q.y,.03); sz=.035*k*(1-a)*amt; o.scale=(max(.0005,sz),max(.0005,sz),max(.0005,sz*5)); o.rotation_mode='QUATERNION'; o.rotation_quaternion=v.to_track_quat('Z','Y')
     return f
-def dust(n=26,seed=5,c=(214,198,196)):
-    m,_=glow(c,.25); r=random.Random(seed); S_=[(ball((0,0,0),1,m,7650,(1,1,.8),bump=.18,sub=3),i/n,r.uniform(-1,1),r.uniform(.6,1.4)) for i in range(n)]
+def dust(n=26,seed=5,c=(214,198,196),soft=None):
+    m,_=glow(c,.25)
+    if soft: next(x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED').inputs['Alpha'].default_value=soft   # see-through: no ink line round it
+    r=random.Random(seed); S_=[(ball((0,0,0),1,m,7650,(1,1,.8),bump=.18,sub=3),i/n,r.uniform(-1,1),r.uniform(.6,1.4)) for i in range(n)]
     def f(t,P,amt,d=(0,1,0),sp=7.,sc=1.):
         for o,p,x,k in S_: a=(t*1.4+p)%1; o.location=Vector(P)+Vector((x*(.4+1.8*a)*sc,0,(.1+.9*a*k)*sc))+Vector(d)*sp*a*k; o.scale=(max(.001,(.16+.62*a)*k*(1-a)**.6*amt*sc),)*3
     return f
@@ -155,7 +157,7 @@ def F2():
     def f(t,u):
         b=wt('bang'); q=max(0,t-b); drop=ez(t,b-.16,.18); jolt=math.exp(-q*5)*math.sin(q*34)*(q>0); A.at((0,-((t*30)%12)+6,0))
         J.at((0,-3.0,5.12-.0-2.55*drop+.22*jolt+.5*(1-ez(t,0,.12))),(8.6*drop+1.2*jolt,.8*jolt,180)); ps(t,dict(mood='shock',mo='grit'),dict(mood='scared',mo='grit'),4)
-        sp(t,(0,-3.5,.12),1.35*(q>0),(0,-1,0),12); du(t,(0,-4.2,.1),1.0*(q>0),(0,-1,0),10,1.5); d2(t,(3.6,-20.6,.1),1.0,(0,-1,0),9,1.2)
+        sp(t,(0,-3.5,.12),1.35*(q>0),(0,-1,0),12); du(t,(0,-4.2,.1),0,(0,-1,0),10,1.3); d2(t,(3.6,-20.6,.1),0,(0,-1,0),9,1.0)   # round puffs read as balls: sparks only
         aim(cam,Vector((-8.4+1.6*ez(t,b,.7),6.8-1.4*ez(t,b,.7),1.35))+shake(t,.22*math.exp(-q*4.5)*(q>0)+.02),(-.2,-4.2,2.75-.45*drop),23)
     return f
 def runaway(P,t,base):
