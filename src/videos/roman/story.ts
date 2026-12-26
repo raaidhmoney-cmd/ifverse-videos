@@ -71,7 +71,9 @@ const CAMS: Record<number, CamK> = {
   20: { p0: [-1.0, 1.5, 6.2], p1: [-1.15, 1.5, 5.6], l0: [-1.3, 1.35, 3.4], l1: [-1.3, 1.4, 3.4], fov: 45 },
 };
 export const camAt = (id: number, f: number): { pos: V3; look: V3; fov: number; roll: number } => {
-  const s = SHOTS[id - 1], c = CAMS[id], k = (c.ease ?? eo)((f - s.a) / (s.b - s.a));
+  const s = SHOTS[id - 1], c = CAMS[id], u = clamp01((f - s.a) / (s.b - s.a));
+  // steady glide with soft ends: no lurch after a cut, no dead stop before the next one
+  const k = c.ease === smooth ? 0.3 * u + 0.7 * smooth(u) : 0.65 * u + 0.35 * smooth(u);
   return { pos: L(c.p0, c.p1, k), look: L(c.l0, c.l1, k), fov: c.fov, roll: 0 };
 };
 export type Dof = { f: number; cInf: number; focus?: (f: number) => V3 };
