@@ -11,7 +11,7 @@ def man(shirt,pants,skin=(232,176,132),hair=(70,46,36),style='boy',capc=(52,60,8
 def banner(txt,pos,size=.55,col=(214,40,44)):
     x,y,z=pos; wd=mat((150,96,54),0,rough=.6); w_=size*.62*len(txt)+.3
     box((x,y,z),(w_,.08,size*1.35),mat((250,246,232),0,rough=.6),bev=.06); [cyl((x+q*w_*.42,y+.02,0),(x+q*w_*.42,y+.02,z),.04,wd) for q in(-1,1)]
-    text(txt,(x,y-.06,z-size*.02),size,mat(col,0,rough=.5),None,(90,0,0))
+    text(txt,(x,y-.06,z-size*.02),size,mat(col,0,rough=.5),None,(90,0,0)); SIGNS.append([(x+q*w_/2,y-.07,z+u*size*.66) for q in(-1,1) for u in(-1,1)])
 if NM=='sburn':                                    # "people keep trying to burn it": close on the goat's face, flames climbing
     town(); goat((.6,9.0,0),1.0,22)
     W_=mid((.6,9.0,0),1.0,22)
@@ -21,19 +21,24 @@ if NM=='sburn':                                    # "people keep trying to burn
     aim(cam,(-.6+.2*K,-1.6+1.4*K,2.2+.6*K),(-.9+.2*K,8.0,5.2+.5*K),34)
 elif NM=='sbuild':                                 # 1966: the goat grows while two builders look up
     town(); g_=sm(.2,D*.82); goat((.5,11.0,0),.12+.93*g_,16)
-    for i,(x,sh_,pt) in enumerate((((-1.45),(60,110,190),0),(1.55,(70,150,90),1))):
-        p=man(sh_,(52,58,84),capc=(250,190,40),capb=(250,190,40)); stand(p,(x,.9,abs(math.sin(T*6+i))*.05*(g_>=1)),1.05,(34,-34)[i],arms=(((-.40,-.20,.30+.30*g_),),((.40,-.20,.30+.30*g_),)),lean=-4)
-        p.head((-14*g_,0,(8,-8)[i]),(0,0,br)); p.face('happy' if g_>.75 else 'calm','e' if g_>.75 else 'm',look=((.4,-.5)[i],.5*g_),t=T,blink=bl(.8+i*.4,2.6),up=8*g_)
+    k=sm(D*.66,D*.82); hop=abs(math.sin(T*9))*.10*k; up_=lambda u,v:lerp(u,v,k)
+    A=man((60,110,190),(52,58,84),capc=(250,190,40),capb=(250,190,40))
+    stand(A,(-1.45,.9,hop),1.08,34,arms=((up_((-.28,-.10,.08),(-.42,-.18,.82)),),(up_((.30,-.34,.62+.10*g_+.04*math.sin(T*8)),(.42,-.18,.82)),)),lean=-5-3*g_)
+    A.head((-16*g_,0,8-16*k),(0,0,br)); A.face('happy' if k>.5 else 'calm','e' if k>.5 else 'o',look=(.5,.25+.45*g_),t=T,blink=bl(.8,2.6),up=10*g_)
+    B=Person(style='curly',shirt=(70,150,90),pants=(150,110,70),hair=(34,26,30),skin=(196,136,96),R=.34,bodyh=.60,bodyw=.27,fx=dict(glasses=(60,60,80),mous=(40,28,28)))
+    cl=.05+.09*abs(math.sin(T*12))
+    stand(B,(1.55,.9,abs(math.sin(T*9+1.4))*.05*k),1.02,-34,arms=((up_((-.30,-.10,.06),(-cl,-.40,.46)),),(up_((.06,-.34,.56),(cl,-.40,.46)),)),lean=-3+7*k*math.sin(T*6))
+    B.head((-12*g_+4*math.sin(T*3)*(1-k),7*math.sin(T*2.2),-8),(0,0,br)); B.face('shock' if (k<=.5 and g_>.3) else 'happy','o' if (k<=.5 and g_>.3) else 'smile',look=(-.5,.55*g_),t=T,blink=bl(1.6,3.1),up=8)
     banner('1966',(0,3.2,.55+.0),.62)
     aim(cam,(0,-4.6-.5*K,1.6+.5*K),(0,.6,2.25+.55*K),28)
 elif NM=='sash':                                   # the first goat does not survive: charred frame, smoke of sparks
     town(); goat((.5,10.5,0),1.05,16,burnt=True)
-    for i,(dx,dz) in enumerate(((-1.4,3.6),(.6,4.3),(2.0,3.9),(-.2,2.2),(1.4,1.2))):
-        k_=1-sm(1.0+i*.25,D-.2)
-        if k_>.04: fire3(.5+dx,9.3,dz,1.9*k_+.2,30)
+    for i,loc in enumerate(((-1.5,-1.35,4.3),(.5,-1.35,5.0),(2.1,-1.2,4.4),(-1.9,-1.1,2.2),(1.85,-1.1,1.4))):
+        k_=1-sm(1.0+i*.25,D-.2); q_=onto((.5,10.5,0),1.05,16,loc)
+        if k_>.04: fire3(q_.x,q_.y,q_.z,(1.7,2.0,1.4,.9,.8)[i]*k_+.2,30)
     p=man((60,110,190),(52,58,84),capc=(250,190,40),capb=(250,190,40)); stand(p,(-1.15,.7,0),1.12,38,arms=(((-.36,-.06,-.05),),((.34,-.06,-.05),)),lean=5*sm(.6,1.6))
     p.head((10*sm(.6,1.6),0,-6),(0,0,br-.02*sm(.6,1.6))); p.face('sad','wavy',look=(.6,-.2),t=T,blink=bl(1.2,2.9))
-    banner('NEW YEAR',(-.35,1.5,.35),.22,(52,60,120))
+    banner('NEW YEAR',(.42,.9,.42),.30,(52,60,120))
     aim(cam,(.3-.5*K,-4.2-1.0*K,1.7),(.1,.6,2.5),28)
 elif NM=='sagain':                                 # "so they build another. and another."
     town()
@@ -43,13 +48,19 @@ elif NM=='sagain':                                 # "so they build another. and
     aim(cam,(0,-5.2+.9*K,3.0),(0,1.0,2.55),30)
 elif NM=='stour':                                  # 2001: a tourist with a lighter, sure that it is allowed
     town(); goat((1.3,8.6,0),.92,24)
-    p=man((250,120,60),(70,120,170),skin=(244,190,150),hair=(196,140,70),capc=(40,150,140),capb=(250,246,232)); reach=sm(1.0,2.0)
-    stand(p,(-.55+.30*reach,.55,0),1.14,62,arms=(((-.34,-.10,-.02),),(lerp((.30,-.34,.20),(.22,-.62,.34),reach),)),lean=-6*reach)
-    p.head(lerp((-6,0,-30),(-2,0,4),sm(.7,1.4)),(0,0,br)); p.face('happy','smile' if T<2.2 else 'e',look=(.55,.1),t=T,blink=bl(.5,2.4),up=10)
-    bpy.context.view_layer.update(); h=p.hands[1].o.matrix_world.translation
-    box((h.x+.07,h.y-.05,h.z+.02),(.07,.05,.16),mat((200,208,220),0,rough=.25,metal=.6),bev=.012)
-    if T>1.7: FIRE.append((Vector((h.x+.07,h.y-.08,h.z+.28)),Vector((h.x+.07,h.y-.08,h.z+.10)),.04)); lamp((h.x,h.y-.35,h.z+.3),(255,150,50),.15)[0].energy=14
-    for i,(dx) in enumerate((0,.17)): box((-.62+.30*reach+dx-.1,.86,1.05),(.13,.1,.3),mat((200,60,60),0),bev=.03)
+    p=man((250,120,60),(70,120,170),skin=(244,190,150),hair=(196,140,70),capc=(40,150,140),capb=(250,246,232))
+    wk=sm(0,1.0); reach=sm(1.0,1.9); oh=sm(2.45,2.8)
+    stand(p,(-1.05+.50*wk+.30*reach-.22*oh,.55,.08*math.sin(math.pi*sm(2.45,2.85))),1.14,62,feet=walk(wk*9.4,.17,.09) if wk<1 else ((-.15,0,0),(.13,0,0)),arms=((lerp((-.34,-.10,-.02+.06*math.sin(T*9)*(1-wk)),(-.46,-.22,.52),oh),),(lerp((.30,-.34,.20),(.22,-.58,.34),reach),)),lean=-6*reach+14*oh)
+    p.head(lerp((-6,0,-38),(-3,0,-22),sm(.8,1.5)),(0,0,br)); p.face('shock' if oh>.3 else 'happy','o' if oh>.3 else ('smile' if T<1.9 else 'e'),look=(.55,.1+.3*oh),t=T,blink=bl(.5,2.0),up=10+8*oh)
+    bpy.context.view_layer.update(); h=p.hands[1].o.matrix_world.translation.copy(); p.hands[1].o.scale=(.001,)*3
+    fw=Vector((.86,-.50,0)); c_=h+fw*.07
+    box(tuple(c_+Vector((0,0,.02))),(.085,.085,.22),mat((60,130,230),0,rough=.25),bev=.02); box(tuple(c_+Vector((0,0,.15))),(.075,.07,.05),mat((205,212,224),0,rough=.25,metal=.6),bev=.008)
+    grip(c_+Vector((0,0,-.005)),(0,0,1),-fw,.052,(244,190,150),7891)
+    if T>1.6: FIRE.append((c_+Vector((0,0,.40)),c_+Vector((0,0,.19)),.052)); lamp((c_.x,c_.y-.35,c_.z+.3),(255,150,50),.15)[0].energy=16
+    for i,loc in enumerate(((-.5,-1.35,3.9),(1.1,-1.35,4.6))):
+        g_=sm(2.15+.25*i,3.0+.2*i)
+        if g_>0: q_=onto((1.3,8.6,0),.92,24,loc); fire3(q_.x,q_.y,q_.z,(.5+.9*g_)*(1-.2*i),35)
+    for i,(dx) in enumerate((0,.17)): box((-1.12+.50*wk+.30*reach-.22*oh+dx-.1,.86,1.05+.08*math.sin(math.pi*sm(2.45,2.85))),(.13,.1,.3),mat((200,60,60),0),bev=.03)
     banner('2001',(1.0,1.6,.45),.34)
     aim(cam,(-.1,-3.9+.5*K,1.55),(0,.6,1.95),29)
 elif NM=='sjail':                                  # 18 days in jail
@@ -63,10 +74,16 @@ elif NM=='sjail':                                  # 18 days in jail
         if j<4: beam((bx+j*.11,2.98,bz-.22),(bx+j*.11+.02,2.98,bz+.22),.035,ink_)
         else: beam((bx-.08,2.95,bz-.14),(bx+.41,2.95,bz+.16),.035,ink_)
     text('DAY %d'%n,(0,2.95,4.15),.46,mat((255,214,90),0,emit=.6),None,(90,0,0))
-    p=man((250,130,50),(250,130,50),skin=(244,190,150),hair=(196,140,70),style='bald'); stand(p,(0,.9,0),1.16,0,arms=(((-.27,-.36,.34),),((.27,-.36,.34),)))
-    p.head((6,4*math.sin(T*1.6),0),(0,0,br)); p.face('sad','wavy' if T>1 else 'm',look=(.0,-.1),t=T,blink=bl(.6,2.0,3.0))
-    iron=mat((74,78,100),0,rough=.35,metal=.6)
-    for x in np.arange(-2.4,2.45,.62): cyl((x+.13,.36,0),(x+.13,.36,3.0),.036,iron,7870)
+    p=man((250,130,50),(250,130,50),skin=(244,190,150),hair=(196,140,70),style='bald'); R_=p.R; hm=mat((196,140,70),0,rough=.7)
+    p.neck.add(ball((0,R_*.20,R_*.10),R_*1.03,hm,None,(1.03,.96,1.0),sub=5))
+    p.fk['fringe']=((196,140,70),'boy')
+    sway=.035*math.sin(T*2.1); stand(p,(sway,.82,0),1.16,0,arms=((((-.52-sway)/1.16,-.33,.30),),(((.52-sway)/1.16,-.33,.30),)))
+    p.head((5+5*sm(1.5,2.6),7*math.sin(T*1.7),4*math.sin(T*1.1)),(0,0,br)); p.face('sad','wavy' if T>1 else 'm',look=(.5*math.sin(T*1.3),-.15),t=T,blink=bl(.6,2.0,3.0))
+    bpy.context.view_layer.update(); iron=mat((74,78,100),0,rough=.35,metal=.6)
+    for i,sx in enumerate((-1,1)):
+        z_=p.hands[i].o.matrix_world.translation.z; p.hands[i].o.scale=(.001,)*3
+        grip((sx*.50,.36,z_),(0,0,1),(sx*.25,1,0) ,.040,(244,190,150),7892+i)
+        for k in range(4): x=sx*(.50+.62*k); cyl((x,.36,0),(x,.36,3.0),.036,iron,7870)
     for z in(.12,2.95): cyl((-2.6,.36,z),(2.6,.36,z),.05,iron,7870)
     area((-1.4,-2.2,2.8),(0,.8,1.4),85,2.0); lamp((0,1.8,3.6),(255,220,170),.3)[0].energy=45
     aim(cam,(0,-3.4+.35*K,1.75),(0,.9,2.05),30)
@@ -95,9 +112,9 @@ elif NM=='ssanta':                                 # 2005: Santa and the gingerb
                 if g_>0: fire3(C.x+dx-.2,C.y-1.4,C.z+dz+.7*g_,.5+1.0*g_,35)
     S_.head((-6,8,-26),(0,-.02,.01)); S_.face('angry' if T<rel+.5 else 'happy','smile' if T<rel+.5 else 'e',look=(.65,.45),t=T,blink=bl(.4,2.8))
     g=ginger(); ch=sm(rel+.6,rel+.9); hop=ch*abs(math.sin((T-rel)*7))*.14
-    stand(g,(1.02,.30,hop),.90,-98,arms=((lerp((-.30,-.52,.82),(-.38,-.20,1.0),ch),),(lerp((.36,-.20,.20),(.38,-.20,1.0),ch),))); cuffs(g,(255,252,244))
+    stand(g,(1.02,.30,hop),.90,-98,arms=((lerp((-.30,-.52,.82),(-.05-.12*abs(math.sin(T*11)),-.50,.46),ch),),(lerp((.36,-.20,.20),(.05+.12*abs(math.sin(T*11)),-.50,.46),ch),))); cuffs(g,(255,252,244))
     g.head((-12,-4,34),(0,-.02,.02),1.04); g.face('happy','e',look=(-.6,.4),t=T,up=12,blink=bl(1.5,3.3))
-    banner('2005',(.25,2.6,.3),.30)
+    banner('2005',(.22,2.3,.42),.44)
     area((-1.6,-4,3.2),(0,0,1.4),85,2.0)
 elif NM=='smoney':                                 # 2010: money offered to a guard to walk away
     town(); goat((.2,11.5,0),1.0,14)
@@ -139,7 +156,8 @@ elif NM=='sguard':                                 # fences, cameras, guards
     aim(cam,(-.5+1.0*K,-4.3,1.75),(0,.6,2.45),28)
 elif NM=='sthirty':                                # it has still burned thirty times
     town(); goat((.3,10.5,0),.98,16,burnt=True)
-    for dx,dz,s_ in((-1.3,3.4,1.5),(.8,4.0,1.9),(1.9,3.2,1.2),(0,1.6,1.1)): fire3(.3+dx,9.2,dz,s_*(.85+.15*math.sin(T*9+dx)),32)
+    for loc,s_ in(((-1.5,-1.35,4.2),1.5),((.6,-1.35,5.0),1.9),((2.0,-1.2,4.2),1.2),((-1.9,-1.1,2.0),.85)):
+        q_=onto((.3,10.5,0),.98,16,loc); fire3(q_.x,q_.y,q_.z,s_*(.85+.15*math.sin(T*9+loc[0])),32)
     n=int(1+29*sm(.1,D*.62)); OVER.append(('big',str(n)))
     aim(cam,(0,-4.9+.8*K,1.8),(0,1.0,3.0),29)
 elif NM=='stoday':                                 # this year's goat is still standing

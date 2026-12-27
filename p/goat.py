@@ -76,7 +76,15 @@ def flame(c,s,d=(0,0,1),power=90):
             a=k*2.4+col[1]; o=c+(p*math.cos(a)+q*math.sin(a))*rad*s*.6; cyl(o,o+d*L*s*r.uniform(.5,1.05)+(p*math.cos(a)+q*math.sin(a))*.07*s,rad*s*.42,m,7650,r2=.003,seg=10)
     lamp(tuple(c+Vector((0,-.3,0))),(255,150,50),.2)[0].energy=power
     for i in range(26): t=r.uniform(.2,2.0); ball(c+d*t*s+(p*r.uniform(-.25,.25)+q*r.uniform(-.25,.25))*s,r.uniform(.008,.022)*s,mat((255,190,60),0,emit=5),7650,sub=1)
-FIRE=[]
+FIRE=[]; SIGNS=[]
+def onto(pos,s,yaw,loc): return Vector(pos)+Matrix.Rotation(math.radians(yaw),3,'Z')@(Vector(loc)*s)
+def grip(c,axis,side,rad,col,gid):
+    """closed fist round a bar or lighter: palm on the `side` face, four fingers curled round it, thumb from the other way"""
+    c=Vector(c); a=Vector(axis).normalized(); sd=Vector(side); sd=(sd-a*sd.dot(a)).normalized(); w=a.cross(sd).normalized(); m=mat(col,0,rough=.55); R_=rad+.022
+    ball(c+sd*(rad+.045),.082,m,gid,(1,1,1.2),sub=4)
+    pt=lambda th,off:c+a*off+(sd*math.cos(th)+w*math.sin(th))*R_
+    for k in range(4): tube([pt(math.radians(d),-.060+k*.040) for d in range(0,211,30)],.029,.025,m,gid,seg=10)
+    tube([pt(math.radians(-d),.085) for d in range(0,121,30)],.031,.025,m,gid,seg=10)
 def scr0(p):
     from bpy_extras.object_utils import world_to_camera_view as wv
     bpy.context.view_layer.update(); c=wv(bpy.context.scene,cam,Vector(p)); return Vector((c.x*1080,(1-c.y)*1920))
@@ -208,7 +216,10 @@ def scr(p): c=wv(bpy.context.scene,cam,Vector(p)); return (c.x*1080,(1-c.y)*1920
 fires=[]
 for head,back_,rad in FIRE:
     a_=np.array(scr(head)); b_=np.array(scr(back_)); r_=abs(np.array(scr(head+Vector((0,0,rad))))[1]-a_[1]); fires.append((a_.tolist(),(b_-a_).tolist(),float(np.linalg.norm(b_-a_)*1.5),float(r_*1.25)))
-im=ink(pre,BG,None,rk=.55)[0]; base=qpass.q(post(im)[...,::-1].copy()); base=base if NM=='sjail' else snow2d(base,t=T)
+im=ink(pre,BG,None,rk=.55)[0]; clean=qpass.q(post(im)[...,::-1].copy()); base=clean if NM=='sjail' else snow2d(clean,t=T)
+for cs in SIGNS:                                       # no snowflakes over the lettering
+    P_=np.array([scr(c_) for c_ in cs]); x0,y0=np.maximum(P_.min(0),0).astype(int); x1,y1=P_.max(0).astype(int)
+    k_=base.shape[1]/1080; x0,x1,y0,y1=[int(v*k_) for v in(x0,x1,y0,y1)]; base=base.copy(); base[y0:y1,x0:x1]=clean[y0:y1,x0:x1]
 import flame as FL
 _x=np.arange(256,dtype=np.float32); _y=np.where(_x<150,_x*.97,145.5+(_x-150)*.80)          # soft ceiling: no blown-out snow, sky or faces
 base=cv2.LUT(base,np.clip(_y+.5,0,255).astype(np.uint8))
@@ -231,8 +242,10 @@ if globals().get('F2'):
     fl_=[]
     for c_,s_,ph in F2:
         x_,y_=scr(c_); px=abs(scr(c_+Vector((0,0,1)))[1]-y_); R_=.30*s_*px; L_=1.55*s_*px
-        for k_,(dx,dy,a_,b_) in enumerate(((0,0,1.,1.),(-.75,.55,.62,.66),(.7,.35,.72,.68),(-.3,1.0,.48,.62),(.35,.85,.52,.6))):
-            fl_.append(((x_+dx*R_,y_+dy*R_),(.10*math.sin(ph+k_)+.07*math.sin(T*3+ph+k_),-1.),L_*a_,R_*b_,T+ph+k_*2.1))
+        rn=random.Random(int(ph*100)+11); parts=[(0,0,1.,1.)]+[(rn.uniform(-1.3,1.3),rn.uniform(-.3,1.0),rn.uniform(.32,1.05),rn.uniform(.38,.85)) for _ in range(rn.randint(2,5))]
+        for k_,(dx,dy,a_,b_) in enumerate(parts):
+            pl=1+.22*math.sin(T*(6+k_)+ph*3+k_*2.3)
+            fl_.append(((x_+dx*R_,y_+dy*R_),(.16*math.sin(ph+k_*1.9)+.09*math.sin(T*3+ph+k_),-1.),L_*a_*pl,R_*b_,T+ph+k_*2.1))
     base=FL.draw_many(base,fl_,.55)
 for kind,val in globals().get('OVER',[]):                     # big counting number
     import skia
