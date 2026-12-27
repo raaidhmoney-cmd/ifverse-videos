@@ -18,7 +18,8 @@
 13 TITLE/DESC (studio/PLATFORM_RESEARCH_23Dec.md): YT title = transformation + one specific funny consequence,
   ~45-50 chars, number where natural; IG/FB caption first line <= 40 chars with keywords, 1-2 hashtags only;
   playlist; American English; no real brands/people.
-14 POST TIME: current test 19:01 Colombo; next test weekdays 00:31 / weekends 19:31 (see POST TIME finding).
+14 POST TIME: verdict 27 Dec (provisional): 19:01 never beat 13:31 on any platform -> 13:31 Colombo default (owner
+  decides); next one-change test weekday 00:31. Never two YouTube uploads within the same hour.
 15 JUDGE per platform at 48 h (FB took off after day 1 on Mom) - never call a post dead at 5 h.
 # <<<
 
@@ -90,6 +91,16 @@ moment worth saving/sending (a rewatch gag, a true-life line people tag a siblin
 30. (25 Dec) Never SAY what the picture already showed: line 2 (2-5 s) must bring something new on screen. Puppy "In a box.
    With a bow on my head." with box + bow on screen since 0 s (FB -28 pts at 3.3-5.5 s); Santa "First, the letters." with
    letters flying since 1 s (FB -51 pts at 2.5-5.0 s, worst ever; IG skip 46.7%, worst ever).
+31. (27 Dec) Facebook rewards the parent/grandparent POV with true-life habits: Grandma 5,830 plays (25 h), Mom 5,133, Dad
+   2,381 vs FB median 283; Sister (sibling) 385 and Santa (fantasy) 266 did not. Keep a family/real-life angle in every story.
+32. (27 Dec) No slow one-word beats and never the same word twice on screen: Sister YT -13 pts at 15.9-21.2 s ("Every.
+   Single. Time."), Dad FB -10 at 9.7-12.6 s ("Off. Click. Click. Click.", each word as caption AND tag). ~0.42 s/word.
+33. (27 Dec) The first 3 s (Instagram's skip window) need a curiosity line that adds info and the hero big for all 3 s: a
+   label tag ("DAD MODE: ON", "GRANDMA MODE: ON") + pull-back at 2 s gave IG skip 33.1 / 37.6% (Puppy, wide cut at 3.3 s:
+   35.2%) vs Girl 20.7 / Boy 23.6 / Mom 25.8%. Static hero on a flat wall is worst: Santa YT 53.5% swiped.
+34. (27 Dec) The hero stays in frame through the 2.5-5 s cut. The biggest FB drop came where the hero left the frame:
+   Grandma -13 at 2.8-3.7 s (grandson alone), Dad -12 at 2.9-3.9 s (thermostat close-up), Puppy -16 at 3.3-4.4 s (wide
+   shot, then a white flash without the puppy). Show the first gag on the hero's face.
 
 ## SKIP-CAUSE CHECKLIST (owner 22 Dec 11:04: "save every problem - colour, this, that - never repeat one")
 Every new episode is checked against ALL of these before posting (in LESSONS_CHECK.md). Seen = found on our videos.
@@ -98,7 +109,7 @@ Every new episode is checked against ALL of these before posting (in LESSONS_CHE
 | 1 | Face hidden or small at frame 0 (poof, far camera) | Mom | still at 0.0 s: face clear, >= 1/4 frame width |
 | 2 | Setup-only seconds, no gag before ~10 s | Mom, Sister v1, Sister (posted, 2.6-5.2 s), Ghost (3.9-7.3 s), Santa (2.5-5 s), Puppy (3.3-5.5 s) | first visible gag by 3-4 s, then every 3-4 s |
 | 3 | Dark end card / long outro | all to Mom (FB 22->5%) | question chip on the live last scene |
-| 4 | Text repeats the voice | Mom, Sister (8 s) | every tag adds new info |
+| 4 | Text repeats the voice | Mom, Sister (8 s), Grandma ("TOO SKINNY?!", "FULL!!"), Dad ("OFF."/"CLICK." twice) | every tag adds new info |
 | 5 | Clutter: bubbles + captions + labels | Sister v1, Sister (8 s, 48-52 s) | one text layer at a time |
 | 6 | Prop/set not readable (car not a car) | Sister v1 | each set/prop recognisable in 1 s at phone size |
 | 7 | Wrong or mismatched voices | Sister v1 | voice fits age/sex; one voice per character all episode |
@@ -113,11 +124,13 @@ Every new episode is checked against ALL of these before posting (in LESSONS_CHE
 | 17 | Static first 2-3 s (hero just stands) | Santa 23 Dec | something moves/lands by 1 s, gag by 2-3 s |
 | 13 | Same look as the last episode | rule 13 house | new world, new first frame |
 | 18 | Spoiler tag: text gives the punchline before its scene ("1 FAKE TEAR = THE REMOTE" at 4 s, fake cry at 9.6 s) | Sister 23 Dec | every tag shows only what is happening now |
-| 19 | Wide or pull-back shot in 1-8 s makes the hero tiny | Sister (13% at 2 s), Ghost (10% at 4 s), Puppy (16% at 3 s), Santa (~15% at 3.7 s) | face >= 1/4 width in every still 0-8 s; establishing shots after 8 s |
+| 19 | Wide or pull-back shot in 1-8 s makes the hero tiny | Sister (13% at 2 s), Ghost (10% at 4 s), Puppy (16% at 3 s), Santa (~15% at 3.7 s), Dad + Grandma (~10% at 2 s; IG skip 33/38%), Teacher (12% at 2.5 s, queued) | face >= 1/4 width in every still 0-8 s; establishing shots after 8 s |
 | 20 | Text pile-up on the last scene (caption + chip + "send this" tag) | Sister 48-52 s, Puppy end card (5 items) | chip alone on the last scene |
 | 21 | Voice says what the picture already showed (no new info at 2-5 s) | Puppy 3-5 s, Santa 2.5-5 s (25 Dec) | line 2 brings a NEW thing on screen |
-| 22 | White flash/whip frame without the hero in the first 8 s | Puppy 5.5 s | hero visible in every still 0-8 s |
-| 23 | Slow one-word beats on a flat background ("Every. Single. Time.") | Sister 16-18 s (YT -13 pts) | ~0.42 s/word; background with depth |
+| 22 | Hero out of frame in the first 8 s (white flash, object close-up, other character alone) | Puppy 5.5 s, Dad 2.9-5 s thermostat (FB -12), Grandma 2.8-3.8 s grandson alone (FB -13) | hero visible in every still 0-8 s (RULE 34) |
+| 23 | Slow one-word beats on a flat background ("Every. Single. Time.") | Sister 16-18 s (YT -13 pts), Dad 9.7-12.6 s "Click. Click. Click." (FB -10) | ~0.42 s/word; background with depth (RULE 32) |
+| 24 | Re-cut leaves a line without its noun ("He looked too skinny." after "my grandson came over" was cut) | Grandma 2.7 s (FB -22 in 2.8-4.7 s) | after any cut, watch the new 0-10 s cold: every he/she/it has its person |
+| 25 | Frame-0 text is a label of what we see ("DAD MODE: ON", "GRANDMA MODE: ON", "TEACHER FOR A DAY") | Dad, Grandma (IG skip 33.1/37.6%), Teacher (queued) | frame-0 text asks a question or promises a gag (RULE 33) |
 New causes found by the daily analysis are added here the same day.
 
 ## PROVISIONAL (being tested)
@@ -136,6 +149,16 @@ New causes found by the daily analysis are added here the same day.
   posts (skip 46.7/34%, 0 shares). Cause stays: the 2-8 s hook window + no share moment.
 - POST TIME A/B (25 Dec 15:25): Dad, Grandma, Teacher re-cut the same way; Grandma posts 13:31 Colombo, Dad and Teacher
   19:01. Compare first 24 h per platform (Grandma vs the mean of Dad + Teacher). Owner can move Teacher to 13:31 too.
+  VERDICT 27 Dec (provisional, one clean pair): FB Grandma 13:31 5,830 in 25 h vs Dad 19:01 2,381 in 44 h; IG 1,609 in 25 h
+  vs 1,664 in 44 h; YT no test (Dad's catch-up also went up at 13:37). Week: the 2 biggest FB hits are the 2 13:3x posts
+  (Mom, Grandma); IG 13:3x mean 1,894 vs 19:0x 898; YT no hour effect. 19:01 never won -> 13:31 default; Teacher (19:01,
+  27 Dec) is the last 19:01 point; next test weekday 00:31, one change at a time.
+- YT SAME-MINUTE UPLOADS (27 Dec): Dad (catch-up 13:37) and Grandma (13:36) got 1,575 and 964: same hour, so the gap is
+  content; two Shorts at once may also split one feed test. Untested: never upload two within the same hour.
+- IG CHRISTMAS COLLAPSE (27 Dec): Dad/Grandma back to 1,664/1,609 (normal test). Not skip: Puppy 35.2% ~ Dad 33.1%. Santa/
+  Puppy had 5 hashtags incl. #christmas, long captions, posted 23-24 Dec (Christmas competition?); Dad/Grandma 2 hashtags,
+  short caption. Open; watch Teacher.
+- Countries (YT 20-24 Dec): US 59% stayed / 80% viewed; India 43% stayed, Philippines 53% (Canada outlier gone).
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
 - Search: a title that starts "I Woke Up as a <thing people search>" brings search views: Ghost 288 (21% of its
   views), other Shorts 35-52. Sister's title dropped "I Woke Up as" (23 Dec). Keep the words in every title.
@@ -144,6 +167,24 @@ New causes found by the daily analysis are added here the same day.
   every ~3 s). One video: check the same on Santa and the next ones.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- 27 Dec 15:00, WEEK 21-27 Dec: FB 16,865 plays on 6 new Reels (median 2,626) vs 2,164 on 9 last week (median 272) = grew
+  ~10x per post (3 hits: Grandma, Puppy, Dad + Mom); IG median 1,573 vs 1,779, skip median 34% vs 27% = worse; YT median
+  1,268 vs 1,286 = flat (every Short one ~1.0-1.6K test), stayed 56.9% vs 57.9% (4 vs 4 Shorts with data). Subs YT 22->28, IG 63->64, FB 3->7. Report: WEEKLY_REPORT_27Dec.md.
+- 27 Dec 15:00, Grandma (26 Dec 13:36, 25 h): YT 964 (lowest test since 14 Dec); IG 1,609, skip 37.6%, 14.5 s, 1 share, 3
+  saves; FB 5,830 plays = biggest ever (20.6x median), 1,021 replays, hold 5/10 s 78/58%. Left at 2.8-4.7 s (FB -22):
+  cut to the grandson alone (~12% wide) on a plain pink wall, "He looked too skinny." with no "he" (re-cut removed him),
+  caption + "TOO SKINNY?!" tag repeat the voice, 0.9 s silence before the first gag at 4.2 s. 0-2 s: "GRANDMA MODE: ON"
+  label + pull-back to ~10% at 2 s (IG skip). -> RULES 33, 34, causes #24, #25.
+- 27 Dec 15:00, Dad (IG/FB 25 Dec 19:07 = 44 h; YT 26 Dec 13:37 = 25 h): YT 1,575 = best first-day test (provisional); IG
+  1,664, skip 33.1%, 16.2 s, 1 share; FB 2,381 (8.4x), hold 5/10 s 85/70% = best 10-s hold ever. Left at 2.9-3.9 s (FB -12):
+  thermostat close-up without dad, "First, my hand went..."; and 9.7-12.6 s (-10): switch close-ups, "Off. Click. Click.
+  Click." written twice. 0-2 s: "DAD MODE: ON" label, flat blue wall, pull-back at 2 s. -> RULES 32-34.
+- 27 Dec 15:00, Puppy final: YT 1,273, stayed 59.4% (40.6% swiped, at the line), 116% viewed (loops), 0 subs, loss 4.4-5.8 s
+  (167->150%) = same window as FB, end card -25; IG 176 = stuck; FB 2,870: took off on day 2 (674 at 20 h), like Mom.
+- 27 Dec 15:00, Santa YT final: 1,275 views, stayed 46.5% = 53.5% SWIPED (worst ever, over the owner's 40.7% line), 66%
+  viewed. Cause: frame 0-2.5 s static Santa on flat blue sky, no event (causes #16, #17); loss 5.0-6.4 s (-18), end card -19.
+- 27 Dec: subscribers YT 28 (+1), IG 64 (+0), FB 7 (+1). New comment: YT Dad "Why did you name me this dad? Why why why?".
+  0 answers to the last-scene question on Dad/Grandma. YT subs from Shorts 20-24 Dec: Sister 2, Mom 1, Santa 1, Ghost 1.
 - 25 Dec 16:25, NEW STYLE TEST made (owner: "choose a new style, high quality, take time"): cat2 "I Woke Up as My Cat"
   (Cat Part 2), toon2d engine at 4K, full-body characters, lip-synced voices, camera never still, no end card, 33.6 s.
   Files cat2_1440/1080.mp4 + studio/cat2/LESSONS_CHECK.md. In plan.json but NOT scheduled: never post it, and no

@@ -4,7 +4,7 @@ Next week's episodes are made from this file, most-asked first. One line per com
 Colombo time. "id" = last 6 characters of the comment id (YouTube top comments all end the same, so they have none).
 No user names here: this repo is public. Likes are from the day of the last update.
 
-## Most asked, not made yet (updated 23 Dec 2026; accounts on the owner's side are not counted)
+## Most asked, not made yet (checked 27 Dec 2026: no new requests since 22 Dec; accounts on the owner's side are not counted)
 
 | wake up as | viewers | likes | note |
 |---|---|---|---|
@@ -53,6 +53,7 @@ grandpa (1, Old Man made, Grandma posts this week). Puppy (dog) posted 24 Dec.
 | 14 Dec | Instagram | Boy | U can still take a while to get ready. I've taken a while to get ready before | 4 | 464611 |
 | 16 Dec | Instagram | Girl | lipstick on water bottle | 0 | 115899 |
 | 25 Dec | Instagram | Girl | Period cramps | 0 | 065930 |
+| 26 Dec | YouTube | Dad | Why did you name me this dad? Why why why? | 0 | - |
 
 ## Comments that answer "What should I wake up as next?" (count per video, owner's side left out)
 
@@ -70,5 +71,7 @@ grandpa (1, Old Man made, Grandma posts this week). Puppy (dog) posted 24 Dec.
 | Mom (21 Dec, 49 h) | 0 | 0 | 0 |
 | Sister (22 Dec, 20 h) | 0 | 0 | 0 |
 | Santa (23 Dec, 44 h) | 0 | 0 | 0 |
-| Puppy (24 Dec, 20 h) | 0 | 0 | 0 |
+| Puppy (24 Dec, 68 h) | 0 | 0 | 0 |
+| Dad (25 Dec, 44 h) | 0 | 0 | 0 |
+| Grandma (26 Dec, 25 h) | 0 | 0 | 0 |
 | total | 8 | 6 | 0 |

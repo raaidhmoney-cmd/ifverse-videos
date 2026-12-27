@@ -315,3 +315,87 @@ Instagram, Girl, 25 Dec 00:02: "Period cramps" (0 likes) = true-life detail for 
   fixed, Grandma moved to 13:31 Colombo (A/B vs Dad and Teacher at 19:01). Details: GROWTH_PLAN_25Dec.md.
 - New-style test episode made: cat2 "I Woke Up as My Cat" (4K toon engine, full bodies, 33.6 s), NOT posted; waits for
   the owner's OK (studio/cat2/LESSONS_CHECK.md).
+
+## 27 Dec 2026 (Sun), read 14:50-15:05. Newest: Grandma (26 Dec 13:35-13:39, 25.4 h, PROVISIONAL); Dad (IG/FB 25 Dec 19:07, 44 h; YT 26 Dec 13:37, 25.4 h). (No 26 Dec block.)
+YouTube Data API used before Teacher's 19:01 upload: 4 units (playlist, videos, channel, comment threads; no search; RULE 18b).
+Analytics (own quota) has data to 24 Dec only: Dad/Grandma have no swipe/retention numbers yet.
+
+### YouTube: 15,733 views, 28 subscribers (+1 since 25 Dec). Median of 15 = 1,273, no hit (3x = 3,819)
+| Short | views | stayed in feed (engaged/views) | avg viewed | subs | shares | state |
+|---|---|---|---|---|---|---|
+| Grandma (13:36) | 964 at 25 h | no Analytics yet | - | - | - | lowest feed test since 14 Dec = stuck |
+| Dad (13:37, catch-up) | 1,575 at 25 h | no Analytics yet | - | - | - | best first-day test so far (provisional) |
+| Puppy (final) | 1,273 | 59.4% (758/1,276) = 40.6% swiped, AT the 40.7% line | 116% (52 s of 44 s: rewatched) | 0 | 0 | stuck |
+| Santa (final) | 1,275 | 46.5% (525/1,129) = 53.5% SWIPED, worst ever, breaks the 40.7% line | 66% | 1 | 0 | stuck |
+| Sister / Mom | 1,244 / 1,263 | 59.6% / 62.0% | 68% / 57% | 2 / 1 | 0 | stuck |
+Dad and Grandma went up 1 minute apart (Dad catch-up 13:37, Grandma 13:36): same hour, 1,575 vs 964 = content, not time.
+Two Shorts in the same minute may also split one feed test (untested).
+Channel views per day (PT): 21 Dec 1,127, 22 Dec 1,415, 23 Dec 27 (no new Short that day), 24 Dec 2,426 (Santa + Puppy):
+each Short gets ONE ~1.0-1.6K test in its first hours, then the back catalogue earns ~0. Traffic: Shorts feed 97% (Santa
+1,108 of 1,129, Puppy 1,243 of 1,276), search 15-26. Countries 20-24 Dec: US 4,035 views 59.4% stayed 80% viewed; IN 367
+43% stayed; PH 342 53%; GB 226 62%. India and Philippines swipe most.
+Puppy curve (44.4 s): 173% start (loops) -> 167% at 4.4 s -> 150% at 5.8 s (-17, "In a box. With a bow on my head." + white
+flash) -> 99% at 40.4 s -> 74% end (-25 on the blurred end card). Relative retention 0.54-0.66.
+Santa curve (49.5 s): 121% -> 109% at 5.0 s -> 91% at 6.4 s (-18) -> 54% at 32 s -> 22% end (-19 end card). 53.5% swiped =
+lost in the first second: static Santa on a flat blue sky + "1 NIGHT. 1,000,000 LETTERS" (causes #16, #17).
+
+### Instagram: 75,432 views on 15 Reels, 64 followers (+0). Median of 15 = 1,664, hits = Boy, Girl only
+| Reel | views | reach | skip | avg watch | shares | saves | likes |
+|---|---|---|---|---|---|---|---|
+| Grandma (25 h) | 1,609 | 1,240 | 37.6% | 14.5 s (39%) | 1 | 3 | 19 |
+| Dad (44 h) | 1,664 | 1,323 | 33.1% | 16.2 s (42%) | 1 | 0 | 22 |
+| Puppy / Santa (final) | 176 / 214 | 165 / 179 | 35.2 / 47.0% | 10.4 / 13.2 s | 0 / 0 | 0 / 1 | 2 / 5 |
+| Sister / Mom (final) | 1,537 / 2,179 | | 29.9 / 25.8% | 20.4 / 24.7 s | 2 / 2 | 2 / 3 | 46 / 60 |
+| Boy / Girl | 38,737 (+1,219 since 25 Dec, still growing) / 17,518 | | 23.6 / 20.7% | 30.5 / 41.1 s | 60 / 76 | 62 / 46 | |
+Dad and Grandma are back in the normal 1.2-2.2K test (Santa/Puppy got 176-214). But skip 33-38% (Mom 25.8%) and 1 share
+each = no second wave. Santa/Puppy's collapse was NOT skip: Puppy skipped 35.2%, about the same as Dad 33.1%. Difference:
+5 hashtags incl. #christmas, long captions, posted on Christmas Eve/Day; Dad/Grandma 2 hashtags, short caption (untested).
+
+### Facebook: 19,029 plays on 15 Reels, 7 followers (+1). Median of 15 = 283. THREE HITS IN THREE DAYS
+| Reel | plays | x median | replays | avg watch | hold 5 s / 10 s (of 3-s viewers) |
+|---|---|---|---|---|---|
+| Grandma (25 h) | 5,830 = biggest ever | 20.6x | 1,021 | 12.0 s (32%) | 78 / 58% |
+| Dad (44 h) | 2,381 | 8.4x | 510 | 16.7 s (43%) | 85 / 70% (best 10-s hold ever) |
+| Puppy (68 h) | 2,870 (674 at 20 h: took off on day 2 like Mom) | 10.1x | 291 | 10.3 s | 65 / 47% |
+| Mom / Sister / Santa | 5,133 / 385 / 266 | | 505 / 55 / 27 | 13.7 / 15.0 / 4.3 s | 71/54, 73/58, 49/32% |
+0 shares visible, 0 comments. The three parent/grandparent POVs (Mom, Grandma, Dad) are all FB hits; sibling (Sister 385)
+and fantasy (Santa 266) are not.
+
+### Inch by inch (stills from grandma_1080 / dad_1080 at 0, 0.5, 1, 2, 2.8-3.8, 5, 8 s and the drop points)
+Grandma (37.5 s; FB point = 0.94 s): 100% to 2.8 s -> 87% at 3.7 s -> 78% at 4.7 s (-22 in 2 s, biggest) -> 66% at 7.5 s ->
+50% at 15 s -> 32% at 36.5 s -> 27% end (no end card now: last point only -5).
+- 0-1 s: grandma big (head ~30% wide) in a rocking chair, eyes pop at 0.5 s, tag "GRANDMA MODE: ON" = a label of what we see,
+  no question; flat pink polka-dot wall. Voice: premise. 2 s: pull-back, grandma ~10% wide (cause #19).
+- 2.8-3.8 s (biggest loss): cut to the grandson ALONE, small (~12%), on a plain pink wall; voice "He looked too skinny." -
+  the re-cut removed "First, my grandson came over", so "he" is nobody; caption + tag "TOO SKINNY?!" repeat the voice.
+  0.9 s of silence (3.3-4.2 s) before "So I fed him" (first gag 4.2-5.5 s, both ~12% wide, "PLATE #1").
+- 8 s: boy close-up "I'M FULL!" + tag "FULL!!" (repeats the voice again).
+Dad (38.8 s; point = 0.97 s): 100% to 2.9 s -> 88% at 3.9 s (-12, biggest) -> 81% at 5.8 s -> 70% at 9.7 s -> 60% at 12.6 s
+(-10) -> 50% at 18.4 s -> 35% at 37.9 s -> 26% end.
+- 0-1 s: dad big in bed (~28%), eyes pop at 1 s, tag "DAD MODE: ON" (label only), flat pale-blue wall. 2 s: pull-back ~10%.
+- 2.9-5 s (biggest loss): thermostat close-up 74 -> 68 F, dad NOT in the frame, voice "First, my hand went straight to the
+  thermostat" (gag told, not shown on his face); tag "NOBODY TOUCHES IT" adds info (good).
+- 9.7-12.6 s (-10): light-switch close-ups, dad not in frame, slow one-word beats "Off. Click. Click. Click." (0.9 s apart)
+  with each word written TWICE (caption on top + tag below) = cause #23 again (Sister YT -13).
+- Real-life level high (thermostat, lights, "put on a sweater", feeding, forehead video call, secret $20) = why FB pushed them.
+Teacher (posts today 19:01) has the same opening: "TEACHER FOR A DAY" label, pull-back to ~12% at 2.5 s: expect IG skip ~35%.
+
+### Post-time verdict (Sunday), PROVISIONAL: one clean pair, content not equal
+Grandma 13:31 vs Dad 19:01 (same re-cut type): Facebook 5,830 in 25 h vs 2,381 in 44 h; Instagram 1,609 in 25 h vs 1,664 in
+44 h; YouTube no test (both went up at 13:36). Week: the two biggest FB hits are the two 13:3x posts (Mom, Grandma); IG 13:3x
+mean 1,894 vs 19:0x mean 898 (1,600 without the Christmas collapse); YouTube no hour effect (Santa 13:32 = Puppy 19:07).
+19:01 never beat 13:31 on any platform -> recommend 13:31 Colombo as the default from 28 Dec (owner decides; Teacher at 19:01
+today is the last 19:01 point). Next one-change test after that: weekday 00:31.
+
+### Comments
+YouTube, Dad, 26 Dec 17:19: "Why did you name me this dad? Why why why?" (0 likes) = a real kid-to-dad line. Instagram and
+Facebook: none new. 0 answers to the last-scene question on Dad and Grandma (all platforms).
+
+### Changes for next week's 7 episodes (from the numbers above)
+1. Frame 0 text = a curiosity line that adds info, never a label ("DAD MODE: ON", "GRANDMA MODE: ON", "TEACHER FOR A DAY").
+2. No pull-back before 8 s: the hero's face stays >= 1/4 width in every still 0-8 s.
+3. At the 2.5-3 s cut stay ON the hero: no object close-up or other character alone; show the first gag on the hero's face.
+4. No slow one-word beats; never the same word twice on screen (caption + tag).
+5. After any re-cut, watch the new first 10 s cold: every "he/she/it" needs its person on screen or in the voice.
+6. Keep the true-life parent/grandparent angle that Facebook rewards; one line worth tagging Mom/Dad/Grandma in (1 share each now).
+7. Post time 13:31 Colombo (provisional, owner decides). Never upload two Shorts to YouTube within the same hour.
