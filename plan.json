@@ -327,7 +327,11 @@
   "ig_caption": "I woke up as my teacher for one day 🍎\n30 kids, 1 coffee. \"Is this on the test?\" THE teacher voice. \"I don't know, but I love you.\"\n\nSend this to your favorite teacher 🍎 What should I wake up as next?\n\n#iwokeupas #teacher",
   "ig_publish": "2026-12-28 13:31 Colombo",
   "yt_language": "en-US",
-  "recut_note": "Re-cut 25 Dec 15:18 Colombo: removed 4.69-8.19 s (\"I said, open your books. Nobody opened their books.\" in a wide shot without the teacher) and the end card 38.68-41.52 s. 35.2 s. Old files: git history."
+  "recut_note": "Re-cut 25 Dec 15:18 Colombo: removed 4.69-8.19 s (\"I said, open your books. Nobody opened their books.\" in a wide shot without the teacher) and the end card 38.68-41.52 s. 35.2 s. Old files: git history.",
+  "ig_media_id": "18138982306780618",
+  "ig_story_id": "17921237112663715",
+  "fb_video_id": "2627205781082090",
+  "posted_note": "Posted 27 Dec 2026 19:09-19:15 Colombo (post-time test slot 19:01, the last 19:01 point) on Instagram (Reel + Story) and Facebook (Reel, published at once). VERIFY 19:16: Instagram REELS permalink https://www.instagram.com/reel/DhdDeHnOOLK/ (caption exact, shared to feed; Story live); Facebook published true, video_status ready, no copyright match, 26,219,793 bytes received (= teacher_1080). YouTube NOT uploaded yet: the Data API answered quotaExceeded (403) at about 19:07 Colombo on the very first call (uploads list), so nothing was sent to YouTube and no yt_id exists. A send_later in the posting session uploads it on 28 Dec 13:31 Colombo, right after the 13:30 quota reset (uploads list first, never twice). Pre-upload check: teacher_1440 1440x2560 and teacher_1080 1080x1920, h264 30 fps, 35.2 s, aac 48 kHz, -14.1 LUFS, downloaded size and md5 = repo files, stills at 1 s and 17.6 s sharp, no blocks, black or frozen frames. Note: INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH (max_wait 180) never returned (>5 min) although the Reel went live at 19:09; it was confirmed with INSTAGRAM_GET_POST_STATUS (PUBLISHED) and the media list, not published again. Ids above: never post them again."
  },
  "cat2": {
   "yt_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/cat2_1440.mp4",
