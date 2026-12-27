@@ -234,7 +234,7 @@ def G2():
         pl=wt('plane'); R.at((0,(t*19)%6,0)); V.at((.10*math.sin(t*2),2.0-2.4*ez(u),.03*abs(math.sin(t*21))),(0,1.4*math.sin(t*9),3*math.sin(t*2.2))); [w.at(rot=(t*1500,0,0)) for w in V.wh]; du(t,(0,5,.1),0,(0,1,0),6,1.0); bpy.context.view_layer.update(); M=V.o.matrix_world
         p.limbs([M@Vector((.215,-.43,1.52)),M@Vector((.745,-.43,1.52))],None,la=(.30,.30)); q.limbs([M@Vector((-.93,-.55,1.98+.05*math.sin(t*16))),M@Vector((-.30,-.40,1.60))],None,la=(.30,.30))
         for i,k in enumerate((p,q)): k.head((0,7*math.sin(t*6+i),6*math.sin(t*2.6+i)),(0,-.02,.012*math.sin(t*12+i))); k.face('happy',('smile','a')[i] if (t*4+i)%1<.55 else ('e','smile')[i],look=G(t,i,.12),t=t+i*.3,blink=B(t,.4+.3*i,1.5+.1*i),up=8*max(0,math.sin(t*8+i)))
-        aim(cam,Vector((-2.3+.7*ez(u),-6.5+.7*u,1.65))+shake(t,.01),(-.05,.2,1.80),29)
+        sw_=min(1,max(0,(u-.35)/.33)); q.root.at((-.46+.09*(1-sw_*sw_*(3-2*sw_)),.25,1.22),None,.92); bpy.context.view_layer.update(); p.limbs([M@Vector((.215,-.43,1.52)),M@Vector((.745,-.43,1.52))],None,la=(.30,.30)); q.limbs([M@Vector((-.93-.05*(1-sw_),-.55,1.98+.05*math.sin(t*16))),M@Vector((-.30,-.40,1.60))],None,la=(.30,.30)); aim(cam,Vector((-2.3+.7*ez(u)+2.0*(1-sw_*sw_*(3-2*sw_)),-6.5+.7*u,1.65))+shake(t,.01),(-.05,.2,1.80),29)
     return f
 def canhand(sx,m,par):
     """hand clamped on the side of the fuel can: palm on the side face, fingers round the front, thumb behind (can-local coords)"""
