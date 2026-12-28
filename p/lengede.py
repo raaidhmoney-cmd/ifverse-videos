@@ -40,6 +40,13 @@ def layers(x0=16,z_top=0.,y=2.4,skip=None):
         box((0,y,(z0+z1)/2),(x0,1.0,z1-z0-.03),mat(c,.22,1.4,rough=.9),bev=.05)
         for i in range(int(26*x0/16*min(2,(z1-z0)))):
             ball((r2.uniform(-4.5,4.5),y-.52,r2.uniform(z0+.15,z1-.15)),r2.uniform(.05,.16),mat(tuple(min(255,int(v*1.2)) for v in c),.1,2),None,(1.3,.4,1),bump=.3,sub=2)
+def strata(yf,zt,seed=41):
+    """rock layers and stones on the front face of a floor, so the lower picture is never a blank slab"""
+    g=random.Random(seed); z=zt-.3
+    for c,h in (((150,104,70),.65),((120,84,88),.8),((132,112,170),.9),((104,88,140),1.3)):
+        box((0,yf-.04,z-h/2),(16,.06,h-.03),mat(c,.22,1.4,rough=.9),bev=.02)
+        for i in range(int(22*h)+6): ball((g.uniform(-4,4),yf-.1,g.uniform(z-h+.1,z-.1)),g.uniform(.04,.13),mat(tuple(min(255,int(v*1.25)) for v in c),.1,2),None,(1.3,.4,1),bump=.3,sub=2)
+        z-=h
 def chamber(cx,z,w=3.6,h=2.0,y=.9):
     """a dark air pocket cut into the rock; floor at z"""
     back=mat((74,58,96),.24,1.6,rough=.9); edge=mat((150,128,186),.22,1.4,rough=.8)
@@ -115,7 +122,7 @@ if NM=='hook':            # a memorial above, knocking below
 elif NM=='flood':         # Germany 1963: mud and water pour into the mine
     BG=day(); world((100,96,140),.55)
     wd=mat((150,96,54),.14,3); back=mat((148,130,190),.2,1.2,rough=.7)
-    box((0,3.4,2.2),(16,.6,6.4),back,bev=.05); box((0,3.0,4.6),(16,1.6,1.2),mat((120,84,88),.25,1.4),bev=.2); box((0,3.0,6.8),(16,1.6,3.0),mat((184,128,84),.25,1.4),bev=.2); box((0,1.4,-2.0),(16,4.4,4.0),mat((176,160,200),.2,1.4),bev=.1)
+    box((0,3.4,2.2),(16,.6,6.4),back,bev=.05); box((0,3.0,4.6),(16,1.6,1.2),mat((120,84,88),.25,1.4),bev=.2); box((0,3.0,6.8),(16,1.6,3.0),mat((184,128,84),.25,1.4),bev=.2); box((0,1.4,-2.0),(16,4.4,4.0),mat((176,160,200),.2,1.4),bev=.1); strata(-.8,0)
     for x in(-3.0,-.2,2.6): box((x,3.0,1.7),(.24,.24,3.6),wd,bev=.04)
     box((0,3.0,3.6),(16,.3,.26),wd,bev=.04)
     for x in(-1.6,1.3):
@@ -148,7 +155,7 @@ elif NM=='count':         # 129 men underground
 elif NM=='loss':          # most get out; twenty-nine do not
     BG=day(.3+.4*sm(1.9,2.6)); g_=sm(2.0,2.6); world((110,110,160),.6-.25*g_)
     back=mat((92,74,124),.24,1.4,rough=.9); wd=mat((150,96,54),.14,3)
-    box((0,3.0,2.4),(16,.6,8),back,bev=.05); box((0,1.4,-2.0),(16,4.4,4.0),mat((156,138,188),.2,1.4),bev=.1)
+    box((0,3.0,2.4),(16,.6,8),back,bev=.05); box((0,1.4,-2.0),(16,4.4,4.0),mat((156,138,188),.2,1.4),bev=.1); strata(-.8,0)
     if T<2.15:
         # ladder up the shaft, men climbing out into daylight
         box((.7,2.66,3.3),(1.9,.1,6.6),mat((150,200,240),0,emit=.35),bev=.05)
@@ -225,7 +232,7 @@ elif NM=='knock':         # and then... knocking
     aim(cam,(.02*math.sin(T*50)*h,-4.3+.45*K,1.55),(0,.7,1.4),34)
 elif NM=='alive':         # eleven men, alive
     BG=day(); world((100,90,150),.6)
-    chamber(0,0,6.0,3.6,.9); box((0,2.6,2.0),(16,.3,9),mat((104,88,140),.25,1.4),bev=.05); box((0,1.0,-2.6),(16,4,4.5),mat((150,128,186),.22,1.4),bev=.15)
+    chamber(0,0,6.0,3.6,.9); box((0,2.6,2.0),(16,.3,9),mat((104,88,140),.25,1.4),bev=.05); box((0,1.0,-2.6),(16,4,4.5),mat((150,128,186),.22,1.4),bev=.15); strata(-1.0,-.35)
     pipe=mat((196,204,220),0,rough=.25,metal=.7); cyl((0,1.2,3.0),(0,1.2,4.5),.11,pipe)
     joy=sm(.5,1.2)
     cheer=lambda k: (((-.55,-.25,.72+.06*math.sin(T*9+k)),),((.55,-.25,.72+.06*math.cos(T*8+k)),))
