@@ -185,9 +185,9 @@
   },
   "gravity": {
    "publish_at": "2026-12-28T12:55:00Z",
-   "file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/stickman-battles/gravity_ig.mp4",
-   "ig_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/stickman-battles/gravity_ig.mp4",
-   "phonk_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/stickman-battles/gravity.mp4",
+   "file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/stickman-battles/gravity_sfx.mp4",
+   "ig_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/stickman-battles/gravity_sfx.mp4",
+   "phonk_file": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/stickman-battles/gravity_sfx.mp4",
    "cover": "https://raw.githubusercontent.com/raaidhmoney-cmd/ifverse-videos/main/stickman-battles/gravity_cover.jpg",
    "yt_title": "GRAVITY vs RUBBER 🌀🟢 Who Wins? Pick one 👇 #shorts",
    "yt_description": "Gravity vs Rubber… pick your side before it starts! Comment 🌀 or 🟢 👇\nThe winner is revealed at the end 👀\n💬 Tell me who should fight next!\n🔔 Subscribe for a new stickman battle every day.\n▶️ Watch every fight: https://www.youtube.com/playlist?list=PLDB2J76QqGFA\n\n#stickman #stickfight #animation #superpowers #shorts",
@@ -564,5 +564,6 @@
  "youtube_playlist": "PLDB2J76QqGFA",
  "yt_duplicate_private_ignore": [
   "UMqlvBZocEs"
- ]
+ ],
+ "owner_note": "Owner, 29 Dec 2026: no music in any video from now on. Use the *_sfx.mp4 files listed here; never upload or publish the older versions with music."
 }
