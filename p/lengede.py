@@ -132,7 +132,8 @@ elif NM=='flood':         # Germany 1963: mud and water pour into the mine
     torrent(-2.6,3.4,-1.45,lv,2.4,.7); foam(-1.5,2.2,lv,26,.6,.15,9)
     for k,(x0,yy,yaw,sc) in enumerate(((-.55,.5,66,.95),(.6,1.2,62,.92),(-1.6,1.6,70,.9))):
         ph=T*10+k*2.2; sw=math.sin(ph); x=x0+.34*T
-        miner((x,yy,.0+.06*abs(math.cos(ph))),yaw,k,sc,arms=(((-.30,-.25-.2*sw,.45+.25*sw),),((.30,-.25+.2*sw,.45-.25*sw),)),legs=walk(ph,.26,.2),lean=-13,mood='shock',mo='o' if k!=1 else 'e',look=(.3 if k else -.5,.1))
+        yaw=(30,24,36)[k]; m_=miner((x,yy,.0+.06*abs(math.cos(ph))),yaw,k,sc,arms=(((-.64,-.10,.58+.17*sw),),((.64,-.10,.58-.17*sw),)),legs=walk(ph,.26,.2),lean=-10,mood='terror',mo='scream',look=(.0,.1))
+        m_.head((-6,0,-yaw*.72+7*math.sin(T*9+k*2)),(0,0,br)); m_.face('terror','scream',look=(.12*math.sin(T*7+k),.1),t=T,blink=bl(.9+k*.5))
     banner('1963',(1.1,0.0,2.55),.36)
     area((-2,-4,3),(0,1,1),120,2.6)
     shk=.03*math.sin(T*47)*(1-sm(0,1.2))
