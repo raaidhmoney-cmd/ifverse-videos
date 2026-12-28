@@ -70,10 +70,10 @@ def drill(x,y,ztip,spin):
     for k in range(6):
         u=k/6; a=spin+k*2.1; rr=.2*(1-u)+.04; cyl((x+rr*math.cos(a),y+rr*math.sin(a),ztip+.45-u*.38),(x+rr*1.6*math.cos(a+.3),y+rr*1.6*math.sin(a+.3),ztip+.37-u*.38),.035,steel,r2=.003,seg=8)
 def mud_water(level,cx=0,w=16,y=1.4):
-    m=mat((96,128,150),.16,1.2,rough=.25); fm=mat((214,234,244),0,emit=.15); md=mat((140,104,74),.14,1.5,rough=.6)
+    m=mat((34,132,210),.05,1.2,rough=.55); fm=mat((226,248,255),0,emit=.35); md=mat((140,104,74),.14,1.5,rough=.6)
     box((cx,y,level-1.0),(w,3.6,2.0),m,bev=.06)
     for i in range(34):                       # moving ripple lines on the surface
-        x=((i*.83+T*.9)%8)-4; yy=-.3+((i*.618)%1)*2.4; beam((x,yy,level+.012),(x+.32,yy,level+.012),.035,fm,h=.012,g=7650)
+        x=((i*.83+T*.9)%8)-4; yy=-.3+((i*.618)%1)*2.4; beam((x,yy,level+.012),(x+.3,yy,level+.012),.07,mat((150,218,250),0,emit=.3),h=.012,g=7650)
     for i in range(46):                       # foam along the front edge
         x=-3+i*.135; ball((x,-.42,level+.035*math.sin(T*7+i*1.3)),.05+.025*(i%3),fm,7650,(1.3,1,.7),sub=2)
     for i in range(9): ball((((i*1.37+T*.6)%6)-3,-.1+((i*.41)%1)*1.6,level+.02*math.sin(T*5+i)),.1,md,None,(1.3,1,.6),bump=.5,sub=2)
