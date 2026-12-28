@@ -87,6 +87,9 @@ def truck_(pos,s=1.,rot=(0,0,0),col=(60,130,220)):
     for x in(-.7,.6):
         for y in(-.42,.42): B.add(cyl((x,y-.08,.3),(x,y+.08,.3),.24,dk),cyl((x,y-.095,.3),(x,y+.095,.3),.10,mat((214,218,228),0,metal=.4)))
     B.at(pos,rot,s); return B
+def scared_(q,k,yaw,hp=-10):
+    q.head((hp,0,-yaw*.75+8*math.sin(T*9+k*2)),(0,0,br)); q.face('terror','scream',look=(.14*math.sin(T*7+k),.1),t=T+k*.13,blink=bl(.9+k*.6))
+def flail(k): sw=math.sin(T*11+k*2.3); return (((-.64,-.10,.60+.18*sw),),((.64,-.10,.60-.18*sw),))
 def foam(x,y,z,n=14,sp=.6,s=.14,seed=3):
     g=random.Random(seed); m=mat((244,252,255),0,emit=.25)
     for i in range(n):
@@ -109,8 +112,8 @@ if NM=='hook':                    # the whole lake is going down a hole
     B=Rig(); wdm=mat((176,104,56),.16,3); B.add(box((0,0,.12),(2.5,1.25,.28),wdm,bev=.14),box((0,-.64,.34),(2.6,.12,.3),mat((214,40,44),0),bev=.05),box((0,.64,.34),(2.6,.12,.3),mat((214,40,44),0),bev=.05),box((-1.28,0,.34),(.14,1.3,.3),wdm,bev=.05),box((1.28,0,.34),(.14,1.3,.3),wdm,bev=.05))
     B.at((bx,by,bz),(0,5*math.sin(T*6),-12)); foam(bx-1.3,by,bz+.1,16,.7,.13,51); foam(bx+1.3,by,bz+.1,16,.7,.13,52)
     w_=.12*math.sin(T*13)
-    worker_((bx-.66,by-.05,bz+.2),14,(230,110,60),1.18,hp=-26,arms=(((-.62,-.2,.62+w_),),((.62,-.2,.62-w_),)),mood='shock',mo='o',capc=(214,40,44),skin=(190,128,90),look=(.3,0),seed=1)
-    worker_((bx+.66,by+.1,bz+.2),-16,(60,190,110),1.18,hp=-26,arms=(((-.2,-.36,.52),),((.62,-.2,.66-w_),)),mood='shock',mo='o',look=(-.3,.1),seed=2)
+    q_=worker_((bx-.66,by-.05,bz+.2),8,(230,110,60),1.22,arms=flail(1),capc=(214,40,44),skin=(190,128,90),seed=1); scared_(q_,1,8,-24)
+    q_=worker_((bx+.66,by+.1,bz+.2),-8,(60,190,110),1.22,arms=flail(2),seed=2); scared_(q_,2,-8,-24)
     area((-2,-3,5),(0,3,0),90,2.6)
     aim(cam,(0,-5.2+1.6*K,7.6-.8*K),(0,8.4,-.6),28)
 elif NM=='stuck':                 # the drill gets stuck in the rock
@@ -196,7 +199,7 @@ elif NM=='tilt':                  # the rig tips over, the crew runs
     for k,(x0,sh,cc,sk) in enumerate(((1.45,(230,110,60),(214,40,44),(190,128,90)),(.45,(60,110,190),(250,190,40),(232,176,132)),(-.55,(70,150,110),(250,190,40),(232,176,132)))):
         ph=T*11+k*2.1; x=x0-.62*T
         sw=math.sin(ph)
-        worker_((x,3.0,.18+.07*abs(math.cos(ph))),-62,sh,.9,arms=(((-.30,-.25-.2*sw,.45+.25*sw),),((.30,-.25+.2*sw,.45-.25*sw),)),legs=walk(ph,.28,.2),lean=-14,mood='shock',mo='o' if k!=1 else 'e',capc=cc,skin=sk,look=(-.4 if k else .4,.1),seed=k)
+        q_=worker_((x,3.0,.18+.07*abs(math.cos(ph))),-34,sh,.9,arms=flail(k),legs=walk(ph,.28,.2),lean=-10,capc=cc,skin=sk,seed=k); scared_(q_,k,-34)
     area((-3,-2,4),(0,3,1),110,2.5)
     aim(cam,(-.5-.9*K,-4.2,3.2),(.3-.7*K,6,1.75),28,)
 elif NM=='whirl':                 # the whirlpool takes everything, part of an island too
@@ -213,9 +216,12 @@ elif NM=='whirl':                 # the whirlpool takes everything, part of an i
             for o in set(bpy.context.scene.collection.objects)-before:
                 if not o.parent: o.parent=I.o
             I.at((x,y,z+.1),(tl*.6,tl*.8,math.degrees(an)),sc_); foam(x,y,z,20,1.3,.16,21)
-        else: barge((x,y,z-.05),.9*sc_,(tl*.6,-tl,math.degrees(an)+90),(120,86,70) if f=='barge' else (70,110,120)); foam(x,y,z,11,.8,.13,11+i)
+            q_=worker_((x+.1,y-1.0*sc_,z+.28*sc_),0,(230,110,60),1.55*sc_,arms=flail(3),seed=3); scared_(q_,3,0,-24)
+        else:
+            barge((x,y,z-.05),.9*sc_,(tl*.6,-tl,math.degrees(an)+90),(120,86,70) if f=='barge' else (70,110,120)); foam(x,y,z,11,.8,.13,11+i)
+            q_=worker_((x,y-.45*sc_,z+.3*sc_),0,(60,110,190) if f=='barge' else (70,150,110),1.55*sc_,arms=flail(i),seed=i,skin=(232,176,132) if f=='barge' else (190,128,90)); scared_(q_,i,0,-24)
     foam(0,9,-dp+.3,34,1.1,.22,31)
-    aim(cam,(-1.6+3.2*K,-3.6+.8*K,9.2-.9*K),(0,8.6,-.8),28)
+    aim(cam,(-1.6+3.2*K,-3.6+.8*K,9.2-.9*K),(0,8.6,-.8),33)
 elif NM=='canal':                 # the canal runs backwards and pours into the crater
     BG=day(.35); W_=4.2
     wm=mat((56,160,224),.06,1,rough=.4); fm=mat((242,251,255),0,emit=.2); g=mat((92,180,92),.12,.6,rough=.9); cliff=mat((184,128,84),.24,1.2,rough=.9)
@@ -244,8 +250,8 @@ elif NM=='canal':                 # the canal runs backwards and pours into the 
         u=((T*.55+k*.33)%1); y=18-9.2*u
         if y>10.2: box((-.9+k*.9,y,0),(1.0,.22,.2),mat((150,96,54),.2,3),rot=(0,0,k+T*2),bev=.06)
     banner_y=12.2
-    worker_((3.0,10.9,.5),-28,(230,110,60),1.0,arms=(((-.62,-.2,.62),),((.34,-.06,-.05),)),mood='shock',mo='o',look=(-.6,-.3),seed=1,capc=(214,40,44),skin=(190,128,90))
-    worker_((-3.05,10.9,.5),26,(60,110,190),1.0,arms=(((-.26,-.2,.82),),((.26,-.2,.82),)),mood='shock',mo='e',look=(.6,-.3),seed=2)
+    q_=worker_((3.0,10.9,.5+.06*abs(math.sin(T*9))),-20,(230,110,60),1.15,arms=flail(1),seed=1,capc=(214,40,44),skin=(190,128,90)); scared_(q_,1,-20)
+    q_=worker_((-3.05,10.9,.5+.06*abs(math.cos(T*9))),20,(60,110,190),1.15,arms=flail(2),seed=2); scared_(q_,2,20)
     area((-3,0,3),(0,9,-2),260,4)
     aim(cam,(.8-1.6*K,-3.6+.9*K,2.9-.5*K),(0,10.2,-1.9),28)
 elif NM=='escape':                # every miner gets out: the lift brings them up, they cheer

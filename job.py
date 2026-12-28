@@ -8,9 +8,10 @@ ROOT=os.path.dirname(os.path.abspath(__file__))
 def frame(g,out,samples=32,scale=1.0):
     n,i,t,d=F[g]; env=dict(os.environ,T=f'{t:.4f}',D=f'{d:.4f}',ATH='.02')
     subprocess.run([sys.executable,'lake.py',n,out,str(samples),str(scale)],cwd=ROOT+'/p',env=env,check=True,stdout=subprocess.DEVNULL)
-N=30; CH=[list(range(i*len(F)//N,(i+1)*len(F)//N)) for i in range(N)]
+SEL=[g for g,f in enumerate(F) if f[0] in ('hook','whirl','canal')]
+N=10; CH=[SEL[i*len(SEL)//N:(i+1)*len(SEL)//N] for i in range(N)]
 def run(k,outdir):
-    for c in (k,k+10,k+20):
+    for c in (k,):
         mp=f'{outdir}/part_{c:02d}.mp4'
         if os.path.exists(mp): continue
         d=f'{outdir}/p{c:02d}'; os.makedirs(d,exist_ok=True)

@@ -25,10 +25,16 @@ def mouth(cv,kind,x,y,k,t,skin):
         q=skia.Path(); n=40
         for i in range(n+1): u=i/n; X=x-92*w+184*w*u; Y=y+13*w*math.sin(u*4*math.pi+t*16)+10*(2*u-1)**2; (q.moveTo if i==0 else q.lineTo)(X,Y)
         cv.drawPath(q,P(INK,17))
+    elif kind=='scream':                               # wide open, corners dragged down: fear, never a grin
+        W_,H_=104*w,(98+9*math.sin(t*29))*w; X_=x+3*math.sin(t*51)
+        q=path((X_-W_,y+H_*.72),(X_-W_*.82,y-H_*.35,X_-W_*.45,y-H_*.66,X_,y-H_*.66),(X_+W_*.45,y-H_*.66,X_+W_*.82,y-H_*.35,X_+W_,y+H_*.72),(X_+W_*.96,y+H_*1.06,X_+W_*.55,y+H_*.90,X_,y+H_*.90),(X_-W_*.55,y+H_*.90,X_-W_*.96,y+H_*1.06,X_-W_,y+H_*.72)); q.close()
+        cv.drawPath(q,P((86,18,38))); cv.save(); cv.clipPath(q,doAntiAlias=True)
+        cv.drawRect(skia.Rect.MakeLTRB(X_-W_,y-H_,X_+W_,y-H_*.36),P((255,255,255)))
+        cv.restore(); cv.drawPath(q,P(INK,15))
     elif kind=='smile': cv.drawPath(path((x-70*w,y-8),(x,y+44*w,x+70*w,y-8)),P(INK,16))
     elif kind=='m': cv.drawPath(path((x-58*w,y+8),(x,y-10,x+58*w,y+8)),P(INK,16))
     else:                                              # speaking shapes: small, flat on top, teeth and tongue inside
-        W_,H_,te={'a':(82,84,1),'e':(100,52,1),'o':(56,72,0),'u':(38,42,0),'l':(80,58,1),'s':(94,34,2),'f':(78,26,1),'r':(56,44,0)}[kind]; W_*=w; H_*=w; y0=y-H_*.45
+        W_,H_,te={'yell':(112,128,1),'a':(82,84,1),'e':(100,52,1),'o':(56,72,0),'u':(38,42,0),'l':(80,58,1),'s':(94,34,2),'f':(78,26,1),'r':(56,44,0)}[kind]; W_*=w; H_*=w; y0=y-H_*.45
         q=path((x-W_,y0+10*w),(x-W_*.7,y0-8*w,x+W_*.7,y0-8*w,x+W_,y0+10*w),(x+W_*1.02,y0+H_*.9,x+W_*.5,y0+H_*1.25,x,y0+H_*1.25),(x-W_*.5,y0+H_*1.25,x-W_*1.02,y0+H_*.9,x-W_,y0+10*w)); q.close(); cv.drawPath(q,P((96,24,42))); cv.save(); cv.clipPath(q,doAntiAlias=True)
         if te!=2:                                        # a clear tongue: raised pink mound with a centre groove
             cv.drawPath(oval(x,y0+H_*1.20,W_*.70,H_*.60),P((242,112,124))); cv.drawPath(oval(x,y0+H_*1.20,W_*.70,H_*.60),P((168,48,68),6)); cv.drawPath(path((x,y0+H_*.72),(x+3*w,y0+H_*.92,x,y0+H_*1.14)),P((184,58,80),7))
@@ -54,14 +60,14 @@ def blinkat(t,*at):
 def draw(skin=(250,204,168),brow=(110,64,40),iris=(92,56,34),mood='scared',mo='grit',look=(0,0),blink=0.,t=0.,fringe=None,mous=None,sweat=0.,hy=0,big=1.,pup=1.,up=0.,tw=0.,jaw=0.,lashes=False,glasses=None,freckles=False,wide=None):
     iris2=iris if isinstance(iris[0],tuple) else (iris,iris); s=skia.Surface(S,S); cv=s.getCanvas(); cv.clear(0); cv.translate(0,hy)
     iris2=((2,6,20),)*2
-    E=dict(scared=(74,84,.40,58,24,1),calm=(62,70,.62,26,0,1),angry=(66,58,.55,8,-24,1),sad=(66,72,.58,34,20,1),happy=(64,72,.64,34,4,1),shock=(80,92,.34,66,10,1))[mood]
-    sh=1.3*math.sin(t*51) if mood in('scared','shock') else 0
+    E=dict(scared=(74,84,.40,58,24,1),calm=(62,70,.62,26,0,1),angry=(66,58,.55,8,-24,1),sad=(66,72,.58,34,20,1),happy=(64,72,.64,34,4,1),shock=(80,92,.34,66,10,1),terror=(78,90,.24,26,46,1))[mood]
+    sh=(4.0 if mood=='terror' else 1.3)*math.sin(t*51) if mood in('scared','shock','terror') else 0
     for sx in(-1,1): cv.drawPath(oval(500+sx*262,622,52,32),P((255,120,110),0,105))
     ex=128
     for i,sx in enumerate((-1,1)):
         iris=iris2[i]; x,y=500+sx*ex+sh,500; a,b=E[0]*big,E[1]*big; q=oval(x,y,a,b); bl=min(1.,max(0.,blink)); lidc=dk(skin,.955); lash=(46,28,34)
         # a relaxed eye always wears a little lid; fear pulls it away
-        rest={'calm':.16,'happy':.12,'sad':.22,'angry':.10,'scared':.05,'shock':.0}[mood]; L=rest+(1-rest)*bl; wide_=1+.10*math.sin(math.pi*bl); a2=a*wide_
+        rest={'calm':.16,'happy':.12,'sad':.22,'angry':.10,'scared':.05,'shock':.0,'terror':.0}[mood]; L=rest+(1-rest)*bl; wide_=1+.10*math.sin(math.pi*bl); a2=a*wide_
         cv.drawPath(q,P((255,255,255))) if (L<.93 and bl<=.05) else None
         if L<.93:
             cv.save(); cv.clipPath(q,doAntiAlias=True)
@@ -102,6 +108,7 @@ def draw(skin=(250,204,168),brow=(110,64,40),iris=(92,56,34),mood='scared',mo='g
         mouth(cv,mo,500,my+58,.80 if mo!='grit' else .74,t,skin)
         q=path((500,646),(462,612,384,626,344,694),(396,704,452,712,500,684),(548,712,604,704,656,694),(616,626,538,612,500,646)); q.close(); fill(cv,q,mous,14); cv.drawPath(path((500,650),(500,676,0)),P(dk(mous,.7),8))
     else: mouth(cv,mo,500,my,1.,t,skin)
+    if mood=='terror': sweat=1
     for (x,y,o) in ((806,392,0.),(176,430,.5)):
         if sweat>0:
             u=(t*1.15+o)%1; yy=y+120*u*u; al=255; z=min(1,(1-u)*5,u*7);
