@@ -12,7 +12,7 @@ def snow2d(im,n=150,seed=3,t=0.):
 from bpy_extras.object_utils import world_to_camera_view as wv
 bpy.context.view_layer.update()
 def scr(p): c=wv(bpy.context.scene,cam,Vector(p)); return (c.x*1080,(1-c.y)*1920)
-im=ink(pre,BG,None,rk=.55)[0]; clean=qpass.q(post(im)[...,::-1].copy()); base=clean if NM in('mine','stuck') else snow2d(clean,n=0,t=T)
+im=ink(pre,BG,None,rk=.46)[0]; clean=qpass.q(post(im)[...,::-1].copy()); base=clean if NM in('mine','stuck') else snow2d(clean,n=0,t=T)
 _x=np.arange(256,dtype=np.float32); _y=np.where(_x<150,_x*.97,145.5+(_x-150)*.80)
 base=cv2.LUT(base,np.clip(_y+.5,0,255).astype(np.uint8))
 cv2.imwrite(OUT,base,[cv2.IMWRITE_JPEG_QUALITY,95])

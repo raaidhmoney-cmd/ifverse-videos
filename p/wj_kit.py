@@ -80,10 +80,11 @@ def finish(CAP):
     if os.environ.get('AIM'):
         v_=[float(x) for x in os.environ['AIM'].split(',')]; aim(cam,tuple(v_[:3]),tuple(v_[3:6]),v_[6])
     bpy.context.view_layer.update(); d_=cam.matrix_world.to_quaternion()@Vector((0,0,-1)); cam.location=cam.location+d_*float(os.environ.get('DOL','0'))*float(os.environ.get('U','0'))
+    exec(open('wj_cine.py').read(),globals())
     exec(open('finish_lake.py').read())
     g_=cv2.imread(OUT).astype(np.float32)/255
-    g_=np.clip(g_,0,1)**.92
-    hsv=cv2.cvtColor(g_,cv2.COLOR_BGR2HSV); hsv[...,1]=np.clip(hsv[...,1]*1.04,0,1); hsv[...,2]=np.where(hsv[...,2]>.78,.78+(hsv[...,2]-.78)*.62,hsv[...,2]); g_=cv2.cvtColor(hsv,cv2.COLOR_HSV2BGR)
+    g_=np.clip((g_-.5)*1.05+.5,0,1)**1.08
+    hsv=cv2.cvtColor(g_,cv2.COLOR_BGR2HSV); hsv[...,1]=np.clip(hsv[...,1]*.80,0,1); yy_,xx_=np.mgrid[0:hsv.shape[0],0:hsv.shape[1]].astype(np.float32); hsv[...,2]=hsv[...,2]*(1-.22*np.clip(((xx_/hsv.shape[1]-.5)**2*2+(yy_/hsv.shape[0]-.52)**2*1.6)-.12,0,1)); hsv[...,2]=np.where(hsv[...,2]>.78,.78+(hsv[...,2]-.78)*.62,hsv[...,2]); g_=cv2.cvtColor(hsv,cv2.COLOR_HSV2BGR)
     bl_=cv2.GaussianBlur(g_,(0,0),1.6); g_=np.clip(g_+(g_-bl_)*.2,0,1); cv2.imwrite(OUT,(g_*255+.5).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,96])
     from PIL import Image,ImageDraw,ImageFont,ImageFilter
     im_=Image.open(OUT).convert('RGBA'); W_,H_=im_.size; f_=ImageFont.truetype(FONT,int(W_*.062)); xy=(W_/2,H_*.80); words=CAP

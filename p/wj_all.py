@@ -19,7 +19,7 @@ SH=[(0,'wj_hook_anim','',[(0,'Shells are exploding.'),(1.45,'Would you trust a b
 def info(G):
     t=G/12.; i=max(i for i,s in enumerate(SH) if s[0]<=t+1e-6); s=SH[i]; end=SH[i+1][0] if i+1<len(SH) else N/12.
     cap=[c for f,c in s[3] if f<=t+1e-6][-1]; F=G-math.ceil(s[0]*12-1e-6)
-    return s,dict(F=str(max(0,F)),SHOT=s[2],CAP=cap,AIM=s[4],DOL=str(s[5]),U=str(round((t-s[0])/(end-s[0]),4)),BL='1' if G%37 in(20,21) else '0')
+    return s,dict(F=str(max(0,F)),SHOT=s[2],CAP=cap,AIM=s[4],DOL=str(s[5]),U=str(round((t-s[0])/(end-s[0]),4)),SCN='war' if s[1]=='wj_hook_anim' else '',BL='1' if G%37 in(20,21) else '0')
 if __name__=='__main__':
     os.chdir(os.path.dirname(os.path.abspath(__file__)))
     s,env=info(int(os.environ['G'])); os.environ.update(env)
