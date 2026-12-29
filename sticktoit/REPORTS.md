@@ -404,3 +404,140 @@ ranked by views per day):
   31-61% and its shares against 0.
 - YouTube: the owner's answer on the Restrictions column. After 13:30, read the privacy status, region restriction and
   made-for-kids of all five through the Data API (1 unit) before anything else.
+
+---
+
+## 29 Dec 2026 (Tue), read 20:43-21:05 Colombo. Day 9: all seven week-1 Shorts are 2-8 days old; nothing new since 27 Dec
+
+**In one line:** Blindfolded (27 Dec) is the week's clear winner on Facebook: 1,810 plays, 4.5 times the next one,
+because people stayed. 63% got past 3 s (the others 25-43%) and 83% of those were still there at 9 s (the others 45-53%).
+Its frame 0 is the "one wakes in the crowd" picture that leads YouTube this month, the whole picture moves from frame 0,
+and something new happens at 4, 6 and 8 s. It then lost a third of the remaining viewers at 18-21 s, while the two men
+stood still at the door.
+
+**Needs the owner:**
+1. **Nothing has been posted since 27 Dec.** The 28 Dec-3 Jan posting task was switched off on 28 Dec at 04:36, before
+   its first run, and nothing else is scheduled. The week-6 films carry the motivation voice he turned down on 28 Dec,
+   and the new 3D direction has no films yet, so the next post waits for his choice.
+2. **YouTube still shows the Shorts to nobody.** Public counts tonight: 0 on the six 22-27 Dec Shorts, 1 on Who's
+   Draining You. Analytics (data to 26 Dec): 0 views on every day 21-26 Dec, 0 subscribers. The channel-level brake in
+   GROWTH.md is still on; his steps are listed there (verify with another number, Studio > Content > Restrictions,
+   channel "not made for kids").
+3. **The Sunday weekly report was not written on 27 Dec.** Written tonight: WEEKLY_REPORT_2026-12-27.md, with 7 ideas
+   for his approval.
+
+### Daily post check
+No post on 28 or 29 Dec anywhere: Instagram and Facebook list 7 reels, the newest Blindfolded (27 Dec); the YouTube
+public feed lists the same 7. The old daily post task ran on 28 Dec at 06:28, found no week-1 video for that day and
+switched itself off as planned.
+
+### Numbers (Instagram 20:45, Facebook 20:46, YouTube feed 21:00)
+
+Instagram (sticktoit_0o0): 1 follower, 7 reels. Since 25 Dec: +3, 0, 0, +3, 0 views on the first five; Gym Day 1 +1
+since 26 Dec. Every reel stopped after one test of 108-123 accounts.
+
+| | Draining (21) | 11:58 PM (22) | Comparing (23) | Rejected (24) | Salary Day (25) | Gym Day 1 (26) | Blindfolded (27) |
+|---|---|---|---|---|---|---|---|
+| Views / reach | 149 / 119 | 158 / 122 | 131 / 109 | 126 / 108 | 137 / 113 | 137 / 120 | 148 / 123 |
+| Gone in the first 3 s | 40.8% | **31.4%** | 41.3% | **60.4%** | 39.1% | 41.7% | 37.9% |
+| Average watch | 10.8 s (36%) | 13.1 s (55%) | 8.5 s (35%) | 7.1 s (30%) | 10.6 s (44%) | 7.4 s (31%) | 10.6 s (41%) |
+| Likes / comments / shares / saves | 4/0/0/1 | 2/0/0/0 | 2/0/0/0 | 2/0/1/0 | 1/0/0/0 | 4/0/0/1 | 2/0/0/0 |
+
+Facebook (page reels; the brief's connection reads this page):
+
+| | Draining | 11:58 PM | Comparing | Rejected | Salary Day | Gym Day 1 | Blindfolded |
+|---|---|---|---|---|---|---|---|
+| Plays (first plays) | 10 (8) | 289 (259) | 92 (82) | 242 (224) | 21 (17) | 401 (364) | **1,810 (1,425)** |
+| Got past 3 s (about) * | 3 (38%) | 111 (43%) | 34 (41%) | 56 (25%) | 7 (41%) | 137 (38%) | **~900 (63%)** |
+| Of those, still there at 9 s | (3 people) | 45% | 53% | 46% | (7 people) | 45% | **83%** |
+| Average watch | 11.2 s | 6.0 s | 5.3 s | 3.4 s | 6.5 s | 4.6 s | **12.8 s** |
+| Reactions / page follows | 0 / 0 | 2 / 0 | 1 / 1 | 2 / 0 | 0 / 0 | 5 / 0 | 14 / 0 |
+
+\* From post_video_retention_graph (it counts only viewers past 3 s; the count is the number that makes every step a
+whole person). Blindfolded also had 385 replays (21% of its plays; the others 4-37).
+
+YouTube: Data API 403 quotaExceeded at 20:43 (resets 13:30). The public feed (no quota) gives 0, 0, 0, 0, 0, 0 views for
+22-27 Dec and 1 for Who's Draining You. Analytics (separate quota): 0 views on each day 21-26 Dec.
+
+### Where people leave, and why
+
+Stills of Blindfolded and Gym Day 1 at 0-9 s and at their drops; movement = mean picture change per frame (0-255 scale,
+108x192 grey), averaged per second, measured on the repo files. Hard cuts = distinct picture jumps (a transition spread
+over several frames counts once), so the counts differ a little from the 25 Dec table.
+
+| Video | FB past 3 s | FB at 9 s | IG gone in 3 s | Moving 0-3 s | Moving 3-9 s | Hard cuts in 12 s | On screen at 4-9 s |
+|---|---|---|---|---|---|---|---|
+| Blindfolded | **63%** | **83%** | 37.9% | **3.0** | **3.1** | 4 | 4 s rips the blindfold off, 6 s new place (BUSINESS door on a tower), 8 s frees BRO |
+| 11:58 PM | 43% | 45% | 31.4% | 0.9 | 2.1 | 6 | the clock jumps over the same bed |
+| Comparing | 41% | 53% | 41.3% | 0.5 | 0.6 | 4 | chips pile up over a sofa where YOU only sits |
+| Gym Day 1 | 38% | 45% | 41.7% | 1.5 | 1.0 | 5 | 3 s drops 100 KG, 4.5-6.5 s stands in one pose with 5 KG dumbbells |
+| Rejected | 25% | 46% | 60.4% | 0.8 | 0.9 | 7 | stamps at one desk |
+| Salary Day | (7) | - | 39.1% | 0.8 | 1.1 | 3 | cash grabbed 4 times in one shot |
+| Who's Draining You | (3) | - | 40.8% | 0.2 | 0.4 | 0 | the battery drains, nothing else moves |
+
+- **Blindfolded's frame 0** is a grey crowd walking with red blindfolds, one white YOU and a blue BRO among them. It is the
+  "one wakes in the crowd" picture that tops YouTube this month (trends below). The whole crowd walks, so in its first 3 s
+  its picture moves 2 to 15 times more than the others (3.0 against 0.2-1.5), with only 4 hard cuts in 12 s. Something new
+  happens at 4, 6 and 8 s. This is the 25 Dec rule (new place or higher stakes every 2-3 s) working: 83% held at 9 s
+  against 45-53%.
+- Instagram did not reward it the same way: 37.9% gone in 3 s (second after 11:58 PM) and the reach stopped at 123, like
+  every reel.
+- **Gym Day 1**: half of the viewers past 3 s left between 4 and 7 s (99% -> 49%) while YOU stood in one pose with tiny
+  5 KG dumbbells after failing the 100 KG lift. Its frame 0 (gold DAY 1 box, a small YOU between two big 140 KG lifters)
+  hardly moves for 2 s.
+- **The ending.** Blindfolded's payoff (the door opens) comes at 15 s. From 16 to 21 s the two stand still at the door
+  (movement 0.1-0.4). Facebook kept 72% at 16 s and 46% at 21 s: 7.4 points a second at 18-21 s against 1.6 a second at
+  9-16 s. Comparing fell from 35% to 12% at 18-21 s while YOU sat in one pose at the desk (15-20 s) and only the calendar
+  and the badges changed. Gym Day 1 holds its last picture from 18 to 24 s. So once the goal is reached, the film must end.
+
+### Checks on the rest
+- The 22-27 Dec files (reworked 11:58 PM hook, no black edge strips) against Who's Draining You (40.8% at 119 reach):
+  31.4, 41.3, 60.4, 39.1, 41.7 and 37.9%. Only 11:58 PM and Blindfolded beat it.
+- Colour: all seven are dark navy. Blindfolded's frame 0 is among the darkest (33 of 255), while the two brightest
+  (Gym Day 1 58, Rejected 57) did worst on Facebook. Not the cause.
+- Phonk: Gym Day 1 is louder (-5 to -9 dB) than Blindfolded (-8 to -15 dB). Loudness does not decide it.
+- Pace: Blindfolded had only 4 hard cuts in 12 s and held best; Rejected had the most (7) and held worst. Movement inside
+  the shot counts more than the number of cuts.
+- Story and realism: Blindfolded is a picture idea (blindfolds, a tower), not a real room, and still held best on
+  Facebook; 11:58 PM (the viewer's own night) still has the best first 3 s on Instagram. A real moment in frame 0 plus a
+  picture idea that needs no words covers both.
+- Title, tags and time: the same 5 hashtags everywhere; every post went out at 06:28-06:35 Colombo (about 20:00 New York
+  the evening before). Blindfolded went out on a Saturday night US time; Salary Day (21 Facebook plays) on Christmas Eve
+  and Gym Day 1 on Christmas night. The day may change how many people Facebook tries a reel on; it does not explain why
+  Blindfolded's viewers stayed longer.
+- Shares: 1 in 986 Instagram views over 7 reels. Gym Day 1's caption line "Send this to the friend who's scared to start"
+  got 0 shares in 137 views: a caption line alone does not make people send.
+
+### Trends (no searches tonight)
+The Data API quota is spent and the paid search wallet is still empty (the call was refused, nothing charged). Instead:
+the public feeds (free, no quota) of 12 niche channels, latest 15 uploads each, ranked by views per day; "x" = views
+against that channel's median.
+- One wakes in the crowd is still on top, 10 days on: Simply Animated "Don't Follow the Crowd" 65.9M in 10 days
+  (6.6M a day, x16 on a 4.1M median); Simply Wordless "What If You Were the Only One Who Looked Up?" 31.1M in 7.5 days
+  (x652) and "Don't Blindly Follow the Crowd" 7.6M in 8 days (x159); Simply Animated "Cut the strings" 4.0M in 2 days.
+- Also far above their channels: Two Within "Done is better than perfect." 12.0M in 6 days (x850, channel made 23 Dec);
+  SmartMind "Nobody Checked If The Door Was Locked" 9.3M in 6 days (x403); MindFrame Animation "He Wasn't Better. He Just
+  Started Again." 12.5M in 10 days (x12) and "Every Crash Is a Step Closer to Your Goal." 3.2M in its first day.
+- Two-path comparisons beat their channels too, on a smaller scale: Simply Wordless "Discipline vs Ego: What Happens Years
+  Later" 0.4M in 3 days (x8); Mind Frame "Same Goal, Different Mindsets" 0.4M in 8 days (x6).
+- The 4-way "Motivation vs Discipline vs Obsession vs Madness" races (Varkyn) now run at their channel's normal level
+  (x0.5-1.6).
+- Winning titles: a plain statement or one question, 3-8 words, mostly no emoji. Feeds give no length or music. The
+  split-screen format lives mostly on Instagram, which cannot be searched without the wallet.
+
+### Changes made today
+None. YouTube titles, descriptions and tags cannot be changed tonight (quota spent), Instagram captions cannot be edited
+through the API, and rewording the captions of Facebook reels that stopped days ago would test nothing.
+
+### Lessons saved to memory
+1. New: one wakes in the crowd with the whole picture moving from frame 0 and something new every 2 s (Blindfolded) was
+   the best on Facebook by far.
+2. New: a still ending after the payoff loses a third of the remaining viewers in 3-5 s; end within 1-2 s.
+3. New: Instagram never gave any of the 7 reels a second test (31-60% gone in 3 s, 0-1 shares); aim under 25%.
+4. Updated: the 25 Dec 4-9 s lesson (confirmed by Blindfolded against Gym Day 1).
+5. Updated: the 23 Dec shares lesson (a caption send-line alone: 0 shares).
+
+### Check on 31 Dec
+- Whatever posts next: Instagram gone-in-3-s against 31-60%, Facebook past 3 s against 25-63%, Facebook hold at 9 s
+  against 45-83%, and the last 3 s against Blindfolded's still ending.
+- YouTube after 13:30: privacy, restrictions and made-for-kids of the seven through the Data API; Analytics from 27 Dec.
