@@ -22,7 +22,7 @@ cyl((1.68,3.2,0),(1.68,3.2,3.7),.04,mat((96,64,40),0)); ball((1.68,3.2,3.74),.08
 def flag(z0,c):
     V=[(1.66-u*1.15,3.2+.09*math.sin(u*7),z0+dz+.04*math.sin(u*5)) for u in np.linspace(0,1,40) for dz in(-.19,.19)]
     F=[(2*i,2*i+2,2*i+3,2*i+1) for i in range(39)]; me=bpy.data.meshes.new('fl'); me.from_pydata(V,[],F); me.update(); add(me,mat(c,0,rough=.7,emit=.1),7702,smooth=True)
-flag(3.44,(250,248,244)); flag(3.06,(214,44,56))
+if not os.environ.get('AIM','').startswith('.55'): flag(3.44,(250,248,244)); flag(3.06,(214,44,56))
 wd=mat((176,122,70),.2,6); wd2=mat((130,86,50),.15,6)
 def crate(x,y,z,s,yaw):
     c=box((x,y,z),(s,s,s),wd,rot=(0,0,yaw),bev=.03*s)
@@ -106,9 +106,9 @@ def soldier(pos,yaw,look,armsL,armsR,hair,skin,mood='happy',mo='wow',tilt=10):
         for o in h.o.children: o.data.materials.clear(); o.data.materials.append(mat((84,54,36),0,rough=.5))
     return p
 cl_=.11*max(0,math.sin(tt*7))
-soldier((.98,1.15,0),-20,(-.8,.2),(-.08-cl_,-.42,.40),(.08+cl_,-.42,.40),(92,56,34),(236,180,136))
+if not os.environ.get('AIM','').startswith('.55'): soldier((1.14,1.15,0),-20,(-.8,.2),(-.08-cl_,-.42,.40),(.08+cl_,-.42,.40),(92,56,34),(236,180,136))
 area((-2.2,-4,3.6),(0,0,1.6),110,2.0); area((2.6,1.0,3.2),(0,0,1.8),75,1.0,(255,206,150))
-aim(cam,(.12,-6.4,1.30),(.06,0,1.62),53)
+aim(cam,(.14,-6.5,1.30),(.10,0,1.60),47)
 
 def finish(CAP):
     global BG

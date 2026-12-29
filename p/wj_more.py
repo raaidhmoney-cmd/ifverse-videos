@@ -59,7 +59,7 @@ if SHOT=='wrestle':
     for sx in(-1,1):
         sh_=Vector((sx*.38,-.02,1.42)); pw=Vector((sx*.34,-.90,1.20)); el=(sh_+pw)/2+Vector((sx*.26,.04,-.10)); q_=el.lerp(pw,.55)+Vector((0,0,-.14)); fa.append(w_of(bp,bs,byaw,q_))
     person((.60+sw,-.20,0),-58,(fa[1],fa[0]),hip=.60,mood='happy',mo='a',lean=12,tilt=8,feet=((-.20,-.30,0),(.20,.30,0)))
-    person((1.35,2.2,0),-12,((.82,2.0,1.95),(1.92,2.1,1.95)),hair=(150,90,40),skin=(214,156,112),mood='happy',mo='wow')
+    person((1.15,2.2,0),-12,((.66,2.0,1.95),(1.68,2.1,1.95)),hair=(150,90,40),skin=(214,156,112),mood='happy',mo='wow')
     fill_lights(); aim(cam,(.05,-6.7,1.45),(.03,0,1.08),53); finish('and wrestled the men.')
 elif SHOT=='ship':
     day_light(True); BG=sky(((46,92,184),(112,160,226),(255,196,140),(255,214,150)),hor=.55,cl=((230,260,90),(880,330,100)),lo=(176,150,206),hi=(250,238,228))
@@ -74,7 +74,7 @@ elif SHOT=='ship':
     for i in range(7): box((-4.4+i*.8,13.98,4.6),(.45,.05,.6),dk2)
     for x in(-2.4,2.5): cyl((x,3.4,0),(x,3.4,.7),.16,dk2); ball((x,3.4,.72),.2,dk2,None,(1,1,.6),sub=4)
     # no-pets sign: a paw inside a red ring with a bar, no words
-    cx,cy,cz=1.02,1.5,2.42; cyl((cx,cy+.08,0),(cx,cy+.08,cz),.05,mat((96,64,40),0))
+    cx,cy,cz=1.02,1.5,2.68; cyl((cx,cy+.08,0),(cx,cy+.08,cz),.05,mat((96,64,40),0))
     cyl((cx,cy+.02,cz),(cx,cy+.08,cz),.40,wh2,seg=48)
     ring=[(cx+.37*math.cos(a),cy,cz+.37*math.sin(a)) for a in np.linspace(0,math.tau,49)]
     for a,b in zip(ring,ring[1:]): cyl(a,b,.05,rd,seg=12); ball(b,.05,rd,sub=2)
@@ -85,8 +85,8 @@ elif SHOT=='ship':
     bear((-.56,0,0),.70,16,((-.16,-.66,.34),(.16,-.66,.34)),smile='frown',brow=-.085,sit=True,look=.02)
     stop=Vector((.34,-.62,1.36+sn))
     person((.70,-.05,0),-44,(stop,(.98,-.02,.68)),cap=(70,84,120),shirt=(70,84,120),pants=(48,56,88),mood='angry',mo='e',tilt=-4,mous=True)
-    person((-1.22,1.15,0),24,((-1.00,.78,1.22),(-.82,.80,1.22)),hair=(150,90,40),mood='sad',mo='u',tilt=-8)
-    fill_lights(); aim(cam,(.05,-6.8,1.55),(.02,0,1.22),53); finish('No pets allowed\non the ship to war.')
+    person((-1.30,.95,0),24,((-1.08,.58,1.22),(-.90,.60,1.22)),hair=(150,90,40),mood='sad',mo='u',tilt=-8)
+    fill_lights(); aim(cam,(.02,-6.9,1.55),(-.02,0,1.25),48); finish('No pets allowed\non the ship to war.')
 elif SHOT=='zoo':
     day_light(True); BG=sky(((70,128,200),(128,180,232),(188,216,240),(232,226,206)),hor=.55,cl=((200,250,120),(820,330,140),(560,130,80)),lo=(170,170,200),hi=(250,246,238))
     box((0,60,-.1),(400,200,.2),mat((96,154,76),.2,1.2,rough=.95))
@@ -95,12 +95,12 @@ elif SHOT=='zoo':
     rock=mat((142,134,128),.2,2.5,rough=.95)
     ball((-.62,.75,.10),.95,rock,None,(1.15,.9,.42),bump=.16,sub=5); ball((-1.75,1.3,.2),.6,rock,None,(1,1,.7),bump=.2,sub=4)
     wv_=math.sin(tt*6)*.16
-    bear((-.56,.45,.42),.76,14,((-.36,-.60,.62),(.82+wv_,-.34,2.08)),sit=True,grey=True,look=.02)
+    bear((-.66,.45,.42),.76,14,((-.36,-.60,.62),(.82+wv_,-.34,2.08)),sit=True,grey=True,look=.02)
     wd=mat((150,102,62),.2,5,rough=.9)
     for i in range(9):
         x=-1.9+i*.48; box((x,-.55,.30),(.09,.09,.60),wd,bev=.015)
     for z in(.30,.54): box((0,-.55,z),(4.4,.06,.07),wd,bev=.01)
     w2=math.sin(tt*6+1.4)*.12
-    person((.78,-.95,0),-34,((.20+w2,-1.05,1.62),(1.06,-.92,.70)),old=True,hair=(226,226,232),cap=(96,74,56),shirt=(84,100,130),pants=(70,62,58),mood='happy',mo='wow',tilt=8)
-    person((1.18,.55,0),-30,((.90,.25,1.00),(1.50,.35,.70)),old=True,hair=(204,204,212),skin=(226,170,128),cap=(70,80,96),shirt=(140,104,70),pants=(60,60,70),mood='happy',mo='a')
-    fill_lights(); aim(cam,(.14,-7.4,1.8),(.10,0,1.14),52); finish('where old friends\ncame to say hello.')
+    person((.66,-.95,0),-34,((.08+w2,-1.05,1.62),(.94,-.92,.70)),hip=.695,old=True,hair=(226,226,232),cap=(96,74,56),shirt=(84,100,130),pants=(70,62,58),mood='happy',mo='wow',tilt=8)
+    person((1.56,.05,0),-28,((1.28,-.25,1.00),(1.72,-.15,.70)),hip=.695,old=True,hair=(204,204,212),skin=(226,170,128),cap=(70,80,96),shirt=(140,104,70),pants=(60,60,70),mood='happy',mo='a')
+    fill_lights(); aim(cam,(.22,-7.5,1.8),(.23,0,1.14),41); finish('where old friends\ncame to say hello.')
