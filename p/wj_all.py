@@ -12,7 +12,7 @@ SH=[(0,'wj_hook_anim','',[(0,'Shells are exploding.'),(1.45,'Would you trust a b
  (S[3],'wj_more','ship',[(S[3],'Then came a problem.'),(S[3]+1.25,'No pets allowed\non the ship to war.')],'',.6),
  (S[4],'wj_salute','',[(S[4],'So the army enlisted him,')],'',.5),
  (m4,'wj_salute','',[(m4,'with a rank, a number,\nand a paybook.')],'.45,-3.7,1.28,.22,-.8,1.22,58',.3),
- (S[5],'wj_hook_anim','war',[(S[5],'At Monte Cassino,'),(S[5]+1.4,'soldiers saw him\ncarrying ammunition.')],'1.7,-6.15,1.75,.22,0,1.42,49',.5),
+ (S[5],'wj_hook_anim','war',[(S[5],'At Monte Cassino,'),(S[5]+1.4,'soldiers saw him\ncarrying ammunition.')],'1.7,-6.15,1.75,.22,0,1.42,43',.5),
  (S[6],'wj_salute','',[(S[6],'He was promoted\nto Corporal.')],'.9,-4.1,1.95,.1,-.3,1.72,60',.45),
  (S[7],'wj_more','zoo',[(S[7],'His last home was\na zoo in Scotland,'),(S[7]+2.3,'where old friends\ncame to say hello.')],'',.7),
  (S[8],'wj_salute','',[(S[8],'Follow for more true stories\nthat sound fake.')],'',.4)]
