@@ -82,9 +82,9 @@ def finish(CAP):
     bpy.context.view_layer.update(); d_=cam.matrix_world.to_quaternion()@Vector((0,0,-1)); cam.location=cam.location+d_*float(os.environ.get('DOL','0'))*float(os.environ.get('U','0'))
     exec(open('finish_lake.py').read())
     g_=cv2.imread(OUT).astype(np.float32)/255
-    g_=np.clip((g_-.5)*1.03+.5,0,1)
-    hsv=cv2.cvtColor(g_,cv2.COLOR_BGR2HSV); hsv[...,1]=np.clip(hsv[...,1]*.95,0,1); hsv[...,2]=np.where(hsv[...,2]>.78,.78+(hsv[...,2]-.78)*.62,hsv[...,2]); g_=cv2.cvtColor(hsv,cv2.COLOR_HSV2BGR)
-    bl_=cv2.GaussianBlur(g_,(0,0),1.6); g_=np.clip(g_+(g_-bl_)*.45,0,1); cv2.imwrite(OUT,(g_*255+.5).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,96])
+    g_=np.clip(g_,0,1)**.92
+    hsv=cv2.cvtColor(g_,cv2.COLOR_BGR2HSV); hsv[...,1]=np.clip(hsv[...,1]*1.04,0,1); hsv[...,2]=np.where(hsv[...,2]>.78,.78+(hsv[...,2]-.78)*.62,hsv[...,2]); g_=cv2.cvtColor(hsv,cv2.COLOR_HSV2BGR)
+    bl_=cv2.GaussianBlur(g_,(0,0),1.6); g_=np.clip(g_+(g_-bl_)*.2,0,1); cv2.imwrite(OUT,(g_*255+.5).astype(np.uint8),[cv2.IMWRITE_JPEG_QUALITY,96])
     from PIL import Image,ImageDraw,ImageFont,ImageFilter
     im_=Image.open(OUT).convert('RGBA'); W_,H_=im_.size; f_=ImageFont.truetype(FONT,int(W_*.062)); xy=(W_/2,H_*.80); words=CAP
     sh_=Image.new('RGBA',im_.size,(0,0,0,0)); ImageDraw.Draw(sh_).multiline_text((xy[0],xy[1]+W_*.008),words,font=f_,anchor='mm',align='center',fill=(20,12,24,190),stroke_width=int(W_*.008),stroke_fill=(20,12,24,190)); im_.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(W_*.006)))

@@ -4,13 +4,13 @@ def q(im):
     L=x@np.array([.114,.587,.299],np.float32)
     # soft highlight roll-off (faces keep detail) + gentle S contrast
     x=x-(np.clip(L-.72,0,1)**1.4*.22)[...,None]
-    x=x+(x*x*(3-2*x)-x)*.28
+    x=x+(x*x*(3-2*x)-x)*.08
     # local clarity
-    b=cv2.GaussianBlur(x,(0,0),18); x=x+(x-b)*.16
+    b=cv2.GaussianBlur(x,(0,0),18); x=x+(x-b)*.06
     # vibrance: lift weak colours more than strong ones
     m=x.mean(2,keepdims=True); sat=x.max(2,keepdims=True)-x.min(2,keepdims=True); x=m+(x-m)*(1+.28*(1-np.clip(sat,0,1)))
     # fine detail
-    b=cv2.GaussianBlur(x,(0,0),1.1); x=x+(x-b)*.45
+    b=cv2.GaussianBlur(x,(0,0),1.1); x=x+(x-b)*.18
     return (np.clip(x,0,1)*255+.5).astype(np.uint8)
 
 _q0=q
