@@ -16,10 +16,11 @@ def bear(pos,s,yaw,paws,feet=((-.34,-.10),(.34,-.10)),smile=True,brow=0.,look=0.
         a=Vector((sx*.38,-.02,1.42+dz)); b=Vector(paws[i]); e=(a+b)/2+Vector((sx*.26,.04,-.10))
         limb(tuple(a),tuple(e),.22,.15); limb(tuple(e),tuple(b),.15,.12)
     merge()
+    for i,sx in enumerate((-1,1)):
+        a_=Vector((sx*.38,-.02,1.42+dz)); b=Vector(paws[i]); e=(a_+b)/2+Vector((sx*.26,.04,-.10)); u_=(b-e).normalized()
+        paw_(b-u_*.05,b+u_,.15,palm=(0,-1,0) if b.z>1.8 else (-sx,0,-.25),sx=-sx)
     if sit:
         for sx in(-1,1): ball((sx*.48,-.79,.19),.09,tan,None,(1,.3,1),sub=4)
-    for b in paws:
-        if b[2]>1.8: ball((b[0],b[1]-.12,b[2]),.085,tan,None,(1,.35,1.1),sub=4); [ball((b[0]+d,b[1]-.10,b[2]+.13-abs(d)*.3),.032,tan,None,(1,.5,1),sub=3) for d in(-.07,0,.07)]
     ball((0,-.405,.92+dz),.28,tan,None,(1,.34,1.1),sub=5)
     before=objs(); head(0,2.04+dz,smile=smile,brow=brow,look=look)
     if cap:
@@ -52,12 +53,12 @@ if SHOT=='wrestle':
     tent(-2.6,6,1.3,(104,146,84)); tent(2.8,8,1.35,(196,164,112))
     for i in range(10): tree(-18+i*4+r.uniform(-1,1),24+r.uniform(0,6),0,r.uniform(3,5),((64,140,74),(92,160,70))[i%2])
     sw=math.sin(tt*5.2)*.07; bp=(-.50+sw,0,0); bs=.80; byaw=48
-    bear(bp,bs,byaw,((-.34,-.92,1.36),(.34,-.92,1.36)),feet=((-.36,-.20),(.36,.18)),look=.0)
-    sh=[w_of(bp,bs,byaw,(sx*.34,-.92,1.36)) for sx in(-1,1)]
+    bear(bp,bs,byaw,((-.34,-.90,1.20),(.34,-.90,1.20)),feet=((-.36,-.20),(.36,.18)),look=.0)
+    sh=[w_of(bp,bs,byaw,(sx*.34,-.90,1.20)) for sx in(-1,1)]
     fa=[]
     for sx in(-1,1):
-        sh_=Vector((sx*.38,-.02,1.42)); pw=Vector((sx*.34,-.92,1.36)); el=(sh_+pw)/2+Vector((sx*.26,.04,-.10)); q_=el.lerp(pw,.55)+Vector((0,0,-.14)); fa.append(w_of(bp,bs,byaw,q_))
-    person((.50+sw,-.16,0),-58,(fa[1],fa[0]),hip=.60,mood='happy',mo='a',lean=12,tilt=8,feet=((-.20,-.30,0),(.20,.30,0)))
+        sh_=Vector((sx*.38,-.02,1.42)); pw=Vector((sx*.34,-.90,1.20)); el=(sh_+pw)/2+Vector((sx*.26,.04,-.10)); q_=el.lerp(pw,.55)+Vector((0,0,-.14)); fa.append(w_of(bp,bs,byaw,q_))
+    person((.60+sw,-.20,0),-58,(fa[1],fa[0]),hip=.60,mood='happy',mo='a',lean=12,tilt=8,feet=((-.20,-.30,0),(.20,.30,0)))
     person((1.35,2.2,0),-12,((.82,2.0,1.95),(1.92,2.1,1.95)),hair=(150,90,40),skin=(214,156,112),mood='happy',mo='wow')
     fill_lights(); aim(cam,(.05,-6.7,1.45),(.03,0,1.08),53); finish('and wrestled the men.')
 elif SHOT=='ship':

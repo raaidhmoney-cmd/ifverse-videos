@@ -8,6 +8,7 @@ reset(1080,1920); cam=camera((0,-6,1.6),(0,0,1.5),40); r=random.Random(11)
 sun((48,0,-32),2.45,(255,232,200),.04); world((150,180,245),.56)
 BG=sky(((28,74,184),(72,142,232),(160,204,246),(236,206,168)),hor=.55,cl=((220,330,100),(880,250,120)),lo=(164,160,214),hi=(246,240,236))
 box((0,60,-.1),(400,200,.2),mat((182,140,96),.14,.9,rough=.95))
+exec(open('wj_fix.py').read())
 def tent(x,y,s,col):
     V=[(-1.5,0,0),(1.5,0,0),(0,0,1.7),(-1.5,2.4,0),(1.5,2.4,0),(0,2.4,1.7)]; F=[(0,1,2),(3,5,4),(0,2,5,3),(1,4,5,2)]
     me=bpy.data.meshes.new('t'); me.from_pydata([(a*s,b*s,c*s) for a,b,c in V],[],F); me.update(); add(me,mat(col,.08,2),None,(x,y,0))
@@ -49,9 +50,7 @@ for s in(-1,1):
 limb((bx-.36,-.02,1.44),(bx-.86,-.14,1.50),.22,.15); limb((bx-.86,-.14,1.50),(bx-.56,-.44,2.06),.15,.11)
 limb((bx+.36,-.02,1.42),(bx+.72,-.24,1.06),.22,.15); limb((bx+.72,-.24,1.06),(bx+.40,-.66,1.14),.15,.12)
 merge()
-# saluting paw with three fingers
-for i in range(3): limb((bx-.56,-.45,2.08),(bx-.33-.02*i,-.50-.015*i,2.22-.075*i),.075,.048)
-B((bx-.54,-.44,2.08),.13,fur,sub=4); merge(.012,4)
+paw_((bx-.585,-.45,2.015),(bx-.36,-.53,2.22),.135,palm=(0,-.6,-1),sx=-1)
 # head, one piece with cheek tufts
 R=.47
 B((bx,-.06,hz),R,fur,sc=(1.05,.95,.95),sub=6); B((bx,-.10,hz-.14),.40,fur,sc=(1.22,.82,.72),sub=5)
@@ -67,17 +66,14 @@ def tube(P_,rad,m,g=None):
     g=g or grp()
     for a,b in zip(P_,P_[1:]): cyl(a,b,rad,m,g); ball(b,rad,m,g,sub=2)
     ball(P_[0],rad,m,g,sub=2)
-tube([(bx,-.672,hz-.11),(bx,-.668,hz-.185)],.009,dk)
-mz=hz-.195
-ball((bx,-.625,mz-.04),.095,mat((52,14,22),0,rough=.8),None,(1.15,.42,.62),sub=4); box((bx,-.668,mz-.004),(.15,.02,.032),W,bev=.008)
-tube([(bx+u*.13,-.655+.03*u*u,mz+.012+.025*u*u) for u in np.linspace(-1,1,13)],.011,dk)
+mouth_(bx,hz,tube)
 # eyes: white, black pupil, lids, arched brows
 for s in(-1,1):
     ex=bx+s*.18
     if BL:
         tube([(ex+u*.10,-.50-.02*(1-u*u),hz+.085+.045*(1-u*u)) for u in np.linspace(-1,1,11)],.016,dk); tube([(ex+u*.09,-.49,hz+.250+.040*(1-u*u)) for u in np.linspace(-1,1,9)],.024,mat((78,44,26),0)); continue
     ball((ex,-.445,hz+.10),.112,W,None,(1,.55,1.16),sub=5); ball((ex-s*.012,-.508,hz+.095),.064,K,None,(1,.45,1.14),sub=4); ball((ex+.022,-.540,hz+.125),.020,W,None,sub=3); ball((ex-.022,-.540,hz+.068),.009,W,None,sub=2)
-    tube([(ex+u*.09,-.49,hz+.250+.040*(1-u*u)) for u in np.linspace(-1,1,9)],.024,mat((78,44,26),0))
+    brow_([(ex+u*.092,-.50,hz+.252+.040*(1-u*u)) for u in np.linspace(-1,1,9)])
     ball((bx+s*.33,-.47,hz-.06),.06,mat((232,120,86),.05,8),None,(1.2,.25,.7),sub=3)
 ball((bx-.02,-.405,.90),.30,tan,None,(1,.34,1.12),sub=5)
 for s in(-1,1): ball((bx+s*.36,-.375,.11),.09,tan,None,(1,.3,.75),sub=4)

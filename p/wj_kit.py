@@ -20,6 +20,7 @@ if BL and not getattr(Person,'_bl',0):
     _of=Person.face
     def _f(s,*a,**k): k['blink']=1.; return _of(s,*a,**k)
     Person.face=_f; Person._bl=1
+exec(open('wj_fix.py').read())
 def head(bx=-.12,hz=2.04,smile=True,brow=0.,lid=0.,pup=1.,look=0.):
     # head, one piece with cheek tufts
     R=.47
@@ -36,13 +37,11 @@ def head(bx=-.12,hz=2.04,smile=True,brow=0.,lid=0.,pup=1.,look=0.):
         g=g or grp()
         for a,b in zip(P_,P_[1:]): cyl(a,b,rad,m,g); ball(b,rad,m,g,sub=2)
         ball(P_[0],rad,m,g,sub=2)
-    tube([(bx,-.672,hz-.11),(bx,-.668,hz-.185)],.009,dk)
+    if smile is not True: tube([(bx,-.672,hz-.11),(bx,-.668,hz-.185)],.009,dk)
     mz=hz-.195
     if smile=='frown':
         tube([(bx+u*.11,-.668+.02*u*u,mz-.01-.045*u*u) for u in np.linspace(-1,1,13)],.012,dk)
-    elif smile:
-        ball((bx,-.625,mz-.04),.095,mat((52,14,22),0,rough=.8),None,(1.15,.42,.62),sub=4); box((bx,-.668,mz-.004),(.15,.02,.032),W,bev=.008)
-        tube([(bx+u*.13,-.655+.03*u*u,mz+.012+.025*u*u) for u in np.linspace(-1,1,13)],.011,dk)
+    elif smile: mouth_(bx,hz,tube)
     else:                                  # gritted teeth, mouth corners down
         box((bx,-.66,mz-.02),(.21,.035,.085),W,bev=.022)
         tube([(bx-.10,-.682,mz-.02),(bx+.10,-.682,mz-.02)],.006,dk)
@@ -55,7 +54,7 @@ def head(bx=-.12,hz=2.04,smile=True,brow=0.,lid=0.,pup=1.,look=0.):
         tube([(ex+u*.09,-.49,hz+.250+.040*(1-u*u)+brow*u*s) for u in np.linspace(-1,1,9)],.024,mat((78,44,26),0)); ball((bx+s*.33,-.47,hz-.06),.06,mat((232,120,86),.05,8),None,(1.2,.25,.7),sub=3)
     for s in(() if BL else (-1,1)):
         ex=bx+s*.18; ball((ex,-.445,hz+.10),.112,W,None,(1,.55,1.16),sub=5); ball((ex-s*.012+look,-.508,hz+.095),.064*pup,K,None,(1,.45,1.14),sub=4); ball((ex+.022+look,-.540,hz+.125),.020,W,None,sub=3); ball((ex-.022+look,-.540,hz+.068),.009,W,None,sub=2)
-        tube([(ex+u*.09,-.49,hz+.250+.040*(1-u*u)+brow*u*s) for u in np.linspace(-1,1,9)],.024,mat((78,44,26),0))
+        brow_([(ex+u*.092,-.50,hz+.252+.040*(1-u*u)+brow*u*s) for u in np.linspace(-1,1,9)])
         if lid:                              # relaxed upper lid, pupil still showing
             ball((ex,-.50,hz+.10+.125*(1.45-lid)),.118,fur,None,(1.05,.55,.72),sub=5)
             tube([(ex+u*.11,-.572+.03*u*u,hz+.10+.125*(1.45-lid)-.075+.012*(1-u*u)) for u in np.linspace(-1,1,9)],.010,dk)

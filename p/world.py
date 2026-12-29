@@ -85,7 +85,7 @@ class Person:
         s.body=s.root.add(lathe([(z,r,0) for z,r in prof],None,32,mats=[sh,M(stripe) if stripe else sh],keep=lambda a,i:(1 if stripe and i in band else 0))); sb=s.body.modifiers.new('s','SUBSURF'); sb.levels=sb.render_levels=2; s.root.add(ball((0,0,.035),bodyw*.93,M(pants,rough=.85),None,(1,.86,.52),sub=5)); s.body.rotation_euler=(math.radians(90),0,0); s.body.scale=(1,1,-1) if False else (1,1,1)
         cr=s.root.add(torus(bodyw*.40,.024*bodyw/.24,M(stripe or tuple(min(255,int(v*1.25+18)) for v in shirt),rough=.8))); cr.rotation_euler=(0,math.radians(90),0); cr.location=(0,0,bodyh*.955)
         s.neck=Rig(s.root).at((0,0,bodyh+R*.99)); H=s.neck; gh=grp()
-        s.root.add(cyl((0,0,bodyh-.06),(0,0,bodyh+R*.22),min(R*.26,bodyw*.46),s.sk)); H.add(ball((0,0,0),R,s.sk,gh,(1,.96,.95),sub=5)); [H.add(ball((sx*R*1.03,.0,-.06*R),R*.20,s.sk,None,(.62,.9,1.18),sub=4)) for sx in(-1,1)]; ek=M(tuple(int(v*k_) for v,k_ in zip(skin,(.86,.66,.62)))); [H.add(ball((sx*R*1.12,-.09*R,-.06*R),R*.085,ek,None,(.5,.6,1.2),sub=3)) for sx in(-1,1)]
+        s.root.add(cyl((0,0,bodyh-.06),(0,0,bodyh+R*.30),min(R*.33,bodyw*.56),s.sk,gh)); H.add(ball((0,0,0),R,s.sk,gh,(1,.96,.95),sub=5)); [H.add(ball((sx*R*1.03,.0,-.06*R),R*.20,s.sk,None,(.62,.9,1.18),sub=4)) for sx in(-1,1)]; ek=M(tuple(int(v*k_) for v,k_ in zip(skin,(.86,.66,.62)))); [H.add(ball((sx*R*1.12,-.09*R,-.06*R),R*.085,ek,None,(.5,.6,1.2),sub=3)) for sx in(-1,1)]
         # hand-drawn face on a patch that hugs the head
         V=[];F_=[];nu,nv_=48,48; RR=R*1.014
         for j in range(nv_+1):

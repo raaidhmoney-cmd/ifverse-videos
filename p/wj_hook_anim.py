@@ -47,7 +47,9 @@ for dx in(-.44,.44): box((bx+dx,-.93,cz),(.07,.025,.36),wd2,bev=.006)
 for i in range(5):
     x=bx-.34+i*.17; cyl((x,-.76,cz+.14),(x,-.76,cz+.36),.062,br,seg=24); cyl((x,-.76,cz+.36),(x,-.76,cz+.48),.062,cp,r2=.012,seg=24)
 for s in(-1,1):
-    for i in range(3): ball((bx+s*.45,-.955,cz+.07-i*.075),.043,fur,None,(1.7,.8,.85),sub=3)
+    soft_([((bx+s*.56,-.83,cz-.015),.09),((bx+s*.545,-.90,cz-.015),.085)],fur,.008)
+    for i in range(4):
+        soft_([((bx+s*(.55-.17*k/7),-.945-.028*math.sin(math.pi*k/9),cz+.088-i*.069),.0285-.0004*k) for k in range(8)],fur,.005)
 for i_,(dx,dz) in enumerate(((.46,2.30),(.50,2.12))): dz-=.30*((tt*.9+i_*.5)%1); ball((bx+dx,-.40,dz),.035,mat((170,224,255),0,emit=.5),None,(.8,.6,1.4),sub=3)
 rigged(q,(0,-.10*ease(tt/3.6),.022*abs(math.sin(wp))),1.0,3.0*math.sin(wp))
 # ---- a soldier ducks, terrified, hands on his helmet
