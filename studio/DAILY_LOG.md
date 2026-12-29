@@ -399,3 +399,82 @@ Facebook: none new. 0 answers to the last-scene question on Dad and Grandma (all
 5. After any re-cut, watch the new first 10 s cold: every "he/she/it" needs its person on screen or in the voice.
 6. Keep the true-life parent/grandparent angle that Facebook rewards; one line worth tagging Mom/Dad/Grandma in (1 share each now).
 7. Post time 13:31 Colombo (provisional, owner decides). Never upload two Shorts to YouTube within the same hour.
+
+## 29 Dec 2026 (Tue), read 14:53-15:05. Newest: Yakhchal (IG/FB 29 Dec 07:06 = 7.8 h; YT 13:36 = 1.3 h, PROVISIONAL); Roman (IG/FB 28 Dec 07:06 = 31.7 h; YT 28 Dec 15:06 = 23.8 h); Teacher (IG/FB 27 Dec 19:09-19:15 = 43.7 h; YT 28 Dec 13:33 = 25.4 h). (No 28 Dec block.)
+YouTube Data API: 4 units (playlist, videos, channel, comment threads; no search). Analytics has data to 26 Dec: Dad/Grandma day 1 is in;
+Teacher/Roman/Yakhchal not yet. All 3 new Shorts are live on all 3 platforms: no safe fix. YouTube went up 6.5-8 h after IG/FB three
+days running (Teacher after the quota reset, Roman 15:06, Yakhchal 13:36), so YouTube is not part of the post-time test for them.
+
+### YouTube: 18,071 views (+2,338 since 27 Dec 15:00), 32 subscribers (+4). Median of 15 = 1,267, no hit (3x = 3,801)
+| Short | views | stayed in feed (Shorts engaged/views) | avg viewed | subs | shares | state |
+|---|---|---|---|---|---|---|
+| Yakhchal (13:36) | 763 at 1.3 h | - | - | - | - | first reading; Mom had 845 at 1.5 h |
+| Roman (28 Dec 15:06) | 1,014 at 23.8 h | not in yet | - | - | - | 2nd-lowest day-1 test (Grandma 964) |
+| Teacher (28 Dec 13:33) | 1,130 at 25.4 h | not in yet | - | - | - | normal test |
+| Dad | 1,628 | 52.8% (815/1,545) = 47.2% SWIPED, over the 40.7% line | 89% | 1 | 3 | stuck |
+| Grandma | 999 | 45.4% (424/934) = 54.6% SWIPED = worst ever (Santa 53.5%) | 92% | 0 | 0 | stuck |
+| Puppy (final) | 1,276 | 59.9% (741/1,238) | 116% | 0 | 0 | stuck |
+26 Dec (Dad + Grandma, uploaded 1 min apart): channel 2,592 views, 49.8% stayed (all sources). Countries 25-29 Dec: US 1,829 views 50.0%
+stayed (20-24 Dec: 59.4%), PH 55%, IN 51%, GB 50% = the US swiped the family re-cuts. Search views: Dad 36, Grandma 28, Puppy 28.
+Dad curve (38.8 s): 146% at 0.4 s -> 132% at 2.7 s (-14, biggest) -> 115% at 8 s -> 79% at 20 s -> 70% at 31 s -> 62% at 33 s (-8) -> 60%.
+Grandma curve (37.5 s): 159% -> 142% at 4.1 s -> 124% at 6.4 s (-18 in 4.5-6.8 s, biggest) -> 110% at 10 s -> 88% at 19 s -> 73% end.
+Relative retention 0.51-0.55 from 2 to 15 s on both (below similar Shorts), 0.85-0.94 after 30 s (loops).
+
+### Instagram: 63 followers (-1). Median of 15 = 1,638, skip median 30.7%, no hit (3x = 4,914)
+| Reel | views | reach | skip | avg watch | shares | saves | likes |
+|---|---|---|---|---|---|---|---|
+| Yakhchal (7.8 h) | 1,860 | 1,634 | 30.7% | 16.6 s (45%) | 0 | 0 | 28 |
+| Roman (31.7 h) | 1,730 | 1,474 | 29.3% | 15.9 s (45%) | 2 | 1 | 25 |
+| Teacher (43.7 h) | 1,069 | 795 | 30.8% | 17.8 s (51%) | 2 | 1 | 14 |
+| Grandma / Dad (final) | 1,611 / 1,665 | 1,242 / 1,324 | 37.7 / 33.2% | 14.4 / 16.2 s | 1 / 1 | 3 / 0 | 19 / 22 |
+Yakhchal 1,860 in 7.8 h = best early start since Mom (2,100 at 5.5 h). The history Reels skip 29-31% (family re-cuts 33-38%), still over
+Mom 25.8 / Girl 20.7%. 0-2 shares each = no second wave.
+
+### Facebook: 13 followers (+6 since 27 Dec). Median of 15 = 385 (27 Dec: 283)
+| Reel | plays | x median | replays | avg watch | hold 3/5/10 s | biggest loss |
+|---|---|---|---|---|---|---|
+| Yakhchal (7.8 h) | 1 | 0 | 0 | 0.3 s | - | ZERO: published, video ready, copyright check clean |
+| Roman (31.7 h) | 7,322 = biggest ever | 19x | 870 | 9.7 s (28%) | 95/68/41% | 2.6-4.4 s -25 |
+| Teacher (43.7 h) | 6,275 | 16x | 1,116 | 13.7 s (39%) | 95/74/54% | 2.6-4.4 s -21; 29.9-31.7 s -16 |
+| Grandma / Dad (final) | 5,859 / 2,397 | 15x / 6x | 1,025 / 514 | 12.0 / 16.7 s | 97/76/59, 99/85/69% | 2.8-4.7 s -22 / 2.9-4.9 s -15 |
+Yakhchal zero: same caption template, 5 hashtags and 07:06 slot as Roman (7,322), so not caption, time or status. Differences: the file
+(64 MB, 13.6 Mbps vs 42 MB, 9.4 Mbps) and a 2nd history Reel in 2 days. Cause unknown: owner to open the reel in Professional Dashboard
+(recommendation eligibility / limited notice); never re-post. Judge at 48 h (Puppy took off on day 2). Roman shows 2 comments + 1 share
+in the API count, but the comments API returns none.
+
+### Inch by inch (stills from yakhchal_1080 at 0, 0.5, 1, 2, 3, 4, 5, 8 s; roman_1080 at 0-8 s; grandma/dad at the YT drops)
+Yakhchal (37.1 s):
+- 0-1 s: hero face huge (~70% wide), worried, melting ice block, warm lit brick wall: strong frame 0 (rules 5, 7). But NO frame-0 hook text,
+  only small word captions ("up as", "maker"); title/caption hook "in a DESERT?!" is not on screen.
+- 2 s: cut to an extreme wide desert yard, hero ~8% wide (cause #19); caption "desert" white on sand = hard to read.
+- 3-4 s: the king ALONE, hero out of frame (RULE 34, cause #22); "king wants... in july" + JULY calendar card (adds info: good).
+- 5 s: hero back at ~15% with 3 laughing men, big sun; 8 s: "no electricity" sign. Colour bright, warm, saturated; no dark frame.
+Roman (35.0 s), FB loss 2.6-4.4 s: 0-1 s hero big (40-45%), grimace -> worried; 2.0-4.4 s the hero leaves the frame: wide shot of three
+mockers (~15% each), "and everyone says my dome will fall"; 4.4 s hero ~12% beside the boss ("boss caught"); first action at 5.3 s.
+Grandma YT loss 4.5-6.8 s: table wide shot, grandma half cut by the left edge (4.5-5.5 s) then gone (6.5 s), boy ~15%, slow beats
+"SO I FED / HIM. / HIM AGAIN.", the gag small ("PLATE #1" -> "#3"). Dad YT loss 0.4-2.7 s: "DAD MODE: ON" label, small dad on a flat wall.
+Process: no studio/<key>/LESSONS_CHECK.md for Roman or Yakhchal (HARD GATE skipped); Yakhchal was re-cut 28 Dec, after RULE 34 (27 Dec),
+and still leaves the hero at 2-5 s.
+
+### Post time (PROVISIONAL)
+- Teacher = the last 19:01 point (IG/FB 27 Dec 19:09-19:15): FB 6,275 at 44 h vs Dad (19:07) 2,381 at 44 h, Grandma (13:36) 5,859 final,
+  Mom (13:34) 5,117 at 49 h -> on Facebook a 19:01 post did beat 13:31. IG 1,069 at 44 h vs Mom 2,173, Grandma 1,611, Dad 1,664 -> on
+  Instagram 19:01 still never won. YouTube: catch-up upload, no test.
+- New slot 07:06 Colombo (8:36 PM ET) for Roman/Yakhchal: IG 1,730 (32 h) / 1,860 (7.8 h); FB 7,322 / 1. No 24-h reading to set against
+  Mom's; the format changed at the same time (history vs family), so slot and content are confounded.
+
+### Comments
+YouTube: Teacher "Why would i have my teacher's number..." (0 likes, a real-life objection); Teacher "F"; Roman, Grandma: emoji only; 4
+emoji comments from our own sister channels (not counted). Instagram: no new viewer comment (one "ok" under the account's own reply; the
+account posted 14 text replies on 28 Dec 17:22-17:27, not by this task). Facebook: unreadable. No new "wake up as" request; 0 answers to
+the last-scene question.
+
+### Changes for next week's 7 episodes
+1. The 2-5 s cut-away is on every recent video and is the biggest loss wherever there is a curve (FB Roman -25, Teacher -21, Grandma -22,
+   Dad -15; YT Grandma -18). Show the stake ON the hero's face: mockers/king/boss behind him in the same shot; no cut away before 8 s.
+2. Frame 0 gets the big curiosity line from the title ("ICE... IN THE DESERT?!"), not only word captions.
+3. Captions bigger, dark outline, one fixed place; never white on sand or white walls.
+4. YouTube: label + pull-back openers were swiped 47-55% even where Facebook pushed them: YouTube needs the gag on the face by 2 s.
+5. Keep testing true-history "I woke up as" next to family (IG skip 29-31%, FB's biggest Reel), judged per platform, one change at a time.
+6. Facebook watch time is low on Roman (9.7 s = 28%): plays come from the first seconds; the middle needs a new visible beat every 3-4 s.
+7. Write LESSONS_CHECK.md for every episode and every re-cut before posting.

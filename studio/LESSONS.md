@@ -20,6 +20,8 @@
   playlist; American English; no real brands/people.
 14 POST TIME: verdict 27 Dec (provisional): 19:01 never beat 13:31 on any platform -> 13:31 Colombo default (owner
   decides); next one-change test weekday 00:31. Never two YouTube uploads within the same hour.
+  DISPROVED 29 Dec for Facebook only: Teacher (19:09) 6,275 at 44 h beat Grandma (13:36) 5,859 final; Instagram: 19:01 still
+  never won (Teacher 1,069). New slot 07:06 (Roman/Yakhchal) is confounded with the new history format.
 15 JUDGE per platform at 48 h (FB took off after day 1 on Mom) - never call a post dead at 5 h.
 # <<<
 
@@ -93,14 +95,20 @@ moment worth saving/sending (a rewatch gag, a true-life line people tag a siblin
    letters flying since 1 s (FB -51 pts at 2.5-5.0 s, worst ever; IG skip 46.7%, worst ever).
 31. (27 Dec) Facebook rewards the parent/grandparent POV with true-life habits: Grandma 5,830 plays (25 h), Mom 5,133, Dad
    2,381 vs FB median 283; Sister (sibling) 385 and Santa (fantasy) 266 did not. Keep a family/real-life angle in every story.
+   WIDENED 29 Dec: Roman (true-history builder vs boss, no family) 7,322 and Teacher 6,275 are FB's two biggest: FB rewards a
+   real-life POV with a boss/parent/teacher figure, not only parents.
 32. (27 Dec) No slow one-word beats and never the same word twice on screen: Sister YT -13 pts at 15.9-21.2 s ("Every.
    Single. Time."), Dad FB -10 at 9.7-12.6 s ("Off. Click. Click. Click.", each word as caption AND tag). ~0.42 s/word.
 33. (27 Dec) The first 3 s (Instagram's skip window) need a curiosity line that adds info and the hero big for all 3 s: a
    label tag ("DAD MODE: ON", "GRANDMA MODE: ON") + pull-back at 2 s gave IG skip 33.1 / 37.6% (Puppy, wide cut at 3.3 s:
    35.2%) vs Girl 20.7 / Boy 23.6 / Mom 25.8%. Static hero on a flat wall is worst: Santa YT 53.5% swiped.
+   29 Dec, YouTube too: Dad 47.2% and Grandma 54.6% swiped in the Shorts feed (label + pull-back; US stayed 50% vs 59%) while
+   Facebook pushed both. Puppy 40.1%, Sister 39.7%.
 34. (27 Dec) The hero stays in frame through the 2.5-5 s cut. The biggest FB drop came where the hero left the frame:
    Grandma -13 at 2.8-3.7 s (grandson alone), Dad -12 at 2.9-3.9 s (thermostat close-up), Puppy -16 at 3.3-4.4 s (wide
    shot, then a white flash without the puppy). Show the first gag on the hero's face.
+   29 Dec, again: Roman FB -25 at 2.6-4.4 s (three mockers alone, wide), Teacher FB -21 at 2.6-4.4 s, Grandma YT -18 at 4.5-6.8 s
+   (grandma cut by the frame edge, then gone). Put mockers/king/boss BEHIND the hero in the same shot until 8 s.
 
 ## SKIP-CAUSE CHECKLIST (owner 22 Dec 11:04: "save every problem - colour, this, that - never repeat one")
 Every new episode is checked against ALL of these before posting (in LESSONS_CHECK.md). Seen = found on our videos.
@@ -124,13 +132,15 @@ Every new episode is checked against ALL of these before posting (in LESSONS_CHE
 | 17 | Static first 2-3 s (hero just stands) | Santa 23 Dec | something moves/lands by 1 s, gag by 2-3 s |
 | 13 | Same look as the last episode | rule 13 house | new world, new first frame |
 | 18 | Spoiler tag: text gives the punchline before its scene ("1 FAKE TEAR = THE REMOTE" at 4 s, fake cry at 9.6 s) | Sister 23 Dec | every tag shows only what is happening now |
-| 19 | Wide or pull-back shot in 1-8 s makes the hero tiny | Sister (13% at 2 s), Ghost (10% at 4 s), Puppy (16% at 3 s), Santa (~15% at 3.7 s), Dad + Grandma (~10% at 2 s; IG skip 33/38%), Teacher (12% at 2.5 s, queued) | face >= 1/4 width in every still 0-8 s; establishing shots after 8 s |
+| 19 | Wide or pull-back shot in 1-8 s makes the hero tiny | Sister (13% at 2 s), Ghost (10% at 4 s), Puppy (16% at 3 s), Santa (~15% at 3.7 s), Dad + Grandma (~10% at 2 s; IG skip 33/38%), Teacher (12% at 2.5 s; FB -21), Yakhchal (8% at 2 s), Roman (~12% at 4.4 s) | face >= 1/4 width in every still 0-8 s; establishing shots after 8 s |
 | 20 | Text pile-up on the last scene (caption + chip + "send this" tag) | Sister 48-52 s, Puppy end card (5 items) | chip alone on the last scene |
 | 21 | Voice says what the picture already showed (no new info at 2-5 s) | Puppy 3-5 s, Santa 2.5-5 s (25 Dec) | line 2 brings a NEW thing on screen |
-| 22 | Hero out of frame in the first 8 s (white flash, object close-up, other character alone) | Puppy 5.5 s, Dad 2.9-5 s thermostat (FB -12), Grandma 2.8-3.8 s grandson alone (FB -13) | hero visible in every still 0-8 s (RULE 34) |
+| 22 | Hero out of frame in the first 8 s (white flash, object close-up, other character alone) | Puppy 5.5 s, Dad 2.9-5 s thermostat (FB -12), Grandma 2.8-3.8 s grandson alone (FB -13), Roman 2.0-4.4 s three mockers alone (FB -25), Yakhchal 3-4 s king alone, Grandma 4.5-6.8 s cut by the edge (YT -18) | hero visible in every still 0-8 s (RULE 34) |
 | 23 | Slow one-word beats on a flat background ("Every. Single. Time.") | Sister 16-18 s (YT -13 pts), Dad 9.7-12.6 s "Click. Click. Click." (FB -10) | ~0.42 s/word; background with depth (RULE 32) |
 | 24 | Re-cut leaves a line without its noun ("He looked too skinny." after "my grandson came over" was cut) | Grandma 2.7 s (FB -22 in 2.8-4.7 s) | after any cut, watch the new 0-10 s cold: every he/she/it has its person |
-| 25 | Frame-0 text is a label of what we see ("DAD MODE: ON", "GRANDMA MODE: ON", "TEACHER FOR A DAY") | Dad, Grandma (IG skip 33.1/37.6%), Teacher (queued) | frame-0 text asks a question or promises a gag (RULE 33) |
+| 25 | Frame-0 text is a label of what we see ("DAD MODE: ON", "GRANDMA MODE: ON", "TEACHER FOR A DAY") | Dad, Grandma (IG skip 33.1/37.6%; YT swiped 47/55%), Teacher | frame-0 text asks a question or promises a gag (RULE 33) |
+| 26 | No hook text on frame 0 at all: the title's hook ("in a DESERT?!") never appears on screen, only small word captions | Roman, Yakhchal 29 Dec (IG skip 29-31%; not yet proven) | frame 0 shows the title's curiosity line big (RULE 5) |
+| 27 | Small white word captions on light ground, moving to a new place every shot ("desert" on sand) | Yakhchal 2 s (not yet proven) | captions big, dark outline, one fixed place; read them in the stills |
 New causes found by the daily analysis are added here the same day.
 
 ## PROVISIONAL (being tested)
@@ -153,11 +163,20 @@ New causes found by the daily analysis are added here the same day.
   vs 1,664 in 44 h; YT no test (Dad's catch-up also went up at 13:37). Week: the 2 biggest FB hits are the 2 13:3x posts
   (Mom, Grandma); IG 13:3x mean 1,894 vs 19:0x 898; YT no hour effect. 19:01 never won -> 13:31 default; Teacher (19:01,
   27 Dec) is the last 19:01 point; next test weekday 00:31, one change at a time.
+  29 Dec: Teacher (19:09) FB 6,275 at 44 h > Grandma (13:36) 5,859 final and Mom 5,117 -> on FB 19:01 can win; IG Teacher 1,069
+  = lowest non-Christmas. New 07:06 slot (US 8:36 PM ET; Roman, Yakhchal): IG 1,730 at 32 h / 1,860 at 7.8 h, FB 7,322 / 1.
+  Confounded with the new history format; YouTube no test (catch-up uploads 6.5-8 h later).
 - YT SAME-MINUTE UPLOADS (27 Dec): Dad (catch-up 13:37) and Grandma (13:36) got 1,575 and 964: same hour, so the gap is
   content; two Shorts at once may also split one feed test. Untested: never upload two within the same hour.
 - IG CHRISTMAS COLLAPSE (27 Dec): Dad/Grandma back to 1,664/1,609 (normal test). Not skip: Puppy 35.2% ~ Dad 33.1%. Santa/
   Puppy had 5 hashtags incl. #christmas, long captions, posted 23-24 Dec (Christmas competition?); Dad/Grandma 2 hashtags,
   short caption. Open; watch Teacher.
+  29 Dec: Teacher (2 hashtags, posted 27 Dec) 1,069 at 44 h: normal-low test, no collapse.
+- FB ZERO (29 Dec): Yakhchal 1 play at 7.8 h, though published, video ready and copyright clean, with Roman's caption template,
+  5 hashtags and 07:06 slot (Roman 7,322). Not status, caption or time. Open: owner checks the reel's recommendation
+  eligibility in Professional Dashboard; judge at 48 h; never re-post.
+- TRUE-HISTORY FORMAT (28-29 Dec, 2 Reels): IG skip 29.3 / 30.7% vs family re-cuts 33-38%; FB Roman 7,322 (biggest) vs Yakhchal 1;
+  YT Roman 1,014 at 24 h (normal test). Judge per platform at 48 h and with YT Analytics; one pair is not proof.
 - Countries (YT 20-24 Dec): US 59% stayed / 80% viewed; India 43% stayed, Philippines 53% (Canada outlier gone).
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
 - Search: a title that starts "I Woke Up as a <thing people search>" brings search views: Ghost 288 (21% of its
@@ -167,6 +186,24 @@ New causes found by the daily analysis are added here the same day.
   every ~3 s). One video: check the same on Santa and the next ones.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- 29 Dec 15:00, Yakhchal (IG/FB 29 Dec 07:06 = 7.8 h; YT 13:36 = 1.3 h): YT 763 (Mom 845 at 1.5 h); IG 1,860 = best early IG since
+  Mom, skip 30.7%, 16.6 s (45%), 0 shares, 0 saves; FB 1 play = ZERO (see PROVISIONAL). Stills: frame 0 strong (face ~70%, warm
+  lit set) but no hook text; 2 s extreme wide (hero ~8%), 3-4 s king alone; small white captions on sand. -> causes #26, #27.
+- 29 Dec 15:00, Roman (IG/FB 28 Dec 07:06 = 32 h; YT 28 Dec 15:06 = 24 h): YT 1,014; IG 1,730, skip 29.3%, 15.9 s, 2 shares, 1 save;
+  FB 7,322 = biggest ever (19x median 385), 870 replays, avg 9.7 s (28%), hold 3/5/10 s 95/68/41%. Left at 2.6-4.4 s (FB -25): at
+  2.0 s the hero is cut away for a wide shot of three mockers ("and everyone says my dome will fall"), back at 4.4 s ~12% wide;
+  first action 5.3 s. -> RULE 34 again.
+- 29 Dec 15:00, Teacher (IG/FB 27 Dec 19:09 = 44 h; YT 28 Dec 13:33 = 25 h): YT 1,130; IG 1,069, skip 30.8%, 17.8 s, 2 shares;
+  FB 6,275 (16x), 1,116 replays, hold 95/74/54%; losses 2.6-4.4 s (-21, pull-back to ~12%) and 29.9-31.7 s (-16, last scene).
+- 29 Dec 15:00, YT Analytics day 1 (26 Dec): Dad 47.2% swiped (Shorts 815/1,545), 89% viewed, loss 0.4-2.7 s (-14) on "DAD MODE:
+  ON" + small dad on a flat wall; Grandma 54.6% swiped = worst ever, 92% viewed, loss 4.5-6.8 s (-18): grandma cut by the left
+  edge then gone, slow beats "SO I FED / HIM. / HIM AGAIN.", tiny plates. US stayed 50% (20-24 Dec 59%). -> RULES 33, 34.
+- 29 Dec: subscribers YT 32 (+4), IG 63 (-1), FB 13 (+6). New comment: YT Teacher "Why would i have my teacher's number..." (a
+  real-life objection: a detail that rang false). No new "wake up as" request.
+- MISTAKE 29 Dec: Roman and Yakhchal went out without studio/<key>/LESSONS_CHECK.md (HARD GATE); both cut away from the hero at
+  2-5 s, and Yakhchal was re-cut on 28 Dec, after RULE 34. YouTube went up 6.5-8 h after IG/FB three days running (Teacher after
+  the quota reset, Roman 15:06, Yakhchal 13:36; probably quota too: 07:00 Colombo is late in YouTube's quota day, which resets
+  at 13:30 Colombo).
 - 27 Dec 15:00, WEEK 21-27 Dec: FB 16,865 plays on 6 new Reels (median 2,626) vs 2,164 on 9 last week (median 272) = grew
   ~10x per post (3 hits: Grandma, Puppy, Dad + Mom); IG median 1,573 vs 1,779, skip median 34% vs 27% = worse; YT median
   1,268 vs 1,286 = flat (every Short one ~1.0-1.6K test), stayed 56.9% vs 57.9% (4 vs 4 Shorts with data). Subs YT 22->28, IG 63->64, FB 3->7. Report: WEEKLY_REPORT_27Dec.md.
