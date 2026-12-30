@@ -227,13 +227,13 @@ if HIT and HIT[1]>0:                                   # the straw catches: flas
     (hx,hy),q=HIT; ease=lambda a_,b_:(lambda u:u*u*(3-2*u))(min(1,max(0,(q-a_)/(b_-a_))))
     YY,XX=np.mgrid[0:base.shape[0],0:base.shape[1]].astype(np.float32)        # the straw chars around the arrow and glows at the edge
     bf=base.astype(np.float32); straw_=np.clip((bf[...,2]-bf[...,0]-70)/60,0,1)*np.clip((bf[...,1]-60)/60,0,1)
-    g_=ease(0.0,1.1); d_=np.sqrt(((XX-hx)/1.25)**2+((YY-hy-6)/1.0)**2)+9*np.sin(XX*.11+YY*.07)+7*np.sin(YY*.19-XX*.05)
+    FK=globals().get('FK',1.); g_=ease(0.0,1.1); d_=np.sqrt(((XX-hx)/1.25)**2+((YY-hy-6)/1.0)**2)/FK+9*np.sin(XX*.11+YY*.07)+7*np.sin(YY*.19-XX*.05)
     ch=(np.clip((20+95*g_-d_)/26,0,1)*straw_*.78*g_)[...,None]; emb=(np.exp(-((d_-(24+95*g_))/9)**2)*straw_*g_*(.75+.25*math.sin(T*23)))[...,None]
     base=np.clip(bf*(1-ch)+np.array((10,24,62),np.float32)*ch+np.array((0,90,190),np.float32)*emb,0,255).astype(np.uint8)
     fl_=[]
     for dx,dy,d0,Lm,Rm,ph in((-95,12,.22,190,40,1.9),(82,-8,.34,180,38,4.2),(-10,2,0.0,330,62,0.0),(-48,26,.12,220,46,2.7),(40,22,.18,240,44,5.3),(14,-6,.08,250,36,3.4)):
         g_=ease(d0,d0+.75)
-        if g_>0: fl_.append(((hx+dx*(.4+.6*g_),hy+dy),(.14*math.sin(ph)+.05*math.sin(T*3+ph),-1.),1.25*Lm*(.25+.75*g_),1.15*Rm*(.3+.7*g_),T+ph))
+        if g_>0: fl_.append(((hx+FK*dx*(.4+.6*g_),hy+FK*dy),(.14*math.sin(ph)+.05*math.sin(T*3+ph),-1.),FK*1.25*Lm*(.25+.75*g_),FK*1.15*Rm*(.3+.7*g_),T+ph))
     if fl_: base=FL.draw_many(base,fl_,.55)
     fires=[(p_,d_,L_*(1-ease(0,.35)),R_*(1-ease(0,.35))) for p_,d_,L_,R_ in fires if q<.35]     # the arrow's own flame melts into the fire
 for f_ in fires: base=FL.draw(base,f_[0],f_[1],f_[2],f_[3],T)

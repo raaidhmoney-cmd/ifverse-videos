@@ -87,34 +87,50 @@ elif NM=='sjail':                                  # 18 days in jail
     for z in(.12,2.95): cyl((-2.6,.36,z),(2.6,.36,z),.05,iron,7870)
     area((-1.4,-2.2,2.8),(0,.8,1.4),85,2.0); lamp((0,1.8,3.6),(255,220,170),.3)[0].energy=45
     aim(cam,(0,-3.4+.35*K,1.75),(0,.9,2.05),30)
-elif NM=='ssanta':                                 # 2005: Santa and the gingerbread man, flaming arrow
+elif NM=='ssanta':                                 # 2005: draw, aim close, release, follow the arrow, the straw catches
     town(); goat((1.75,8.0,0),.86,20); lamps(-4.2,8)
-    S_=santa(); bw=mat((140,86,44),0,rough=.5); rel=3.6
-    aim(cam,(-.02,-4.45+.45*sm(0,rel),1.35),(-.02+.25*sm(rel,D),.3,2.18+.1*sm(rel,D)),29)
-    KW=dict(lean=-5,pole=((-1,.4,.15),(.3,.2,-1))); PL=((-.58,.10,0),1.12,62); dr=sm(.6,2.2)
+    S_=santa(); bw=mat((140,86,44),0,rough=.5); REL=3.2; HITT=4.15
+    KW=dict(lean=-5,pole=((-1,.4,.15),(.3,.2,-1))); PL=((-.58,.10,0),1.12,62); dr=sm(.35,2.4)
+    aim(cam,(-.02,-4.45+.55*sm(0,1.9),1.35),(-.02,.3,2.18),29)
     stand(S_,*PL,arms=(((-.06,-.45,.66),),((.34,-.60,.70),)),**KW); bpy.context.view_layer.update(); M=S_.root.o.matrix_world.copy()
     D0=M@Vector((-.14,-.50,.53)); C=mid((1.75,8.0,0),.86,20); pd,pc=scr0(D0),scr0(C)
     for i in range(1,400):
         B=at(*(pd+(pc-pd)*(i/1000)),D0.y+.0006*i)
         if (B-D0).length>=.56: break
-    d=(B-D0).normalized(); Dp=B.lerp(D0,.35+.65*dr) if T<rel else D0.lerp(B-d*.30,0)
+    d=(B-D0).normalized(); trem=.008*math.sin(T*47)*sm(2.2,2.6) if T<REL else 0
+    Dp=B.lerp(D0,.30+.80*dr)+Vector((0,0,trem)) if T<REL else D0.lerp(B-d*.30,0)+Vector((-.06,0,.06))*sm(REL,REL+.15)
+    cheer=sm(HITT+.12,HITT+.45)
     stand(S_,*PL,arms=((tuple(M.inverted()@Dp),),(tuple(M.inverted()@(B-d*.02)),)),**KW); cuffs(S_,(250,250,252))
-    bpy.context.view_layer.update(); up=Vector((0,0,1)); up=(up-d*up.dot(d)).normalized(); c=B+d*.05; bend=.14+.10*(dr if T<rel else 0)
+    bpy.context.view_layer.update(); up=Vector((0,0,1)); up=(up-d*up.dot(d)).normalized(); c=B+d*.05
+    bend=.14+.14*dr if T<REL else .14+.05*math.sin((T-REL)*60)*math.exp(-(T-REL)*9)
     lim=[c+up*(z*.60)-d*(bend*z*z) for z in [i/8 for i in range(-8,9)]]
     for a_,b_ in zip(lim,lim[1:]): cyl(a_,b_,.032,bw,7850); ball(b_,.032,bw,7850,sub=2)
-    stg=mat((90,70,60),0); nock=Dp if T<rel else (lim[0]+lim[-1])/2; cyl(lim[0],nock,.008,stg,7851); cyl(lim[-1],nock,.008,stg,7851)
-    if T<rel: arrow(B+d*.95,Dp-d*.06,1.0,power=26,fl=(.24,.09))
-    else:
-        u=min(1,(T-rel)/.55); tp=(B+d*.95).lerp(C+Vector((-.2,-1.3,0)),u); arrow(tp,tp-d*.9,1.0,power=30,fl=(.34,.10))
-        if u>=1:
-            for dx,dz,r0 in((0,0,0),(.8,-.2,.25),(-.7,.1,.45)):
-                g_=sm(rel+.5+r0,rel+1.2+r0)
-                if g_>0: fire3(C.x+dx-.2,C.y-1.4,C.z+dz+.7*g_,.5+1.0*g_,35)
-    S_.head((-6,8,-26),(0,-.02,.01)); S_.face('angry' if T<rel+.5 else 'happy','smile' if T<rel+.5 else 'e',look=(.65,.45),t=T,blink=bl(.4,2.8))
-    g=ginger(); ch=sm(rel+.6,rel+.9); hop=ch*abs(math.sin((T-rel)*7))*.14
-    stand(g,(1.02,.30,hop),.90,-98,arms=((lerp((-.30,-.52,.82),(-.05-.12*abs(math.sin(T*11)),-.50,.46),ch),),(lerp((.36,-.20,.20),(.05+.12*abs(math.sin(T*11)),-.50,.46),ch),))); cuffs(g,(255,252,244))
-    g.head((-12,-4,34),(0,-.02,.02),1.04); g.face('happy','e',look=(-.6,.4),t=T,up=12,blink=bl(1.5,3.3))
+    stg=mat((90,70,60),0); nock=Dp if T<REL else (lim[0]+lim[-1])/2; cyl(lim[0],nock,.008,stg,7851); cyl(lim[-1],nock,.008,stg,7851)
+    Q1=C+Vector((-.2,-1.3,.1)); P0=B+d*.95
+    def path(u): return P0.lerp(Q1,u)+Vector((0,0,.55*math.sin(math.pi*u)))
+    grow=sm(.2,.9)
+    if T<REL:
+        if T>.2: arrow(B+d*.95,Dp-d*.06,1.0,power=16+14*grow,fl=(.10+.20*grow,.05+.055*grow))
+        else: arrow(B+d*.95,Dp-d*.06,1.0,fire=False)
+    S_.head((-6,8,-26),(0,-.02,.01))
+    S_.face('angry' if T<HITT else 'happy','smile' if T<HITT else 'e',look=(.65,.45),t=T,blink=bl(.5,1.4) if T<REL else 0)
+    g=ginger(); ch=sm(HITT,HITT+.25); hop=ch*abs(math.sin((T-HITT)*9))*.16; urge=sm(1.9,2.3)*(1-ch)
+    stand(g,(1.02,.30,hop+urge*abs(math.sin(T*8))*.05),.90,-98,arms=((lerp((-.30,-.52,.82),(-.05-.14*abs(math.sin(T*11)),-.50,.46),max(ch,urge)),),(lerp((.36,-.20,.20),(.05+.14*abs(math.sin(T*11)),-.50,.46),max(ch,urge)),))); cuffs(g,(255,252,244))
+    g.head((-12,-4,34),(0,-.02,.02),1.04); g.face('happy','e',look=(-.6,.4),t=T,up=12,blink=bl(1.0,2.8))
     banner('2005',(.22,2.3,.42),.44)
+    bpy.context.view_layer.update()
+    if 1.9<=T<REL:                                    # close on Santa's eye line and the burning tip
+        H_=S_.neck.o.matrix_world.translation.copy(); k_=sm(1.9,REL); mx=H_.lerp(B+d*.95,.55)
+        aim(cam,tuple(mx+Vector((.10+.10*k_,-4.0+.45*k_,-.05))),tuple(mx+Vector((0,0,.02))),48)
+    if T>=REL:                                        # ride behind the arrow to the goat
+        x_=min(1,(T-REL)/(HITT-REL)); u=x_**1.15; tp=path(u); tg=(path(min(1,u+.02))-path(max(0,u-.02))).normalized()
+        arrow(tp,tp-tg*.95,1.35 if u<1 else 1.0,power=34,fl=(.55,.15) if u<1 else (.30,.10))
+        end=Q1+Vector((-.25,-4.3,.15)); w_=sm(REL,HITT)
+        cpos=(tp+Vector((-.45,-2.7,.30))).lerp(end,w_**2); look_=(tp+tg*.25).lerp(C+Vector((0,-.6,.15)),sm(REL+.35,HITT))
+        push=sm(HITT,D); cpos=cpos.lerp(cpos.lerp(look_,.18),push)
+        aim(cam,tuple(cpos),tuple(look_),36)
+        if u>=1:
+            bpy.context.view_layer.update(); HIT=(scr0(Q1),(T-HITT)*2.0); FK=1.9
     area((-1.6,-4,3.2),(0,0,1.4),85,2.0)
 elif NM=='smoney':                                 # 2010: money offered to a guard to walk away
     town(); goat((.2,11.5,0),1.0,14)
