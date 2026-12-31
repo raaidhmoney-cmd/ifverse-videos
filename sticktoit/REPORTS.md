@@ -541,3 +541,131 @@ through the API, and rewording the captions of Facebook reels that stopped days 
 - Whatever posts next: Instagram gone-in-3-s against 31-60%, Facebook past 3 s against 25-63%, Facebook hold at 9 s
   against 45-83%, and the last 3 s against Blindfolded's still ending.
 - YouTube after 13:30: privacy, restrictions and made-for-kids of the seven through the Data API; Analytics from 27 Dec.
+
+## 31 Dec 2026 (Thu), read 20:40-21:05 Colombo. Day 11: nothing posted since 27 Dec
+
+**In one line:** Nothing went out on 28-31 Dec. From 29 to 31 Dec the seven reels together gained 0 Instagram views
+and 13 Facebook plays. Each reel got its reach in about its first two days, so a day without a post is a day without
+views. The bridge film the owner approved at 13:58 today is on none of the three platforms. Its idea ("they laughed
+while he built it") matches this week's biggest YouTube pattern.
+
+**Needs the owner:**
+1. **No post today.** YouTube, Instagram and Facebook all still end with Blindfolded (27 Dec). The one-off task that was
+   to post the bridge film at 22:30 tonight was switched off at 17:36, and both daily post tasks have been off since
+   28 Dec. If the bridge film should still go out, he says so in the chat that made it (this run posts nothing).
+2. **YouTube still shows the Shorts to nobody.** Public counts: 0 on the six 22-27 Dec Shorts, 1 on Who's Draining You.
+   Analytics (data to 28 Dec): 0 views on every day 21-28 Dec, 0 subscribers. His steps are in GROWTH.md.
+
+### Daily post check
+- Newest item at 20:45: YouTube uploads list, Instagram media and Facebook page videos all end with Blindfolded
+  (27 Dec; Instagram and Facebook at 06:32 Colombo, YouTube public at 13:45). Nothing on 28, 29, 30 or 31 Dec.
+- Tasks: "daily post 28 Dec - 3 Jan" off since 28 Dec 04:36 (before its first run); the old 06:28 task switched itself
+  off on 28 Dec. Today a one-off task was set at 14:01 to post the bridge film at 22:30 (YouTube without music,
+  Instagram and Facebook with funk); it was switched off at 17:36. Why is not recorded here.
+
+### Numbers (Instagram and Facebook 20:45, YouTube 20:45-20:48)
+
+Instagram (sticktoit_0o0): 1 follower, 7 reels. Every number is the same as on 29 Dec: no reel got a second test.
+
+| | Draining (21) | 11:58 PM (22) | Comparing (23) | Rejected (24) | Salary Day (25) | Gym Day 1 (26) | Blindfolded (27) |
+|---|---|---|---|---|---|---|---|
+| Views / reach | 149 / 119 | 158 / 122 | 131 / 109 | 126 / 108 | 137 / 113 | 137 / 120 | 148 / 123 |
+| Gone in the first 3 s | 40.8% | **31.4%** | 41.3% | **60.4%** | 39.1% | 41.7% | 37.9% |
+| Average watch | 10.7 s | 13.0 s | 8.4 s | 7.0 s | 10.5 s | 7.4 s | 10.5 s |
+| Likes / shares / saves | 4/0/1 | 2/0/0 | 2/0/0 | 2/1/0 | 1/0/0 | 4/0/1 | 2/0/0 |
+| New views since 29 Dec | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Facebook (page: 0 followers):
+
+| | Draining | 11:58 PM | Comparing | Rejected | Salary Day | Gym Day 1 | Blindfolded |
+|---|---|---|---|---|---|---|---|
+| Plays | 10 | 290 (+1) | 92 | 252 (+10) | 21 | 401 | **1,812 (+2)** |
+
+Blindfolded, now settled: 1,427 first plays and 385 replays, 12.8 s average watch, 14 reactions, 0 page follows; of the
+viewers past 3 s, 83% were there at 9 s, 73% at 15 s, 46% at 21 s. Rejected: 228 first plays, 3.6 s average, 48% at
+9 s. Both curves are the same as on 29 Dec. All seven together: 2,878 Facebook plays (+13 in two days), 986 Instagram
+views (+0).
+
+YouTube: the uploads list read at 20:45 (all seven public; the three private uploads of 24 Dec titled "25 December 2026"
+left untouched); the next Data API call got 403 quotaExceeded at 20:47 (resets 13:30), so restrictions and made-for-kids
+were not read. Public feed: 0, 0, 0, 0, 0, 0 views for 22-27 Dec and 1 for Who's Draining You. Analytics: 0 views and
+0 subscribers on each day 21-28 Dec.
+
+### Where people leave, and why
+No new reel, so no new curve. The causes found so far stand (Lessons in memory): a frame 0 that does not show the
+viewer's own moment (Rejected 60.4% gone in 3 s), one act repeated at 4-9 s (on Facebook Gym Day 1 kept 45% at 9 s,
+Blindfolded 83%), and a still picture after the payoff (Blindfolded 72% -> 46% at 16-21 s).
+
+New today, why views stopped altogether: with no post since 27 Dec, Instagram added 0 views in two days and Facebook 13
+plays. Each reel had its reach in about its first two days (Instagram's one test of 108-123 accounts; Facebook up to
+1,812 for Blindfolded). A missed day costs that day's views outright.
+
+### Check of the next film (bridge, approved 31 Dec, not yet posted) against the lessons
+Measured on bridge/bridge_funk.mp4 (28.6 s, 24 fps) the same way as on 29 Dec (picture change per frame, 108x192 grey,
+0-255; hard cuts = distinct jumps); stills taken at 0-28.5 s.
+
+| | Bridge | Blindfolded | 11:58 PM | Rejected |
+|---|---|---|---|---|
+| Frame 0 | the rescue: white YOU on a rope bridge holds the red man over a flooding river at night; figures about 60% of the height; no words | grey crowd walking blindfolded | clock and you in bed with the phone, big words | blank page, man from behind |
+| Moving 0-3 s | **3.4** | 3.0 | 0.9 | 0.8 |
+| Moving 3-9 s | **4.3** | 3.1 | 2.1 | 0.9 |
+| Hard cuts in the first 12 s | 8 | 4 | 6 | 7 |
+| After the payoff | save at about 25 s, then 3.6 s of dawn and smiles (moving 1.9-4.4) | still for 5 s | - | - |
+| Loudness (whole film) | -14 LUFS | -9.7 | -8.6 | -8.3 |
+
+- Story: frame 0 shows the end first (the rescue), then he builds the bridge in the rain while a red man and a grey crowd
+  laugh at him (2.5-9 s), he nearly falls (10-11 s), climbs back and crosses with a lantern (12-16 s), the flood rises
+  behind the crowd (16-21 s), the red man falls and he pulls him up (22-25 s).
+- Passes: danger readable at one glance with big figures; the picture moves from frame 0, more than Blindfolded did;
+  something new every 1-2 s up to 11 s; the stakes rise with the flood from 16 s; no black edge strips (every 6th frame
+  checked); no still ending.
+- Watch on its curve: (1) 13.0-21.4 s is its calmest stretch, 8.4 s without a cut and movement 2.1-2.9, while he walks
+  the bridge until the wave grows; (2) it runs 3.6 s past the save, where the 29 Dec lesson says end within 1-2 s or
+  loop; (3) the YouTube copy (no music) has two near-silent gaps, 11-12 s and 23-25 s (about -47 dB).
+- Loudness: the funk copy sits at -14 LUFS, the week-1 files at -8 to -10. Rejected was the loudest and lost the most,
+  so this is no reason to change it.
+
+### Trends (3 searches)
+Three searches on the public YouTube site (no API quota used), this month, under 4 minutes, by views: "motivation
+stickman", "discipline animation", "rich vs poor mindset". The lists themselves were mostly 2-3.5-minute "animated short
+films" with small counts (best: ColdJamiy "Basics in Discipline: The Aftermath", 82,838 in 19 days, 16 times its
+channel). So, as on 29 Dec, I ranked the last-30-day Shorts from the public feeds of the 57 channels those searches
+found plus 8 known niche channels (374 Shorts) by views per day against each channel's own median ("x").
+1. **Laughed at, then proves them wrong (the week's biggest pattern).** ShiftMindset (median 1,130 a day): "She Left Him
+   For The Big Guy 💔" 4.27M in 3.7 days (x1,018), "They Laughed At His Grade 📚" 1.59M in 1.6 days (x858), "Go And
+   Prove Them Wrong 👊" 4.24M in 4.5 days (x837), "They Laughed At His Shoes 👟" 0.61M in 17 hours (x778), "They Kicked
+   Him Out Of The Boxing Gym 🥊" 0.83M (x281). NØ EXCUSES "Teacher Gave Him A C. He Ran On It" 2.44M in 2.1 days (x77).
+   FerreraVisuals "A PIOR nota virou SUA MARCA! 👟" 9.05M in 7.8 days (x24). 43-55 s. Their descriptions tell one
+   story: laughed at in public while phones film it, home alone in the rain, Day 7 / 30 / 90 / 180, then he wins in
+   front of the same people.
+2. **Holds it up for everyone, then they leave him.** STICK TO IT (@ivo-d5u5e, another channel with our name): "He Held
+   It Up For Everyone. Then They Left Him." 4.25M in 2.5 days (x595); "He Saved Everyone. Then He Fell." 1.62M (x102).
+   45 s.
+3. **Two paths from one start.** Two Within "Done is better than perfect." 12.5M in 8.3 days (x507, 37 s, music credit
+   "X-COOL! (Instrumental - Ultra Slowed)"); MindFrame Animation "Every Crash Is a Step Closer to Your Goal." 6.09M in 3
+   days (x62, 39 s, planning vs doing); Riseverance "Comfort Grows Weak Roots" 3.85M in 3.7 days (x53, 41 s, two
+   friends, two trees); MindsetEvolving "Would You Trade Your Years For Money?!" 4.58M in 5.5 days (x119, 54 s).
+4. **One wakes in the crowd, still running.** Simply Wordless "What If You Were the Only One Who Looked Up?" 31.5M in 9.5
+   days (x409, 60 s); FerreraVisuals "Não SIGA a MULTIDÃO 🧟" 22.9M in 9.8 days (x49).
+- Titles: 3-8 words, a short past-tense story ("They Laughed At His Shoes") or a one-line truth ("Comfort Grows Weak
+  Roots"), at most one emoji.
+- Length: 37-60 s, middle about 46 s. Our week-1 films were 24-30 s; the bridge film is 28.6 s.
+- Music: only one page names its track (a slowed instrumental phonk); the others give no credit.
+- The bridge film sits in pattern 1, with a kinder ending: he saves the man who laughed.
+
+### Changes made today
+None. YouTube titles, descriptions and tags cannot be changed tonight (Data API quota spent), and the three private
+uploads are the owner's and not identified. Instagram captions cannot be edited through the API. Rewording the
+captions of Facebook reels that stopped days ago would test nothing.
+
+### Lessons saved to memory
+1. New: a day without a post is a day without views (0 Instagram views and 13 Facebook plays in two days without a
+   post); keep 3 approved videos ready.
+2. New: YouTube shows this channel's Shorts to almost nobody while the same films get Facebook plays; judge each film on
+   Instagram and Facebook until YouTube is fixed.
+
+### Check next run
+- Whether the bridge film went out. If so: Instagram gone-in-3-s against 31-60%, Facebook past 3 s against 25-63%,
+  Facebook at 9 s against 45-83%, Facebook at 13-21 s (its calm stretch) and after 25 s (the tail after the save).
+- YouTube after 13:30: restrictions and made-for-kids of the seven, and what the three private "25 December 2026"
+  uploads are.
