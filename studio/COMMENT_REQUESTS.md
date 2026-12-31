@@ -4,7 +4,7 @@ Next week's episodes are made from this file, most-asked first. One line per com
 Colombo time. "id" = last 6 characters of the comment id (YouTube top comments all end the same, so they have none).
 No user names here: this repo is public. Likes are from the day of the last update.
 
-## Most asked, not made yet (checked 29 Dec 2026: no new requests since 22 Dec; accounts on the owner's side are not counted)
+## Most asked, not made yet (checked 31 Dec 2026: no new "wake up as" request since 22 Dec; accounts on the owner's side are not counted)
 
 | wake up as | viewers | likes | note |
 |---|---|---|---|
@@ -39,6 +39,7 @@ grandpa (1, Old Man made, Grandma posts this week). Puppy (dog) posted 24 Dec.
 | 20 Dec | Instagram | Ghost | wake up as a vampire😍 | 1 | 088588 | open |
 | 21 Dec | Instagram | Old Man | wake up as a german | 1 | 273665 | open, owner decides |
 | 22 Dec | Instagram | Friend's Phone | wake up as a cloud | 1 | 403458 | open |
+| 31 Dec | Facebook | Yakhchal | Hi can you please make a video about me or something please | 1 | 870285 | personal request, not a topic |
 
 ## True-life details people wrote (use them inside the stories)
 
@@ -77,5 +78,7 @@ grandpa (1, Old Man made, Grandma posts this week). Puppy (dog) posted 24 Dec.
 | Grandma (26 Dec, 25 h) | 0 | 0 | 0 |
 | Teacher (27 Dec, 44 h) | 0 | 0 | 0 |
 | Roman (28 Dec, 32 h) | 0 | 0 | ? (2 comments, API returns none) |
-| Yakhchal (29 Dec, 8 h) | 0 | 0 | 0 |
+| Yakhchal (29 Dec, 56 h) | 0 | 0 | 0 (1 personal request) |
+| Titanic (30 Dec, 29 h) | not on YouTube | 0 | 0 ("9 11", 1 empty) |
+| Magellan (31 Dec, 1 h) | 0 | 0 | 0 |
 | total | 8 | 6 | 0 |

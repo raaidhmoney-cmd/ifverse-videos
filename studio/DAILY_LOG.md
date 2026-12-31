@@ -478,3 +478,86 @@ the last-scene question.
 5. Keep testing true-history "I woke up as" next to family (IG skip 29-31%, FB's biggest Reel), judged per platform, one change at a time.
 6. Facebook watch time is low on Roman (9.7 s = 28%): plays come from the first seconds; the middle needs a new visible beat every 3-4 s.
 7. Write LESSONS_CHECK.md for every episode and every re-cut before posting.
+
+## 31 Dec 2026 (Thu), read 14:50-15:15 Colombo. Newest: Magellan (all 3 at 14:06-14:08 = 0.8 h, PROVISIONAL); Titanic (IG/FB 30 Dec 09:36-09:37 = 29 h; NOT on YouTube); Yakhchal (IG/FB 56 h, YT 49 h). (No 30 Dec block.)
+Titanic and Magellan were made and posted outside this task; neither is in plan.json, Titanic has no file in the repo, so no safe fix
+(the YouTube gap is reported to the owner, not filled). YouTube Data API: 4 units (playlist, videos, channel, comment threads; no search).
+Analytics has data to 28 Dec: Roman and Teacher day 1 are in; Yakhchal not yet.
+
+### YouTube: 19,210 views (+1,139 since 29 Dec), 34 subscribers (+2). Median of 15 (24 h+) = 1,272, no hit (3x = 3,816)
+| Short | views | stayed in Shorts feed (engaged/views) | avg viewed | subs | shares | state |
+|---|---|---|---|---|---|---|
+| Magellan (14:07) | 341 at 0.8 h | - | - | - | - | first reading (Yakhchal 763 at 1.3 h) |
+| Yakhchal (29 Dec 13:36) | 1,037 at 49 h | not in yet | - | - | - | stuck (763 at 1.3 h) |
+| Roman (28 Dec 15:06) | 1,034 at 72 h | 53.9% (534/990) = 46.1% SWIPED | 58% | 4 = most from one Short | 2 | stuck |
+| Teacher (28 Dec 13:33) | 1,141 at 74 h | 53.3% (577/1,082) = 46.7% SWIPED | 126% (loops) | 1 | 0 | stuck |
+| Dad / Grandma (final) | 1,643 / 1,001 | 47.2 / 54.6% swiped | 87 / 94% | 1 / 0 | 3 / 1 | stuck |
+Four YouTube Shorts in a row over the owner's 40.7% line. Daily views (Analytics): 2,414 / 2,575 / 2,167 on the upload days 24, 26, 28 Dec
+and 27 / 163 / 94 on 23, 25, 27 Dec = each Short gets one ~1.0-1.6K feed test in its first day, then nothing. Countries 28 Dec: US 1,092
+views 53.4% stayed, IN 55%, PH 50%, GB 53%.
+Roman curve (35 s): 118% at 0.4 s, flat 114% to 4.2 s, 114 -> 91% at 4.2-5.6 s (-23, biggest), 72% at 8.4 s, 56% at 15 s, 30% at 33 s.
+Teacher curve (35.2 s): 188% (loops), 170% at 4.2 s -> 144% at 7.0 s (-26, biggest), 125% at 17.6 s, flat 115% from 23 to 34 s.
+Relative retention: Roman 0.50-0.55 (below similar Shorts), Teacher 0.61-0.89.
+
+### Instagram: 65 followers (+2). Median of 15 (24 h+) = 1,612, skip median 30.7%, no hit (3x = 4,836)
+| Reel | views | reach | skip | avg watch | shares | saves | likes |
+|---|---|---|---|---|---|---|---|
+| Magellan (0.8 h) | 150 | 83 | 21.1% = best since Girl (20.7%), tiny sample | 10.1 s (32%) | 0 | 0 | 2 |
+| Titanic (29 h) | 789 | 591 | 35.5% | 14.0 s (57%) | 0 | 0 | 8 |
+| Yakhchal (56 h) | 1,888 | 1,641 | 30.8% | 16.6 s (45%) | 0 | 1 | 31 |
+| Roman / Teacher (final) | 1,733 / 1,071 | 1,478 / 798 | 29.4 / 30.7% | 15.9 / 17.8 s | 2 / 2 | 1 / 1 | 25 / 14 |
+Titanic stuck at half the median with 0 shares, though it kept people longest (57% of the Reel). Every Reel stops within ~8 h (Yakhchal
+1,860 at 7.8 h -> 1,888; Roman 1,730 -> 1,733): 0-2 shares give no second wave.
+
+### Facebook: 307 followers (page_follows 21 on 30 Dec -> 276 on 31 Dec, +256 new follows that day). Median of 15 (24 h+) = 519
+| Reel | plays | x median | replays | avg watch | hold 3/5/10 s | biggest loss |
+|---|---|---|---|---|---|---|
+| Magellan (0.8 h) | 24 | - | 1 | 5.1 s | too few | - |
+| Titanic (29 h) | 7,781 = biggest ever | 15x | 1,438 (18%) | 9.0 s (37% of 24.6 s) | 95/71/49% | 2.6-4.4 s -25; flat 40-45% from 11 s |
+| Yakhchal (56 h) | 29 | 0.06x | 14 | 12.6 s | too few | ZERO, still |
+| Roman (80 h) | 7,371 | 14x | 881 | 9.7 s | 99/73/43% | 2.9-4.9 s -26 |
+| Teacher (92 h) | 6,315 | 12x | 1,126 | 13.7 s | 99/78/56% | 2.9-4.9 s -21 |
+Hits (3x = 1,557): Titanic, Roman, Teacher, Grandma 5,879, Mom 5,136, Puppy 2,882, Dad 2,406 = 6 of the last 8 Reels. The follower jump
+came in the day Titanic went to 7.8K, but the per-reel API counts only 1 follow from Titanic: source not proven. Titanic: 1 share, 2
+comments. Yakhchal still zero while Titanic, posted one day later on the same page, got 7,781: not an account limit.
+Private video: 1178665114572943, posted 30 Dec 22:34 Colombo, 35.2 s, no caption, privacy "Only me", 0 views; not a repo file.
+CORRECTION: FB retention graphs of Reels under ~40 s have about one point per second (Roman/Teacher 36 points, Titanic 28), not 40.
+Corrected hold 3/5/10 s: Roman 99/73/43% (29 Dec said 95/68/41), Teacher 99/78/56% (95/74/54); loss windows stay ~2.6-4.9 s.
+
+### Inch by inch (stills from magellan_1080 at 0, 0.5, 1, 2, 3, 5, 6.5, 8, 12, 18, 24, 30.5 s; roman/teacher_1080 at the YT drops)
+Magellan (31.2 s):
+- 0-3 s: sailor hero (red cap, log book) ~28% wide at 0 s, pushes in to ~45% by 2 s, worried -> surprised -> happy; bright deck (luma
+  ~100, saturation ~205). Spoken "I woke up as a sailor", but NO hook text on frame 0: only small white word captions at the bottom.
+- 5 s: cut to a wide ship, hero ~5% among the crew ("whole world") = RULE 34 broken; 6.5 s hero back ~35% on a dock ("wednesday");
+  8 s wide dock, hero ~8% with three men ("but on"); 12 s five ships, no hero.
+- 18 s: cabin with a candle, luma 62 = the darkest frame (others 100-170). 30.5 s smiling hero on the live last scene, no end card.
+- YT title "The Sailor Who Lost a Whole Day" drops "I Woke Up as" (owner order 24 Dec, search lesson); IG/FB caption the same first
+  line + 5 hashtags (checklist 13: 1-2). No studio/magellan/LESSONS_CHECK.md (HARD GATE skipped again).
+Titanic (24.6 s, no file in the repo; from caption + FB curve): hook "I woke up on the Titanic. It sinks tonight. I told the captain...
+and he laughed." = the viewer already knows the ending; question "Who was right, the Captain or the boy?". Lost 25 pts at 2.6-4.4 s like
+every Reel, then held flat; the short length gave the best IG watch share (57%).
+Roman YT loss 4.2-5.6 s: 3.0 s three mockers alone ("dome will"); 4.2 s hero ~12% at the left beside the boss ("then my"); 5.0 s hero
+~25% throwing lime = first action; 7.0 s boss alone ("mix it").
+Teacher YT loss 4.2-7.0 s: 3.5 s "THIRTY KIDS." caption + "30 KIDS vs 1 COFFEE" tag (two layers, same words), teacher cut by the right
+edge; 4.5 s "ONE COFFEE." + the same tag; 5.5 s a boy alone ("THE TEST?"); 6.5 s teacher ~10% under "EVERYTHING" twice (caption + tag).
+Colour: Teacher is pale (saturation 70-84) vs Roman ~135 and Magellan 140-215, yet Teacher did best on FB and looped 126% on YT: colour is
+not the cause anywhere yet; the cut-away/small hero at 3-7 s is, on all three platforms.
+
+### Post time (PROVISIONAL)
+- Titanic, new slot 09:36 Colombo (US 11:06 PM ET): FB 7,781 at 29 h vs Mom ~5,106 at 36 h = better; IG 789 at 29 h vs Mom 2,100 at
+  5.5 h = -62%; YouTube not posted. Confounded with a new topic and a 24.6 s length.
+- Magellan 14:06-14:08 (Mom's 13:34 slot): first reading only, judge 1 Jan. All three went up within 2 min (first time since 27 Dec).
+
+### Comments
+Facebook: Yakhchal "Hi can you please make a video about me or something please" (1 like, personal request); Titanic "9 11" and one
+empty comment (sticker?). YouTube: Teacher and Roman emoji only. Instagram: no new viewer comment (the account replied on Cat/Girl on
+29 Dec 17:18, not by this task). No new "wake up as" request; 0 answers to the last-scene question.
+
+### Changes for next week's 7 episodes
+1. RULE 34 as a hard gate: hero >= 1/4 width in every still 0-8 s, first wide/establishing shot after 8 s (Magellan broke it at 5 s;
+   YouTube Roman/Teacher lost most at 4-7 s, FB loses 21-26 pts at 2.6-4.9 s on every Reel).
+2. Every title starts "I Woke Up as ___" (Magellan did not).
+3. Post to all three platforms in the same hour and check all three after posting (Titanic never reached YouTube).
+4. Test the known-ending hook again: a famous event the viewer knows the end of, told from inside it (Titanic = FB's biggest).
+5. Test ~25 s once more (Titanic 24.6 s: best FB plays, best IG watch share); the 4 biggest FB Reels are 25-38 s.
+6. One text layer: no tag that repeats the caption (Teacher 3.5-6.5 s). 1-2 hashtags. LESSONS_CHECK.md before every post.

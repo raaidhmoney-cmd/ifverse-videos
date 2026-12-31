@@ -6,6 +6,8 @@
   FB Santa 100->49% at 2.5-5.0 s, Puppy 90->62% at 3.3-5.5 s): a visible gag or big movement by 2-3 s; the sentence at
   ~3 s SHOWS a gag, never a 2nd premise/world set-up line, never words for what frame 0 already shows (rule 30).
 4 LENGTH 45-55 s target: FB Creator Dashboard 23 Dec says OUR 45-60 s reels got 303% more reach than other lengths + 331M-Shorts study. Shorter only if the story is truly better short (owner allows); never pad, never rush; new small question every 10-15 s; best gag before 15 s; story turn by ~21 s.
+  DISPROVED 31 Dec for Facebook: the 4 biggest FB Reels are 25-38 s (Titanic 24.6 s 7,781; Roman 35.0 s 7,371; Teacher 35.2 s 6,315;
+  Grandma 37.5 s 5,879); of the 45-60 s Reels only Mom hit. Length = RULE 21 (35-40 s); ~25 s under test (PROVISIONAL).
 5 ENDING: no end card; question chip on the live last scene; last line/frame loops into frame 0.
 6 PICTURE: 1440 YouTube / 1080 IG+FB; bright, saturated; character stands out; no dark/blurry frame; NEVER a flat
   one-colour background (owner 23 Dec, Santa): moon/lights/objects/2+ colours behind the hero in every shot.
@@ -104,11 +106,14 @@ moment worth saving/sending (a rewatch gag, a true-life line people tag a siblin
    35.2%) vs Girl 20.7 / Boy 23.6 / Mom 25.8%. Static hero on a flat wall is worst: Santa YT 53.5% swiped.
    29 Dec, YouTube too: Dad 47.2% and Grandma 54.6% swiped in the Shorts feed (label + pull-back; US stayed 50% vs 59%) while
    Facebook pushed both. Puppy 40.1%, Sister 39.7%.
+   31 Dec: Roman 46.1% and Teacher 46.7% swiped in the Shorts feed = 4 YouTube Shorts in a row over 40.7%.
 34. (27 Dec) The hero stays in frame through the 2.5-5 s cut. The biggest FB drop came where the hero left the frame:
    Grandma -13 at 2.8-3.7 s (grandson alone), Dad -12 at 2.9-3.9 s (thermostat close-up), Puppy -16 at 3.3-4.4 s (wide
    shot, then a white flash without the puppy). Show the first gag on the hero's face.
    29 Dec, again: Roman FB -25 at 2.6-4.4 s (three mockers alone, wide), Teacher FB -21 at 2.6-4.4 s, Grandma YT -18 at 4.5-6.8 s
    (grandma cut by the frame edge, then gone). Put mockers/king/boss BEHIND the hero in the same shot until 8 s.
+   31 Dec, again: YT Roman -23 at 4.2-5.6 s (mockers alone, then hero ~12% beside the boss), YT Teacher -26 at 4.2-7.0 s (a boy alone,
+   teacher ~10%), FB Titanic -25 at 2.6-4.4 s; Magellan (posted 31 Dec) still cuts to a wide ship at 5 s with the hero ~5%.
 
 ## SKIP-CAUSE CHECKLIST (owner 22 Dec 11:04: "save every problem - colour, this, that - never repeat one")
 Every new episode is checked against ALL of these before posting (in LESSONS_CHECK.md). Seen = found on our videos.
@@ -117,12 +122,12 @@ Every new episode is checked against ALL of these before posting (in LESSONS_CHE
 | 1 | Face hidden or small at frame 0 (poof, far camera) | Mom | still at 0.0 s: face clear, >= 1/4 frame width |
 | 2 | Setup-only seconds, no gag before ~10 s | Mom, Sister v1, Sister (posted, 2.6-5.2 s), Ghost (3.9-7.3 s), Santa (2.5-5 s), Puppy (3.3-5.5 s) | first visible gag by 3-4 s, then every 3-4 s |
 | 3 | Dark end card / long outro | all to Mom (FB 22->5%) | question chip on the live last scene |
-| 4 | Text repeats the voice | Mom, Sister (8 s), Grandma ("TOO SKINNY?!", "FULL!!"), Dad ("OFF."/"CLICK." twice) | every tag adds new info |
+| 4 | Text repeats the voice | Mom, Sister (8 s), Grandma ("TOO SKINNY?!", "FULL!!"), Dad ("OFF."/"CLICK." twice), Teacher 3.5-6.5 s ("THIRTY KIDS." caption + "30 KIDS vs 1 COFFEE" tag; "EVERYTHING" twice; YT -26) | every tag adds new info |
 | 5 | Clutter: bubbles + captions + labels | Sister v1, Sister (8 s, 48-52 s) | one text layer at a time |
 | 6 | Prop/set not readable (car not a car) | Sister v1 | each set/prop recognisable in 1 s at phone size |
 | 7 | Wrong or mismatched voices | Sister v1 | voice fits age/sex; one voice per character all episode |
 | 8 | Soft picture on YouTube | Mom (1080 upload) | 1440 master, ffprobe + stills |
-| 9 | Colour: flat/dull or too dark frame | (owner's worry; not yet proven) | bright, saturated frame; character contrasts with background; no scene darker than the Girl video |
+| 9 | Colour: flat/dull or too dark frame | (owner's worry; not yet proven. 31 Dec measured: Teacher pale, saturation 70-84 vs Roman ~135, Magellan 140-215, yet Teacher FB 6,315 and YT 126% viewed; Magellan 18 s cabin luma 62 = darkest) | bright, saturated frame; character contrasts with background; no scene darker than the Girl video |
 | 10 | Recap/list openers, no real-life hook | Cat, Boy, Superhero | first line = premise, real-life situation |
 | 11 | Too long / slow pace | Cat 1:41, Boy 1:35 | under 60 s, ~0.42 s per word, no dead air > 0.3 s |
 | 12 | Punch-zooms on wrong words | to 21 Dec | HITS from this episode's own words |
@@ -132,15 +137,17 @@ Every new episode is checked against ALL of these before posting (in LESSONS_CHE
 | 17 | Static first 2-3 s (hero just stands) | Santa 23 Dec | something moves/lands by 1 s, gag by 2-3 s |
 | 13 | Same look as the last episode | rule 13 house | new world, new first frame |
 | 18 | Spoiler tag: text gives the punchline before its scene ("1 FAKE TEAR = THE REMOTE" at 4 s, fake cry at 9.6 s) | Sister 23 Dec | every tag shows only what is happening now |
-| 19 | Wide or pull-back shot in 1-8 s makes the hero tiny | Sister (13% at 2 s), Ghost (10% at 4 s), Puppy (16% at 3 s), Santa (~15% at 3.7 s), Dad + Grandma (~10% at 2 s; IG skip 33/38%), Teacher (12% at 2.5 s; FB -21), Yakhchal (8% at 2 s), Roman (~12% at 4.4 s) | face >= 1/4 width in every still 0-8 s; establishing shots after 8 s |
+| 19 | Wide or pull-back shot in 1-8 s makes the hero tiny | Sister (13% at 2 s), Ghost (10% at 4 s), Puppy (16% at 3 s), Santa (~15% at 3.7 s), Dad + Grandma (~10% at 2 s; IG skip 33/38%), Teacher (12% at 2.5 s; FB -21), Yakhchal (8% at 2 s), Roman (~12% at 4.4 s; YT -23 at 4.2-5.6 s), Magellan 31 Dec (~5% at 5 s, ~8% at 8 s) | face >= 1/4 width in every still 0-8 s; establishing shots after 8 s |
 | 20 | Text pile-up on the last scene (caption + chip + "send this" tag) | Sister 48-52 s, Puppy end card (5 items) | chip alone on the last scene |
 | 21 | Voice says what the picture already showed (no new info at 2-5 s) | Puppy 3-5 s, Santa 2.5-5 s (25 Dec) | line 2 brings a NEW thing on screen |
-| 22 | Hero out of frame in the first 8 s (white flash, object close-up, other character alone) | Puppy 5.5 s, Dad 2.9-5 s thermostat (FB -12), Grandma 2.8-3.8 s grandson alone (FB -13), Roman 2.0-4.4 s three mockers alone (FB -25), Yakhchal 3-4 s king alone, Grandma 4.5-6.8 s cut by the edge (YT -18) | hero visible in every still 0-8 s (RULE 34) |
+| 22 | Hero out of frame in the first 8 s (white flash, object close-up, other character alone) | Puppy 5.5 s, Dad 2.9-5 s thermostat (FB -12), Grandma 2.8-3.8 s grandson alone (FB -13), Roman 2.0-4.4 s three mockers alone (FB -25), Yakhchal 3-4 s king alone, Grandma 4.5-6.8 s cut by the edge (YT -18), Teacher 5.5 s a boy alone (YT -26 at 4.2-7.0 s) | hero visible in every still 0-8 s (RULE 34) |
 | 23 | Slow one-word beats on a flat background ("Every. Single. Time.") | Sister 16-18 s (YT -13 pts), Dad 9.7-12.6 s "Click. Click. Click." (FB -10) | ~0.42 s/word; background with depth (RULE 32) |
 | 24 | Re-cut leaves a line without its noun ("He looked too skinny." after "my grandson came over" was cut) | Grandma 2.7 s (FB -22 in 2.8-4.7 s) | after any cut, watch the new 0-10 s cold: every he/she/it has its person |
 | 25 | Frame-0 text is a label of what we see ("DAD MODE: ON", "GRANDMA MODE: ON", "TEACHER FOR A DAY") | Dad, Grandma (IG skip 33.1/37.6%; YT swiped 47/55%), Teacher | frame-0 text asks a question or promises a gag (RULE 33) |
-| 26 | No hook text on frame 0 at all: the title's hook ("in a DESERT?!") never appears on screen, only small word captions | Roman, Yakhchal 29 Dec (IG skip 29-31%; not yet proven) | frame 0 shows the title's curiosity line big (RULE 5) |
+| 26 | No hook text on frame 0 at all: the title's hook ("in a DESERT?!") never appears on screen, only small word captions | Roman, Yakhchal 29 Dec (IG skip 29-31%; not yet proven), Magellan 31 Dec (but IG skip 21.1% at 0.8 h, 83 reach: counter-sign, recheck at 24 h) | frame 0 shows the title's curiosity line big (RULE 5) |
 | 27 | Small white word captions on light ground, moving to a new place every shot ("desert" on sand) | Yakhchal 2 s (not yet proven) | captions big, dark outline, one fixed place; read them in the stills |
+| 28 | Title without "I Woke Up as" (owner order 24 Dec; search views come from it: Ghost 288, Teacher 38) | Magellan 31 Dec ("The Sailor Who Lost a Whole Day") | YT title and caption line 1 start "I Woke Up as ___" |
+| 29 | Post missing or hidden on a platform = 0 views there | Titanic 30 Dec (IG/FB only, never YouTube); FB video 30 Dec 22:34 "Only me", no caption | within 1 h of posting, list all 3 platforms: live, public, same video |
 New causes found by the daily analysis are added here the same day.
 
 ## PROVISIONAL (being tested)
@@ -166,6 +173,8 @@ New causes found by the daily analysis are added here the same day.
   29 Dec: Teacher (19:09) FB 6,275 at 44 h > Grandma (13:36) 5,859 final and Mom 5,117 -> on FB 19:01 can win; IG Teacher 1,069
   = lowest non-Christmas. New 07:06 slot (US 8:36 PM ET; Roman, Yakhchal): IG 1,730 at 32 h / 1,860 at 7.8 h, FB 7,322 / 1.
   Confounded with the new history format; YouTube no test (catch-up uploads 6.5-8 h later).
+  31 Dec: Titanic, new 09:36 slot (US 11:06 PM ET): FB 7,781 at 29 h > Mom ~5,106 at 36 h; IG 789 at 29 h = -62% vs Mom; YouTube not
+  posted. Confounded (new topic, 24.6 s). Magellan 14:06 (Mom's slot), all 3 within 2 min: judge 1 Jan.
 - YT SAME-MINUTE UPLOADS (27 Dec): Dad (catch-up 13:37) and Grandma (13:36) got 1,575 and 964: same hour, so the gap is
   content; two Shorts at once may also split one feed test. Untested: never upload two within the same hour.
 - IG CHRISTMAS COLLAPSE (27 Dec): Dad/Grandma back to 1,664/1,609 (normal test). Not skip: Puppy 35.2% ~ Dad 33.1%. Santa/
@@ -175,8 +184,17 @@ New causes found by the daily analysis are added here the same day.
 - FB ZERO (29 Dec): Yakhchal 1 play at 7.8 h, though published, video ready and copyright clean, with Roman's caption template,
   5 hashtags and 07:06 slot (Roman 7,322). Not status, caption or time. Open: owner checks the reel's recommendation
   eligibility in Professional Dashboard; judge at 48 h; never re-post.
+  31 Dec: Yakhchal 29 plays at 56 h = still zero, while Titanic, posted the next day on the same page, got 7,781: post-specific, not
+  the page. Cause still unknown.
 - TRUE-HISTORY FORMAT (28-29 Dec, 2 Reels): IG skip 29.3 / 30.7% vs family re-cuts 33-38%; FB Roman 7,322 (biggest) vs Yakhchal 1;
   YT Roman 1,014 at 24 h (normal test). Judge per platform at 48 h and with YT Analytics; one pair is not proof.
+  31 Dec, 4 Reels: FB Titanic 7,781 + Roman 7,371 = the 2 biggest FB Reels (Yakhchal 29 the exception); YouTube Roman 1,034 / Yakhchal
+  1,037 = below the median 1,272 (Roman 46.1% swiped, but 4 subs = most from one Short); IG Titanic 789 (skip 35.5%, 0 shares). So far:
+  history wins on Facebook only.
+- KNOWN-ENDING HOOK (31 Dec, 1 video): Titanic "It sinks tonight. I told the captain... and he laughed." - the viewer knows the end
+  before the hero does. FB's biggest Reel (7,781). Test with another famous event before calling it a rule.
+- FB FOLLOWERS (31 Dec): 21 -> 307 (+256 follows in one day) in the day Titanic took off; the per-reel API counts 1 follow from it.
+  Watch whether the next hit adds followers the same way.
 - Countries (YT 20-24 Dec): US 59% stayed / 80% viewed; India 43% stayed, Philippines 53% (Canada outlier gone).
 - YouTube 28-day baseline (21 Dec): 61.6% stayed to watch, 38.4% swiped away.
 - Search: a title that starts "I Woke Up as a <thing people search>" brings search views: Ghost 288 (21% of its
@@ -186,6 +204,26 @@ New causes found by the daily analysis are added here the same day.
   every ~3 s). One video: check the same on Santa and the next ones.
 
 ## DAILY FINDINGS (newest first; added by the daily analysis)
+- 31 Dec 15:00, Magellan (all 3 at 14:06-14:08 = 0.8 h, PROVISIONAL): YT 341; IG 150, skip 21.1% (best since Girl, 83 reach), 10.1 s,
+  0 shares; FB 24. Stills: "I woke up as a sailor" spoken, no frame-0 hook text; hero ~28% at 0 s -> ~45% at 2 s (good); 5 s wide ship,
+  hero ~5% (RULE 34 broken again), 8 s ~8%, 12 s no hero; 18 s cabin luma 62 = darkest. YT title drops "I Woke Up as"; 5 hashtags.
+  -> causes #19, #26, #28.
+- 31 Dec 15:00, Titanic (IG/FB 30 Dec 09:36 = 29 h; never on YouTube; no repo file): FB 7,781 plays = biggest ever (15x median 519),
+  1,438 replays, 9.0 s (37% of 24.6 s), hold 3/5/10 s 95/71/49%, loss 2.6-4.4 s (-25) then flat 40-45% to the end, 1 share; IG 789,
+  skip 35.5%, 14.0 s (57% = best share watched), 0 shares = stuck. Hook: the viewer knows the ending ("It sinks tonight. I told the
+  captain... and he laughed."). -> PROVISIONAL known-ending hook, cause #29.
+- 31 Dec 15:00, YT Analytics day 1 (28 Dec): Roman 46.1% swiped (Shorts 534/990), 58% viewed, 4 subs, loss 4.2-5.6 s (-23): mockers
+  alone at 3 s, hero ~12% beside the boss at 4.2 s; Teacher 46.7% swiped (577/1,082), 126% viewed, loss 4.2-7.0 s (-26): "THIRTY KIDS."
+  caption + "30 KIDS vs 1 COFFEE" tag, a boy alone at 5.5 s, teacher ~10% at 6.5 s. -> RULES 33, 34, causes #4, #22.
+- 31 Dec 15:00, YT daily views: 2.2-2.6K on the upload days (24, 26, 28 Dec), 27-163 on days without one (23, 25, 27 Dec): each Short
+  gets one ~1.0-1.6K feed test on day 1 and is not shown again (46-55% swiped). No upload = no YouTube views.
+- 31 Dec 15:00, Yakhchal: FB 29 plays at 56 h (still zero), YT 1,037 at 49 h, IG 1,888 final; 0 shares on all three.
+- 31 Dec: subscribers YT 34 (+2), IG 65 (+2), FB 307 (+286: page_follows 21 -> 276 in the day Titanic took off; source not proven).
+  Comments: FB Yakhchal "make a video about me" (personal), FB Titanic "9 11"; YT emoji only. No "wake up as" request.
+- MISTAKE 31 Dec: Titanic went out on IG/FB only (never YouTube); Magellan went out without LESSONS_CHECK.md, breaking RULE 34 at 5 s and
+  the "I Woke Up as" title rule; neither is in plan.json. An FB video went up 30 Dec 22:34 as "Only me" with no caption (0 views).
+- CORRECTION 31 Dec: FB retention graphs of Reels under ~40 s have ~1 point per second, not 40: Roman hold 3/5/10 s = 99/73/43% (not
+  95/68/41), Teacher 99/78/56% (not 95/74/54); loss windows ~2.6-4.9 s unchanged.
 - 29 Dec 15:00, Yakhchal (IG/FB 29 Dec 07:06 = 7.8 h; YT 13:36 = 1.3 h): YT 763 (Mom 845 at 1.5 h); IG 1,860 = best early IG since
   Mom, skip 30.7%, 16.6 s (45%), 0 shares, 0 saves; FB 1 play = ZERO (see PROVISIONAL). Stills: frame 0 strong (face ~70%, warm
   lit set) but no hook text; 2 s extreme wide (hero ~8%), 3-4 s king alone; small white captions on sand. -> causes #26, #27.
