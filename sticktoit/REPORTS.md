@@ -669,3 +669,171 @@ captions of Facebook reels that stopped days ago would test nothing.
   Facebook at 9 s against 45-83%, Facebook at 13-21 s (its calm stretch) and after 25 s (the tail after the save).
 - YouTube after 13:30: restrictions and made-for-kids of the seven, and what the three private "25 December 2026"
   uploads are.
+
+## 1 Jan 2027 (Fri), read 20:40-21:15 Colombo. Day 12: the bridge film went out today (16 h old, PROVISIONAL)
+
+**In one line:** The bridge film is our second-best film on Facebook. 51.5% of its first plays got past 3 s (Blindfolded
+63%, the other six 25-43%), and it kept the best ending of all eight: 38% of those viewers were still there at the last
+second. Its weak spot is right after the hook. It opens on the rescue, then at 2.4 s jumps back in time to small wide
+shots of the crowd laughing and him hammering, and Facebook lost 35% of its viewers by about 6 s (Blindfolded 13%). On
+Instagram, 42.3% were gone in 3 s, in the same one test of about 110 accounts that every reel got. YouTube: 0 views again.
+
+**Needs the owner:**
+1. **YouTube still shows the channel to nobody.** The bridge film has 0 views 7 h after going public. The other seven
+   have 0-1 each. Analytics (data to 29 Dec) shows 0 views and 0 subscribers on every day from 21 to 29 Dec. His steps
+   are in GROWTH.md. The shared daily Data API quota was spent again before 20:40. Today the Ultra Stickman FROST upload
+   also failed on it.
+2. **For the "famous people who failed" idea (Elon Musk next):** this month's search found 25 such Shorts, mostly 1-6
+   days old. 20 of them are under 10,000 views. The biggest are lists: a celebrity-gossip list (45k), "Movies That
+   Failed at First..." (33k) and "Stars Who Had Ordinary Jobs Before Fame" (17k). Single-person failure stories stayed
+   at 6-9,049. None of the 24 channels behind them had a Short over 1M in 30 days. In the same month, nameless stickman
+   stories got 1-32M (Trends). This is for information only; the choice is his.
+
+### Daily post check
+- Today's film is the bridge film, v2 ("hands grip rope in hook", 28.6 s, same length as the Facebook reel). It went to
+  Instagram and Facebook at 04:26 Colombo and became public on YouTube at 13:42 as 2G5aOfRH1OU (the no-music copy from
+  the 31 Dec plan). **All three are live.** The session that made the film posted it. The 06:28 task has been off since
+  28 Dec.
+- Tomorrow: a separate task builds and posts the "Dad's slipper" film on 2 Jan (aimed at about 22:30).
+
+### Numbers (Instagram and Facebook 20:42, re-read 21:10; YouTube feed 20:43; Analytics 20:50)
+
+Instagram (sticktoit_0o0): 1 follower, 8 reels. The seven older reels: 0 new views since 29 Dec.
+
+| | Draining (21) | 11:58 PM (22) | Comparing (23) | Rejected (24) | Salary Day (25) | Gym Day 1 (26) | Blindfolded (27) | **Bridge (1 Jan)** |
+|---|---|---|---|---|---|---|---|---|
+| Views / reach | 149 / 119 | 158 / 122 | 131 / 109 | 126 / 108 | 137 / 113 | 137 / 120 | 148 / 123 | **139 / 112** |
+| Gone in the first 3 s | 40.8% | **31.4%** | 41.3% | 60.4% | 39.1% | 41.7% | 37.9% | **42.3%** |
+| Average watch | 10.7 s | 13.0 s | 8.4 s | 7.0 s | 10.5 s | 7.4 s | 10.5 s | **9.4 s (33%)** |
+| Likes / shares / saves | 4/0/1 | 2/0/0 | 2/0/0 | 2/1/0 | 1/0/0 | 4/0/1 | 2/0/0 | **0/0/0** |
+
+Facebook (page reels, account facebook_surah-sinful). The seven older reels got +5 plays in a day (Rejected +3,
+Blindfolded +2).
+
+| | Draining | 11:58 PM | Comparing | Rejected | Salary Day | Gym Day 1 | Blindfolded | **Bridge** |
+|---|---|---|---|---|---|---|---|---|
+| Plays (first plays) | 10 (8) | 290 (260) | 92 (82) | 255 (230) | 21 (17) | 401 (364) | 1,814 (1,428) | **247 (200)** |
+| Got past 3 s * | 3 | 111 (43%) | 34 (41%) | 59 (26%) | 7 | 137 (38%) | ~900 (63%) | **103 (51.5%)** |
+| Of those, at key 7 / 9 / 15 | - | 57 / 45 / 34% | 59 / 53 / 35% | 61 / 49 / 32% | - | 49 / 45 / 28% | 87 / 83 / 73% | **65 / 59 / 50%** |
+| At the last key | - | 16% | 9% | 10% | - | 11% | 31% | **38%** |
+| Average watch | 11.2 s | 6.0 s | 5.3 s | 3.7 s | 6.5 s | 4.6 s | 12.8 s | **9.5 s** |
+| Reactions / page follows | 0/0 | 2/0 | 1/1 | 2/0 | 0/0 | 5/0 | 14/0 | **2/0** |
+
+\* From post_video_retention_graph. It counts only viewers who got past 3 s. The count is the number of people that
+makes every step a whole person: 103 for the bridge (91, 80, 73, 67 ... 39). The curve runs to key 32 on a 28.6 s film,
+so each key is about 0.9 s.
+
+YouTube:
+- The Data API returned 403 quotaExceeded at 20:40 (resets at 13:30).
+- Public feed: bridge 0 views (public since 13:42); Who's Draining You, Gym Day 1 and Blindfolded 1 each; the other
+  four 0; 0 likes.
+- Analytics (YOUTUBE_QUERY_ANALYTICS, data to 29 Dec): 0 views and 0 subscribers on each day from 21 to 29 Dec. The only
+  view ever is Who's Draining You on 20 Dec (71% watched). No retention curve exists.
+
+### Where people leave, and why (bridge film)
+
+Stills from bridge/bridge_funk_v2.mp4 at 0-28.3 s. Movement = mean picture change per frame (108x192 grey, 0-255),
+averaged per second. Hard cuts = distinct picture jumps.
+
+| Time in film | On screen | Facebook (past-3-s viewers) |
+|---|---|---|
+| 0-2.4 s | The hook: white YOU kneels on the rope bridge, holding the red man by the wrist over the flood in the rain. The figures fill about 60% of the height. No words. | 100% (by definition) |
+| 2.4-7.6 s | **A jump back in time** with a cut every 0.8-1.6 s (2.4, 3.3, 4.2, 5.3, 6.9 s). A wide shot shows the crowd and the red man laughing on the cliff, with the figures about 15% of the height. Then the laughing faces close up, wide again, a medium shot of YOU hammering a plank, and wide again with lightning. | **100 -> 65% by key 7** (-12, -11, -7, -6 points a key) |
+| 7.6-9.7 s | YOU keeps working (medium shot) | 65 -> 58% |
+| 9.8-13 s | He slips and hangs from a plank, with a big scared face, then climbs back | 58 -> 52% (the curve flattens) |
+| 13-21 s | He walks the bridge with a lantern and the flood wave comes from the left: the calm stretch flagged on 31 Dec | 52 -> 47%: **it did not lose viewers** |
+| 21.4-24.9 s | The red man falls. YOU grabs him and pulls him up (the hook picture comes back at 23 s) | 47 -> 41% |
+| 24.9-28.6 s | Dawn: both kneel, YOU smiles, the red man looks ashamed. The camera zooms in and out, with lightning. Movement 1.9-4.3. | 41 -> 38% (under 1 point a key) |
+
+Keys are read as about 0.9 s each (key 32 = 28.6 s), so keys 3-7 fall at about 2.7-6.3 s, inside the jump back.
+
+- **Why they left:** it was not a lack of movement or cuts. Movement averages 3.3 in 0-3 s and 4.2 in 3-9 s, against
+  Blindfolded's 3.0 and 3.1, with a cut every 0.8-1.6 s. What changed is what the shots say. The hook shows a man about to fall into a flood.
+  Then, with no sign of a time jump, the viewer gets a calm earlier scene (people laughing, a man hammering) with
+  figures shrunk to 15% of the screen. The question the hook raised (will he hold him?) is parked until 22 s.
+  Blindfolded's stakes rose at 4, 6 and 8 s with no jump in time, and it lost 13% by key 7. Every other film with a calm
+  or repeated 3-7 s lost 39-51%. The bridge lost 35%.
+- **What held them:** the fall at 9.8 s (big, close, in danger). After it, the curve is almost flat to the save. The
+  people who stayed past about 9 s watched to the end (38% at the last key, the best of the eight).
+- **Ending:** the 3.6 s of moving dawn shots after the save cost 3 points in all. Blindfolded's still door cost 7.4
+  points a second. A short moving ending was fine here. Standing still is what costs (lesson of 29 Dec).
+- **Instagram:** 42.3% gone in 3 s, the same as the 37.9-41.7% group. The rescue frame 0 is dramatic, but it is not the
+  viewer's own moment and has no words. 11:58 PM (you in bed with the phone, big clock and words) is still the best at
+  31.4%. This supports the 25 Dec frame-0 lesson.
+- **Check of the 22 Dec Instagram rework** (new 11:58 PM hook, no black edges): the seven reels since then range from
+  31.4% to 60.4% gone in 3 s, with a median of 41.3%. Who's Draining You (the earlier render) ended at 40.8% with 119
+  reached. Only 11:58 PM clearly beat it, so the rework did not lower the usual loss.
+
+### Trends (3 searches)
+Three searches ran on the public YouTube site (Data API quota spent), filtered to Shorts from this month, sorted by
+relevance:
+1. "motivation stickman"
+2. "split screen motivation animation"
+3. "famous people who failed before success" (the owner's newest idea)
+
+Together they found 74 Shorts. I read the public feeds of their 72 channels plus 10 known niche channels (812 Shorts
+from the last 30 days). Each Short's views per day are compared with its own channel's median ("x"). Watch pages were
+blocked for bots tonight, so length and music were not read. The cover pictures of the top six were checked.
+1. **He helped everyone, then they left or pushed him** (the month's biggest pattern now; it was second on 31 Dec):
+   - Slow Mind "He Stopped to Help. Then He Got Pushed. 💔": 7.97M in 3.2 days (x310). The cover is a race podium with
+     one giant word, "SECOND.".
+   - STICK TO IT (@ivo-d5u5e), all about friendship:
+     - "He Held It Up For Everyone. Then They Left Him.": 4.37M in 3.5 days (x170). The cover is a lone man holding up
+       a boulder while two walk away.
+     - "He Saved Everyone. Then He Fell.": 1.78M (x37).
+     - "Nobody Came To His Birthday": 0.54M (x14).
+   - MindsetEvolving "Don't Forget Who Helped You": 0.23M in 17 hours (x30).
+2. **Two ways, one result (vs / split):**
+   - Two Within "Done is better than perfect.": 12.7M in 9.3 days (x418). The cover is a notebook doodle.
+   - SixMinds Animated "Waiting for Perfection vs Taking Action 🎨": 7.43M (x37).
+   - SixMinds Animated "Overthinker vs Doer 🪜": 2.36M (x15).
+   - Riseverance "Comfort Grows Weak Roots": 3.89M (x40).
+   - motivation animation "Hard Work vs Instant Results 🥕 Who Wins?": 0.64M in 1.2 days (x16).
+3. **One looks up in the crowd:**
+   - Simply Wordless "What If You Were the Only One Who Looked Up?": 31.8M in 10.5 days (x411).
+   - FerreraVisuals "Não SIGA a MULTIDÃO. 🧟": 23.2M (x40).
+   - motivation animation "Don't Follow the Crowd": 1.38M in 2.2 days (x19).
+   - motivation animation "Everyone was hooked on their phone. One broke free and woke up the rest.": 1.70M (x12).
+4. **Fell, got up again:**
+   - True Frames "You fell. now get up.": 12.9M in 5.4 days (x29).
+   - MindFrame Animation "He Wasn't Better. He Just Started Again.": 12.6M (x28).
+   - MindFrame Animation "Every Crash Is a Step Closer to Your Goal.": 7.06M in 4 days (x50).
+   - LifeFrame "His First Chair Broke. He Didn't Quit.": 0.94M (x43).
+5. **New Year (this week only):**
+   - One Two Animation "2026 Says Goodbye to 2027 🥺 Wait for the End": 0.50M in 2.3 days (x577).
+   - True Frames "He peeled off 2027. look what was under it.": 2.57M in 1.4 days (x22).
+
+Other findings:
+- **Famous people who failed first:** the 25 Shorts from this search had a median of 332 views, at 0.5-6 days old.
+  Single-person stories stayed small:
+  - "He Lost His Restaurant at 65. Then He Put a Pot in the Car.": 217.
+  - "From Broke To Movie Legend": 332.
+  - "30 Publishers Rejected Him — Then $400,000": 6.
+  - "Hollywood Once Made Him a Millionaire. He Died With Just $18,000": 9,049.
+
+  The 24 channels behind them peaked at 580k in 30 days, all with trivia lists; none passed 1M.
+- **Titles:** the most common shape is two short past-tense sentences with the turn in the second ("He Stopped to Help.
+  Then He Got Pushed."). They run 4-10 words with 0-1 emoji.
+- **Covers:** one idea at a glance. Of the five covers read, one is a dark night scene (the boulder). The others are a
+  lit stadium, white paper, warm stairs and a lit table.
+
+### Changes made today
+None. Titles, descriptions and tags on YouTube cannot be changed tonight because the Data API quota is spent. Instagram
+captions cannot be edited through the API. Rewording the caption of a 16-hour-old Facebook reel would mix up the test
+of its picture.
+
+### Lessons saved to memory
+1. New: when the hook shows the ending first, do not cut back in time to calm, small wide shots. The bridge lost 35% of
+   its Facebook viewers by about 6 s, against 13% for Blindfolded, and then only 12 more points in the next 17 s. Stay
+   in the danger with big faces for the first 6 s.
+
+### Check next run (3 Jan)
+- Bridge at 2.7 days:
+  - Did Instagram give it a second test (reach above 125)?
+  - Facebook total, and keys 3-7 again with more viewers.
+- The Dad's slipper film (2 Jan):
+  - Instagram gone in 3 s, against 31-60%.
+  - Facebook past 3 s, against 26-63%.
+  - Facebook at key 7, against 49-87%.
+  - Is frame 0 the viewer's own moment, and does something get worse every 2 s until 7 s?
+- YouTube Analytics for 30 Dec-2 Jan: did the bridge get any view at all?
