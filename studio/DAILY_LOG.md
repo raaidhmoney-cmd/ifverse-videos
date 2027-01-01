@@ -7,6 +7,7 @@ How to read the numbers (so runs stay comparable):
   Compare first readings with first readings. Everything under 48 h is PROVISIONAL.
 - Early numbers jump. On 21 Dec Instagram's skip rate for Mom went from 19.9% (14:53) to 23.2% (15:00), and Facebook's
   hold graph first started at 50%, then at 100%. Read the newest post last, just before writing.
+- Instagram skip on under ~300 reach is noise: Magellan 21.1% at 0.8 h (83 reach) became 43.2% at 24.7 h (169 reach).
 - YouTube "stayed": use Shorts-feed traffic only (insightTrafficSourceType SHORTS, engagedViews / views). All sources
   together give a lower number and do not match Studio's "stayed to watch". Analytics runs 2-3 days late.
 - Instagram insights: 'reposts' is refused for Reels and makes the whole call fail; leave it out.
@@ -561,3 +562,67 @@ empty comment (sticker?). YouTube: Teacher and Roman emoji only. Instagram: no n
 4. Test the known-ending hook again: a famous event the viewer knows the end of, told from inside it (Titanic = FB's biggest).
 5. Test ~25 s once more (Titanic 24.6 s: best FB plays, best IG watch share); the 4 biggest FB Reels are 25-38 s.
 6. One text layer: no tag that repeats the caption (Teacher 3.5-6.5 s). 1-2 hashtags. LESSONS_CHECK.md before every post.
+
+## 1 Jan 2027 (Fri), read 14:50-15:05 Colombo. Newest: Magellan (all 3 at 14:06-14:08 = 24.7 h, PROVISIONAL). No IFVERSE post on 1 Jan by 14:50, and no next episode file in the repo.
+Nothing to fix safely: every plan.json Short is live on all 3 (cat2 stays unposted); Titanic/Magellan are not in plan.json (Titanic still not on
+YouTube, no file). YouTube Data API: 4 units (playlist, videos, channel, comment threads; no search). Analytics has data to 29 Dec (Yakhchal day 1).
+Method: FB page reads need FACEBOOK_GET_PAGE_DETAILS / GET_PAGE_VIDEOS / GET_PAGE_INSIGHTS (GRAPH_OBJECT on the page id wants a Page token);
+GRAPH_OBJECT refuses the comments field on Magellan/Titanic/Yakhchal ("Missing Permissions"): read those with FACEBOOK_GET_COMMENTS.
+
+### YouTube: 20,335 views (+1,125 since 31 Dec), 35 subscribers (+1). Median of 15 (24 h+) = 1,249, no hit (3x = 3,747)
+| Short | views | stayed in Shorts feed (engaged/views) | avg viewed | subs | shares | state |
+|---|---|---|---|---|---|---|
+| Magellan (31 Dec 14:07) | 1,110 at 24.7 h | not in yet | - | - | - | normal first test, below median (341 at 0.8 h) |
+| Yakhchal (29 Dec 13:36) | 1,044 at 73 h | 55.1% (553/1,004) = 44.9% SWIPED | 67% | 0 | 2 | stuck |
+| Roman / Teacher | 1,035 / 1,150 | 46.1 / 46.7% swiped | 58 / 125% | 4 / 1 | 2 / 0 | stuck |
+Five YouTube Shorts in a row over the owner's 40.7% line (Dad 47.2, Grandma 54.6, Teacher 46.7, Roman 46.1, Yakhchal 44.9; baseline 38.4%).
+Daily views: 29 Dec 1,127 (Yakhchal day). Yakhchal countries: US 802 = 77% of views, 54.7% stayed (all sources); IN 35, PH 35, DE 17.
+Yakhchal curve (37.1 s): 119% at 0.4 s, 109% at 4.2 s, 83% at 8.0 s (-26 = biggest, steepest 4.9-5.7 s), 71% at 14.8 s, 52% at 30 s,
+48 -> 19% over the last 2 s. Relative retention 0.31-0.35 from 4 to 21 s (Roman 0.50-0.55): the middle is weaker than similar Shorts.
+
+### Instagram: 74 followers (+9). Median of 15 (24 h+) = 1,612, skip median 30.7%, no hit (3x = 4,836)
+| Reel | views | reach | skip | avg watch | shares | saves | likes |
+|---|---|---|---|---|---|---|---|
+| Magellan (24.7 h) | 193 = 12% of median | 169 | 43.2% (0.8 h: 21.1% on 83 reach = noise) | 9.0 s (29%) | 0 | 0 | 2 |
+| Titanic (53 h) | 790 | 592 | 35.5% | 14.0 s (57%) | 0 | 0 | 8 |
+| Yakhchal (80 h) | 1,891 | 1,643 | 30.8% | 16.6 s | 0 | 1 | 32 |
+Magellan = 2nd worst skip ever (Santa 48.1%) and the weakest of the 4 history Reels; 0 shares on the last 3 Reels.
+
+### Facebook: 498 followers (+191). Median of 15 (24 h+) = 520
+| Reel | plays | replays | avg watch | hold 3/5/10 s | biggest loss | shares |
+|---|---|---|---|---|---|---|
+| Magellan (24.8 h) | 237 = 0.46x median | 36 | 7.5 s (24%) | 99/71/40% | 3.9-5.8 s -29 (88 -> 59%); 15.6-17.6 s -9 | 0 |
+| Titanic (53 h) | 7,802 (+21 in 24 h = stopped) | 1,444 | 9.0 s | 95/71/49% | 2.6-4.4 s -25 | 1 |
+| Yakhchal (80 h) | 35 = still zero | 17 | 11.5 s | too few | - | 0 |
+Hits (3x = 1,560): Titanic 7,802, Roman 7,378, Teacher 6,321, Grandma 5,882, Mom 5,138, Puppy 2,885, Dad 2,410. Judge Magellan at 48 h (Mom and
+Puppy took off on day 2). Followers: page_daily_follows 256 then 205 (unfollows 6, 23) while page video views were 3,177 then 89 and no Reel
+grew: the follows do not come from our Reels' views. Magellan's 5 comments: "Follow done ✅", "I watched your cartoon video... take a look at
+my page", a share link, "Happy New year...", "ডান" = follow-exchange traffic, not viewers. Private video 1178665114572943 still "Only me" (18 views).
+
+### Inch by inch (stills from magellan_1080 at 3.4, 3.9, 4.4, 4.9, 5.4, 5.8, 15.6, 16.6, 17.6, 18.5 s; yakhchal_1440 at 4.2-9.5 s)
+Magellan FB loss 3.9-5.8 s (-29): 3.4 s hero ~45% wide, smiling with the log book, caption "almost" white on light wood (hard to read);
+3.9 s pull-back, hero ~22% ("around the"); 4.4-4.9 s side view of the whole ship, hero ~4% among 8 crew ("whole world") = RULE 34 broken, as
+the 31 Dec check said; 5.4-5.8 s the hero seen FROM BEHIND (back of the head, face hidden) on a dock holding the "Wednesday" sign ("my diary
+says") = the twist shown without his face; caption "says" white on the light deck. Voice 2-5 s = set-up ("almost around the whole world").
+Magellan 15.6-17.6 s (-9): a crowd of ~20 sailors with no hero ("out of two hundred"), then the dark cabin (luma 62) at 17.6 s.
+Yakhchal YT loss 4.2-8.0 s (-26): 4.2 s king alone with the "JULY" sign ("in july") = hero out of frame; 4.9 s hero ~18% with 3 laughing
+mockers ("everyone laughs"); 5.3-5.7 s hero ~35% worried with the mockers behind him (the RULE 34 framing, yet the curve kept falling) while the voice explains
+the world ("it's a hundred and ten degrees and there's no electricity") and the white captions are low-contrast on pale sand; 6.5 s ~20%, 7.2 s ~40%,
+8.0 s ~20% + a no-electricity icon; first gag only after 8 s. So a set-up line in 4-8 s loses viewers even with the hero big (RULE 3).
+Colour: not a cause again; both losses sit on bright, saturated frames. Sound not checked today (same mix as 31 Dec).
+
+### Post time (PROVISIONAL)
+Magellan 14:06 Colombo (Mom's slot) at 24.7 h: YouTube 1,110 vs Mom 1,246 final = same; Instagram 193 vs Mom 2,100 at 5.5 h = -91%;
+Facebook 237 vs Mom 288 at 5.5 h (Mom took off on day 2): judge 2 Jan. Mom's hour did not help Magellan on IG: the hook, not the hour.
+
+### Comments
+No new "wake up as" request or true-life detail on any platform. YouTube: no comment since 29 Dec 17:31 UTC. Instagram: none since 31 Dec.
+Facebook: Magellan 5 off-topic (above); Titanic and Yakhchal nothing new. 0 answers to the last-scene question.
+
+### Changes for next week's 7 episodes
+1. 0-8 s: the hero's FACE (front or 3/4, >= 1/4 width) in every still: no wide ship or crowd, no back view; the twist happens on his face.
+2. 4-8 s: a gag, never an explanation of the world ("110 degrees, no electricity", "around the whole world"); facts come after the first gag.
+3. Captions with a dark outline or box in one fixed place; never white on sand or light wood (Yakhchal, Magellan).
+4. Title and caption line 1 start "I Woke Up as ___" (Magellan: the weakest history Reel on IG, 193 views, 43.2% skip).
+5. One Short every day on all three platforms in the same hour: nothing is ready for 1 Jan, and a day without an upload gets ~100 YouTube views.
+6. Read IG skip only from ~24 h / 300+ reach (Magellan 21.1% at 0.8 h became 43.2%).
